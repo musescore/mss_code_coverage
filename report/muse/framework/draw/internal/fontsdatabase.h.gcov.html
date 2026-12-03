@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-26 03:55:10</td>
+            <td class="headerValue">2026-12-03 04:15:22</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -92,39 +92,40 @@
 <span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC tlaBgGNC">          42 :     FontsDatabase() = default;</span></span>
 <span id="L35"><span class="lineNum">      35</span>              : </span>
 <span id="L36"><span class="lineNum">      36</span>              :     void setDefaultFont(Font::Type type, const FontDataKey&amp; key) override;</span>
-<span id="L37"><span class="lineNum">      37</span>              :     void insertSubstitution(const String&amp; f1, const String&amp; substituteName) override;</span>
-<span id="L38"><span class="lineNum">      38</span>              :     void removeSubstitutions(const String&amp; f1, const std::vector&lt;String&gt;&amp; substituteNames) override;</span>
-<span id="L39"><span class="lineNum">      39</span>              : </span>
-<span id="L40"><span class="lineNum">      40</span>              :     int addFont(const FontDataKey&amp; key, const io::path_t&amp; path) override;</span>
-<span id="L41"><span class="lineNum">      41</span>              :     int addFont(const FontDataKey&amp; key, std::shared_ptr&lt;io::IODevice&gt; device) override;</span>
-<span id="L42"><span class="lineNum">      42</span>              :     void removeFont(const FontDataKey&amp; key) override;</span>
-<span id="L43"><span class="lineNum">      43</span>              : </span>
-<span id="L44"><span class="lineNum">      44</span>              :     FontDataKey actualFont(const FontDataKey&amp; requireKey, Font::Type type) const override;</span>
-<span id="L45"><span class="lineNum">      45</span>              :     std::vector&lt;FontDataKey&gt; substitutionFonts(const FontDataKey&amp; requireKey) const override;</span>
-<span id="L46"><span class="lineNum">      46</span>              :     FontData fontData(const FontDataKey&amp; requireKey, Font::Type type) const override;</span>
-<span id="L47"><span class="lineNum">      47</span>              : </span>
-<span id="L48"><span class="lineNum">      48</span>              :     async::Notification changed() const override;</span>
-<span id="L49"><span class="lineNum">      49</span>              : </span>
-<span id="L50"><span class="lineNum">      50</span>              : private:</span>
-<span id="L51"><span class="lineNum">      51</span>              : </span>
-<span id="L52"><span class="lineNum">      52</span>              :     struct FontInfo {</span>
-<span id="L53"><span class="lineNum">      53</span>              :         int id = -1;</span>
-<span id="L54"><span class="lineNum">      54</span>              :         FontDataKey key;</span>
-<span id="L55"><span class="lineNum">      55</span>              :         std::shared_ptr&lt;io::IODevice&gt; device;</span>
-<span id="L56"><span class="lineNum">      56</span>              : </span>
-<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">         520 :         bool valid() const { return id &gt; -1; }</span></span>
-<span id="L58"><span class="lineNum">      58</span>              :     };</span>
-<span id="L59"><span class="lineNum">      59</span>              : </span>
-<span id="L60"><span class="lineNum">      60</span>              :     const FontDataKey&amp; defaultFont(Font::Type type) const;</span>
-<span id="L61"><span class="lineNum">      61</span>              :     const FontInfo&amp; fontInfo(const FontDataKey&amp; key) const;</span>
-<span id="L62"><span class="lineNum">      62</span>              :     void release(const FontInfo&amp; fi);</span>
-<span id="L63"><span class="lineNum">      63</span>              : </span>
-<span id="L64"><span class="lineNum">      64</span>              :     std::map&lt;Font::Type, FontDataKey&gt; m_defaults;</span>
-<span id="L65"><span class="lineNum">      65</span>              :     std::map&lt;FontDataKey, std::vector&lt;FontDataKey&gt; &gt; m_familySubstitutions;</span>
-<span id="L66"><span class="lineNum">      66</span>              :     std::map&lt;FontDataKey, FontInfo&gt; m_fonts;</span>
-<span id="L67"><span class="lineNum">      67</span>              :     async::Notification m_changed;</span>
-<span id="L68"><span class="lineNum">      68</span>              : };</span>
-<span id="L69"><span class="lineNum">      69</span>              : }</span>
+<span id="L37"><span class="lineNum">      37</span>              :     FontDataKey defaultFont(Font::Type type) const override;</span>
+<span id="L38"><span class="lineNum">      38</span>              :     void insertSubstitution(const String&amp; f1, const String&amp; substituteName) override;</span>
+<span id="L39"><span class="lineNum">      39</span>              :     void removeSubstitutions(const String&amp; f1, const std::vector&lt;String&gt;&amp; substituteNames) override;</span>
+<span id="L40"><span class="lineNum">      40</span>              : </span>
+<span id="L41"><span class="lineNum">      41</span>              :     int addFont(const FontDataKey&amp; key, const io::path_t&amp; path, int faceIndex = 0) override;</span>
+<span id="L42"><span class="lineNum">      42</span>              :     int addFont(const FontDataKey&amp; key, std::shared_ptr&lt;io::IODevice&gt; device, int faceIndex = 0) override;</span>
+<span id="L43"><span class="lineNum">      43</span>              :     void removeFont(const FontDataKey&amp; key) override;</span>
+<span id="L44"><span class="lineNum">      44</span>              : </span>
+<span id="L45"><span class="lineNum">      45</span>              :     FontDataKey actualFont(const FontDataKey&amp; requireKey, Font::Type type) const override;</span>
+<span id="L46"><span class="lineNum">      46</span>              :     std::vector&lt;FontDataKey&gt; substitutionFonts(const FontDataKey&amp; requireKey) const override;</span>
+<span id="L47"><span class="lineNum">      47</span>              :     FontData fontData(const FontDataKey&amp; requireKey, Font::Type type) const override;</span>
+<span id="L48"><span class="lineNum">      48</span>              : </span>
+<span id="L49"><span class="lineNum">      49</span>              :     async::Notification changed() const override;</span>
+<span id="L50"><span class="lineNum">      50</span>              : </span>
+<span id="L51"><span class="lineNum">      51</span>              : private:</span>
+<span id="L52"><span class="lineNum">      52</span>              : </span>
+<span id="L53"><span class="lineNum">      53</span>              :     struct FontInfo {</span>
+<span id="L54"><span class="lineNum">      54</span>              :         int id = -1;</span>
+<span id="L55"><span class="lineNum">      55</span>              :         FontDataKey key;</span>
+<span id="L56"><span class="lineNum">      56</span>              :         std::shared_ptr&lt;io::IODevice&gt; device;</span>
+<span id="L57"><span class="lineNum">      57</span>              :         int faceIndex = 0;</span>
+<span id="L58"><span class="lineNum">      58</span>              : </span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">         520 :         bool valid() const { return id &gt; -1; }</span></span>
+<span id="L60"><span class="lineNum">      60</span>              :     };</span>
+<span id="L61"><span class="lineNum">      61</span>              : </span>
+<span id="L62"><span class="lineNum">      62</span>              :     const FontInfo&amp; fontInfo(const FontDataKey&amp; key) const;</span>
+<span id="L63"><span class="lineNum">      63</span>              :     void release(const FontInfo&amp; fi);</span>
+<span id="L64"><span class="lineNum">      64</span>              : </span>
+<span id="L65"><span class="lineNum">      65</span>              :     std::map&lt;Font::Type, FontDataKey&gt; m_defaults;</span>
+<span id="L66"><span class="lineNum">      66</span>              :     std::map&lt;FontDataKey, std::vector&lt;FontDataKey&gt; &gt; m_familySubstitutions;</span>
+<span id="L67"><span class="lineNum">      67</span>              :     std::map&lt;FontDataKey, FontInfo&gt; m_fonts;</span>
+<span id="L68"><span class="lineNum">      68</span>              :     async::Notification m_changed;</span>
+<span id="L69"><span class="lineNum">      69</span>              : };</span>
+<span id="L70"><span class="lineNum">      70</span>              : }</span>
         </pre>
               </td>
             </tr>

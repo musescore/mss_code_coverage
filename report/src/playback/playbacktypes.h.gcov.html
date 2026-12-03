@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">23</td>
+            <td class="headerCovTableEntry">19</td>
             <td class="headerCovTableEntry">0</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-26 03:55:10</td>
+            <td class="headerValue">2026-12-03 04:15:22</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -80,7 +80,7 @@
 <span id="L22"><span class="lineNum">      22</span>              : </span>
 <span id="L23"><span class="lineNum">      23</span>              : #pragma once</span>
 <span id="L24"><span class="lineNum">      24</span>              : </span>
-<span id="L25"><span class="lineNum">      25</span>              : #include &lt;QTime&gt;</span>
+<span id="L25"><span class="lineNum">      25</span>              : #include &lt;vector&gt;</span>
 <span id="L26"><span class="lineNum">      26</span>              : </span>
 <span id="L27"><span class="lineNum">      27</span>              : #include &quot;global/containers.h&quot;</span>
 <span id="L28"><span class="lineNum">      28</span>              : </span>
@@ -130,9 +130,9 @@
 <span id="L72"><span class="lineNum">      72</span> <span class="tlaUNC">           0 :     return muse::key(MIXER_SECTION_TYPE_STR, str, def);</span></span>
 <span id="L73"><span class="lineNum">      73</span>              : }</span>
 <span id="L74"><span class="lineNum">      74</span>              : </span>
-<span id="L75"><span class="lineNum">      75</span> <span class="tlaUNC">           0 : inline QList&lt;MixerSectionType&gt; allMixerSectionTypes()</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaUNC">           0 : inline std::vector&lt;MixerSectionType&gt; allMixerSectionTypes()</span></span>
 <span id="L76"><span class="lineNum">      76</span>              : {</span>
-<span id="L77"><span class="lineNum">      77</span>              :     static const QList&lt;MixerSectionType&gt; sections {</span>
+<span id="L77"><span class="lineNum">      77</span>              :     static const std::vector&lt;MixerSectionType&gt; sections {</span>
 <span id="L78"><span class="lineNum">      78</span>              :         MixerSectionType::Labels,</span>
 <span id="L79"><span class="lineNum">      79</span>              :         MixerSectionType::Sound,</span>
 <span id="L80"><span class="lineNum">      80</span>              :         MixerSectionType::AudioFX,</span>
@@ -146,68 +146,56 @@
 <span id="L88"><span class="lineNum">      88</span> <span class="tlaUNC">           0 :     return sections;</span></span>
 <span id="L89"><span class="lineNum">      89</span>              : }</span>
 <span id="L90"><span class="lineNum">      90</span>              : </span>
-<span id="L91"><span class="lineNum">      91</span>              : static const QTime ZERO_TIME(0, 0, 0, 0);</span>
-<span id="L92"><span class="lineNum">      92</span>              : </span>
-<span id="L93"><span class="lineNum">      93</span> <span class="tlaUNC">           0 : inline QTime timeFromSeconds(muse::audio::secs_t seconds)</span></span>
-<span id="L94"><span class="lineNum">      94</span>              : {</span>
-<span id="L95"><span class="lineNum">      95</span> <span class="tlaUNC">           0 :     return ZERO_TIME.addMSecs(muse::secs_to_msecs(seconds));</span></span>
-<span id="L96"><span class="lineNum">      96</span>              : }</span>
+<span id="L91"><span class="lineNum">      91</span>              : enum class SoundProfileType {</span>
+<span id="L92"><span class="lineNum">      92</span>              :     Undefined = -1,</span>
+<span id="L93"><span class="lineNum">      93</span>              :     Basic,</span>
+<span id="L94"><span class="lineNum">      94</span>              :     Muse,</span>
+<span id="L95"><span class="lineNum">      95</span>              :     Custom</span>
+<span id="L96"><span class="lineNum">      96</span>              : };</span>
 <span id="L97"><span class="lineNum">      97</span>              : </span>
-<span id="L98"><span class="lineNum">      98</span> <span class="tlaUNC">           0 : inline muse::audio::secs_t timeToSeconds(const QTime&amp; time)</span></span>
-<span id="L99"><span class="lineNum">      99</span>              : {</span>
-<span id="L100"><span class="lineNum">     100</span> <span class="tlaUNC">           0 :     return muse::msecs_to_secs(ZERO_TIME.msecsTo(time));</span></span>
-<span id="L101"><span class="lineNum">     101</span>              : }</span>
-<span id="L102"><span class="lineNum">     102</span>              : </span>
-<span id="L103"><span class="lineNum">     103</span>              : enum class SoundProfileType {</span>
-<span id="L104"><span class="lineNum">     104</span>              :     Undefined = -1,</span>
-<span id="L105"><span class="lineNum">     105</span>              :     Basic,</span>
-<span id="L106"><span class="lineNum">     106</span>              :     Muse,</span>
-<span id="L107"><span class="lineNum">     107</span>              :     Custom</span>
-<span id="L108"><span class="lineNum">     108</span>              : };</span>
-<span id="L109"><span class="lineNum">     109</span>              : </span>
-<span id="L110"><span class="lineNum">     110</span>              : using SoundProfileName = muse::String;</span>
-<span id="L111"><span class="lineNum">     111</span>              : using SoundProfileData = std::map&lt;muse::mpe::PlaybackSetupData, muse::audio::AudioResourceMeta&gt;;</span>
-<span id="L112"><span class="lineNum">     112</span>              : </span>
-<span id="L113"><span class="lineNum">     113</span>              : struct SoundProfile {</span>
-<span id="L114"><span class="lineNum">     114</span>              :     SoundProfileType type = SoundProfileType::Undefined;</span>
-<span id="L115"><span class="lineNum">     115</span>              :     SoundProfileName name;</span>
-<span id="L116"><span class="lineNum">     116</span>              : </span>
-<span id="L117"><span class="lineNum">     117</span>              :     SoundProfileData data;</span>
-<span id="L118"><span class="lineNum">     118</span>              : </span>
-<span id="L119"><span class="lineNum">     119</span> <span class="tlaUNC">           0 :     const muse::audio::AudioResourceMeta&amp; findResource(const muse::mpe::PlaybackSetupData&amp; key) const</span></span>
-<span id="L120"><span class="lineNum">     120</span>              :     {</span>
-<span id="L121"><span class="lineNum">     121</span> <span class="tlaUNC">           0 :         auto search = data.find(key);</span></span>
-<span id="L122"><span class="lineNum">     122</span> <span class="tlaUNC">           0 :         if (search != data.cend()) {</span></span>
-<span id="L123"><span class="lineNum">     123</span> <span class="tlaUNC">           0 :             return search-&gt;second;</span></span>
-<span id="L124"><span class="lineNum">     124</span>              :         }</span>
-<span id="L125"><span class="lineNum">     125</span>              : </span>
-<span id="L126"><span class="lineNum">     126</span> <span class="tlaUNC">           0 :         static muse::audio::AudioResourceMeta empty;</span></span>
-<span id="L127"><span class="lineNum">     127</span> <span class="tlaUNC">           0 :         return empty;</span></span>
+<span id="L98"><span class="lineNum">      98</span>              : using SoundProfileName = muse::String;</span>
+<span id="L99"><span class="lineNum">      99</span>              : using SoundProfileData = std::map&lt;muse::mpe::PlaybackSetupData, muse::audio::AudioResourceMeta&gt;;</span>
+<span id="L100"><span class="lineNum">     100</span>              : </span>
+<span id="L101"><span class="lineNum">     101</span>              : struct SoundProfile {</span>
+<span id="L102"><span class="lineNum">     102</span>              :     SoundProfileType type = SoundProfileType::Undefined;</span>
+<span id="L103"><span class="lineNum">     103</span>              :     SoundProfileName name;</span>
+<span id="L104"><span class="lineNum">     104</span>              : </span>
+<span id="L105"><span class="lineNum">     105</span>              :     SoundProfileData data;</span>
+<span id="L106"><span class="lineNum">     106</span>              : </span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaUNC">           0 :     const muse::audio::AudioResourceMeta&amp; findResource(const muse::mpe::PlaybackSetupData&amp; key) const</span></span>
+<span id="L108"><span class="lineNum">     108</span>              :     {</span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaUNC">           0 :         auto search = data.find(key);</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaUNC">           0 :         if (search != data.cend()) {</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaUNC">           0 :             return search-&gt;second;</span></span>
+<span id="L112"><span class="lineNum">     112</span>              :         }</span>
+<span id="L113"><span class="lineNum">     113</span>              : </span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaUNC">           0 :         static muse::audio::AudioResourceMeta empty;</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaUNC">           0 :         return empty;</span></span>
+<span id="L116"><span class="lineNum">     116</span>              :     }</span>
+<span id="L117"><span class="lineNum">     117</span>              : </span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaUNC">           0 :     bool isEnabled() const</span></span>
+<span id="L119"><span class="lineNum">     119</span>              :     {</span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaUNC">           0 :         return !data.empty();</span></span>
+<span id="L121"><span class="lineNum">     121</span>              :     }</span>
+<span id="L122"><span class="lineNum">     122</span>              : </span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaUNC">           0 :     bool isValid() const</span></span>
+<span id="L124"><span class="lineNum">     124</span>              :     {</span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaUNC">           0 :         return type != SoundProfileType::Undefined</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaUNC">           0 :                &amp;&amp; !name.isEmpty()</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaUNC">           0 :                &amp;&amp; isEnabled();</span></span>
 <span id="L128"><span class="lineNum">     128</span>              :     }</span>
-<span id="L129"><span class="lineNum">     129</span>              : </span>
-<span id="L130"><span class="lineNum">     130</span> <span class="tlaUNC">           0 :     bool isEnabled() const</span></span>
-<span id="L131"><span class="lineNum">     131</span>              :     {</span>
-<span id="L132"><span class="lineNum">     132</span> <span class="tlaUNC">           0 :         return !data.empty();</span></span>
-<span id="L133"><span class="lineNum">     133</span>              :     }</span>
-<span id="L134"><span class="lineNum">     134</span>              : </span>
-<span id="L135"><span class="lineNum">     135</span> <span class="tlaUNC">           0 :     bool isValid() const</span></span>
-<span id="L136"><span class="lineNum">     136</span>              :     {</span>
-<span id="L137"><span class="lineNum">     137</span> <span class="tlaUNC">           0 :         return type != SoundProfileType::Undefined</span></span>
-<span id="L138"><span class="lineNum">     138</span> <span class="tlaUNC">           0 :                &amp;&amp; !name.isEmpty()</span></span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaUNC">           0 :                &amp;&amp; isEnabled();</span></span>
-<span id="L140"><span class="lineNum">     140</span>              :     }</span>
-<span id="L141"><span class="lineNum">     141</span>              : };</span>
-<span id="L142"><span class="lineNum">     142</span>              : </span>
-<span id="L143"><span class="lineNum">     143</span>              : using SoundProfilesMap = std::map&lt;SoundProfileName, SoundProfile&gt;;</span>
-<span id="L144"><span class="lineNum">     144</span>              : </span>
-<span id="L145"><span class="lineNum">     145</span>              : enum OnlineSoundsShowProgressBarMode {</span>
-<span id="L146"><span class="lineNum">     146</span>              :     Always = 0,</span>
-<span id="L147"><span class="lineNum">     147</span>              :     DuringPlayback,</span>
-<span id="L148"><span class="lineNum">     148</span>              :     Never,</span>
-<span id="L149"><span class="lineNum">     149</span>              : };</span>
-<span id="L150"><span class="lineNum">     150</span>              : </span>
-<span id="L151"><span class="lineNum">     151</span>              : using LoopBoundaryType = mu::engraving::LoopBoundaryType;</span>
-<span id="L152"><span class="lineNum">     152</span>              : }</span>
+<span id="L129"><span class="lineNum">     129</span>              : };</span>
+<span id="L130"><span class="lineNum">     130</span>              : </span>
+<span id="L131"><span class="lineNum">     131</span>              : using SoundProfilesMap = std::map&lt;SoundProfileName, SoundProfile&gt;;</span>
+<span id="L132"><span class="lineNum">     132</span>              : </span>
+<span id="L133"><span class="lineNum">     133</span>              : enum OnlineSoundsShowProgressBarMode {</span>
+<span id="L134"><span class="lineNum">     134</span>              :     Always = 0,</span>
+<span id="L135"><span class="lineNum">     135</span>              :     DuringPlayback,</span>
+<span id="L136"><span class="lineNum">     136</span>              :     Never,</span>
+<span id="L137"><span class="lineNum">     137</span>              : };</span>
+<span id="L138"><span class="lineNum">     138</span>              : </span>
+<span id="L139"><span class="lineNum">     139</span>              : using LoopBoundaryType = mu::engraving::LoopBoundaryType;</span>
+<span id="L140"><span class="lineNum">     140</span>              : }</span>
         </pre>
               </td>
             </tr>

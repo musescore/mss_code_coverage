@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-26 03:55:10</td>
+            <td class="headerValue">2026-12-03 04:15:22</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -98,7 +98,7 @@
 <span id="L40"><span class="lineNum">      40</span> <span class="tlaUNC tlaBgUNC">           0 :     INTERFACE_ID(IInteractive)</span></span>
 <span id="L41"><span class="lineNum">      41</span>              : </span>
 <span id="L42"><span class="lineNum">      42</span>              : public:</span>
-<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC tlaBgGNC">         515 :     virtual ~IInteractive() = default;</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC tlaBgGNC">         519 :     virtual ~IInteractive() = default;</span></span>
 <span id="L44"><span class="lineNum">      44</span>              : </span>
 <span id="L45"><span class="lineNum">      45</span>              :     // question</span>
 <span id="L46"><span class="lineNum">      46</span>              :     enum class Button {</span>
@@ -333,82 +333,48 @@
 <span id="L275"><span class="lineNum">     275</span>              :     virtual Result questionSync(const std::string&amp; contentTitle, const Text&amp; text, const ButtonDatas&amp; buttons,</span>
 <span id="L276"><span class="lineNum">     276</span>              :                                 int defBtn = int(Button::NoButton), const Options&amp; options = {}, const std::string&amp; dialogTitle = {}) = 0;</span>
 <span id="L277"><span class="lineNum">     277</span>              : </span>
-<span id="L278"><span class="lineNum">     278</span>              :     [[deprecated(&quot;Use question() instead&quot;)]]</span>
-<span id="L279"><span class="lineNum">     279</span>              :     Result questionSync(const std::string&amp; contentTitle, const std::string&amp; text, const Buttons&amp; buttons,</span>
-<span id="L280"><span class="lineNum">     280</span>              :                         const Button&amp; defBtn = Button::NoButton, const Options&amp; options = {}, const std::string&amp; dialogTitle = {})</span>
-<span id="L281"><span class="lineNum">     281</span>              :     {</span>
-<span id="L282"><span class="lineNum">     282</span>              :         return questionSync(contentTitle, Text(text), buttonDataList(buttons), (int)defBtn, options, dialogTitle);</span>
-<span id="L283"><span class="lineNum">     283</span>              :     }</span>
-<span id="L284"><span class="lineNum">     284</span>              : </span>
-<span id="L285"><span class="lineNum">     285</span>              :     [[deprecated(&quot;Use info() instead&quot;)]]</span>
-<span id="L286"><span class="lineNum">     286</span>              :     virtual Result infoSync(const std::string&amp; contentTitle, const Text&amp; text, const ButtonDatas&amp; buttons = {},</span>
-<span id="L287"><span class="lineNum">     287</span>              :                             int defBtn = int(Button::NoButton), const Options&amp; options = {}, const std::string&amp; dialogTitle = {}) = 0;</span>
-<span id="L288"><span class="lineNum">     288</span>              : </span>
-<span id="L289"><span class="lineNum">     289</span>              :     [[deprecated(&quot;Use info() instead&quot;)]]</span>
-<span id="L290"><span class="lineNum">     290</span>              :     Result infoSync(const std::string&amp; contentTitle, const std::string&amp; text, const Buttons&amp; buttons,</span>
-<span id="L291"><span class="lineNum">     291</span>              :                     const Button&amp; defBtn = Button::NoButton, const Options&amp; options = {}, const std::string&amp; dialogTitle = {})</span>
-<span id="L292"><span class="lineNum">     292</span>              :     {</span>
-<span id="L293"><span class="lineNum">     293</span>              :         return infoSync(contentTitle, Text(text), buttonDataList(buttons), (int)defBtn, options, dialogTitle);</span>
-<span id="L294"><span class="lineNum">     294</span>              :     }</span>
+<span id="L278"><span class="lineNum">     278</span>              :     [[deprecated(&quot;Use info() instead&quot;)]]</span>
+<span id="L279"><span class="lineNum">     279</span>              :     virtual Result infoSync(const std::string&amp; contentTitle, const Text&amp; text, const ButtonDatas&amp; buttons = {},</span>
+<span id="L280"><span class="lineNum">     280</span>              :                             int defBtn = int(Button::NoButton), const Options&amp; options = {}, const std::string&amp; dialogTitle = {}) = 0;</span>
+<span id="L281"><span class="lineNum">     281</span>              : </span>
+<span id="L282"><span class="lineNum">     282</span>              :     [[deprecated(&quot;Use warning() instead&quot;)]]</span>
+<span id="L283"><span class="lineNum">     283</span>              :     virtual Result warningSync(const std::string&amp; contentTitle, const Text&amp; text, const ButtonDatas&amp; buttons = {},</span>
+<span id="L284"><span class="lineNum">     284</span>              :                                int defBtn = int(Button::NoButton), const Options&amp; options = { WithIcon },</span>
+<span id="L285"><span class="lineNum">     285</span>              :                                const std::string&amp; dialogTitle = {}) = 0;</span>
+<span id="L286"><span class="lineNum">     286</span>              : </span>
+<span id="L287"><span class="lineNum">     287</span>              :     [[deprecated(&quot;Use error() instead&quot;)]]</span>
+<span id="L288"><span class="lineNum">     288</span>              :     virtual Result errorSync(const std::string&amp; contentTitle, const Text&amp; text, const ButtonDatas&amp; buttons = {},</span>
+<span id="L289"><span class="lineNum">     289</span>              :                              int defBtn = int(Button::NoButton), const Options&amp; options = { WithIcon },</span>
+<span id="L290"><span class="lineNum">     290</span>              :                              const std::string&amp; dialogTitle = {}) = 0;</span>
+<span id="L291"><span class="lineNum">     291</span>              : </span>
+<span id="L292"><span class="lineNum">     292</span>              :     [[deprecated(&quot;Use selectOpeningFile() instead&quot;)]]</span>
+<span id="L293"><span class="lineNum">     293</span>              :     virtual io::path_t selectOpeningFileSync(const std::string&amp; title, const io::path_t&amp; dir, const std::vector&lt;std::string&gt;&amp; filter,</span>
+<span id="L294"><span class="lineNum">     294</span>              :                                              const int options = 0) = 0;</span>
 <span id="L295"><span class="lineNum">     295</span>              : </span>
-<span id="L296"><span class="lineNum">     296</span>              :     [[deprecated(&quot;Use warning() instead&quot;)]]</span>
-<span id="L297"><span class="lineNum">     297</span>              :     virtual Result warningSync(const std::string&amp; contentTitle, const Text&amp; text, const ButtonDatas&amp; buttons = {},</span>
-<span id="L298"><span class="lineNum">     298</span>              :                                int defBtn = int(Button::NoButton), const Options&amp; options = { WithIcon },</span>
-<span id="L299"><span class="lineNum">     299</span>              :                                const std::string&amp; dialogTitle = {}) = 0;</span>
-<span id="L300"><span class="lineNum">     300</span>              : </span>
-<span id="L301"><span class="lineNum">     301</span>              :     [[deprecated(&quot;Use warning() instead&quot;)]]</span>
-<span id="L302"><span class="lineNum">     302</span>              :     Result warningSync(const std::string&amp; contentTitle, const std::string&amp; text, const Buttons&amp; buttons,</span>
-<span id="L303"><span class="lineNum">     303</span>              :                        const Button&amp; defBtn = Button::NoButton, const Options&amp; options = { WithIcon }, const std::string&amp; dialogTitle = {})</span>
-<span id="L304"><span class="lineNum">     304</span>              :     {</span>
-<span id="L305"><span class="lineNum">     305</span>              :         return warningSync(contentTitle, Text(text), buttonDataList(buttons), (int)defBtn, options, dialogTitle);</span>
-<span id="L306"><span class="lineNum">     306</span>              :     }</span>
-<span id="L307"><span class="lineNum">     307</span>              : </span>
-<span id="L308"><span class="lineNum">     308</span>              :     [[deprecated(&quot;Use error() instead&quot;)]]</span>
-<span id="L309"><span class="lineNum">     309</span>              :     virtual Result errorSync(const std::string&amp; contentTitle, const Text&amp; text, const ButtonDatas&amp; buttons = {},</span>
-<span id="L310"><span class="lineNum">     310</span>              :                              int defBtn = int(Button::NoButton), const Options&amp; options = { WithIcon },</span>
-<span id="L311"><span class="lineNum">     311</span>              :                              const std::string&amp; dialogTitle = {}) = 0;</span>
-<span id="L312"><span class="lineNum">     312</span>              : </span>
-<span id="L313"><span class="lineNum">     313</span>              :     [[deprecated(&quot;Use error() instead&quot;)]]</span>
-<span id="L314"><span class="lineNum">     314</span>              :     Result errorSync(const std::string&amp; contentTitle, const std::string&amp; text, const Buttons&amp; buttons,</span>
-<span id="L315"><span class="lineNum">     315</span>              :                      const Button&amp; defBtn = Button::NoButton, const Options&amp; options = { WithIcon }, const std::string&amp; dialogTitle = {})</span>
-<span id="L316"><span class="lineNum">     316</span>              :     {</span>
-<span id="L317"><span class="lineNum">     317</span>              :         return errorSync(contentTitle, Text(text), buttonDataList(buttons), (int)defBtn, options, dialogTitle);</span>
-<span id="L318"><span class="lineNum">     318</span>              :     }</span>
-<span id="L319"><span class="lineNum">     319</span>              : </span>
-<span id="L320"><span class="lineNum">     320</span>              :     [[deprecated(&quot;Use selectOpeningFile() instead&quot;)]]</span>
-<span id="L321"><span class="lineNum">     321</span>              :     virtual io::path_t selectOpeningFileSync(const std::string&amp; title, const io::path_t&amp; dir, const std::vector&lt;std::string&gt;&amp; filter,</span>
-<span id="L322"><span class="lineNum">     322</span>              :                                              const int options = 0) = 0;</span>
-<span id="L323"><span class="lineNum">     323</span>              : </span>
-<span id="L324"><span class="lineNum">     324</span>              :     [[deprecated(&quot;Use selectOpeningFiles() instead&quot;)]]</span>
-<span id="L325"><span class="lineNum">     325</span>              :     virtual io::paths_t selectOpeningFilesSync(const std::string&amp; title, const io::path_t&amp; dir, const std::vector&lt;std::string&gt;&amp; filter,</span>
-<span id="L326"><span class="lineNum">     326</span>              :                                                const int options = 0) = 0;</span>
-<span id="L327"><span class="lineNum">     327</span>              : </span>
-<span id="L328"><span class="lineNum">     328</span>              :     [[deprecated(&quot;Use selectSavingFile() instead&quot;)]]</span>
-<span id="L329"><span class="lineNum">     329</span>              :     virtual io::path_t selectSavingFileSync(const std::string&amp; title, const io::path_t&amp; path, const std::vector&lt;std::string&gt;&amp; filter,</span>
-<span id="L330"><span class="lineNum">     330</span>              :                                             bool confirmOverwrite = true) = 0;</span>
-<span id="L331"><span class="lineNum">     331</span>              : </span>
-<span id="L332"><span class="lineNum">     332</span>              :     [[deprecated(&quot;Use selectDirectory() instead&quot;)]]</span>
-<span id="L333"><span class="lineNum">     333</span>              :     virtual io::path_t selectDirectorySync(const std::string&amp; title, const io::path_t&amp; dir) = 0;</span>
-<span id="L334"><span class="lineNum">     334</span>              : </span>
-<span id="L335"><span class="lineNum">     335</span>              :     [[deprecated(&quot;Use selectMultipleDirectories() instead&quot;)]]</span>
-<span id="L336"><span class="lineNum">     336</span>              :     virtual io::paths_t selectMultipleDirectoriesSync(const std::string&amp; title, const io::path_t&amp; dir,</span>
-<span id="L337"><span class="lineNum">     337</span>              :                                                       const io::paths_t&amp; selectedDirectories) = 0;</span>
-<span id="L338"><span class="lineNum">     338</span>              : </span>
-<span id="L339"><span class="lineNum">     339</span>              :     [[deprecated(&quot;Use open() instead&quot;)]]</span>
-<span id="L340"><span class="lineNum">     340</span>              :     virtual RetVal&lt;Val&gt; openSync(const UriQuery&amp; uri) = 0;</span>
-<span id="L341"><span class="lineNum">     341</span>              : </span>
-<span id="L342"><span class="lineNum">     342</span>              :     [[deprecated(&quot;Use open() instead&quot;)]]</span>
-<span id="L343"><span class="lineNum">     343</span>              :     RetVal&lt;Val&gt; openSync(const std::string&amp; uri) { return openSync(UriQuery(uri)); }</span>
-<span id="L344"><span class="lineNum">     344</span>              : </span>
-<span id="L345"><span class="lineNum">     345</span>              :     [[deprecated(&quot;Use open() instead&quot;)]]</span>
-<span id="L346"><span class="lineNum">     346</span>              :     RetVal&lt;Val&gt; openSync(const Uri&amp; uri) { return openSync(UriQuery(uri)); }</span>
-<span id="L347"><span class="lineNum">     347</span>              : </span>
-<span id="L348"><span class="lineNum">     348</span>              :     [[deprecated(&quot;Use closeAllDialogs() instead&quot;)]]</span>
-<span id="L349"><span class="lineNum">     349</span>              :     virtual Ret closeAllDialogsSync() = 0;</span>
-<span id="L350"><span class="lineNum">     350</span>              :     //! ==============================</span>
-<span id="L351"><span class="lineNum">     351</span>              : };</span>
-<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">           6 : DECLARE_OPERATORS_FOR_FLAGS(IInteractive::Options)</span></span>
-<span id="L353"><span class="lineNum">     353</span>              : }</span>
+<span id="L296"><span class="lineNum">     296</span>              :     [[deprecated(&quot;Use selectOpeningFiles() instead&quot;)]]</span>
+<span id="L297"><span class="lineNum">     297</span>              :     virtual io::paths_t selectOpeningFilesSync(const std::string&amp; title, const io::path_t&amp; dir, const std::vector&lt;std::string&gt;&amp; filter,</span>
+<span id="L298"><span class="lineNum">     298</span>              :                                                const int options = 0) = 0;</span>
+<span id="L299"><span class="lineNum">     299</span>              : </span>
+<span id="L300"><span class="lineNum">     300</span>              :     [[deprecated(&quot;Use selectSavingFile() instead&quot;)]]</span>
+<span id="L301"><span class="lineNum">     301</span>              :     virtual io::path_t selectSavingFileSync(const std::string&amp; title, const io::path_t&amp; path, const std::vector&lt;std::string&gt;&amp; filter,</span>
+<span id="L302"><span class="lineNum">     302</span>              :                                             bool confirmOverwrite = true) = 0;</span>
+<span id="L303"><span class="lineNum">     303</span>              : </span>
+<span id="L304"><span class="lineNum">     304</span>              :     [[deprecated(&quot;Use selectDirectory() instead&quot;)]]</span>
+<span id="L305"><span class="lineNum">     305</span>              :     virtual io::path_t selectDirectorySync(const std::string&amp; title, const io::path_t&amp; dir) = 0;</span>
+<span id="L306"><span class="lineNum">     306</span>              : </span>
+<span id="L307"><span class="lineNum">     307</span>              :     [[deprecated(&quot;Use selectMultipleDirectories() instead&quot;)]]</span>
+<span id="L308"><span class="lineNum">     308</span>              :     virtual io::paths_t selectMultipleDirectoriesSync(const std::string&amp; title, const io::path_t&amp; dir,</span>
+<span id="L309"><span class="lineNum">     309</span>              :                                                       const io::paths_t&amp; selectedDirectories) = 0;</span>
+<span id="L310"><span class="lineNum">     310</span>              : </span>
+<span id="L311"><span class="lineNum">     311</span>              :     [[deprecated(&quot;Use open() instead&quot;)]]</span>
+<span id="L312"><span class="lineNum">     312</span>              :     virtual RetVal&lt;Val&gt; openSync(const UriQuery&amp; uri) = 0;</span>
+<span id="L313"><span class="lineNum">     313</span>              : </span>
+<span id="L314"><span class="lineNum">     314</span>              :     [[deprecated(&quot;Use closeAllDialogs() instead&quot;)]]</span>
+<span id="L315"><span class="lineNum">     315</span>              :     virtual Ret closeAllDialogsSync() = 0;</span>
+<span id="L316"><span class="lineNum">     316</span>              :     //! ==============================</span>
+<span id="L317"><span class="lineNum">     317</span>              : };</span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">           6 : DECLARE_OPERATORS_FOR_FLAGS(IInteractive::Options)</span></span>
+<span id="L319"><span class="lineNum">     319</span>              : }</span>
         </pre>
               </td>
             </tr>

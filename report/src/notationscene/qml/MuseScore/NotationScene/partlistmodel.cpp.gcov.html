@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-26 03:55:10</td>
+            <td class="headerValue">2026-12-03 04:15:22</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -101,7 +101,7 @@
 <span id="L43"><span class="lineNum">      43</span> <span class="tlaUNC">           0 :     StringList names;</span></span>
 <span id="L44"><span class="lineNum">      44</span>              : </span>
 <span id="L45"><span class="lineNum">      45</span> <span class="tlaUNC">           0 :     for (const IExcerptNotationPtr&amp; excerpt : allExcerpts) {</span></span>
-<span id="L46"><span class="lineNum">      46</span> <span class="tlaUNC">           0 :         names &lt;&lt; String::fromQString(excerpt-&gt;name()).toLower();</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaUNC">           0 :         names &lt;&lt; excerpt-&gt;name().toLower();</span></span>
 <span id="L47"><span class="lineNum">      47</span>              :     }</span>
 <span id="L48"><span class="lineNum">      48</span>              : </span>
 <span id="L49"><span class="lineNum">      49</span> <span class="tlaUNC">           0 :     return names;</span></span>
@@ -150,7 +150,7 @@
 <span id="L92"><span class="lineNum">      92</span>              : </span>
 <span id="L93"><span class="lineNum">      93</span> <span class="tlaUNC">           0 :     switch (role) {</span></span>
 <span id="L94"><span class="lineNum">      94</span> <span class="tlaUNC">           0 :     case RoleTitle:</span></span>
-<span id="L95"><span class="lineNum">      95</span> <span class="tlaUNC">           0 :         return excerpt-&gt;name();</span></span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaUNC">           0 :         return excerpt-&gt;name().toQString();</span></span>
 <span id="L96"><span class="lineNum">      96</span> <span class="tlaUNC">           0 :     case RoleIsSelected:</span></span>
 <span id="L97"><span class="lineNum">      97</span> <span class="tlaUNC">           0 :         return m_selectionModel-&gt;isSelected(index);</span></span>
 <span id="L98"><span class="lineNum">      98</span> <span class="tlaUNC">           0 :     case RoleIsInited:</span></span>
@@ -188,7 +188,7 @@
 <span id="L130"><span class="lineNum">     130</span>              : {</span>
 <span id="L131"><span class="lineNum">     131</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
 <span id="L132"><span class="lineNum">     132</span>              : </span>
-<span id="L133"><span class="lineNum">     133</span> <span class="tlaUNC">           0 :     QString name = mu::engraving::formatUniqueExcerptName(muse::mtrc(&quot;notation&quot;, &quot;Part&quot;), collectExcerptLowerNames(m_excerpts)).toQString();</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaUNC">           0 :     String name = mu::engraving::formatUniqueExcerptName(muse::mtrc(&quot;notation&quot;, &quot;Part&quot;), collectExcerptLowerNames(m_excerpts));</span></span>
 <span id="L134"><span class="lineNum">     134</span> <span class="tlaUNC">           0 :     IExcerptNotationPtr newExcerpt = masterNotation()-&gt;createEmptyExcerpt(name);</span></span>
 <span id="L135"><span class="lineNum">     135</span>              : </span>
 <span id="L136"><span class="lineNum">     136</span> <span class="tlaUNC">           0 :     int index = m_excerpts.size();</span></span>
@@ -303,7 +303,7 @@
 <span id="L245"><span class="lineNum">     245</span> <span class="tlaUNC">           0 :             continue;</span></span>
 <span id="L246"><span class="lineNum">     246</span>              :         }</span>
 <span id="L247"><span class="lineNum">     247</span>              : </span>
-<span id="L248"><span class="lineNum">     248</span> <span class="tlaUNC">           0 :         if (m_excerpts[i]-&gt;name().toLower() == titleLower) {</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaUNC">           0 :         if (m_excerpts[i]-&gt;name().toQString().toLower() == titleLower) {</span></span>
 <span id="L249"><span class="lineNum">     249</span> <span class="tlaUNC">           0 :             return make_ret(Ret::Code::UnknownError, muse::trc(&quot;notation&quot;, &quot;Name already exists&quot;));</span></span>
 <span id="L250"><span class="lineNum">     250</span>              :         }</span>
 <span id="L251"><span class="lineNum">     251</span>              :     }</span>
@@ -318,7 +318,7 @@
 <span id="L260"><span class="lineNum">     260</span>              :     }</span>
 <span id="L261"><span class="lineNum">     261</span>              : </span>
 <span id="L262"><span class="lineNum">     262</span> <span class="tlaUNC">           0 :     IExcerptNotationPtr excerpt = m_excerpts[partIndex];</span></span>
-<span id="L263"><span class="lineNum">     263</span> <span class="tlaUNC">           0 :     if (excerpt-&gt;name() == title) {</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaUNC">           0 :     if (excerpt-&gt;name() == String::fromQString(title)) {</span></span>
 <span id="L264"><span class="lineNum">     264</span> <span class="tlaUNC">           0 :         return;</span></span>
 <span id="L265"><span class="lineNum">     265</span>              :     }</span>
 <span id="L266"><span class="lineNum">     266</span>              : </span>
@@ -326,7 +326,7 @@
 <span id="L268"><span class="lineNum">     268</span> <span class="tlaUNC">           0 :         return;</span></span>
 <span id="L269"><span class="lineNum">     269</span>              :     }</span>
 <span id="L270"><span class="lineNum">     270</span>              : </span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaUNC">           0 :     excerpt-&gt;undoSetName(title);</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaUNC">           0 :     excerpt-&gt;undoSetName(String::fromQString(title));</span></span>
 <span id="L272"><span class="lineNum">     272</span> <span class="tlaUNC">           0 :     notifyAboutNotationChanged(partIndex);</span></span>
 <span id="L273"><span class="lineNum">     273</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L274"><span class="lineNum">     274</span>              : </span>
@@ -345,7 +345,7 @@
 <span id="L287"><span class="lineNum">     287</span>              :     }</span>
 <span id="L288"><span class="lineNum">     288</span>              : </span>
 <span id="L289"><span class="lineNum">     289</span> <span class="tlaUNC">           0 :     IExcerptNotationPtr copy = m_excerpts[partIndex]-&gt;clone();</span></span>
-<span id="L290"><span class="lineNum">     290</span> <span class="tlaUNC">           0 :     String baseName = String::fromQString(copy-&gt;name()) + u&quot; &quot; + muse::mtrc(&quot;notation&quot;, &quot;(copy)&quot;);</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaUNC">           0 :     String baseName = copy-&gt;name() + u&quot; &quot; + muse::mtrc(&quot;notation&quot;, &quot;(copy)&quot;);</span></span>
 <span id="L291"><span class="lineNum">     291</span> <span class="tlaUNC">           0 :     copy-&gt;setName(mu::engraving::formatUniqueExcerptName(baseName, collectExcerptLowerNames(m_excerpts)));</span></span>
 <span id="L292"><span class="lineNum">     292</span>              : </span>
 <span id="L293"><span class="lineNum">     293</span> <span class="tlaUNC">           0 :     insertNewExcerpt(partIndex + 1, copy);</span></span>

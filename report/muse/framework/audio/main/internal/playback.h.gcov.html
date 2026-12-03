@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-26 03:55:10</td>
+            <td class="headerValue">2026-12-03 04:15:22</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -207,8 +207,15 @@
 <span id="L149"><span class="lineNum">     149</span>              : </span>
 <span id="L150"><span class="lineNum">     150</span>              :     //! NOTE The receive streams are removed on the track removal, on the deinit all streams of the context are removed by the channel</span>
 <span id="L151"><span class="lineNum">     151</span>              :     mutable std::map&lt;TrackId, std::vector&lt;rpc::StreamId&gt; &gt; m_trackStreams;</span>
-<span id="L152"><span class="lineNum">     152</span>              : };</span>
-<span id="L153"><span class="lineNum">     153</span>              : }</span>
+<span id="L152"><span class="lineNum">     152</span>              : </span>
+<span id="L153"><span class="lineNum">     153</span>              :     //! NOTE The sound tracks being saved, by the request id</span>
+<span id="L154"><span class="lineNum">     154</span>              :     struct SavingSoundTrack {</span>
+<span id="L155"><span class="lineNum">     155</span>              :         io::IODevice* dstDevice = nullptr;</span>
+<span id="L156"><span class="lineNum">     156</span>              :         Ret writeRet; // the first failure of writing to the destination</span>
+<span id="L157"><span class="lineNum">     157</span>              :     };</span>
+<span id="L158"><span class="lineNum">     158</span>              :     std::map&lt;rpc::CallId, SavingSoundTrack&gt; m_savingSoundTracks;</span>
+<span id="L159"><span class="lineNum">     159</span>              : };</span>
+<span id="L160"><span class="lineNum">     160</span>              : }</span>
         </pre>
               </td>
             </tr>

@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-26 03:55:10</td>
+            <td class="headerValue">2026-12-03 04:15:22</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -554,9 +554,9 @@
 <span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">          37 :     score-&gt;update();</span></span>
 <span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">          37 : }</span></span>
 <span id="L498"><span class="lineNum">     498</span>              : </span>
-<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         366 : void EditStaveSharing::remapUserTrackMaps(Transaction&amp; tx, Score* score, const std::function&lt;track_idx_t(track_idx_t)&gt;&amp; remap)</span></span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         383 : void EditStaveSharing::remapUserTrackMaps(Transaction&amp; tx, Score* score, const std::function&lt;track_idx_t(track_idx_t)&gt;&amp; remap)</span></span>
 <span id="L500"><span class="lineNum">     500</span>              : {</span>
-<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">         500 :     for (SharedPart* sharedPart : score-&gt;sharedParts()) {</span></span>
+<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">         517 :     for (SharedPart* sharedPart : score-&gt;sharedParts()) {</span></span>
 <span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">         317 :         for (const auto&amp; [tick, state] : sharedPart-&gt;staveSharingStatesBetweenTicks(Fraction(0, 1), score-&gt;endTick())) {</span></span>
 <span id="L503"><span class="lineNum">     503</span> <span class="tlaGNC">         183 :             if (!state.isUserModified()) {</span></span>
 <span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">         176 :                 continue;</span></span>
@@ -587,8 +587,8 @@
 <span id="L529"><span class="lineNum">     529</span> <span class="tlaGNC">           7 :                 undoSetStaveSharingState(tx, sharedPart, tick, newState);</span></span>
 <span id="L530"><span class="lineNum">     530</span>              :             }</span>
 <span id="L531"><span class="lineNum">     531</span> <span class="tlaGNC">         141 :         }</span></span>
-<span id="L532"><span class="lineNum">     532</span> <span class="tlaGNC">         366 :     }</span></span>
-<span id="L533"><span class="lineNum">     533</span> <span class="tlaGNC">         366 : }</span></span>
+<span id="L532"><span class="lineNum">     532</span> <span class="tlaGNC">         383 :     }</span></span>
+<span id="L533"><span class="lineNum">     533</span> <span class="tlaGNC">         383 : }</span></span>
 <span id="L534"><span class="lineNum">     534</span>              : </span>
 <span id="L535"><span class="lineNum">     535</span> <span class="tlaGNC">          83 : bool EditStaveSharing::canShareStaves(const Part* part)</span></span>
 <span id="L536"><span class="lineNum">     536</span>              : {</span>
@@ -597,7 +597,7 @@
 <span id="L539"><span class="lineNum">     539</span>              :     }</span>
 <span id="L540"><span class="lineNum">     540</span>              : </span>
 <span id="L541"><span class="lineNum">     541</span> <span class="tlaGNC">          81 :     const StaffGroup group = part-&gt;staves().front()-&gt;staffType()-&gt;group();</span></span>
-<span id="L542"><span class="lineNum">     542</span> <span class="tlaGNC">          81 :     return group == StaffGroup::STANDARD || group == StaffGroup::JIANPU;</span></span>
+<span id="L542"><span class="lineNum">     542</span> <span class="tlaGNC">          81 :     return group == StaffGroup::STANDARD;</span></span>
 <span id="L543"><span class="lineNum">     543</span>              : }</span>
 <span id="L544"><span class="lineNum">     544</span>              : </span>
 <span id="L545"><span class="lineNum">     545</span> <span class="tlaGNC">          17 : void EditStaveSharing::disconnectBeforeRemovingPart(Transaction&amp; tx, Part* part)</span></span>
@@ -723,7 +723,7 @@
 <span id="L665"><span class="lineNum">     665</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
 <span id="L666"><span class="lineNum">     666</span>              :     }</span>
 <span id="L667"><span class="lineNum">     667</span>              : </span>
-<span id="L668"><span class="lineNum">     668</span> <span class="tlaGNC tlaBgGNC">           1 :     if (!reset &amp;&amp; state-&gt;userTrackMap()-&gt;empty()) {</span></span>
+<span id="L668"><span class="lineNum">     668</span> <span class="tlaGNC tlaBgGNC">           1 :     if (!reset &amp;&amp; state-&gt;userTrackMap() &amp;&amp; state-&gt;userTrackMap()-&gt;empty()) {</span></span>
 <span id="L669"><span class="lineNum">     669</span> <span class="tlaGNC">           1 :         state-&gt;setUserTrackMap(state-&gt;sharedTrackMap());</span></span>
 <span id="L670"><span class="lineNum">     670</span> <span class="tlaGNC">           1 :         state-&gt;setIsReset(false);</span></span>
 <span id="L671"><span class="lineNum">     671</span> <span class="tlaGNC">           1 :         undoSetStaveSharingState(tx, sharedPart, tick, *state);</span></span>

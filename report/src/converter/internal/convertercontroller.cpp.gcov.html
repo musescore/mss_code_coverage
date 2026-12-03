@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-26 03:55:10</td>
+            <td class="headerValue">2026-12-03 04:15:22</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -174,7 +174,7 @@
 <span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">           1 :         return make_ret(Err::OutFileFailedOpen);</span></span>
 <span id="L117"><span class="lineNum">     117</span>              :     }</span>
 <span id="L118"><span class="lineNum">     118</span>              : </span>
-<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">          15 :     ret = writer-&gt;write(notation, outFile, options);</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">          15 :     ret = writer-&gt;writeSync(notation, outFile, options);</span></span>
 <span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">          15 :     outFile.close();</span></span>
 <span id="L121"><span class="lineNum">     121</span>              : </span>
 <span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">          15 :     if (!ret || outFile.hasError()) {</span></span>
@@ -621,7 +621,7 @@
 <span id="L563"><span class="lineNum">     563</span> <span class="tlaGNC">           3 :     };</span></span>
 <span id="L564"><span class="lineNum">     564</span>              : </span>
 <span id="L565"><span class="lineNum">     565</span> <span class="tlaGNC">           3 :     for (const IExcerptNotationPtr&amp; e : masterNotation-&gt;excerpts()) {</span></span>
-<span id="L566"><span class="lineNum">     566</span> <span class="tlaGNC">           2 :         QString partName = e-&gt;notation()-&gt;name();</span></span>
+<span id="L566"><span class="lineNum">     566</span> <span class="tlaGNC">           2 :         QString partName = e-&gt;notation()-&gt;name().toQString();</span></span>
 <span id="L567"><span class="lineNum">     567</span> <span class="tlaGNC">           2 :         QString baseName = QString::fromStdString(io::completeBasename(out).toStdString());</span></span>
 <span id="L568"><span class="lineNum">     568</span> <span class="tlaGNC">           2 :         muse::io::path_t partOut = io::dirpath(out) + &quot;/&quot; + baseName.replace(&quot;*&quot;, partName).toStdString() + &quot;.pdf&quot;;</span></span>
 <span id="L569"><span class="lineNum">     569</span>              : </span>
@@ -640,7 +640,7 @@
 <span id="L582"><span class="lineNum">     582</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
 <span id="L583"><span class="lineNum">     583</span>              : </span>
 <span id="L584"><span class="lineNum">     584</span> <span class="tlaUNC">           0 :     for (const IExcerptNotationPtr&amp; e : masterNotation-&gt;excerpts()) {</span></span>
-<span id="L585"><span class="lineNum">     585</span> <span class="tlaUNC">           0 :         QString partName = e-&gt;notation()-&gt;name();</span></span>
+<span id="L585"><span class="lineNum">     585</span> <span class="tlaUNC">           0 :         QString partName = e-&gt;notation()-&gt;name().toQString();</span></span>
 <span id="L586"><span class="lineNum">     586</span> <span class="tlaUNC">           0 :         QString baseName = QString::fromStdString(io::completeBasename(out).toStdString());</span></span>
 <span id="L587"><span class="lineNum">     587</span> <span class="tlaUNC">           0 :         muse::io::path_t pngFilePath = io::dirpath(out) + &quot;/&quot; + baseName.replace(&quot;*&quot;, partName).toStdString() + &quot;.png&quot;;</span></span>
 <span id="L588"><span class="lineNum">     588</span> <span class="tlaUNC">           0 :         Ret ret = convertPageByPage(writer, e-&gt;notation(), pngFilePath);</span></span>
@@ -662,7 +662,7 @@
 <span id="L604"><span class="lineNum">     604</span> <span class="tlaGNC">           3 :     };</span></span>
 <span id="L605"><span class="lineNum">     605</span>              : </span>
 <span id="L606"><span class="lineNum">     606</span> <span class="tlaGNC">           1 :     for (const IExcerptNotationPtr&amp; e : masterNotation-&gt;excerpts()) {</span></span>
-<span id="L607"><span class="lineNum">     607</span> <span class="tlaGNC">           1 :         QString partName = e-&gt;notation()-&gt;name();</span></span>
+<span id="L607"><span class="lineNum">     607</span> <span class="tlaGNC">           1 :         QString partName = e-&gt;notation()-&gt;name().toQString();</span></span>
 <span id="L608"><span class="lineNum">     608</span> <span class="tlaGNC">           1 :         QString baseName = QString::fromStdString(io::completeBasename(out).toStdString());</span></span>
 <span id="L609"><span class="lineNum">     609</span> <span class="tlaGNC">           1 :         muse::io::path_t partOut = io::dirpath(out) + &quot;/&quot; + baseName.replace(&quot;*&quot;, partName).toStdString() + &quot;.mp3&quot;;</span></span>
 <span id="L610"><span class="lineNum">     610</span>              : </span>

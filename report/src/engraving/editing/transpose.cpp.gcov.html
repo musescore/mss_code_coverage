@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-26 03:55:10</td>
+            <td class="headerValue">2026-12-03 04:15:22</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -552,13 +552,13 @@
 <span id="L494"><span class="lineNum">     494</span>              : //   transposeChord</span>
 <span id="L495"><span class="lineNum">     495</span>              : //---------------------------------------------------------</span>
 <span id="L496"><span class="lineNum">     496</span>              : </span>
-<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">         326 : void Transpose::transposeChord(Chord* c, const Fraction&amp; tick)</span></span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">         330 : void Transpose::transposeChord(Chord* c, const Fraction&amp; tick)</span></span>
 <span id="L498"><span class="lineNum">     498</span>              : {</span>
-<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         326 :     Interval dstTranspose = c-&gt;staff()-&gt;transpose(tick);</span></span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         330 :     Interval dstTranspose = c-&gt;staff()-&gt;transpose(tick);</span></span>
 <span id="L500"><span class="lineNum">     500</span>              : </span>
-<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">         326 :     if (dstTranspose.isZero()) {</span></span>
-<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">         765 :         for (Note* n : c-&gt;notes()) {</span></span>
-<span id="L503"><span class="lineNum">     503</span> <span class="tlaGNC">         472 :             n-&gt;setTpc2(n-&gt;tpc1());</span></span>
+<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">         330 :     if (dstTranspose.isZero()) {</span></span>
+<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">         773 :         for (Note* n : c-&gt;notes()) {</span></span>
+<span id="L503"><span class="lineNum">     503</span> <span class="tlaGNC">         476 :             n-&gt;setTpc2(n-&gt;tpc1());</span></span>
 <span id="L504"><span class="lineNum">     504</span>              :         }</span>
 <span id="L505"><span class="lineNum">     505</span>              :     } else {</span>
 <span id="L506"><span class="lineNum">     506</span> <span class="tlaGNC">          33 :         dstTranspose.flip();</span></span>
@@ -566,7 +566,7 @@
 <span id="L508"><span class="lineNum">     508</span> <span class="tlaGNC">         129 :             n-&gt;setTpc2(transposeTpc(n-&gt;tpc1(), dstTranspose, true));</span></span>
 <span id="L509"><span class="lineNum">     509</span>              :         }</span>
 <span id="L510"><span class="lineNum">     510</span>              :     }</span>
-<span id="L511"><span class="lineNum">     511</span> <span class="tlaGNC">         326 : }</span></span>
+<span id="L511"><span class="lineNum">     511</span> <span class="tlaGNC">         330 : }</span></span>
 <span id="L512"><span class="lineNum">     512</span>              : </span>
 <span id="L513"><span class="lineNum">     513</span>              : //---------------------------------------------------------</span>
 <span id="L514"><span class="lineNum">     514</span>              : //   keydiff2Interval</span>
@@ -767,17 +767,17 @@
 <span id="L709"><span class="lineNum">     709</span>              : //   transposeKey</span>
 <span id="L710"><span class="lineNum">     710</span>              : //---------------------------------------------------------</span>
 <span id="L711"><span class="lineNum">     711</span>              : </span>
-<span id="L712"><span class="lineNum">     712</span> <span class="tlaGNC tlaBgGNC">        4325 : Key Transpose::transposeKey(Key key, const Interval&amp; interval, PreferSharpFlat prefer)</span></span>
+<span id="L712"><span class="lineNum">     712</span> <span class="tlaGNC tlaBgGNC">        4330 : Key Transpose::transposeKey(Key key, const Interval&amp; interval, PreferSharpFlat prefer)</span></span>
 <span id="L713"><span class="lineNum">     713</span>              : {</span>
-<span id="L714"><span class="lineNum">     714</span> <span class="tlaGNC">        4325 :     int keyAsTpc = key2Tpc(key);</span></span>
-<span id="L715"><span class="lineNum">     715</span> <span class="tlaGNC">        4325 :     Key newKey = tpc2Key(transposeTpc(keyAsTpc, interval, false));</span></span>
+<span id="L714"><span class="lineNum">     714</span> <span class="tlaGNC">        4330 :     int keyAsTpc = key2Tpc(key);</span></span>
+<span id="L715"><span class="lineNum">     715</span> <span class="tlaGNC">        4330 :     Key newKey = tpc2Key(transposeTpc(keyAsTpc, interval, false));</span></span>
 <span id="L716"><span class="lineNum">     716</span>              : </span>
 <span id="L717"><span class="lineNum">     717</span>              :     // ignore prefer for octave transposing instruments</span>
-<span id="L718"><span class="lineNum">     718</span> <span class="tlaGNC">        4325 :     if (interval.chromatic % PITCH_DELTA_OCTAVE == 0 &amp;&amp; interval.diatonic % STEP_DELTA_OCTAVE == 0) {</span></span>
-<span id="L719"><span class="lineNum">     719</span> <span class="tlaGNC">        3316 :         prefer = PreferSharpFlat::NONE;</span></span>
+<span id="L718"><span class="lineNum">     718</span> <span class="tlaGNC">        4330 :     if (interval.chromatic % PITCH_DELTA_OCTAVE == 0 &amp;&amp; interval.diatonic % STEP_DELTA_OCTAVE == 0) {</span></span>
+<span id="L719"><span class="lineNum">     719</span> <span class="tlaGNC">        3321 :         prefer = PreferSharpFlat::NONE;</span></span>
 <span id="L720"><span class="lineNum">     720</span>              :     }</span>
 <span id="L721"><span class="lineNum">     721</span>              : </span>
-<span id="L722"><span class="lineNum">     722</span> <span class="tlaGNC">        4325 :     return clampKey(newKey, prefer);</span></span>
+<span id="L722"><span class="lineNum">     722</span> <span class="tlaGNC">        4330 :     return clampKey(newKey, prefer);</span></span>
 <span id="L723"><span class="lineNum">     723</span>              : }</span>
 <span id="L724"><span class="lineNum">     724</span>              : </span>
 <span id="L725"><span class="lineNum">     725</span>              : //---------------------------------------------------------</span>
@@ -787,11 +787,11 @@
 <span id="L729"><span class="lineNum">     729</span>              : // option to enharmonically reduce tpc using double alterations</span>
 <span id="L730"><span class="lineNum">     730</span>              : //---------------------------------------------------------</span>
 <span id="L731"><span class="lineNum">     731</span>              : </span>
-<span id="L732"><span class="lineNum">     732</span> <span class="tlaGNC">       15735 : int Transpose::transposeTpc(int tpc, Interval interval, bool useDoubleSharpsFlats)</span></span>
+<span id="L732"><span class="lineNum">     732</span> <span class="tlaGNC">       15752 : int Transpose::transposeTpc(int tpc, Interval interval, bool useDoubleSharpsFlats)</span></span>
 <span id="L733"><span class="lineNum">     733</span>              : {</span>
-<span id="L734"><span class="lineNum">     734</span> <span class="tlaGNC">       15735 :     int deltaTpc = (interval.chromatic * TPC_DELTA_SEMITONE) - (interval.diatonic * TPC_DELTA_ENHARMONIC);</span></span>
-<span id="L735"><span class="lineNum">     735</span> <span class="tlaGNC">       15735 :     if (!tpcIsValid(tpc) || deltaTpc == 0) { // perfect unison &amp; perfect octave</span></span>
-<span id="L736"><span class="lineNum">     736</span> <span class="tlaGNC">       13681 :         return tpc;</span></span>
+<span id="L734"><span class="lineNum">     734</span> <span class="tlaGNC">       15752 :     int deltaTpc = (interval.chromatic * TPC_DELTA_SEMITONE) - (interval.diatonic * TPC_DELTA_ENHARMONIC);</span></span>
+<span id="L735"><span class="lineNum">     735</span> <span class="tlaGNC">       15752 :     if (!tpcIsValid(tpc) || deltaTpc == 0) { // perfect unison &amp; perfect octave</span></span>
+<span id="L736"><span class="lineNum">     736</span> <span class="tlaGNC">       13698 :         return tpc;</span></span>
 <span id="L737"><span class="lineNum">     737</span>              :     }</span>
 <span id="L738"><span class="lineNum">     738</span> <span class="tlaGNC">        2054 :     return clampEnharmonic(tpc + deltaTpc, useDoubleSharpsFlats);</span></span>
 <span id="L739"><span class="lineNum">     739</span>              : }</span>

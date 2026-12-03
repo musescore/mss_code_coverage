@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-26 03:55:10</td>
+            <td class="headerValue">2026-12-03 04:15:22</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -101,7 +101,7 @@
 <span id="L43"><span class="lineNum">      43</span> <span class="tlaUNC">           0 :     return { UnitType::PER_PART, UnitType::MULTI_PART };</span></span>
 <span id="L44"><span class="lineNum">      44</span>              : }</span>
 <span id="L45"><span class="lineNum">      45</span>              : </span>
-<span id="L46"><span class="lineNum">      46</span> <span class="tlaUNC">           0 : Ret PdfWriter::write(INotationPtr notation, io::IODevice&amp; destinationDevice, const Options&amp; options)</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaUNC">           0 : Ret PdfWriter::writeSync(INotationPtr notation, io::IODevice&amp; destinationDevice, const Options&amp; options)</span></span>
 <span id="L47"><span class="lineNum">      47</span>              : {</span>
 <span id="L48"><span class="lineNum">      48</span> <span class="tlaUNC">           0 :     UnitType unitType = unitTypeFromOptions(options);</span></span>
 <span id="L49"><span class="lineNum">      49</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(unitType == UnitType::PER_PART) {</span></span>
@@ -117,7 +117,7 @@
 <span id="L59"><span class="lineNum">      59</span> <span class="tlaUNC">           0 :     buf.open(QIODevice::WriteOnly);</span></span>
 <span id="L60"><span class="lineNum">      60</span>              : </span>
 <span id="L61"><span class="lineNum">      61</span> <span class="tlaUNC">           0 :     QPdfWriter pdfWriter(&amp;buf);</span></span>
-<span id="L62"><span class="lineNum">      62</span> <span class="tlaUNC">           0 :     preparePdfWriter(pdfWriter, notation-&gt;projectWorkTitleAndPartName(), notation-&gt;painting()-&gt;pageSizeInch().toQSizeF());</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaUNC">           0 :     preparePdfWriter(pdfWriter, notation-&gt;projectWorkTitleAndPartName().toQString(), notation-&gt;painting()-&gt;pageSizeInch().toQSizeF());</span></span>
 <span id="L63"><span class="lineNum">      63</span>              : </span>
 <span id="L64"><span class="lineNum">      64</span> <span class="tlaUNC">           0 :     Painter painter(&amp;pdfWriter, &quot;pdfwriter&quot;);</span></span>
 <span id="L65"><span class="lineNum">      65</span> <span class="tlaUNC">           0 :     if (!painter.isActive()) {</span></span>
@@ -148,7 +148,7 @@
 <span id="L90"><span class="lineNum">      90</span> <span class="tlaUNC">           0 :     return true;</span></span>
 <span id="L91"><span class="lineNum">      91</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L92"><span class="lineNum">      92</span>              : </span>
-<span id="L93"><span class="lineNum">      93</span> <span class="tlaUNC">           0 : Ret PdfWriter::writeList(const INotationPtrList&amp; notations, io::IODevice&amp; destinationDevice, const Options&amp; options)</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaUNC">           0 : Ret PdfWriter::writeListSync(const INotationPtrList&amp; notations, io::IODevice&amp; destinationDevice, const Options&amp; options)</span></span>
 <span id="L94"><span class="lineNum">      94</span>              : {</span>
 <span id="L95"><span class="lineNum">      95</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(!notations.empty()) {</span></span>
 <span id="L96"><span class="lineNum">      96</span> <span class="tlaUNC">           0 :         return make_ret(Ret::Code::UnknownError);</span></span>
@@ -169,7 +169,7 @@
 <span id="L111"><span class="lineNum">     111</span> <span class="tlaUNC">           0 :     buf.open(QIODevice::WriteOnly);</span></span>
 <span id="L112"><span class="lineNum">     112</span>              : </span>
 <span id="L113"><span class="lineNum">     113</span> <span class="tlaUNC">           0 :     QPdfWriter pdfWriter(&amp;buf);</span></span>
-<span id="L114"><span class="lineNum">     114</span> <span class="tlaUNC">           0 :     preparePdfWriter(pdfWriter, firstNotation-&gt;projectWorkTitle(), firstNotation-&gt;painting()-&gt;pageSizeInch().toQSizeF());</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaUNC">           0 :     preparePdfWriter(pdfWriter, firstNotation-&gt;projectWorkTitle().toQString(), firstNotation-&gt;painting()-&gt;pageSizeInch().toQSizeF());</span></span>
 <span id="L115"><span class="lineNum">     115</span>              : </span>
 <span id="L116"><span class="lineNum">     116</span> <span class="tlaUNC">           0 :     Painter painter(&amp;pdfWriter, &quot;pdfwriter&quot;);</span></span>
 <span id="L117"><span class="lineNum">     117</span> <span class="tlaUNC">           0 :     if (!painter.isActive()) {</span></span>

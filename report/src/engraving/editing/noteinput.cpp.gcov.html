@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-26 03:55:10</td>
+            <td class="headerValue">2026-12-03 04:15:22</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -479,11 +479,11 @@
 <span id="L421"><span class="lineNum">     421</span>              : //   addPitch</span>
 <span id="L422"><span class="lineNum">     422</span>              : //---------------------------------------------------------</span>
 <span id="L423"><span class="lineNum">     423</span>              : </span>
-<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC tlaBgGNC">         312 : Note* NoteInput::addPitch(Transaction&amp; tx, Score* score, NoteVal&amp; nval, bool addFlag, InputState* externalInputState)</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC tlaBgGNC">         328 : Note* NoteInput::addPitch(Transaction&amp; tx, Score* score, NoteVal&amp; nval, bool addFlag, InputState* externalInputState)</span></span>
 <span id="L425"><span class="lineNum">     425</span>              : {</span>
-<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">         312 :     InputState&amp; is = externalInputState ? (*externalInputState) : score-&gt;inputState();</span></span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">         328 :     InputState&amp; is = externalInputState ? (*externalInputState) : score-&gt;inputState();</span></span>
 <span id="L427"><span class="lineNum">     427</span>              : </span>
-<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">         312 :     if (addFlag) {</span></span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">         328 :     if (addFlag) {</span></span>
 <span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">          12 :         const Segment* lastSegment = is.lastSegment();</span></span>
 <span id="L430"><span class="lineNum">     430</span> <span class="tlaGNC">          12 :         IF_ASSERT_FAILED(lastSegment) {</span></span>
 <span id="L431"><span class="lineNum">     431</span> <span class="tlaUNC tlaBgUNC">           0 :             return nullptr;</span></span>
@@ -496,17 +496,17 @@
 <span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC tlaBgGNC">          12 :         return addPitchToChord(tx, score, nval, toChord(c), externalInputState);</span></span>
 <span id="L439"><span class="lineNum">     439</span>              :     }</span>
 <span id="L440"><span class="lineNum">     440</span>              : </span>
-<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">         300 :     if (is.beyondScore()) {</span></span>
+<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">         316 :     if (is.beyondScore()) {</span></span>
 <span id="L442"><span class="lineNum">     442</span> <span class="tlaUNC tlaBgUNC">           0 :         score-&gt;appendMeasures(1);</span></span>
 <span id="L443"><span class="lineNum">     443</span> <span class="tlaUNC">           0 :         is.moveToNextInputPos();</span></span>
 <span id="L444"><span class="lineNum">     444</span>              :     }</span>
 <span id="L445"><span class="lineNum">     445</span>              : </span>
-<span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC tlaBgGNC">         300 :     score-&gt;expandVoice(is.segment(), is.track());</span></span>
+<span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC tlaBgGNC">         316 :     score-&gt;expandVoice(is.segment(), is.track());</span></span>
 <span id="L447"><span class="lineNum">     447</span>              : </span>
 <span id="L448"><span class="lineNum">     448</span>              :     // insert note</span>
-<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">         300 :     DirectionV stemDirection = DirectionV::AUTO;</span></span>
-<span id="L450"><span class="lineNum">     450</span> <span class="tlaGNC">         300 :     track_idx_t track = is.track();</span></span>
-<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">         300 :     if (is.drumset()) {</span></span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">         316 :     DirectionV stemDirection = DirectionV::AUTO;</span></span>
+<span id="L450"><span class="lineNum">     450</span> <span class="tlaGNC">         316 :     track_idx_t track = is.track();</span></span>
+<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">         316 :     if (is.drumset()) {</span></span>
 <span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">          15 :         const Drumset* ds = is.drumset();</span></span>
 <span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">          15 :         if (!ds-&gt;isValid(nval.pitch)) {</span></span>
 <span id="L454"><span class="lineNum">     454</span> <span class="tlaUNC tlaBgUNC">           0 :             return nullptr;</span></span>
@@ -519,7 +519,7 @@
 <span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">          15 :         score-&gt;expandVoice(is.segment(), is.track());</span></span>
 <span id="L462"><span class="lineNum">     462</span>              :     }</span>
 <span id="L463"><span class="lineNum">     463</span>              : </span>
-<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">         300 :     if (!is.cr()) {</span></span>
+<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">         316 :     if (!is.cr()) {</span></span>
 <span id="L465"><span class="lineNum">     465</span> <span class="tlaUNC tlaBgUNC">           0 :         ChordRest* prevCr = is.segment()-&gt;nextChordRest(is.track(), /*backwards*/ true, /*stopAtMeasureBoundary*/ true);</span></span>
 <span id="L466"><span class="lineNum">     466</span> <span class="tlaUNC">           0 :         if (prevCr &amp;&amp; prevCr-&gt;endTick() &gt; is.tick()) {</span></span>
 <span id="L467"><span class="lineNum">     467</span> <span class="tlaUNC">           0 :             const InputState inputStateToRestore = is; // because truncateChordRest will alter the input state</span></span>
@@ -528,13 +528,13 @@
 <span id="L470"><span class="lineNum">     470</span> <span class="tlaUNC">           0 :         }</span></span>
 <span id="L471"><span class="lineNum">     471</span>              :     }</span>
 <span id="L472"><span class="lineNum">     472</span>              : </span>
-<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC tlaBgGNC">         300 :     Measure* measure = is.segment()-&gt;measure();</span></span>
-<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">         300 :     if (measure-&gt;isMeasureRepeatGroup(track2staff(track))) {</span></span>
+<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC tlaBgGNC">         316 :     Measure* measure = is.segment()-&gt;measure();</span></span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">         316 :     if (measure-&gt;isMeasureRepeatGroup(track2staff(track))) {</span></span>
 <span id="L475"><span class="lineNum">     475</span> <span class="tlaUNC tlaBgUNC">           0 :         MeasureRepeat* mr = measure-&gt;measureRepeatElement(track2staff(track));</span></span>
 <span id="L476"><span class="lineNum">     476</span> <span class="tlaUNC">           0 :         score-&gt;deleteItem(mr); // resets any measures related to mr</span></span>
 <span id="L477"><span class="lineNum">     477</span>              :     }</span>
-<span id="L478"><span class="lineNum">     478</span> <span class="tlaGNC tlaBgGNC">         300 :     Fraction duration;</span></span>
-<span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">         300 :     if (is.usingNoteEntryMethod(NoteEntryMethod::REALTIME_AUTO) || is.usingNoteEntryMethod(NoteEntryMethod::REALTIME_MANUAL)) {</span></span>
+<span id="L478"><span class="lineNum">     478</span> <span class="tlaGNC tlaBgGNC">         316 :     Fraction duration;</span></span>
+<span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">         316 :     if (is.usingNoteEntryMethod(NoteEntryMethod::REALTIME_AUTO) || is.usingNoteEntryMethod(NoteEntryMethod::REALTIME_MANUAL)) {</span></span>
 <span id="L480"><span class="lineNum">     480</span>              :         // FIXME: truncate duration at barline in real-time modes.</span>
 <span id="L481"><span class="lineNum">     481</span>              :         //   The user might try to enter a duration that is too long to fit in the remaining space in the measure.</span>
 <span id="L482"><span class="lineNum">     482</span>              :         //   We could split the duration at the barline and continue into the next bar, but this would create extra</span>
@@ -542,24 +542,24 @@
 <span id="L484"><span class="lineNum">     484</span> <span class="tlaUNC tlaBgUNC">           0 :         Fraction ticks2measureEnd = is.segment()-&gt;measure()-&gt;ticks() - is.segment()-&gt;rtick();</span></span>
 <span id="L485"><span class="lineNum">     485</span> <span class="tlaUNC">           0 :         duration = is.duration().fraction() &gt; ticks2measureEnd ? ticks2measureEnd : is.duration().fraction();</span></span>
 <span id="L486"><span class="lineNum">     486</span>              :     } else {</span>
-<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC tlaBgGNC">         300 :         duration = is.duration().fraction();</span></span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC tlaBgGNC">         316 :         duration = is.duration().fraction();</span></span>
 <span id="L488"><span class="lineNum">     488</span>              :     }</span>
-<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">         300 :     Note* note = nullptr;</span></span>
-<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">         300 :     Note* lastTiedNote = nullptr;</span></span>
-<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">         300 :     if (is.usingNoteEntryMethod(NoteEntryMethod::REPITCH) &amp;&amp; is.cr()-&gt;isChord()) {</span></span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">         316 :     Note* note = nullptr;</span></span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">         316 :     Note* lastTiedNote = nullptr;</span></span>
+<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">         316 :     if (is.usingNoteEntryMethod(NoteEntryMethod::REPITCH) &amp;&amp; is.cr()-&gt;isChord()) {</span></span>
 <span id="L492"><span class="lineNum">     492</span> <span class="tlaUNC tlaBgUNC">           0 :         Chord* chord = toChord(is.cr());</span></span>
 <span id="L493"><span class="lineNum">     493</span> <span class="tlaUNC">           0 :         std::tie(note, lastTiedNote) = repitchReplaceNote(tx, score, chord, nval);  // the add (not replace) case was handled above</span></span>
-<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC tlaBgGNC">         300 :     } else if (!is.usingNoteEntryMethod(NoteEntryMethod::REPITCH)) {</span></span>
-<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">         300 :         Segment* seg = score-&gt;setNoteRest(</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC tlaBgGNC">         316 :     } else if (!is.usingNoteEntryMethod(NoteEntryMethod::REPITCH)) {</span></span>
+<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">         316 :         Segment* seg = score-&gt;setNoteRest(</span></span>
 <span id="L496"><span class="lineNum">     496</span>              :             is.segment(), track, nval, duration, stemDirection, /* forceAccidental */ false, is.articulationIds(), /* rhythmic */ false,</span>
 <span id="L497"><span class="lineNum">     497</span>              :             externalInputState);</span>
-<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">         300 :         EngravingItem* chordItem = seg ? seg-&gt;element(track) : nullptr;</span></span>
-<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         300 :         if (chordItem &amp;&amp; chordItem-&gt;isChord()) {</span></span>
-<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">         300 :             note = toChord(chordItem)-&gt;upNote();</span></span>
+<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">         316 :         EngravingItem* chordItem = seg ? seg-&gt;element(track) : nullptr;</span></span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         316 :         if (chordItem &amp;&amp; chordItem-&gt;isChord()) {</span></span>
+<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">         316 :             note = toChord(chordItem)-&gt;upNote();</span></span>
 <span id="L501"><span class="lineNum">     501</span>              :         }</span>
 <span id="L502"><span class="lineNum">     502</span>              :     }</span>
 <span id="L503"><span class="lineNum">     503</span>              : </span>
-<span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">         300 :     if (is.slur()) {</span></span>
+<span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">         316 :     if (is.slur()) {</span></span>
 <span id="L505"><span class="lineNum">     505</span>              :         //</span>
 <span id="L506"><span class="lineNum">     506</span>              :         // extend slur</span>
 <span id="L507"><span class="lineNum">     507</span>              :         //</span>
@@ -583,7 +583,7 @@
 <span id="L525"><span class="lineNum">     525</span> <span class="tlaUNC">           0 :             LOGD(&quot;addPitch: cannot find slur note&quot;);</span></span>
 <span id="L526"><span class="lineNum">     526</span>              :         }</span>
 <span id="L527"><span class="lineNum">     527</span>              :     }</span>
-<span id="L528"><span class="lineNum">     528</span> <span class="tlaGNC tlaBgGNC">         300 :     if (is.usingNoteEntryMethod(NoteEntryMethod::REPITCH)) {</span></span>
+<span id="L528"><span class="lineNum">     528</span> <span class="tlaGNC tlaBgGNC">         316 :     if (is.usingNoteEntryMethod(NoteEntryMethod::REPITCH)) {</span></span>
 <span id="L529"><span class="lineNum">     529</span>              :         // move cursor to next note, but skip tied notes (they were already repitched above)</span>
 <span id="L530"><span class="lineNum">     530</span> <span class="tlaUNC tlaBgUNC">           0 :         ChordRest* next = lastTiedNote ? Navigation::nextChordRest(lastTiedNote-&gt;chord()) : Navigation::nextChordRest(is.cr());</span></span>
 <span id="L531"><span class="lineNum">     531</span> <span class="tlaUNC">           0 :         while (next &amp;&amp; !next-&gt;isChord()) {</span></span>
@@ -593,12 +593,12 @@
 <span id="L535"><span class="lineNum">     535</span> <span class="tlaUNC">           0 :             is.moveInputPos(next-&gt;segment());</span></span>
 <span id="L536"><span class="lineNum">     536</span>              :         }</span>
 <span id="L537"><span class="lineNum">     537</span>              :     } else {</span>
-<span id="L538"><span class="lineNum">     538</span> <span class="tlaGNC tlaBgGNC">         300 :         NoteEntryMethod entryMethod = is.noteEntryMethod();</span></span>
-<span id="L539"><span class="lineNum">     539</span> <span class="tlaGNC">         300 :         if (entryMethod != NoteEntryMethod::REALTIME_AUTO &amp;&amp; entryMethod != NoteEntryMethod::REALTIME_MANUAL) {</span></span>
-<span id="L540"><span class="lineNum">     540</span> <span class="tlaGNC">         300 :             is.moveToNextInputPos();</span></span>
+<span id="L538"><span class="lineNum">     538</span> <span class="tlaGNC tlaBgGNC">         316 :         NoteEntryMethod entryMethod = is.noteEntryMethod();</span></span>
+<span id="L539"><span class="lineNum">     539</span> <span class="tlaGNC">         316 :         if (entryMethod != NoteEntryMethod::REALTIME_AUTO &amp;&amp; entryMethod != NoteEntryMethod::REALTIME_MANUAL) {</span></span>
+<span id="L540"><span class="lineNum">     540</span> <span class="tlaGNC">         316 :             is.moveToNextInputPos();</span></span>
 <span id="L541"><span class="lineNum">     541</span>              :         }</span>
 <span id="L542"><span class="lineNum">     542</span>              :     }</span>
-<span id="L543"><span class="lineNum">     543</span> <span class="tlaGNC">         300 :     return note;</span></span>
+<span id="L543"><span class="lineNum">     543</span> <span class="tlaGNC">         316 :     return note;</span></span>
 <span id="L544"><span class="lineNum">     544</span>              : }</span>
 <span id="L545"><span class="lineNum">     545</span>              : </span>
 <span id="L546"><span class="lineNum">     546</span> <span class="tlaGNC">          12 : Note* NoteInput::addPitchToChord(Transaction&amp; tx, Score* score, NoteVal&amp; nval, Chord* chord, InputState* externalInputState,</span></span>
