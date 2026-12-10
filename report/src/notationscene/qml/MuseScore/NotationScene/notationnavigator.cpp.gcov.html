@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -110,7 +110,7 @@
 <span id="L52"><span class="lineNum">      52</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L53"><span class="lineNum">      53</span>              : </span>
 <span id="L54"><span class="lineNum">      54</span> <span class="tlaUNC">           0 : NotationNavigator::NotationNavigator(QQuickItem* parent)</span></span>
-<span id="L55"><span class="lineNum">      55</span> <span class="tlaUNC">           0 :     : AbstractNotationPaintView(parent), m_cursorRectView(new NotationNavigatorCursorView(this))</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaUNC">           0 :     : NotationView(parent), m_cursorRectView(new NotationNavigatorCursorView(this))</span></span>
 <span id="L56"><span class="lineNum">      56</span>              : {</span>
 <span id="L57"><span class="lineNum">      57</span> <span class="tlaUNC">           0 :     setReadonly(true);</span></span>
 <span id="L58"><span class="lineNum">      58</span> <span class="tlaUNC">           0 : }</span></span>
@@ -127,14 +127,14 @@
 <span id="L69"><span class="lineNum">      69</span> <span class="tlaUNC">           0 :         m_cursorRectView-&gt;update();</span></span>
 <span id="L70"><span class="lineNum">      70</span> <span class="tlaUNC">           0 :     });</span></span>
 <span id="L71"><span class="lineNum">      71</span>              : </span>
-<span id="L72"><span class="lineNum">      72</span> <span class="tlaUNC">           0 :     AbstractNotationPaintView::load();</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaUNC">           0 :     NotationView::load();</span></span>
 <span id="L73"><span class="lineNum">      73</span>              : </span>
 <span id="L74"><span class="lineNum">      74</span> <span class="tlaUNC">           0 :     rescaleIfVisible();</span></span>
 <span id="L75"><span class="lineNum">      75</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L76"><span class="lineNum">      76</span>              : </span>
 <span id="L77"><span class="lineNum">      77</span> <span class="tlaUNC">           0 : void NotationNavigator::onLoadNotation(INotationPtr notation)</span></span>
 <span id="L78"><span class="lineNum">      78</span>              : {</span>
-<span id="L79"><span class="lineNum">      79</span> <span class="tlaUNC">           0 :     AbstractNotationPaintView::onLoadNotation(notation);</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaUNC">           0 :     NotationView::onLoadNotation(notation);</span></span>
 <span id="L80"><span class="lineNum">      80</span> <span class="tlaUNC">           0 :     rescaleIfVisible();</span></span>
 <span id="L81"><span class="lineNum">      81</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L82"><span class="lineNum">      82</span>              : </span>
@@ -193,7 +193,7 @@
 <span id="L135"><span class="lineNum">     135</span>              : {</span>
 <span id="L136"><span class="lineNum">     136</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
 <span id="L137"><span class="lineNum">     137</span>              : </span>
-<span id="L138"><span class="lineNum">     138</span> <span class="tlaUNC">           0 :     PointF logicPos = toLogical(event-&gt;pos());</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaUNC">           0 :     PointF logicPos = toLogical(PointF::fromQPointF(event-&gt;position()));</span></span>
 <span id="L139"><span class="lineNum">     139</span> <span class="tlaUNC">           0 :     m_startMove = logicPos;</span></span>
 <span id="L140"><span class="lineNum">     140</span> <span class="tlaUNC">           0 :     if (m_cursorRect.contains(logicPos)) {</span></span>
 <span id="L141"><span class="lineNum">     141</span> <span class="tlaUNC">           0 :         return;</span></span>
@@ -209,7 +209,7 @@
 <span id="L151"><span class="lineNum">     151</span>              : {</span>
 <span id="L152"><span class="lineNum">     152</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
 <span id="L153"><span class="lineNum">     153</span>              : </span>
-<span id="L154"><span class="lineNum">     154</span> <span class="tlaUNC">           0 :     PointF logicPos = toLogical(event-&gt;pos());</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaUNC">           0 :     PointF logicPos = toLogical(PointF::fromQPointF(event-&gt;position()));</span></span>
 <span id="L155"><span class="lineNum">     155</span> <span class="tlaUNC">           0 :     PointF delta = logicPos - m_startMove;</span></span>
 <span id="L156"><span class="lineNum">     156</span> <span class="tlaUNC">           0 :     emit moveNotationRequested(-delta.x(), -delta.y());</span></span>
 <span id="L157"><span class="lineNum">     157</span>              : </span>
@@ -324,7 +324,7 @@
 <span id="L266"><span class="lineNum">     266</span>              : </span>
 <span id="L267"><span class="lineNum">     267</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
 <span id="L268"><span class="lineNum">     268</span>              : </span>
-<span id="L269"><span class="lineNum">     269</span> <span class="tlaUNC">           0 :     AbstractNotationPaintView::paint(painter);</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaUNC">           0 :     NotationView::paint(painter);</span></span>
 <span id="L270"><span class="lineNum">     270</span>              : </span>
 <span id="L271"><span class="lineNum">     271</span> <span class="tlaUNC">           0 :     paintPageNumbers(painter);</span></span>
 <span id="L272"><span class="lineNum">     272</span> <span class="tlaUNC">           0 : }</span></span>

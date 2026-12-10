@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -105,28 +105,28 @@
 <span id="L47"><span class="lineNum">      47</span>              : </span>
 <span id="L48"><span class="lineNum">      48</span>              : class ConnectSharedPart : public UndoableCommand</span>
 <span id="L49"><span class="lineNum">      49</span>              : {</span>
-<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC tlaBgGNC">         172 :     OBJECT_ALLOCATOR(engraving, ConnectSharedPart)</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC tlaBgGNC">         174 :     OBJECT_ALLOCATOR(engraving, ConnectSharedPart)</span></span>
 <span id="L51"><span class="lineNum">      51</span>              : </span>
 <span id="L52"><span class="lineNum">      52</span>              :     SharedPart* sharedPart = nullptr;</span>
 <span id="L53"><span class="lineNum">      53</span>              :     Part* originPart = nullptr;</span>
 <span id="L54"><span class="lineNum">      54</span>              : </span>
 <span id="L55"><span class="lineNum">      55</span>              : public:</span>
-<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">          87 :     ConnectSharedPart(SharedPart* s, Part* o)</span></span>
-<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          87 :         : sharedPart(s), originPart(o) {}</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">          88 :     ConnectSharedPart(SharedPart* s, Part* o)</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          88 :         : sharedPart(s), originPart(o) {}</span></span>
 <span id="L58"><span class="lineNum">      58</span>              : </span>
 <span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">          18 :     void undo() override</span></span>
 <span id="L60"><span class="lineNum">      60</span>              :     {</span>
 <span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">          18 :         sharedPart-&gt;removeOriginPart(originPart);</span></span>
 <span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">          18 :     }</span></span>
 <span id="L63"><span class="lineNum">      63</span>              : </span>
-<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">          89 :     void redo() override</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">          90 :     void redo() override</span></span>
 <span id="L65"><span class="lineNum">      65</span>              :     {</span>
-<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">          89 :         sharedPart-&gt;addOriginPart(originPart);</span></span>
-<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">          89 :     }</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">          90 :         sharedPart-&gt;addOriginPart(originPart);</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">          90 :     }</span></span>
 <span id="L68"><span class="lineNum">      68</span>              : </span>
-<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">         107 :     UNDO_TYPE(CommandType::ConnectSharedPart)</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">         108 :     UNDO_TYPE(CommandType::ConnectSharedPart)</span></span>
 <span id="L70"><span class="lineNum">      70</span> <span class="tlaUNC tlaBgUNC">           0 :     UNDO_NAME(&quot;Connect shared part&quot;)</span></span>
-<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC tlaBgGNC">         321 :     UNDO_CHANGED_OBJECTS({ sharedPart, originPart })</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC tlaBgGNC">         324 :     UNDO_CHANGED_OBJECTS({ sharedPart, originPart })</span></span>
 <span id="L72"><span class="lineNum">      72</span>              : };</span>
 <span id="L73"><span class="lineNum">      73</span>              : </span>
 <span id="L74"><span class="lineNum">      74</span>              : class DisconnectSharedPart : public UndoableCommand</span>
@@ -413,54 +413,54 @@
 <span id="L355"><span class="lineNum">     355</span>              :     }</span>
 <span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">          20 : }</span></span>
 <span id="L357"><span class="lineNum">     357</span>              : </span>
-<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">          46 : SharedPart* EditStaveSharing::createSharedPart(Score* score, size_t idx, const Instrument* instr)</span></span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">          47 : SharedPart* EditStaveSharing::createSharedPart(Score* score, size_t idx, const Instrument* instr)</span></span>
 <span id="L359"><span class="lineNum">     359</span>              : {</span>
-<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">          46 :     SharedPart* sharedPart = new SharedPart(score);</span></span>
-<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">          46 :     score-&gt;undoInsertPart(sharedPart, idx);</span></span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">          47 :     SharedPart* sharedPart = new SharedPart(score);</span></span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">          47 :     score-&gt;undoInsertPart(sharedPart, idx);</span></span>
 <span id="L362"><span class="lineNum">     362</span>              : </span>
-<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">          46 :     Instrument* instrument = new Instrument(*instr);</span></span>
-<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">          46 :     InstrumentLabel&amp; label = instrument-&gt;instrumentLabel();</span></span>
-<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">          46 :     label.setAllowGroupName(false);</span></span>
-<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">          46 :     label.setNumber(0);</span></span>
-<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">          46 :     label.setShowNumberLong(false);</span></span>
-<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">          46 :     label.setShowNumberShort(false);</span></span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">          47 :     Instrument* instrument = new Instrument(*instr);</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">          47 :     InstrumentLabel&amp; label = instrument-&gt;instrumentLabel();</span></span>
+<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">          47 :     label.setAllowGroupName(false);</span></span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">          47 :     label.setNumber(0);</span></span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">          47 :     label.setShowNumberLong(false);</span></span>
+<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">          47 :     label.setShowNumberShort(false);</span></span>
 <span id="L369"><span class="lineNum">     369</span>              : </span>
-<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">          46 :     sharedPart-&gt;setInstrument(instrument);</span></span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">          47 :     sharedPart-&gt;setInstrument(instrument);</span></span>
 <span id="L371"><span class="lineNum">     371</span>              : </span>
-<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">          46 :     return sharedPart;</span></span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">          47 :     return sharedPart;</span></span>
 <span id="L373"><span class="lineNum">     373</span>              : }</span>
 <span id="L374"><span class="lineNum">     374</span>              : </span>
-<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">          87 : void EditStaveSharing::addStaffToSharedPart(SharedPart* sharedPart, const Part* originPart, const KeyList&amp; keyList,</span></span>
+<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">          88 : void EditStaveSharing::addStaffToSharedPart(SharedPart* sharedPart, const Part* originPart, const KeyList&amp; keyList,</span></span>
 <span id="L376"><span class="lineNum">     376</span>              :                                             const StaffType* staffType)</span>
 <span id="L377"><span class="lineNum">     377</span>              : {</span>
-<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">          87 :     Staff* staff = Factory::createStaff(sharedPart);</span></span>
-<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">          87 :     staff-&gt;setStaffType(Fraction(0, 1), *staffType);</span></span>
-<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">          87 :     staff-&gt;setPart(sharedPart);</span></span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">          88 :     Staff* staff = Factory::createStaff(sharedPart);</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">          88 :     staff-&gt;setStaffType(Fraction(0, 1), *staffType);</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">          88 :     staff-&gt;setPart(sharedPart);</span></span>
 <span id="L381"><span class="lineNum">     381</span>              : </span>
-<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">          87 :     Score* score = sharedPart-&gt;score();</span></span>
-<span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">          87 :     staff-&gt;setScore(score);</span></span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">          88 :     Score* score = sharedPart-&gt;score();</span></span>
+<span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">          88 :     staff-&gt;setScore(score);</span></span>
 <span id="L384"><span class="lineNum">     384</span>              : </span>
-<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">          87 :     staff_idx_t relStaffIdx = sharedPart-&gt;nstaves();</span></span>
-<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">          87 :     staff-&gt;setDefaultClefType(originPart-&gt;instrument()-&gt;clefType(0));</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">          88 :     staff_idx_t relStaffIdx = sharedPart-&gt;nstaves();</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">          88 :     staff-&gt;setDefaultClefType(originPart-&gt;instrument()-&gt;clefType(0));</span></span>
 <span id="L387"><span class="lineNum">     387</span>              : </span>
-<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">          87 :     score-&gt;undoInsertStaff(staff, relStaffIdx);</span></span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">          88 :     score-&gt;undoInsertStaff(staff, relStaffIdx);</span></span>
 <span id="L389"><span class="lineNum">     389</span>              : </span>
-<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">          87 :     staff_idx_t absStaffIdx = track2staff(sharedPart-&gt;trackRange().startTrack) + relStaffIdx;</span></span>
-<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">          87 :     score-&gt;adjustKeySigs(absStaffIdx, absStaffIdx + 1, keyList);</span></span>
-<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">          87 : }</span></span>
+<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">          88 :     staff_idx_t absStaffIdx = track2staff(sharedPart-&gt;trackRange().startTrack) + relStaffIdx;</span></span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">          88 :     score-&gt;adjustKeySigs(absStaffIdx, absStaffIdx + 1, keyList);</span></span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">          88 : }</span></span>
 <span id="L393"><span class="lineNum">     393</span>              : </span>
-<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">          87 : void EditStaveSharing::connectSharedPart(Transaction&amp; tx, SharedPart* sharedPart, Part* originPart)</span></span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">          88 : void EditStaveSharing::connectSharedPart(Transaction&amp; tx, SharedPart* sharedPart, Part* originPart)</span></span>
 <span id="L395"><span class="lineNum">     395</span>              : {</span>
-<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">          87 :     Score* score = originPart-&gt;score();</span></span>
-<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">          87 :     tx.push(new ConnectSharedPart(sharedPart, originPart));</span></span>
-<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">          87 :     addStaffToSharedPart(sharedPart, originPart, score-&gt;keyList(), originPart-&gt;staff(0)-&gt;staffType());</span></span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">          88 :     Score* score = originPart-&gt;score();</span></span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">          88 :     tx.push(new ConnectSharedPart(sharedPart, originPart));</span></span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">          88 :     addStaffToSharedPart(sharedPart, originPart, score-&gt;keyList(), originPart-&gt;staff(0)-&gt;staffType());</span></span>
 <span id="L399"><span class="lineNum">     399</span>              : </span>
-<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">          87 :     const track_idx_t originTrack = originPart-&gt;trackRange().startTrack;</span></span>
-<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">          87 :     const track_idx_t sharedTrack = staff2track(sharedPart-&gt;staves().back()-&gt;idx());</span></span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">          88 :     const track_idx_t originTrack = originPart-&gt;trackRange().startTrack;</span></span>
+<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">          88 :     const track_idx_t sharedTrack = staff2track(sharedPart-&gt;staves().back()-&gt;idx());</span></span>
 <span id="L402"><span class="lineNum">     402</span>              : </span>
-<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">         179 :     for (const auto&amp; [tick, state] : sharedPart-&gt;staveSharingStatesBetweenTicks(Fraction(0, 1), score-&gt;endTick())) {</span></span>
-<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">          92 :         if (!state.isUserModified()) {</span></span>
-<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">          90 :             continue;</span></span>
+<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">         181 :     for (const auto&amp; [tick, state] : sharedPart-&gt;staveSharingStatesBetweenTicks(Fraction(0, 1), score-&gt;endTick())) {</span></span>
+<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">          93 :         if (!state.isUserModified()) {</span></span>
+<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">          91 :             continue;</span></span>
 <span id="L406"><span class="lineNum">     406</span>              :         }</span>
 <span id="L407"><span class="lineNum">     407</span>              : </span>
 <span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">           2 :         SharedTrackMap map = state.userTrackMap().value();</span></span>
@@ -469,8 +469,8 @@
 <span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">           2 :         StaveSharingState newState = state;</span></span>
 <span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">           2 :         newState.setUserTrackMap(map);</span></span>
 <span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">           2 :         undoSetStaveSharingState(tx, sharedPart, tick, newState);</span></span>
-<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">          89 :     }</span></span>
-<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">          87 : }</span></span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">          90 :     }</span></span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">          88 : }</span></span>
 <span id="L416"><span class="lineNum">     416</span>              : </span>
 <span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">          11 : void EditStaveSharing::disconnectSharedPart(Transaction&amp; tx, SharedPart* sharedPart, Part* originPart)</span></span>
 <span id="L418"><span class="lineNum">     418</span>              : {</span>
@@ -498,68 +498,68 @@
 <span id="L440"><span class="lineNum">     440</span>              :     }</span>
 <span id="L441"><span class="lineNum">     441</span>              : }</span>
 <span id="L442"><span class="lineNum">     442</span>              : </span>
-<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">          25 : SharedPart* EditStaveSharing::createSharedPart(Transaction&amp; tx, const std::vector&lt;Part*&gt;&amp; parts)</span></span>
+<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">          26 : SharedPart* EditStaveSharing::createSharedPart(Transaction&amp; tx, const std::vector&lt;Part*&gt;&amp; parts)</span></span>
 <span id="L444"><span class="lineNum">     444</span>              : {</span>
-<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">          25 :     IF_ASSERT_FAILED(!parts.empty()) {</span></span>
+<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">          26 :     IF_ASSERT_FAILED(!parts.empty()) {</span></span>
 <span id="L446"><span class="lineNum">     446</span> <span class="tlaUNC tlaBgUNC">           0 :         return nullptr;</span></span>
 <span id="L447"><span class="lineNum">     447</span>              :     }</span>
 <span id="L448"><span class="lineNum">     448</span>              : </span>
-<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC tlaBgGNC">          25 :     Part* firstPart = parts.front();</span></span>
-<span id="L450"><span class="lineNum">     450</span> <span class="tlaGNC">          25 :     Score* score = firstPart-&gt;score();</span></span>
-<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">          25 :     const size_t idx = muse::indexOf(score-&gt;parts(), firstPart);</span></span>
-<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">          25 :     SharedPart* sharedPart = createSharedPart(score, idx, firstPart-&gt;instrument());</span></span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC tlaBgGNC">          26 :     Part* firstPart = parts.front();</span></span>
+<span id="L450"><span class="lineNum">     450</span> <span class="tlaGNC">          26 :     Score* score = firstPart-&gt;score();</span></span>
+<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">          26 :     const size_t idx = muse::indexOf(score-&gt;parts(), firstPart);</span></span>
+<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">          26 :     SharedPart* sharedPart = createSharedPart(score, idx, firstPart-&gt;instrument());</span></span>
 <span id="L453"><span class="lineNum">     453</span>              : </span>
-<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">          25 :     changeSharedParts(tx, score, SharedPartsChange().join(parts, sharedPart));</span></span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">          26 :     changeSharedParts(tx, score, SharedPartsChange().join(parts, sharedPart));</span></span>
 <span id="L455"><span class="lineNum">     455</span>              : </span>
-<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">          25 :     return sharedPart;</span></span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">          26 :     return sharedPart;</span></span>
 <span id="L457"><span class="lineNum">     457</span>              : }</span>
 <span id="L458"><span class="lineNum">     458</span>              : </span>
-<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">          37 : void EditStaveSharing::changeSharedParts(Transaction&amp; tx, Score* score, const SharedPartsChange&amp; change)</span></span>
+<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">          38 : void EditStaveSharing::changeSharedParts(Transaction&amp; tx, Score* score, const SharedPartsChange&amp; change)</span></span>
 <span id="L460"><span class="lineNum">     460</span>              : {</span>
-<span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">          37 :     const std::unordered_map&lt;Part*, SharedPart*&gt;&amp; targets = change.targets();</span></span>
-<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">          37 :     std::set&lt;SharedPart*&gt; leftSharedParts;</span></span>
+<span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">          38 :     const std::unordered_map&lt;Part*, SharedPart*&gt;&amp; targets = change.targets();</span></span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">          38 :     std::set&lt;SharedPart*&gt; leftSharedParts;</span></span>
 <span id="L463"><span class="lineNum">     463</span>              : </span>
 <span id="L464"><span class="lineNum">     464</span>              :     // In score order, so the commands are pushed in the same order on every run</span>
-<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">          37 :     const std::vector&lt;Part*&gt; parts = score-&gt;parts();</span></span>
-<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">         167 :     for (Part* part : parts) {</span></span>
-<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         130 :         auto it = targets.find(part);</span></span>
-<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">         130 :         if (it == targets.end()) {</span></span>
-<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">          81 :             continue;</span></span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">          38 :     const std::vector&lt;Part*&gt; parts = score-&gt;parts();</span></span>
+<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">         173 :     for (Part* part : parts) {</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         135 :         auto it = targets.find(part);</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">         135 :         if (it == targets.end()) {</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">          85 :             continue;</span></span>
 <span id="L470"><span class="lineNum">     470</span>              :         }</span>
 <span id="L471"><span class="lineNum">     471</span>              : </span>
-<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">          49 :         SharedPart* targetSharedPart = it-&gt;second;</span></span>
-<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC">          49 :         SharedPart* currentSharedPart = part-&gt;sharedPart();</span></span>
-<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">          49 :         if (currentSharedPart == targetSharedPart) {</span></span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">          50 :         SharedPart* targetSharedPart = it-&gt;second;</span></span>
+<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC">          50 :         SharedPart* currentSharedPart = part-&gt;sharedPart();</span></span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">          50 :         if (currentSharedPart == targetSharedPart) {</span></span>
 <span id="L475"><span class="lineNum">     475</span> <span class="tlaUNC tlaBgUNC">           0 :             continue;</span></span>
 <span id="L476"><span class="lineNum">     476</span>              :         }</span>
 <span id="L477"><span class="lineNum">     477</span>              : </span>
-<span id="L478"><span class="lineNum">     478</span> <span class="tlaGNC tlaBgGNC">          49 :         if (currentSharedPart) {</span></span>
+<span id="L478"><span class="lineNum">     478</span> <span class="tlaGNC tlaBgGNC">          50 :         if (currentSharedPart) {</span></span>
 <span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">           9 :             disconnectSharedPart(tx, currentSharedPart, part);</span></span>
 <span id="L480"><span class="lineNum">     480</span> <span class="tlaGNC">           9 :             leftSharedParts.insert(currentSharedPart);</span></span>
 <span id="L481"><span class="lineNum">     481</span>              :         }</span>
 <span id="L482"><span class="lineNum">     482</span>              : </span>
-<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">          49 :         if (targetSharedPart) {</span></span>
-<span id="L484"><span class="lineNum">     484</span> <span class="tlaGNC">          43 :             connectSharedPart(tx, targetSharedPart, part);</span></span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">          50 :         if (targetSharedPart) {</span></span>
+<span id="L484"><span class="lineNum">     484</span> <span class="tlaGNC">          44 :             connectSharedPart(tx, targetSharedPart, part);</span></span>
 <span id="L485"><span class="lineNum">     485</span>              :         }</span>
 <span id="L486"><span class="lineNum">     486</span>              :     }</span>
 <span id="L487"><span class="lineNum">     487</span>              : </span>
 <span id="L488"><span class="lineNum">     488</span>              :     // Only now: a shared part emptied above may have been joined later in this edit</span>
-<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">          45 :     for (SharedPart* sharedPart : leftSharedParts) {</span></span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">          46 :     for (SharedPart* sharedPart : leftSharedParts) {</span></span>
 <span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">           8 :         if (sharedPart-&gt;originParts().empty()) {</span></span>
 <span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">           2 :             score-&gt;cmdRemovePart(sharedPart);</span></span>
 <span id="L492"><span class="lineNum">     492</span>              :         }</span>
 <span id="L493"><span class="lineNum">     493</span>              :     }</span>
 <span id="L494"><span class="lineNum">     494</span>              : </span>
-<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">          37 :     score-&gt;setBracketsAndBarlines();</span></span>
-<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">          37 :     score-&gt;update();</span></span>
-<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">          37 : }</span></span>
+<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">          38 :     score-&gt;setBracketsAndBarlines();</span></span>
+<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">          38 :     score-&gt;update();</span></span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">          38 : }</span></span>
 <span id="L498"><span class="lineNum">     498</span>              : </span>
-<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         383 : void EditStaveSharing::remapUserTrackMaps(Transaction&amp; tx, Score* score, const std::function&lt;track_idx_t(track_idx_t)&gt;&amp; remap)</span></span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         392 : void EditStaveSharing::remapUserTrackMaps(Transaction&amp; tx, Score* score, const std::function&lt;track_idx_t(track_idx_t)&gt;&amp; remap)</span></span>
 <span id="L500"><span class="lineNum">     500</span>              : {</span>
-<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">         517 :     for (SharedPart* sharedPart : score-&gt;sharedParts()) {</span></span>
-<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">         317 :         for (const auto&amp; [tick, state] : sharedPart-&gt;staveSharingStatesBetweenTicks(Fraction(0, 1), score-&gt;endTick())) {</span></span>
-<span id="L503"><span class="lineNum">     503</span> <span class="tlaGNC">         183 :             if (!state.isUserModified()) {</span></span>
-<span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">         176 :                 continue;</span></span>
+<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">         527 :     for (SharedPart* sharedPart : score-&gt;sharedParts()) {</span></span>
+<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">         319 :         for (const auto&amp; [tick, state] : sharedPart-&gt;staveSharingStatesBetweenTicks(Fraction(0, 1), score-&gt;endTick())) {</span></span>
+<span id="L503"><span class="lineNum">     503</span> <span class="tlaGNC">         184 :             if (!state.isUserModified()) {</span></span>
+<span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">         177 :                 continue;</span></span>
 <span id="L505"><span class="lineNum">     505</span>              :             }</span>
 <span id="L506"><span class="lineNum">     506</span>              : </span>
 <span id="L507"><span class="lineNum">     507</span> <span class="tlaGNC">           7 :             SharedTrackMap newMap;</span></span>
@@ -586,18 +586,18 @@
 <span id="L528"><span class="lineNum">     528</span> <span class="tlaGNC">           7 :             if (newState != state) {</span></span>
 <span id="L529"><span class="lineNum">     529</span> <span class="tlaGNC">           7 :                 undoSetStaveSharingState(tx, sharedPart, tick, newState);</span></span>
 <span id="L530"><span class="lineNum">     530</span>              :             }</span>
-<span id="L531"><span class="lineNum">     531</span> <span class="tlaGNC">         141 :         }</span></span>
-<span id="L532"><span class="lineNum">     532</span> <span class="tlaGNC">         383 :     }</span></span>
-<span id="L533"><span class="lineNum">     533</span> <span class="tlaGNC">         383 : }</span></span>
+<span id="L531"><span class="lineNum">     531</span> <span class="tlaGNC">         142 :         }</span></span>
+<span id="L532"><span class="lineNum">     532</span> <span class="tlaGNC">         392 :     }</span></span>
+<span id="L533"><span class="lineNum">     533</span> <span class="tlaGNC">         392 : }</span></span>
 <span id="L534"><span class="lineNum">     534</span>              : </span>
-<span id="L535"><span class="lineNum">     535</span> <span class="tlaGNC">          83 : bool EditStaveSharing::canShareStaves(const Part* part)</span></span>
+<span id="L535"><span class="lineNum">     535</span> <span class="tlaGNC">         125 : bool EditStaveSharing::canShareStaves(const Part* part)</span></span>
 <span id="L536"><span class="lineNum">     536</span>              : {</span>
-<span id="L537"><span class="lineNum">     537</span> <span class="tlaGNC">          83 :     if (part-&gt;nstaves() != 1 || part-&gt;isSharedPart()) {</span></span>
-<span id="L538"><span class="lineNum">     538</span> <span class="tlaGNC">           2 :         return false;</span></span>
+<span id="L537"><span class="lineNum">     537</span> <span class="tlaGNC">         125 :     if (part-&gt;nstaves() != 1 || part-&gt;isSharedPart()) {</span></span>
+<span id="L538"><span class="lineNum">     538</span> <span class="tlaGNC">           8 :         return false;</span></span>
 <span id="L539"><span class="lineNum">     539</span>              :     }</span>
 <span id="L540"><span class="lineNum">     540</span>              : </span>
-<span id="L541"><span class="lineNum">     541</span> <span class="tlaGNC">          81 :     const StaffGroup group = part-&gt;staves().front()-&gt;staffType()-&gt;group();</span></span>
-<span id="L542"><span class="lineNum">     542</span> <span class="tlaGNC">          81 :     return group == StaffGroup::STANDARD;</span></span>
+<span id="L541"><span class="lineNum">     541</span> <span class="tlaGNC">         117 :     const StaffGroup group = part-&gt;staves().front()-&gt;staffType()-&gt;group();</span></span>
+<span id="L542"><span class="lineNum">     542</span> <span class="tlaGNC">         117 :     return group == StaffGroup::STANDARD;</span></span>
 <span id="L543"><span class="lineNum">     543</span>              : }</span>
 <span id="L544"><span class="lineNum">     544</span>              : </span>
 <span id="L545"><span class="lineNum">     545</span> <span class="tlaGNC">          17 : void EditStaveSharing::disconnectBeforeRemovingPart(Transaction&amp; tx, Part* part)</span></span>

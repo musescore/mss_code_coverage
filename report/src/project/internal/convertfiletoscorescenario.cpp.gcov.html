@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -256,7 +256,7 @@
 <span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">           8 :         muse::trc(&quot;project/convert&quot;, &quot;Are you sure you want to cancel this file conversion?&quot;),</span></span>
 <span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">           8 :         muse::trc(&quot;project/convert&quot;, &quot;Processing will be canceled and this score will be removed from your scores.&quot;),</span></span>
 <span id="L200"><span class="lineNum">     200</span>              :         { keepConverting, cancel }, keepConvertingBtn, IInteractive::WithIcon)</span>
-<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">           4 :     .onResolve(this, [onCancel, cancelBtn](const IInteractive::Result&amp; result) {</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">           4 :     .onResolve(this, [onCancel](const IInteractive::Result&amp; result) {</span></span>
 <span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">           4 :         if (result.isButton(cancelBtn)) {</span></span>
 <span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">           2 :             onCancel();</span></span>
 <span id="L204"><span class="lineNum">     204</span>              :         }</span>
@@ -386,7 +386,7 @@
 <span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">           6 :                             muse::trc(&quot;project/convert&quot;,</span></span>
 <span id="L329"><span class="lineNum">     329</span>              :                                       &quot;This file needs to be converted online before it can be edited. Would you like to proceed?&quot;),</span>
 <span id="L330"><span class="lineNum">     330</span>              :                             { cancel, proceed }, proceedBtn)</span>
-<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">           6 :     .onResolve(this, [this, paths, type, proceedBtn](const IInteractive::Result&amp; result) {</span></span>
+<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">           6 :     .onResolve(this, [this, paths, type](const IInteractive::Result&amp; result) {</span></span>
 <span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">           3 :         if (!result.isButton(proceedBtn)) {</span></span>
 <span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">           1 :             m_convertFlowInProgress = false;</span></span>
 <span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">           1 :             return;</span></span>
@@ -627,12 +627,12 @@
 <span id="L569"><span class="lineNum">     569</span>              :     {</span>
 <span id="L570"><span class="lineNum">     570</span> <span class="tlaUNC tlaBgUNC">           0 :         { muse::trc(&quot;global&quot;, &quot;Dismiss&quot;), toast::ToastActionCode::Dismiss },</span></span>
 <span id="L571"><span class="lineNum">     571</span> <span class="tlaGNC tlaBgGNC">           2 :         { muse::trc(&quot;project/convert&quot;, &quot;Open score&quot;), openScoreBtn, /*accent*/ true },</span></span>
-<span id="L572"><span class="lineNum">     572</span> <span class="tlaGNC">           2 :     }).onResolve(this, [this, scoreId, openScoreBtn](const toast::ToastResult&amp; result) {</span></span>
+<span id="L572"><span class="lineNum">     572</span> <span class="tlaGNC">           2 :     }).onResolve(this, [this, scoreId](const toast::ToastResult&amp; result) {</span></span>
 <span id="L573"><span class="lineNum">     573</span> <span class="tlaGNC">           1 :         if (result.isCode(openScoreBtn)) {</span></span>
 <span id="L574"><span class="lineNum">     574</span> <span class="tlaGNC">           2 :             const QUrl url(QString(&quot;musescore://open-score/%1&quot;).arg(scoreId));</span></span>
-<span id="L575"><span class="lineNum">     575</span> <span class="tlaGNC">           4 :             commandDispatcher()-&gt;dispatch(project::PROJECT_OPEN_COMMAND, { { &quot;url&quot;, muse::Val(url.toString()) } });</span></span>
+<span id="L575"><span class="lineNum">     575</span> <span class="tlaGNC">           1 :             commandDispatcher()-&gt;dispatch(project::OpenCommand { url.toString().toStdString(), {} });</span></span>
 <span id="L576"><span class="lineNum">     576</span> <span class="tlaGNC">           1 :         }</span></span>
-<span id="L577"><span class="lineNum">     577</span> <span class="tlaGNC">           3 :     });</span></span>
+<span id="L577"><span class="lineNum">     577</span> <span class="tlaGNC">           1 :     });</span></span>
 <span id="L578"><span class="lineNum">     578</span> <span class="tlaGNC">           5 : }</span></span>
 <span id="L579"><span class="lineNum">     579</span>              : </span>
 <span id="L580"><span class="lineNum">     580</span> <span class="tlaGNC">           3 : void ConvertFileToScoreScenario::showConvertFailedNotification(const WatchedScore&amp; watched)</span></span>

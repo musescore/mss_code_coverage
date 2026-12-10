@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">249</td>
+            <td class="headerCovTableEntry">248</td>
             <td class="headerCovTableEntry">0</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -171,7 +171,7 @@
 <span id="L113"><span class="lineNum">     113</span>              : </span>
 <span id="L114"><span class="lineNum">     114</span> <span class="tlaUNC">           0 :             if (openProjectScenario()-&gt;isUrlSupported(url)) {</span></span>
 <span id="L115"><span class="lineNum">     115</span> <span class="tlaUNC">           0 :                 if (startupScenario()-&gt;startupCompleted()) {</span></span>
-<span id="L116"><span class="lineNum">     116</span> <span class="tlaUNC">           0 :                     commandDispatcher()-&gt;dispatch(project::PROJECT_OPEN_COMMAND, { { &quot;url&quot;, muse::Val(url.toString()) } });</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaUNC">           0 :                     commandDispatcher()-&gt;dispatch(project::OpenCommand { url.toString().toStdString(), {} });</span></span>
 <span id="L117"><span class="lineNum">     117</span>              :                 } else {</span>
 <span id="L118"><span class="lineNum">     118</span> <span class="tlaUNC">           0 :                     startupScenario()-&gt;setStartupScoreFile(project::ProjectFile { url });</span></span>
 <span id="L119"><span class="lineNum">     119</span>              :                 }</span>
@@ -198,7 +198,7 @@
 <span id="L140"><span class="lineNum">     140</span>              :     }</span>
 <span id="L141"><span class="lineNum">     141</span>              : </span>
 <span id="L142"><span class="lineNum">     142</span> <span class="tlaUNC">           0 :     return QObject::eventFilter(watched, event);</span></span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L143"><span class="lineNum">     143</span>              : }</span>
 <span id="L144"><span class="lineNum">     144</span>              : </span>
 <span id="L145"><span class="lineNum">     145</span> <span class="tlaUNC">           0 : muse::rcommand::Command AppshellCommandsController::dockToggleCommand(const DockName&amp; dockName) const</span></span>
 <span id="L146"><span class="lineNum">     146</span>              : {</span>
@@ -459,7 +459,7 @@
 <span id="L401"><span class="lineNum">     401</span> <span class="tlaUNC">           0 :     if (!playbackState()-&gt;isPlaying()) {</span></span>
 <span id="L402"><span class="lineNum">     402</span> <span class="tlaUNC">           0 :         doOpenPreferencesDialog();</span></span>
 <span id="L403"><span class="lineNum">     403</span>              :     } else {</span>
-<span id="L404"><span class="lineNum">     404</span> <span class="tlaUNC">           0 :         commandDispatcher()-&gt;dispatch(STOP_COMMAND)</span></span>
+<span id="L404"><span class="lineNum">     404</span> <span class="tlaUNC">           0 :         commandDispatcher()-&gt;dispatch(StopCommand {})</span></span>
 <span id="L405"><span class="lineNum">     405</span> <span class="tlaUNC">           0 :         .onResolve(this, [this](const muse::rcommand::Response&amp; ) {</span></span>
 <span id="L406"><span class="lineNum">     406</span> <span class="tlaUNC">           0 :             doOpenPreferencesDialog();</span></span>
 <span id="L407"><span class="lineNum">     407</span> <span class="tlaUNC">           0 :         });</span></span>

@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -93,7 +93,7 @@
 <span id="L35"><span class="lineNum">      35</span>              : namespace mu::engraving {</span>
 <span id="L36"><span class="lineNum">      36</span>              : class InsertPart : public UndoableCommand</span>
 <span id="L37"><span class="lineNum">      37</span>              : {</span>
-<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC tlaBgGNC">         361 :     OBJECT_ALLOCATOR(engraving, InsertPart)</span></span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC tlaBgGNC">         373 :     OBJECT_ALLOCATOR(engraving, InsertPart)</span></span>
 <span id="L39"><span class="lineNum">      39</span>              : </span>
 <span id="L40"><span class="lineNum">      40</span>              :     Part* m_part = nullptr;</span>
 <span id="L41"><span class="lineNum">      41</span>              :     size_t m_targetPartIdx = 0;</span>
@@ -104,9 +104,9 @@
 <span id="L46"><span class="lineNum">      46</span>              :     void redo() override;</span>
 <span id="L47"><span class="lineNum">      47</span>              :     void cleanup(bool) override;</span>
 <span id="L48"><span class="lineNum">      48</span>              : </span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">         190 :     UNDO_TYPE(CommandType::InsertPart)</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">         196 :     UNDO_TYPE(CommandType::InsertPart)</span></span>
 <span id="L50"><span class="lineNum">      50</span> <span class="tlaUNC tlaBgUNC">           0 :     UNDO_NAME(&quot;InsertPart&quot;)</span></span>
-<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC tlaBgGNC">         570 :     UNDO_CHANGED_OBJECTS({ m_part })</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC tlaBgGNC">         588 :     UNDO_CHANGED_OBJECTS({ m_part })</span></span>
 <span id="L52"><span class="lineNum">      52</span>              : };</span>
 <span id="L53"><span class="lineNum">      53</span>              : </span>
 <span id="L54"><span class="lineNum">      54</span>              : class RemovePart : public UndoableCommand</span>
@@ -368,69 +368,70 @@
 <span id="L310"><span class="lineNum">     310</span>              : </span>
 <span id="L311"><span class="lineNum">     311</span>              :     static void moveParts(Transaction&amp; tx, Score* score, const std::vector&lt;Part*&gt;&amp; sourceParts, Part* destinationPart, bool insertAfter);</span>
 <span id="L312"><span class="lineNum">     312</span>              : </span>
-<span id="L313"><span class="lineNum">     313</span>              :     static void movePartsToSharedPart(Transaction&amp; tx, Score* score, const std::vector&lt;Part*&gt;&amp; parts, SharedPart* sharedPart);</span>
-<span id="L314"><span class="lineNum">     314</span>              :     static SharedPart* movePartsToNewSharedPart(Transaction&amp; tx, Score* score, const std::vector&lt;Part*&gt;&amp; parts);</span>
-<span id="L315"><span class="lineNum">     315</span>              :     static void moveStaves(Transaction&amp; tx, Score* score, const std::vector&lt;Staff*&gt;&amp; sourceStaves, Staff* destinationStaff,</span>
-<span id="L316"><span class="lineNum">     316</span>              :                            bool insertAfter);</span>
-<span id="L317"><span class="lineNum">     317</span>              : </span>
-<span id="L318"><span class="lineNum">     318</span>              :     static Staff* appendStaff(Transaction&amp; tx, Score* score, Part* destinationPart);</span>
-<span id="L319"><span class="lineNum">     319</span>              :     static void appendStaff(Transaction&amp; tx, Score* score, Staff* staff, Part* destinationPart, bool createRests = true);</span>
-<span id="L320"><span class="lineNum">     320</span>              : </span>
-<span id="L321"><span class="lineNum">     321</span>              :     static Staff* appendLinkedStaff(Transaction&amp; tx, Score* score, Staff* sourceStaff, Part* destinationPart);</span>
-<span id="L322"><span class="lineNum">     322</span>              :     static void appendLinkedStaff(Transaction&amp; tx, Score* score, Staff* staff, Staff* sourceStaff, Part* destinationPart);</span>
-<span id="L323"><span class="lineNum">     323</span>              : </span>
-<span id="L324"><span class="lineNum">     324</span>              :     static void insertPart(Transaction&amp; tx, Score* score, const InstrumentTemplate* templ, size_t index);</span>
-<span id="L325"><span class="lineNum">     325</span>              :     static void insertPart(Transaction&amp; tx, Score* score, Part* part, size_t index);</span>
-<span id="L326"><span class="lineNum">     326</span>              : </span>
-<span id="L327"><span class="lineNum">     327</span>              :     static void replacePart(Transaction&amp; tx, Score* score, Part* oldPart, const InstrumentTemplate* templ);</span>
-<span id="L328"><span class="lineNum">     328</span>              :     static void replacePart(Transaction&amp; tx, Score* score, Part* oldPart, Part* newPart);</span>
-<span id="L329"><span class="lineNum">     329</span>              : </span>
-<span id="L330"><span class="lineNum">     330</span>              :     static bool replaceInstrument(Transaction&amp; tx, Score* score, Part* part, const Fraction&amp; tick, const Instrument&amp; newInstrument,</span>
-<span id="L331"><span class="lineNum">     331</span>              :                                   const StaffType* newStaffType = nullptr);</span>
-<span id="L332"><span class="lineNum">     332</span>              :     static void replacePartInstrument(Transaction&amp; tx, Score* score, Part* part, const Instrument&amp; newInstrument,</span>
-<span id="L333"><span class="lineNum">     333</span>              :                                       const StaffType* newStaffType = nullptr);</span>
-<span id="L334"><span class="lineNum">     334</span>              :     static void replaceDrumset(Transaction&amp; tx, Score* score, Part* part, const Fraction&amp; tick, const Drumset&amp; newDrumset,</span>
-<span id="L335"><span class="lineNum">     335</span>              :                                bool undoable = true);</span>
-<span id="L336"><span class="lineNum">     336</span>              : </span>
-<span id="L337"><span class="lineNum">     337</span>              :     static void addSystemObjects(Transaction&amp; tx, Score* score, const std::vector&lt;Staff*&gt;&amp; staves);</span>
-<span id="L338"><span class="lineNum">     338</span>              :     static void removeSystemObjects(Transaction&amp; tx, Score* score, const std::vector&lt;Staff*&gt;&amp; staves);</span>
-<span id="L339"><span class="lineNum">     339</span>              :     static void moveSystemObjects(Transaction&amp; tx, Score* score, Staff* sourceStaff, Staff* destinationStaff);</span>
-<span id="L340"><span class="lineNum">     340</span>              : </span>
-<span id="L341"><span class="lineNum">     341</span>              : private:</span>
-<span id="L342"><span class="lineNum">     342</span>              :     static bool doReplaceInstrument(Transaction&amp; tx, Score* score, Part* part, const Fraction&amp; tick, const Instrument&amp; newInstrument,</span>
-<span id="L343"><span class="lineNum">     343</span>              :                                     const StaffType* newStaffType);</span>
-<span id="L344"><span class="lineNum">     344</span>              :     static void renameExcerptOfPart(Transaction&amp; tx, MasterScore* master, const Part* part);</span>
-<span id="L345"><span class="lineNum">     345</span>              : </span>
-<span id="L346"><span class="lineNum">     346</span>              :     static void doRemoveParts(Transaction&amp; tx, Score* score, const std::vector&lt;Part*&gt;&amp; parts);</span>
-<span id="L347"><span class="lineNum">     347</span>              :     static void doRemoveStaves(Transaction&amp; tx, Score* score, const std::vector&lt;Staff*&gt;&amp; staves);</span>
-<span id="L348"><span class="lineNum">     348</span>              :     static void doReorderParts(Transaction&amp; tx, Score* score, const std::vector&lt;Part*&gt;&amp; parts, const std::vector&lt;SystemObjectsMove&gt;&amp; moves);</span>
-<span id="L349"><span class="lineNum">     349</span>              : </span>
-<span id="L350"><span class="lineNum">     350</span>              :     static void doAppendStaff(Transaction&amp; tx, Score* score, Staff* staff, Part* destinationPart, bool createRests);</span>
-<span id="L351"><span class="lineNum">     351</span>              :     static void doAppendLinkedStaff(Transaction&amp; tx, Score* score, Staff* staff, Staff* sourceStaff, Part* destinationPart);</span>
-<span id="L352"><span class="lineNum">     352</span>              : </span>
-<span id="L353"><span class="lineNum">     353</span>              :     static void doReplaceDrumset(Transaction&amp; tx, Score* score, Part* part, const Fraction&amp; tick, const Drumset&amp; newDrumset, bool undoable);</span>
-<span id="L354"><span class="lineNum">     354</span>              : </span>
-<span id="L355"><span class="lineNum">     355</span>              :     static void removeLocksContainingMMRests(Transaction&amp; tx, Score* score);</span>
-<span id="L356"><span class="lineNum">     356</span>              : </span>
-<span id="L357"><span class="lineNum">     357</span>              :     static void appendStaves(Transaction&amp; tx, Score* score, Part* part, const InstrumentTemplate&amp; templ, const KeyList&amp; keyList);</span>
-<span id="L358"><span class="lineNum">     358</span>              :     static Part* insertPart(Transaction&amp; tx, Score* score, const InstrumentTemplate&amp; templ, size_t index, const KeyList&amp; keyList);</span>
-<span id="L359"><span class="lineNum">     359</span>              :     static void appendLinkedTablatureStaff(Transaction&amp; tx, Score* score, Part* part, const InstrumentTemplate&amp; tablatureTemplate);</span>
-<span id="L360"><span class="lineNum">     360</span>              :     static void doInsertPart(Transaction&amp; tx, Score* score, Part* part, size_t index);</span>
-<span id="L361"><span class="lineNum">     361</span>              :     static void insertPartCopy(Transaction&amp; tx, Score* score, Part* part, size_t index);</span>
-<span id="L362"><span class="lineNum">     362</span>              : </span>
-<span id="L363"><span class="lineNum">     363</span>              :     static std::vector&lt;Part*&gt; removeMissingParts(Transaction&amp; tx, Score* score, const std::vector&lt;PartEntry&gt;&amp; entries);</span>
-<span id="L364"><span class="lineNum">     364</span>              :     static std::vector&lt;Part*&gt; insertNewParts(Transaction&amp; tx, Score* score, const std::vector&lt;PartEntry&gt;&amp; entries, const KeyList&amp; keyList);</span>
-<span id="L365"><span class="lineNum">     365</span>              :     static std::vector&lt;int&gt; resolveInstrumentNumbers(const std::vector&lt;PartEntry&gt;&amp; entries,</span>
-<span id="L366"><span class="lineNum">     366</span>              :                                                      const std::vector&lt;const InstrumentTemplate*&gt;&amp; insertionTemplates);</span>
-<span id="L367"><span class="lineNum">     367</span>              :     static void updateSoloist(Transaction&amp; tx, Score* score, const std::vector&lt;PartEntry&gt;&amp; entries);</span>
-<span id="L368"><span class="lineNum">     368</span>              :     static void sortParts(Transaction&amp; tx, Score* score, const std::vector&lt;PartEntry&gt;&amp; entries);</span>
-<span id="L369"><span class="lineNum">     369</span>              :     static void sortStaves(Transaction&amp; tx, Score* score, const std::vector&lt;Part*&gt;&amp; orderedParts);</span>
-<span id="L370"><span class="lineNum">     370</span>              :     static void pushSortStaves(Transaction&amp; tx, Score* score, const std::vector&lt;staff_idx_t&gt;&amp; staffMapping);</span>
-<span id="L371"><span class="lineNum">     371</span>              : </span>
-<span id="L372"><span class="lineNum">     372</span>              :     static void deleteExcerptsOfParts(Transaction&amp; tx, MasterScore* master, const std::vector&lt;Part*&gt;&amp; parts);</span>
-<span id="L373"><span class="lineNum">     373</span>              :     static bool moveSystemObjects(Transaction&amp; tx, Score* score, std::vector&lt;std::pair&lt;staff_idx_t, Staff*&gt; &gt; moves, bool belowBottomStaff);</span>
-<span id="L374"><span class="lineNum">     374</span>              : };</span>
-<span id="L375"><span class="lineNum">     375</span>              : }</span>
+<span id="L313"><span class="lineNum">     313</span>              :     static bool movePartsToSharedPartChangesScore(const std::vector&lt;Part*&gt;&amp; parts, const SharedPart* sharedPart);</span>
+<span id="L314"><span class="lineNum">     314</span>              :     static void movePartsToSharedPart(Transaction&amp; tx, Score* score, const std::vector&lt;Part*&gt;&amp; parts, SharedPart* sharedPart);</span>
+<span id="L315"><span class="lineNum">     315</span>              :     static SharedPart* movePartsToNewSharedPart(Transaction&amp; tx, Score* score, const std::vector&lt;Part*&gt;&amp; parts);</span>
+<span id="L316"><span class="lineNum">     316</span>              :     static void moveStaves(Transaction&amp; tx, Score* score, const std::vector&lt;Staff*&gt;&amp; sourceStaves, Staff* destinationStaff,</span>
+<span id="L317"><span class="lineNum">     317</span>              :                            bool insertAfter);</span>
+<span id="L318"><span class="lineNum">     318</span>              : </span>
+<span id="L319"><span class="lineNum">     319</span>              :     static Staff* appendStaff(Transaction&amp; tx, Score* score, Part* destinationPart);</span>
+<span id="L320"><span class="lineNum">     320</span>              :     static void appendStaff(Transaction&amp; tx, Score* score, Staff* staff, Part* destinationPart, bool createRests = true);</span>
+<span id="L321"><span class="lineNum">     321</span>              : </span>
+<span id="L322"><span class="lineNum">     322</span>              :     static Staff* appendLinkedStaff(Transaction&amp; tx, Score* score, Staff* sourceStaff, Part* destinationPart);</span>
+<span id="L323"><span class="lineNum">     323</span>              :     static void appendLinkedStaff(Transaction&amp; tx, Score* score, Staff* staff, Staff* sourceStaff, Part* destinationPart);</span>
+<span id="L324"><span class="lineNum">     324</span>              : </span>
+<span id="L325"><span class="lineNum">     325</span>              :     static void insertPart(Transaction&amp; tx, Score* score, const InstrumentTemplate* templ, size_t index);</span>
+<span id="L326"><span class="lineNum">     326</span>              :     static void insertPart(Transaction&amp; tx, Score* score, Part* part, size_t index);</span>
+<span id="L327"><span class="lineNum">     327</span>              : </span>
+<span id="L328"><span class="lineNum">     328</span>              :     static void replacePart(Transaction&amp; tx, Score* score, Part* oldPart, const InstrumentTemplate* templ);</span>
+<span id="L329"><span class="lineNum">     329</span>              :     static void replacePart(Transaction&amp; tx, Score* score, Part* oldPart, Part* newPart);</span>
+<span id="L330"><span class="lineNum">     330</span>              : </span>
+<span id="L331"><span class="lineNum">     331</span>              :     static bool replaceInstrument(Transaction&amp; tx, Score* score, Part* part, const Fraction&amp; tick, const Instrument&amp; newInstrument,</span>
+<span id="L332"><span class="lineNum">     332</span>              :                                   const StaffType* newStaffType = nullptr);</span>
+<span id="L333"><span class="lineNum">     333</span>              :     static void replacePartInstrument(Transaction&amp; tx, Score* score, Part* part, const Instrument&amp; newInstrument,</span>
+<span id="L334"><span class="lineNum">     334</span>              :                                       const StaffType* newStaffType = nullptr);</span>
+<span id="L335"><span class="lineNum">     335</span>              :     static void replaceDrumset(Transaction&amp; tx, Score* score, Part* part, const Fraction&amp; tick, const Drumset&amp; newDrumset,</span>
+<span id="L336"><span class="lineNum">     336</span>              :                                bool undoable = true);</span>
+<span id="L337"><span class="lineNum">     337</span>              : </span>
+<span id="L338"><span class="lineNum">     338</span>              :     static void addSystemObjects(Transaction&amp; tx, Score* score, const std::vector&lt;Staff*&gt;&amp; staves);</span>
+<span id="L339"><span class="lineNum">     339</span>              :     static void removeSystemObjects(Transaction&amp; tx, Score* score, const std::vector&lt;Staff*&gt;&amp; staves);</span>
+<span id="L340"><span class="lineNum">     340</span>              :     static void moveSystemObjects(Transaction&amp; tx, Score* score, Staff* sourceStaff, Staff* destinationStaff);</span>
+<span id="L341"><span class="lineNum">     341</span>              : </span>
+<span id="L342"><span class="lineNum">     342</span>              : private:</span>
+<span id="L343"><span class="lineNum">     343</span>              :     static bool doReplaceInstrument(Transaction&amp; tx, Score* score, Part* part, const Fraction&amp; tick, const Instrument&amp; newInstrument,</span>
+<span id="L344"><span class="lineNum">     344</span>              :                                     const StaffType* newStaffType);</span>
+<span id="L345"><span class="lineNum">     345</span>              :     static void renameExcerptOfPart(Transaction&amp; tx, MasterScore* master, const Part* part);</span>
+<span id="L346"><span class="lineNum">     346</span>              : </span>
+<span id="L347"><span class="lineNum">     347</span>              :     static void doRemoveParts(Transaction&amp; tx, Score* score, const std::vector&lt;Part*&gt;&amp; parts);</span>
+<span id="L348"><span class="lineNum">     348</span>              :     static void doRemoveStaves(Transaction&amp; tx, Score* score, const std::vector&lt;Staff*&gt;&amp; staves);</span>
+<span id="L349"><span class="lineNum">     349</span>              :     static void doReorderParts(Transaction&amp; tx, Score* score, const std::vector&lt;Part*&gt;&amp; parts, const std::vector&lt;SystemObjectsMove&gt;&amp; moves);</span>
+<span id="L350"><span class="lineNum">     350</span>              : </span>
+<span id="L351"><span class="lineNum">     351</span>              :     static void doAppendStaff(Transaction&amp; tx, Score* score, Staff* staff, Part* destinationPart, bool createRests);</span>
+<span id="L352"><span class="lineNum">     352</span>              :     static void doAppendLinkedStaff(Transaction&amp; tx, Score* score, Staff* staff, Staff* sourceStaff, Part* destinationPart);</span>
+<span id="L353"><span class="lineNum">     353</span>              : </span>
+<span id="L354"><span class="lineNum">     354</span>              :     static void doReplaceDrumset(Transaction&amp; tx, Score* score, Part* part, const Fraction&amp; tick, const Drumset&amp; newDrumset, bool undoable);</span>
+<span id="L355"><span class="lineNum">     355</span>              : </span>
+<span id="L356"><span class="lineNum">     356</span>              :     static void removeLocksContainingMMRests(Transaction&amp; tx, Score* score);</span>
+<span id="L357"><span class="lineNum">     357</span>              : </span>
+<span id="L358"><span class="lineNum">     358</span>              :     static void appendStaves(Transaction&amp; tx, Score* score, Part* part, const InstrumentTemplate&amp; templ, const KeyList&amp; keyList);</span>
+<span id="L359"><span class="lineNum">     359</span>              :     static Part* insertPart(Transaction&amp; tx, Score* score, const InstrumentTemplate&amp; templ, size_t index, const KeyList&amp; keyList);</span>
+<span id="L360"><span class="lineNum">     360</span>              :     static void appendLinkedTablatureStaff(Transaction&amp; tx, Score* score, Part* part, const InstrumentTemplate&amp; tablatureTemplate);</span>
+<span id="L361"><span class="lineNum">     361</span>              :     static void doInsertPart(Transaction&amp; tx, Score* score, Part* part, size_t index);</span>
+<span id="L362"><span class="lineNum">     362</span>              :     static void insertPartCopy(Transaction&amp; tx, Score* score, Part* part, size_t index);</span>
+<span id="L363"><span class="lineNum">     363</span>              : </span>
+<span id="L364"><span class="lineNum">     364</span>              :     static std::vector&lt;Part*&gt; removeMissingParts(Transaction&amp; tx, Score* score, const std::vector&lt;PartEntry&gt;&amp; entries);</span>
+<span id="L365"><span class="lineNum">     365</span>              :     static std::vector&lt;Part*&gt; insertNewParts(Transaction&amp; tx, Score* score, const std::vector&lt;PartEntry&gt;&amp; entries, const KeyList&amp; keyList);</span>
+<span id="L366"><span class="lineNum">     366</span>              :     static std::vector&lt;int&gt; resolveInstrumentNumbers(const std::vector&lt;PartEntry&gt;&amp; entries,</span>
+<span id="L367"><span class="lineNum">     367</span>              :                                                      const std::vector&lt;const InstrumentTemplate*&gt;&amp; insertionTemplates);</span>
+<span id="L368"><span class="lineNum">     368</span>              :     static void updateSoloist(Transaction&amp; tx, Score* score, const std::vector&lt;PartEntry&gt;&amp; entries);</span>
+<span id="L369"><span class="lineNum">     369</span>              :     static void sortParts(Transaction&amp; tx, Score* score, const std::vector&lt;PartEntry&gt;&amp; entries);</span>
+<span id="L370"><span class="lineNum">     370</span>              :     static void sortStaves(Transaction&amp; tx, Score* score, const std::vector&lt;Part*&gt;&amp; orderedParts);</span>
+<span id="L371"><span class="lineNum">     371</span>              :     static void pushSortStaves(Transaction&amp; tx, Score* score, const std::vector&lt;staff_idx_t&gt;&amp; staffMapping);</span>
+<span id="L372"><span class="lineNum">     372</span>              : </span>
+<span id="L373"><span class="lineNum">     373</span>              :     static void deleteExcerptsOfParts(Transaction&amp; tx, MasterScore* master, const std::vector&lt;Part*&gt;&amp; parts);</span>
+<span id="L374"><span class="lineNum">     374</span>              :     static bool moveSystemObjects(Transaction&amp; tx, Score* score, std::vector&lt;std::pair&lt;staff_idx_t, Staff*&gt; &gt; moves, bool belowBottomStaff);</span>
+<span id="L375"><span class="lineNum">     375</span>              : };</span>
+<span id="L376"><span class="lineNum">     376</span>              : }</span>
         </pre>
               </td>
             </tr>

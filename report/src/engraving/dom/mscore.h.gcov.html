@@ -31,13 +31,13 @@
             <td class="headerValue">filtered_coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryLo">73.7&nbsp;%</td>
-            <td class="headerCovTableEntry">19</td>
-            <td class="headerCovTableEntry">14</td>
+            <td class="headerCovTableEntryLo">72.2&nbsp;%</td>
+            <td class="headerCovTableEntry">18</td>
+            <td class="headerCovTableEntry">13</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -86,24 +86,24 @@
 <span id="L28"><span class="lineNum">      28</span>              : #include &quot;engraving/types/types.h&quot;</span>
 <span id="L29"><span class="lineNum">      29</span>              : </span>
 <span id="L30"><span class="lineNum">      30</span>              : namespace mu::engraving {</span>
-<span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC tlaBgGNC">      597518 : inline constexpr track_idx_t staff2track(staff_idx_t staffIdx, voice_idx_t voiceIdx = 0)</span></span>
+<span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC tlaBgGNC">      606493 : inline constexpr track_idx_t staff2track(staff_idx_t staffIdx, voice_idx_t voiceIdx = 0)</span></span>
 <span id="L32"><span class="lineNum">      32</span>              : {</span>
-<span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">      597518 :     return staffIdx != muse::nidx ? staffIdx * MAX_VOICES + voiceIdx : muse::nidx;</span></span>
+<span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">      606493 :     return staffIdx != muse::nidx ? staffIdx * MAX_VOICES + voiceIdx : muse::nidx;</span></span>
 <span id="L34"><span class="lineNum">      34</span>              : }</span>
 <span id="L35"><span class="lineNum">      35</span>              : </span>
-<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">    45256862 : inline constexpr staff_idx_t track2staff(track_idx_t track)</span></span>
+<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">    46087267 : inline constexpr staff_idx_t track2staff(track_idx_t track)</span></span>
 <span id="L37"><span class="lineNum">      37</span>              : {</span>
-<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">    45256862 :     return track != muse::nidx ? track / MAX_VOICES : muse::nidx;</span></span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">    46087267 :     return track != muse::nidx ? track / MAX_VOICES : muse::nidx;</span></span>
 <span id="L39"><span class="lineNum">      39</span>              : }</span>
 <span id="L40"><span class="lineNum">      40</span>              : </span>
-<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">     3019035 : inline constexpr voice_idx_t track2voice(track_idx_t track)</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">     3054220 : inline constexpr voice_idx_t track2voice(track_idx_t track)</span></span>
 <span id="L42"><span class="lineNum">      42</span>              : {</span>
-<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">     3019035 :     return track != muse::nidx ? track % MAX_VOICES : muse::nidx;</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">     3054220 :     return track != muse::nidx ? track % MAX_VOICES : muse::nidx;</span></span>
 <span id="L44"><span class="lineNum">      44</span>              : }</span>
 <span id="L45"><span class="lineNum">      45</span>              : </span>
-<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">       12320 : inline constexpr track_idx_t trackZeroVoice(track_idx_t track)</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">       12420 : inline constexpr track_idx_t trackZeroVoice(track_idx_t track)</span></span>
 <span id="L47"><span class="lineNum">      47</span>              : {</span>
-<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">       12320 :     return track != muse::nidx ? (track / MAX_VOICES) * MAX_VOICES : muse::nidx;</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">       12420 :     return track != muse::nidx ? (track / MAX_VOICES) * MAX_VOICES : muse::nidx;</span></span>
 <span id="L49"><span class="lineNum">      49</span>              : }</span>
 <span id="L50"><span class="lineNum">      50</span>              : </span>
 <span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          13 : inline constexpr bool isUpVoice(voice_idx_t voiceIdx)</span></span>
@@ -174,118 +174,58 @@
 <span id="L116"><span class="lineNum">     116</span>              : };</span>
 <span id="L117"><span class="lineNum">     117</span>              : </span>
 <span id="L118"><span class="lineNum">     118</span>              : //---------------------------------------------------------</span>
-<span id="L119"><span class="lineNum">     119</span>              : //   MScoreError</span>
-<span id="L120"><span class="lineNum">     120</span>              : //---------------------------------------------------------</span>
-<span id="L121"><span class="lineNum">     121</span>              : </span>
-<span id="L122"><span class="lineNum">     122</span>              : enum class MsError : unsigned char {</span>
-<span id="L123"><span class="lineNum">     123</span>              :     MS_NO_ERROR,</span>
-<span id="L124"><span class="lineNum">     124</span>              :     NO_NOTE_SELECTED,</span>
-<span id="L125"><span class="lineNum">     125</span>              :     NO_CHORD_REST_SELECTED,</span>
-<span id="L126"><span class="lineNum">     126</span>              :     NO_LYRICS_SELECTED,</span>
-<span id="L127"><span class="lineNum">     127</span>              :     NO_NOTE_REST_SELECTED,</span>
-<span id="L128"><span class="lineNum">     128</span>              :     NO_FLIPPABLE_SELECTED,</span>
-<span id="L129"><span class="lineNum">     129</span>              :     NO_MEASURE_SELECTED,</span>
-<span id="L130"><span class="lineNum">     130</span>              :     NO_STAFF_SELECTED,</span>
-<span id="L131"><span class="lineNum">     131</span>              :     NO_NOTE_FIGUREDBASS_SELECTED,</span>
-<span id="L132"><span class="lineNum">     132</span>              :     NO_NOTE_REST_HARMONY_SELECTED,</span>
-<span id="L133"><span class="lineNum">     133</span>              :     CANNOT_INSERT_TUPLET,</span>
-<span id="L134"><span class="lineNum">     134</span>              :     CANNOT_SPLIT_TUPLET,</span>
-<span id="L135"><span class="lineNum">     135</span>              :     CANNOT_SPLIT_MEASURE_FIRST_BEAT,</span>
-<span id="L136"><span class="lineNum">     136</span>              :     CANNOT_SPLIT_MEASURE_TUPLET,</span>
-<span id="L137"><span class="lineNum">     137</span>              :     INSUFFICIENT_MEASURES,</span>
-<span id="L138"><span class="lineNum">     138</span>              :     CANNOT_SPLIT_MEASURE_REPEAT,</span>
-<span id="L139"><span class="lineNum">     139</span>              :     CANNOT_SPLIT_MEASURE_TOO_SHORT,</span>
-<span id="L140"><span class="lineNum">     140</span>              :     CANNOT_REMOVE_TIME_TUPLET,</span>
-<span id="L141"><span class="lineNum">     141</span>              :     CANNOT_REMOVE_TIME_MEASURE_REPEAT,</span>
-<span id="L142"><span class="lineNum">     142</span>              :     NO_DEST,</span>
-<span id="L143"><span class="lineNum">     143</span>              :     SOURCE_PARTIAL_TUPLET,</span>
-<span id="L144"><span class="lineNum">     144</span>              :     DEST_TUPLET,</span>
-<span id="L145"><span class="lineNum">     145</span>              :     TUPLET_CROSSES_BAR,</span>
-<span id="L146"><span class="lineNum">     146</span>              :     DEST_LOCAL_TIME_SIGNATURE,</span>
-<span id="L147"><span class="lineNum">     147</span>              :     SOURCE_PARTIAL_TREMOLO,</span>
-<span id="L148"><span class="lineNum">     148</span>              :     DEST_TREMOLO,</span>
-<span id="L149"><span class="lineNum">     149</span>              :     NO_MIME,</span>
-<span id="L150"><span class="lineNum">     150</span>              :     DEST_NO_CR,</span>
-<span id="L151"><span class="lineNum">     151</span>              :     CANNOT_CHANGE_LOCAL_TIMESIG_MEASURE_NOT_EMPTY,</span>
-<span id="L152"><span class="lineNum">     152</span>              :     CANNOT_CHANGE_LOCAL_TIMESIG_HAS_EXCERPTS,</span>
-<span id="L153"><span class="lineNum">     153</span>              :     CORRUPTED_MEASURE,</span>
-<span id="L154"><span class="lineNum">     154</span>              :     CANNOT_REMOVE_KEY_SIG,</span>
-<span id="L155"><span class="lineNum">     155</span>              :     CANNOT_JOIN_MEASURE_STAFFTYPE_CHANGE,</span>
-<span id="L156"><span class="lineNum">     156</span>              :     CANNOT_REPEAT_SELECTION,</span>
-<span id="L157"><span class="lineNum">     157</span>              :     TRANSPOSE_NO_FRET_DIAGRAM,</span>
-<span id="L158"><span class="lineNum">     158</span>              :     CANNOT_EXPLODE_IMPLODE_LOCAL_TIMESIG,</span>
-<span id="L159"><span class="lineNum">     159</span>              :     NO_SPACE_FOR_TUPLET,</span>
-<span id="L160"><span class="lineNum">     160</span>              :     TUPLET_NOTE_VALUE_TOO_SHORT,</span>
-<span id="L161"><span class="lineNum">     161</span>              :     TUPLET_RATIO_NOT_POSSIBLE,</span>
-<span id="L162"><span class="lineNum">     162</span>              : };</span>
-<span id="L163"><span class="lineNum">     163</span>              : </span>
-<span id="L164"><span class="lineNum">     164</span>              : /// \cond PLUGIN_API \private \endcond</span>
-<span id="L165"><span class="lineNum">     165</span>              : struct MScoreError {</span>
-<span id="L166"><span class="lineNum">     166</span>              :     MsError no;</span>
-<span id="L167"><span class="lineNum">     167</span>              :     const char* group;</span>
-<span id="L168"><span class="lineNum">     168</span>              :     const char* txt;</span>
+<span id="L119"><span class="lineNum">     119</span>              : //   MScore</span>
+<span id="L120"><span class="lineNum">     120</span>              : //    MuseScore application object</span>
+<span id="L121"><span class="lineNum">     121</span>              : //---------------------------------------------------------</span>
+<span id="L122"><span class="lineNum">     122</span>              : </span>
+<span id="L123"><span class="lineNum">     123</span>              : class MScore</span>
+<span id="L124"><span class="lineNum">     124</span>              : {</span>
+<span id="L125"><span class="lineNum">     125</span>              :     static int _hRaster, _vRaster;</span>
+<span id="L126"><span class="lineNum">     126</span>              :     static bool _verticalOrientation;</span>
+<span id="L127"><span class="lineNum">     127</span>              : </span>
+<span id="L128"><span class="lineNum">     128</span>              : public:</span>
+<span id="L129"><span class="lineNum">     129</span>              : </span>
+<span id="L130"><span class="lineNum">     130</span>              :     static void registerUiTypes();</span>
+<span id="L131"><span class="lineNum">     131</span>              : </span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaUNC tlaBgUNC">           0 :     static double hRaster() { return _hRaster; }</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaUNC">           0 :     static double vRaster() { return _vRaster; }</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaUNC">           0 :     static void setHRaster(int val) { _hRaster = val; }</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaUNC">           0 :     static void setVRaster(int val) { _vRaster = val; }</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC tlaBgGNC">          19 :     static void setNudgeStep(double val) { nudgeStep = val; }</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">          19 :     static void setNudgeStep10(double val) { nudgeStep10 = val; }</span></span>
+<span id="L138"><span class="lineNum">     138</span>              : </span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">         167 :     static bool verticalOrientation() { return _verticalOrientation; }</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaUNC tlaBgUNC">           0 :     static void setVerticalOrientation(bool val) { _verticalOrientation = val; }</span></span>
+<span id="L141"><span class="lineNum">     141</span>              : </span>
+<span id="L142"><span class="lineNum">     142</span>              :     static bool warnPitchRange;</span>
+<span id="L143"><span class="lineNum">     143</span>              :     static bool warnGuitarBends;</span>
+<span id="L144"><span class="lineNum">     144</span>              :     static int pedalEventsMinTicks;</span>
+<span id="L145"><span class="lineNum">     145</span>              : </span>
+<span id="L146"><span class="lineNum">     146</span>              :     static double nudgeStep;</span>
+<span id="L147"><span class="lineNum">     147</span>              :     static double nudgeStep10;</span>
+<span id="L148"><span class="lineNum">     148</span>              : </span>
+<span id="L149"><span class="lineNum">     149</span>              : // #ifndef NDEBUG</span>
+<span id="L150"><span class="lineNum">     150</span>              :     static bool noHorizontalStretch;</span>
+<span id="L151"><span class="lineNum">     151</span>              :     static bool noVerticalStretch;</span>
+<span id="L152"><span class="lineNum">     152</span>              :     static bool useFallbackFont;</span>
+<span id="L153"><span class="lineNum">     153</span>              : // #endif</span>
+<span id="L154"><span class="lineNum">     154</span>              :     static bool debugMode;</span>
+<span id="L155"><span class="lineNum">     155</span>              :     static bool testMode;</span>
+<span id="L156"><span class="lineNum">     156</span>              :     static bool testWriteStyleToScore;</span>
+<span id="L157"><span class="lineNum">     157</span>              : </span>
+<span id="L158"><span class="lineNum">     158</span>              :     static bool saveTemplateMode;</span>
+<span id="L159"><span class="lineNum">     159</span>              :     static bool noGui;</span>
+<span id="L160"><span class="lineNum">     160</span>              : </span>
+<span id="L161"><span class="lineNum">     161</span>              :     static bool noImages;</span>
+<span id="L162"><span class="lineNum">     162</span>              : </span>
+<span id="L163"><span class="lineNum">     163</span>              :     static bool pdfPrinting;</span>
+<span id="L164"><span class="lineNum">     164</span>              :     static bool svgPrinting;</span>
+<span id="L165"><span class="lineNum">     165</span>              : </span>
+<span id="L166"><span class="lineNum">     166</span>              :     static double verticalPageGap;</span>
+<span id="L167"><span class="lineNum">     167</span>              :     static double horizontalPageGapEven;</span>
+<span id="L168"><span class="lineNum">     168</span>              :     static double horizontalPageGapOdd;</span>
 <span id="L169"><span class="lineNum">     169</span>              : };</span>
-<span id="L170"><span class="lineNum">     170</span>              : </span>
-<span id="L171"><span class="lineNum">     171</span>              : //---------------------------------------------------------</span>
-<span id="L172"><span class="lineNum">     172</span>              : //   MScore</span>
-<span id="L173"><span class="lineNum">     173</span>              : //    MuseScore application object</span>
-<span id="L174"><span class="lineNum">     174</span>              : //---------------------------------------------------------</span>
-<span id="L175"><span class="lineNum">     175</span>              : </span>
-<span id="L176"><span class="lineNum">     176</span>              : class MScore</span>
-<span id="L177"><span class="lineNum">     177</span>              : {</span>
-<span id="L178"><span class="lineNum">     178</span>              :     static int _hRaster, _vRaster;</span>
-<span id="L179"><span class="lineNum">     179</span>              :     static bool _verticalOrientation;</span>
-<span id="L180"><span class="lineNum">     180</span>              : </span>
-<span id="L181"><span class="lineNum">     181</span>              : public:</span>
-<span id="L182"><span class="lineNum">     182</span>              : </span>
-<span id="L183"><span class="lineNum">     183</span>              :     static MsError _error;</span>
-<span id="L184"><span class="lineNum">     184</span>              :     static bool _errorIsWarning;</span>
-<span id="L185"><span class="lineNum">     185</span>              : </span>
-<span id="L186"><span class="lineNum">     186</span>              :     static void registerUiTypes();</span>
-<span id="L187"><span class="lineNum">     187</span>              : </span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaUNC tlaBgUNC">           0 :     static double hRaster() { return _hRaster; }</span></span>
-<span id="L189"><span class="lineNum">     189</span> <span class="tlaUNC">           0 :     static double vRaster() { return _vRaster; }</span></span>
-<span id="L190"><span class="lineNum">     190</span> <span class="tlaUNC">           0 :     static void setHRaster(int val) { _hRaster = val; }</span></span>
-<span id="L191"><span class="lineNum">     191</span> <span class="tlaUNC">           0 :     static void setVRaster(int val) { _vRaster = val; }</span></span>
-<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC tlaBgGNC">          19 :     static void setNudgeStep(double val) { nudgeStep = val; }</span></span>
-<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">          19 :     static void setNudgeStep10(double val) { nudgeStep10 = val; }</span></span>
-<span id="L194"><span class="lineNum">     194</span>              : </span>
-<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">         167 :     static bool verticalOrientation() { return _verticalOrientation; }</span></span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaUNC tlaBgUNC">           0 :     static void setVerticalOrientation(bool val) { _verticalOrientation = val; }</span></span>
-<span id="L197"><span class="lineNum">     197</span>              : </span>
-<span id="L198"><span class="lineNum">     198</span>              :     static bool warnPitchRange;</span>
-<span id="L199"><span class="lineNum">     199</span>              :     static bool warnGuitarBends;</span>
-<span id="L200"><span class="lineNum">     200</span>              :     static int pedalEventsMinTicks;</span>
-<span id="L201"><span class="lineNum">     201</span>              : </span>
-<span id="L202"><span class="lineNum">     202</span>              :     static double nudgeStep;</span>
-<span id="L203"><span class="lineNum">     203</span>              :     static double nudgeStep10;</span>
-<span id="L204"><span class="lineNum">     204</span>              : </span>
-<span id="L205"><span class="lineNum">     205</span>              : // #ifndef NDEBUG</span>
-<span id="L206"><span class="lineNum">     206</span>              :     static bool noHorizontalStretch;</span>
-<span id="L207"><span class="lineNum">     207</span>              :     static bool noVerticalStretch;</span>
-<span id="L208"><span class="lineNum">     208</span>              :     static bool useFallbackFont;</span>
-<span id="L209"><span class="lineNum">     209</span>              : // #endif</span>
-<span id="L210"><span class="lineNum">     210</span>              :     static bool debugMode;</span>
-<span id="L211"><span class="lineNum">     211</span>              :     static bool testMode;</span>
-<span id="L212"><span class="lineNum">     212</span>              :     static bool testWriteStyleToScore;</span>
-<span id="L213"><span class="lineNum">     213</span>              : </span>
-<span id="L214"><span class="lineNum">     214</span>              :     static bool saveTemplateMode;</span>
-<span id="L215"><span class="lineNum">     215</span>              :     static bool noGui;</span>
-<span id="L216"><span class="lineNum">     216</span>              : </span>
-<span id="L217"><span class="lineNum">     217</span>              :     static bool noImages;</span>
-<span id="L218"><span class="lineNum">     218</span>              : </span>
-<span id="L219"><span class="lineNum">     219</span>              :     static bool pdfPrinting;</span>
-<span id="L220"><span class="lineNum">     220</span>              :     static bool svgPrinting;</span>
-<span id="L221"><span class="lineNum">     221</span>              : </span>
-<span id="L222"><span class="lineNum">     222</span>              :     static double verticalPageGap;</span>
-<span id="L223"><span class="lineNum">     223</span>              :     static double horizontalPageGapEven;</span>
-<span id="L224"><span class="lineNum">     224</span>              :     static double horizontalPageGapOdd;</span>
-<span id="L225"><span class="lineNum">     225</span>              : </span>
-<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC tlaBgGNC">        2226 :     static void setError(MsError e, bool warning = false) { _error = e; _errorIsWarning = warning; }</span></span>
-<span id="L227"><span class="lineNum">     227</span>              : </span>
-<span id="L228"><span class="lineNum">     228</span>              :     static std::string errorToString(MsError err);</span>
-<span id="L229"><span class="lineNum">     229</span>              : };</span>
-<span id="L230"><span class="lineNum">     230</span>              : } // namespace mu::engraving</span>
+<span id="L170"><span class="lineNum">     170</span>              : } // namespace mu::engraving</span>
         </pre>
               </td>
             </tr>

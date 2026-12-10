@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -63,7 +63,7 @@
 <span id="L5"><span class="lineNum">       5</span>              :  * MuseScore Studio</span>
 <span id="L6"><span class="lineNum">       6</span>              :  * Music Composition &amp; Notation</span>
 <span id="L7"><span class="lineNum">       7</span>              :  *</span>
-<span id="L8"><span class="lineNum">       8</span>              :  * Copyright (C) 2025 MuseScore Limited and others</span>
+<span id="L8"><span class="lineNum">       8</span>              :  * Copyright (C) 2026 MuseScore Limited and others</span>
 <span id="L9"><span class="lineNum">       9</span>              :  *</span>
 <span id="L10"><span class="lineNum">      10</span>              :  * This program is free software: you can redistribute it and/or modify</span>
 <span id="L11"><span class="lineNum">      11</span>              :  * it under the terms of the GNU General Public License version 3 as</span>
@@ -84,34 +84,29 @@
 <span id="L26"><span class="lineNum">      26</span>              : </span>
 <span id="L27"><span class="lineNum">      27</span>              : #include &quot;../itickerprovider.h&quot;</span>
 <span id="L28"><span class="lineNum">      28</span>              : </span>
-<span id="L29"><span class="lineNum">      29</span>              : class QTimer;</span>
-<span id="L30"><span class="lineNum">      30</span>              : namespace muse {</span>
-<span id="L31"><span class="lineNum">      31</span>              : class TickerProvider : public ITickerProvider</span>
-<span id="L32"><span class="lineNum">      32</span>              : {</span>
-<span id="L33"><span class="lineNum">      33</span>              : public:</span>
-<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC tlaBgGNC">          51 :     TickerProvider() = default;</span></span>
-<span id="L35"><span class="lineNum">      35</span>              : </span>
-<span id="L36"><span class="lineNum">      36</span>              :     void start() override;</span>
-<span id="L37"><span class="lineNum">      37</span>              :     void stop() override;</span>
-<span id="L38"><span class="lineNum">      38</span>              :     void forceSchedule() override;</span>
+<span id="L29"><span class="lineNum">      29</span>              : namespace muse {</span>
+<span id="L30"><span class="lineNum">      30</span>              : class TickerProvider : public ITickerProvider</span>
+<span id="L31"><span class="lineNum">      31</span>              : {</span>
+<span id="L32"><span class="lineNum">      32</span>              : public:</span>
+<span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC tlaBgGNC">          80 :     TickerProvider() = default;</span></span>
+<span id="L34"><span class="lineNum">      34</span>              : </span>
+<span id="L35"><span class="lineNum">      35</span>              :     uint32_t /*id*/ addTask(const Task&amp; task) override;</span>
+<span id="L36"><span class="lineNum">      36</span>              :     void removeTask(const uint32_t&amp; taskId) override;</span>
+<span id="L37"><span class="lineNum">      37</span>              : </span>
+<span id="L38"><span class="lineNum">      38</span>              :     void process() override;</span>
 <span id="L39"><span class="lineNum">      39</span>              : </span>
-<span id="L40"><span class="lineNum">      40</span>              :     uint32_t /*id*/ addTask(const Task&amp; task) override;</span>
-<span id="L41"><span class="lineNum">      41</span>              :     void removeTask(const uint32_t&amp; taskId) override;</span>
-<span id="L42"><span class="lineNum">      42</span>              : </span>
-<span id="L43"><span class="lineNum">      43</span>              : private:</span>
-<span id="L44"><span class="lineNum">      44</span>              : </span>
-<span id="L45"><span class="lineNum">      45</span>              :     void process();</span>
-<span id="L46"><span class="lineNum">      46</span>              : </span>
-<span id="L47"><span class="lineNum">      47</span>              :     void addPending();</span>
-<span id="L48"><span class="lineNum">      48</span>              :     void removePending();</span>
-<span id="L49"><span class="lineNum">      49</span>              : </span>
-<span id="L50"><span class="lineNum">      50</span>              :     uint32_t m_ticks = 0;</span>
-<span id="L51"><span class="lineNum">      51</span>              :     std::shared_ptr&lt;QTimer&gt; m_timer;</span>
-<span id="L52"><span class="lineNum">      52</span>              :     std::map&lt;uint32_t /*id*/, Task&gt; m_tasks;</span>
-<span id="L53"><span class="lineNum">      53</span>              :     std::vector&lt;uint32_t /*ids*/&gt; m_pendingToRemove;</span>
-<span id="L54"><span class="lineNum">      54</span>              :     std::map&lt;uint32_t /*id*/, Task&gt; m_pendingToAdd;</span>
-<span id="L55"><span class="lineNum">      55</span>              : };</span>
-<span id="L56"><span class="lineNum">      56</span>              : }</span>
+<span id="L40"><span class="lineNum">      40</span>              : protected:</span>
+<span id="L41"><span class="lineNum">      41</span>              : </span>
+<span id="L42"><span class="lineNum">      42</span>              :     void addPending();</span>
+<span id="L43"><span class="lineNum">      43</span>              :     void removePending();</span>
+<span id="L44"><span class="lineNum">      44</span>              :     bool isPendingToRemove(uint32_t taskId) const;</span>
+<span id="L45"><span class="lineNum">      45</span>              : </span>
+<span id="L46"><span class="lineNum">      46</span>              :     uint32_t m_ticks = 0;</span>
+<span id="L47"><span class="lineNum">      47</span>              :     std::map&lt;uint32_t /*id*/, Task&gt; m_tasks;</span>
+<span id="L48"><span class="lineNum">      48</span>              :     std::vector&lt;uint32_t /*ids*/&gt; m_pendingToRemove;</span>
+<span id="L49"><span class="lineNum">      49</span>              :     std::map&lt;uint32_t /*id*/, Task&gt; m_pendingToAdd;</span>
+<span id="L50"><span class="lineNum">      50</span>              : };</span>
+<span id="L51"><span class="lineNum">      51</span>              : }</span>
         </pre>
               </td>
             </tr>

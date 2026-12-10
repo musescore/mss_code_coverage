@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -95,7 +95,7 @@
 <span id="L37"><span class="lineNum">      37</span>              : {</span>
 <span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC tlaBgGNC">          15 :     INTERFACE_ID(ICommandShortcutsRegister)</span></span>
 <span id="L39"><span class="lineNum">      39</span>              : public:</span>
-<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">          98 :     virtual ~ICommandShortcutsRegister() = default;</span></span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">         133 :     virtual ~ICommandShortcutsRegister() = default;</span></span>
 <span id="L41"><span class="lineNum">      41</span>              : </span>
 <span id="L42"><span class="lineNum">      42</span>              :     virtual const ShortcutList&amp; shortcuts() const = 0;</span>
 <span id="L43"><span class="lineNum">      43</span>              :     virtual Ret updateShortcuts(const ShortcutList&amp; shortcuts) = 0;</span>
@@ -104,27 +104,29 @@
 <span id="L46"><span class="lineNum">      46</span>              : </span>
 <span id="L47"><span class="lineNum">      47</span>              :     virtual Ret setAdditionalShortcuts(const std::string&amp; context, const ShortcutList&amp; shortcuts) = 0;</span>
 <span id="L48"><span class="lineNum">      48</span>              : </span>
-<span id="L49"><span class="lineNum">      49</span>              :     virtual ShortcutList shortcutsForSequence(const std::string&amp; sequence) const = 0;</span>
-<span id="L50"><span class="lineNum">      50</span>              :     virtual const Shortcut&amp; shortcut(const rcommand::Command&amp; command) const = 0;</span>
-<span id="L51"><span class="lineNum">      51</span>              :     virtual const Shortcut&amp; defaultShortcut(const rcommand::Command&amp; command) const = 0;</span>
-<span id="L52"><span class="lineNum">      52</span>              : </span>
-<span id="L53"><span class="lineNum">      53</span>              :     virtual Ret importFromFile(const io::path_t&amp; filePath) = 0;</span>
-<span id="L54"><span class="lineNum">      54</span>              :     virtual Ret exportToFile(const io::path_t&amp; filePath) const = 0;</span>
-<span id="L55"><span class="lineNum">      55</span>              : </span>
-<span id="L56"><span class="lineNum">      56</span>              :     virtual std::vector&lt;std::string&gt; availablePresets() const = 0;</span>
+<span id="L49"><span class="lineNum">      49</span>              :     virtual void setCommandScope(const rcommand::Command&amp; command, const std::string&amp; scope) = 0;</span>
+<span id="L50"><span class="lineNum">      50</span>              : </span>
+<span id="L51"><span class="lineNum">      51</span>              :     virtual ShortcutList shortcutsForSequence(const std::string&amp; sequence) const = 0;</span>
+<span id="L52"><span class="lineNum">      52</span>              :     virtual const Shortcut&amp; shortcut(const rcommand::Command&amp; command) const = 0;</span>
+<span id="L53"><span class="lineNum">      53</span>              :     virtual const Shortcut&amp; defaultShortcut(const rcommand::Command&amp; command) const = 0;</span>
+<span id="L54"><span class="lineNum">      54</span>              : </span>
+<span id="L55"><span class="lineNum">      55</span>              :     virtual Ret importFromFile(const io::path_t&amp; filePath) = 0;</span>
+<span id="L56"><span class="lineNum">      56</span>              :     virtual Ret exportToFile(const io::path_t&amp; filePath) const = 0;</span>
 <span id="L57"><span class="lineNum">      57</span>              : </span>
-<span id="L58"><span class="lineNum">      58</span>              :     virtual std::string currentPresetName() const = 0;</span>
-<span id="L59"><span class="lineNum">      59</span>              :     virtual void setCurrentPresetName(const std::string&amp; presetName) = 0;</span>
-<span id="L60"><span class="lineNum">      60</span>              :     virtual async::Channel&lt;std::string&gt; currentPresetNameChanged() const = 0;</span>
-<span id="L61"><span class="lineNum">      61</span>              : </span>
-<span id="L62"><span class="lineNum">      62</span>              :     virtual bool isPresetEdited(const std::string&amp; presetName) const = 0;</span>
-<span id="L63"><span class="lineNum">      63</span>              :     virtual bool canDeletePreset(const std::string&amp; presetName) const = 0;</span>
-<span id="L64"><span class="lineNum">      64</span>              :     virtual void deletePreset(const std::string&amp; presetName) = 0;</span>
-<span id="L65"><span class="lineNum">      65</span>              : </span>
-<span id="L66"><span class="lineNum">      66</span>              :     // for testflow tests</span>
-<span id="L67"><span class="lineNum">      67</span>              :     virtual void reload(bool onlyDef = false) = 0;</span>
-<span id="L68"><span class="lineNum">      68</span>              : };</span>
-<span id="L69"><span class="lineNum">      69</span>              : }</span>
+<span id="L58"><span class="lineNum">      58</span>              :     virtual std::vector&lt;std::string&gt; availablePresets() const = 0;</span>
+<span id="L59"><span class="lineNum">      59</span>              : </span>
+<span id="L60"><span class="lineNum">      60</span>              :     virtual std::string currentPresetName() const = 0;</span>
+<span id="L61"><span class="lineNum">      61</span>              :     virtual void setCurrentPresetName(const std::string&amp; presetName) = 0;</span>
+<span id="L62"><span class="lineNum">      62</span>              :     virtual async::Channel&lt;std::string&gt; currentPresetNameChanged() const = 0;</span>
+<span id="L63"><span class="lineNum">      63</span>              : </span>
+<span id="L64"><span class="lineNum">      64</span>              :     virtual bool isPresetEdited(const std::string&amp; presetName) const = 0;</span>
+<span id="L65"><span class="lineNum">      65</span>              :     virtual bool canDeletePreset(const std::string&amp; presetName) const = 0;</span>
+<span id="L66"><span class="lineNum">      66</span>              :     virtual void deletePreset(const std::string&amp; presetName) = 0;</span>
+<span id="L67"><span class="lineNum">      67</span>              : </span>
+<span id="L68"><span class="lineNum">      68</span>              :     // for testflow tests</span>
+<span id="L69"><span class="lineNum">      69</span>              :     virtual void reload(bool onlyDef = false) = 0;</span>
+<span id="L70"><span class="lineNum">      70</span>              : };</span>
+<span id="L71"><span class="lineNum">      71</span>              : }</span>
         </pre>
               </td>
             </tr>

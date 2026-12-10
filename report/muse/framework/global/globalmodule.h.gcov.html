@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -88,14 +88,14 @@
 <span id="L30"><span class="lineNum">      30</span>              : #include &quot;modularity/imodulesetup.h&quot;</span>
 <span id="L31"><span class="lineNum">      31</span>              : #include &quot;modularity/ioc.h&quot;</span>
 <span id="L32"><span class="lineNum">      32</span>              : #include &quot;io/ifilesystem.h&quot;</span>
-<span id="L33"><span class="lineNum">      33</span>              : #include &quot;ticker.h&quot;</span>
-<span id="L34"><span class="lineNum">      34</span>              : </span>
-<span id="L35"><span class="lineNum">      35</span>              : namespace muse {</span>
-<span id="L36"><span class="lineNum">      36</span>              : class SystemInfo;</span>
-<span id="L37"><span class="lineNum">      37</span>              : class GlobalConfiguration;</span>
-<span id="L38"><span class="lineNum">      38</span>              : class BaseApplication;</span>
-<span id="L39"><span class="lineNum">      39</span>              : class IApplicationEventController;</span>
-<span id="L40"><span class="lineNum">      40</span>              : class ITickerProvider;</span>
+<span id="L33"><span class="lineNum">      33</span>              : </span>
+<span id="L34"><span class="lineNum">      34</span>              : namespace muse {</span>
+<span id="L35"><span class="lineNum">      35</span>              : class SystemInfo;</span>
+<span id="L36"><span class="lineNum">      36</span>              : class GlobalConfiguration;</span>
+<span id="L37"><span class="lineNum">      37</span>              : class BaseApplication;</span>
+<span id="L38"><span class="lineNum">      38</span>              : class IApplicationEventController;</span>
+<span id="L39"><span class="lineNum">      39</span>              : class TickerProvider;</span>
+<span id="L40"><span class="lineNum">      40</span>              : class MainEventLoop;</span>
 <span id="L41"><span class="lineNum">      41</span>              : class GlobalModule : public modularity::IModuleSetup</span>
 <span id="L42"><span class="lineNum">      42</span>              : {</span>
 <span id="L43"><span class="lineNum">      43</span>              :     GlobalInject&lt;io::IFileSystem&gt; fileSystem;</span>
@@ -117,11 +117,11 @@
 <span id="L59"><span class="lineNum">      59</span>              :     modularity::IContextSetup* newContext(const muse::modularity::ContextPtr&amp; ctx) const override;</span>
 <span id="L60"><span class="lineNum">      60</span>              : </span>
 <span id="L61"><span class="lineNum">      61</span>              : private:</span>
-<span id="L62"><span class="lineNum">      62</span>              :     std::shared_ptr&lt;GlobalConfiguration&gt; m_configuration;</span>
-<span id="L63"><span class="lineNum">      63</span>              :     std::shared_ptr&lt;SystemInfo&gt; m_systemInfo;</span>
-<span id="L64"><span class="lineNum">      64</span>              :     std::shared_ptr&lt;ITickerProvider&gt; m_tickerProvider;</span>
-<span id="L65"><span class="lineNum">      65</span>              :     std::shared_ptr&lt;IApplicationEventController&gt; m_eventController;</span>
-<span id="L66"><span class="lineNum">      66</span>              :     Ticker m_asyncTicker;</span>
+<span id="L62"><span class="lineNum">      62</span>              :     std::shared_ptr&lt;MainEventLoop&gt; m_mainEventLoop;</span>
+<span id="L63"><span class="lineNum">      63</span>              :     std::shared_ptr&lt;GlobalConfiguration&gt; m_configuration;</span>
+<span id="L64"><span class="lineNum">      64</span>              :     std::shared_ptr&lt;SystemInfo&gt; m_systemInfo;</span>
+<span id="L65"><span class="lineNum">      65</span>              :     std::shared_ptr&lt;TickerProvider&gt; m_tickerProvider;</span>
+<span id="L66"><span class="lineNum">      66</span>              :     std::shared_ptr&lt;IApplicationEventController&gt; m_eventController;</span>
 <span id="L67"><span class="lineNum">      67</span>              : </span>
 <span id="L68"><span class="lineNum">      68</span>              :     std::optional&lt;muse::logger::Level&gt; m_loggerLevel;</span>
 <span id="L69"><span class="lineNum">      69</span>              : </span>

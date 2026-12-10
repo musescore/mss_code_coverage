@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -235,10 +235,10 @@
 <span id="L177"><span class="lineNum">     177</span>              :     std::optional&lt;T&gt; max;</span>
 <span id="L178"><span class="lineNum">     178</span>              :     Presence presence = Presence::Required;</span>
 <span id="L179"><span class="lineNum">     179</span>              : </span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">        1290 :     Field(std::string_view key, T S::* member, std::string_view description</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">        1716 :     Field(std::string_view key, T S::* member, std::string_view description</span></span>
 <span id="L181"><span class="lineNum">     181</span>              :           , Presence presence = Presence::Required)</span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">        1290 :         : key(key), member(member), description(TranslatableString::untranslatable(String::fromUtf8(description))),</span></span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">        2580 :         presence(presence) {}</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">        1716 :         : key(key), member(member), description(TranslatableString::untranslatable(String::fromUtf8(description))),</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">        3432 :         presence(presence) {}</span></span>
 <span id="L184"><span class="lineNum">     184</span>              : </span>
 <span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">         158 :     Field(std::string_view key, T S::* member, std::string_view description,</span></span>
 <span id="L186"><span class="lineNum">     186</span>              :           const T&amp; min, const T&amp; max, Presence presence = Presence::Required)</span>
@@ -262,14 +262,14 @@
 <span id="L204"><span class="lineNum">     204</span>              : </span>
 <span id="L205"><span class="lineNum">     205</span>              : namespace internal {</span>
 <span id="L206"><span class="lineNum">     206</span>              : template&lt;typename T&gt;</span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">         363 : DataType dataType()</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">         464 : DataType dataType()</span></span>
 <span id="L208"><span class="lineNum">     208</span>              : {</span>
 <span id="L209"><span class="lineNum">     209</span>              :     if constexpr (muse::is_required_t&lt;T&gt;::value) {</span>
 <span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">           2 :         return dataType&lt;typename T::value_type&gt;();</span></span>
 <span id="L211"><span class="lineNum">     211</span>              :     } else if constexpr (std::is_same&lt;T, bool&gt;::value) {</span>
-<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">          29 :         return DataType::Bool;</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">          41 :         return DataType::Bool;</span></span>
 <span id="L213"><span class="lineNum">     213</span>              :     } else if constexpr (std::is_same&lt;T, int&gt;::value) {</span>
-<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">          49 :         return DataType::Int;</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">          51 :         return DataType::Int;</span></span>
 <span id="L215"><span class="lineNum">     215</span>              :     } else if constexpr (std::is_same&lt;T, unsigned int&gt;::value) {</span>
 <span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">           4 :         return DataType::Int;</span></span>
 <span id="L217"><span class="lineNum">     217</span>              :     } else if constexpr (std::is_same&lt;T, int64_t&gt;::value) {</span>
@@ -277,13 +277,13 @@
 <span id="L219"><span class="lineNum">     219</span>              :     } else if constexpr (std::is_same&lt;T, uint64_t&gt;::value) {</span>
 <span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">           4 :         return DataType::Int64;</span></span>
 <span id="L221"><span class="lineNum">     221</span>              :     } else if constexpr (std::is_same&lt;T, float&gt;::value) {</span>
-<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">          14 :         return DataType::Float;</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">           4 :         return DataType::Float;</span></span>
 <span id="L223"><span class="lineNum">     223</span>              :     } else if constexpr (std::is_same&lt;T, double&gt;::value) {</span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">           9 :         return DataType::Double;</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">          50 :         return DataType::Double;</span></span>
 <span id="L225"><span class="lineNum">     225</span>              :     } else if constexpr (std::is_same&lt;T, std::string&gt;::value) {</span>
-<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">          19 :         return DataType::String;</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">          25 :         return DataType::String;</span></span>
 <span id="L227"><span class="lineNum">     227</span>              :     } else if constexpr (std::is_enum&lt;T&gt;::value) {</span>
-<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">         229 :         return DataType::Enum;</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">         279 :         return DataType::Enum;</span></span>
 <span id="L229"><span class="lineNum">     229</span>              :     } else if constexpr (std::is_same&lt;T, std::vector&lt;T&gt; &gt;::value) {</span>
 <span id="L230"><span class="lineNum">     230</span>              :         return DataType::List;</span>
 <span id="L231"><span class="lineNum">     231</span>              :     } else if constexpr (std::is_same&lt;T, std::map&lt;std::string, T&gt; &gt;::value) {</span>
@@ -295,10 +295,10 @@
 <span id="L237"><span class="lineNum">     237</span>              : }</span>
 <span id="L238"><span class="lineNum">     238</span>              : </span>
 <span id="L239"><span class="lineNum">     239</span>              : template&lt;typename T&gt;</span>
-<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">        2281 : Val toVal(const T&amp; val)</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">        2537 : Val toVal(const T&amp; val)</span></span>
 <span id="L241"><span class="lineNum">     241</span>              : {</span>
 <span id="L242"><span class="lineNum">     242</span>              :     if constexpr (std::is_enum&lt;T&gt;::value) {</span>
-<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">        1559 :         return Val(EnumContract&lt;T&gt;::str_val(val));</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">        1801 :         return Val(EnumContract&lt;T&gt;::str_val(val));</span></span>
 <span id="L244"><span class="lineNum">     244</span>              :     } else if constexpr (muse::is_required_t&lt;T&gt;::value) {</span>
 <span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">           9 :         return toVal(val.value);</span></span>
 <span id="L246"><span class="lineNum">     246</span>              :     } else if constexpr (std::is_same&lt;T, unsigned int&gt;::value) {</span>
@@ -306,16 +306,16 @@
 <span id="L248"><span class="lineNum">     248</span>              :     } else if constexpr (std::is_same&lt;T, uint64_t&gt;::value) {</span>
 <span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">           9 :         return Val(static_cast&lt;int64_t&gt;(val));</span></span>
 <span id="L250"><span class="lineNum">     250</span>              :     } else if constexpr (std::is_same&lt;T, float&gt;::value) {</span>
-<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">          27 :         return Val(static_cast&lt;double&gt;(val));</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">          17 :         return Val(static_cast&lt;double&gt;(val));</span></span>
 <span id="L252"><span class="lineNum">     252</span>              :     } else {</span>
-<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">         668 :         return Val::fromType(val);</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">         692 :         return Val::fromType(val);</span></span>
 <span id="L254"><span class="lineNum">     254</span>              :     }</span>
 <span id="L255"><span class="lineNum">     255</span>              : }</span>
 <span id="L256"><span class="lineNum">     256</span>              : </span>
 <span id="L257"><span class="lineNum">     257</span>              : template&lt;typename S, typename T&gt;</span>
-<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">        2186 : Val toVal(const S&amp; o, const T S::* member)</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">        2442 : Val toVal(const S&amp; o, const T S::* member)</span></span>
 <span id="L259"><span class="lineNum">     259</span>              : {</span>
-<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">        2186 :     return toVal(o.*member);</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">        2442 :     return toVal(o.*member);</span></span>
 <span id="L261"><span class="lineNum">     261</span>              : }</span>
 <span id="L262"><span class="lineNum">     262</span>              : </span>
 <span id="L263"><span class="lineNum">     263</span>              : template&lt;typename T&gt;</span>
@@ -441,36 +441,36 @@
 <span id="L383"><span class="lineNum">     383</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
 <span id="L384"><span class="lineNum">     384</span>              : </span>
 <span id="L385"><span class="lineNum">     385</span>              : template&lt;typename S, typename T&gt;</span>
-<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC tlaBgGNC">         361 : Arg makeArg(const Field&lt;S, T&gt;&amp; f, int order)</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC tlaBgGNC">         462 : Arg makeArg(const Field&lt;S, T&gt;&amp; f, int order)</span></span>
 <span id="L387"><span class="lineNum">     387</span>              : {</span>
-<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">         361 :     Arg arg(dataType&lt;T&gt;(), f.label, f.description, f.presence);</span></span>
-<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">         361 :     arg.uiHints = UiHints { order };</span></span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">         462 :     Arg arg(dataType&lt;T&gt;(), f.label, f.description, f.presence);</span></span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">         462 :     arg.uiHints = UiHints { order };</span></span>
 <span id="L390"><span class="lineNum">     390</span>              : </span>
 <span id="L391"><span class="lineNum">     391</span>              :     if constexpr (std::is_enum&lt;T&gt;::value) {</span>
-<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">         229 :         arg.allowedValues = toValList(EnumContract&lt;T&gt;::str_vals());</span></span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">         279 :         arg.allowedValues = toValList(EnumContract&lt;T&gt;::str_vals());</span></span>
 <span id="L393"><span class="lineNum">     393</span>              :     } else if constexpr (muse::is_required_t&lt;T&gt;::value) {</span>
 <span id="L394"><span class="lineNum">     394</span>              :         if constexpr (std::is_enum&lt;typename T::value_type&gt;::value) {</span>
 <span id="L395"><span class="lineNum">     395</span>              :             arg.allowedValues = toValList(EnumContract&lt;typename T::value_type&gt;::str_vals());</span>
 <span id="L396"><span class="lineNum">     396</span>              :         }</span>
 <span id="L397"><span class="lineNum">     397</span>              :     }</span>
 <span id="L398"><span class="lineNum">     398</span>              : </span>
-<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">         361 :     if (f.min) {</span></span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">         462 :     if (f.min) {</span></span>
 <span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">          43 :         arg.min = toVal(*f.min);</span></span>
 <span id="L401"><span class="lineNum">     401</span>              :     }</span>
-<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">         361 :     if (f.max) {</span></span>
+<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">         462 :     if (f.max) {</span></span>
 <span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">          43 :         arg.max = toVal(*f.max);</span></span>
 <span id="L404"><span class="lineNum">     404</span>              :     }</span>
-<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">         361 :     return arg;</span></span>
+<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">         462 :     return arg;</span></span>
 <span id="L406"><span class="lineNum">     406</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
 <span id="L407"><span class="lineNum">     407</span>              : </span>
 <span id="L408"><span class="lineNum">     408</span>              : template&lt;typename O, typename F&gt;</span>
-<span id="L409"><span class="lineNum">     409</span> <span class="tlaGNC tlaBgGNC">        1409 : Params toParams(const O&amp; o, const F&amp; fields)</span></span>
+<span id="L409"><span class="lineNum">     409</span> <span class="tlaGNC tlaBgGNC">        1535 : Params toParams(const O&amp; o, const F&amp; fields)</span></span>
 <span id="L410"><span class="lineNum">     410</span>              : {</span>
-<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">        1409 :     Params params;</span></span>
-<span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">        4161 :     std::apply([&amp;](const auto&amp;... f) {</span></span>
-<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">        1409 :         (params.emplace(f.key, internal::toVal(o, f.member)), ...);</span></span>
+<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">        1535 :     Params params;</span></span>
+<span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">        4521 :     std::apply([&amp;](const auto&amp;... f) {</span></span>
+<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">        1535 :         (params.emplace(f.key, internal::toVal(o, f.member)), ...);</span></span>
 <span id="L414"><span class="lineNum">     414</span>              :     }, fields);</span>
-<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">        1409 :     return params;</span></span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">        1535 :     return params;</span></span>
 <span id="L416"><span class="lineNum">     416</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
 <span id="L417"><span class="lineNum">     417</span>              : </span>
 <span id="L418"><span class="lineNum">     418</span>              : template&lt;typename O, typename F&gt;</span>
@@ -493,9 +493,9 @@
 <span id="L435"><span class="lineNum">     435</span>              : </span>
 <span id="L436"><span class="lineNum">     436</span>              : // dispatch (params) --------</span>
 <span id="L437"><span class="lineNum">     437</span>              : template&lt;HasInput C&gt;</span>
-<span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC tlaBgGNC">        1409 : Params toInputParams(const C&amp; o)</span></span>
+<span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC tlaBgGNC">        1535 : Params toInputParams(const C&amp; o)</span></span>
 <span id="L439"><span class="lineNum">     439</span>              : {</span>
-<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">        1409 :     return internal::toParams(o, C::input);</span></span>
+<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">        1535 :     return internal::toParams(o, C::input);</span></span>
 <span id="L441"><span class="lineNum">     441</span>              : }</span>
 <span id="L442"><span class="lineNum">     442</span>              : </span>
 <span id="L443"><span class="lineNum">     443</span>              : template&lt;HasInput C&gt;</span>
@@ -520,14 +520,14 @@
 <span id="L462"><span class="lineNum">     462</span>              : // command info --------</span>
 <span id="L463"><span class="lineNum">     463</span>              : </span>
 <span id="L464"><span class="lineNum">     464</span>              : template&lt;HasInput C&gt;</span>
-<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC tlaBgGNC">         237 : InputSchema inputSchema()</span></span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC tlaBgGNC">         294 : InputSchema inputSchema()</span></span>
 <span id="L466"><span class="lineNum">     466</span>              : {</span>
-<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         237 :     InputSchema schema;</span></span>
-<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">         237 :     int order = 0;</span></span>
-<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">         707 :     std::apply([&amp;](const auto&amp;... f) {</span></span>
-<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">         237 :         (schema.args.emplace(f.key, internal::makeArg(f, ++order)), ...);</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         294 :     InputSchema schema;</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">         294 :     int order = 0;</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">         878 :     std::apply([&amp;](const auto&amp;... f) {</span></span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">         294 :         (schema.args.emplace(f.key, internal::makeArg(f, ++order)), ...);</span></span>
 <span id="L471"><span class="lineNum">     471</span>              :     }, C::input);</span>
-<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">         237 :     return schema;</span></span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">         294 :     return schema;</span></span>
 <span id="L473"><span class="lineNum">     473</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
 <span id="L474"><span class="lineNum">     474</span>              : </span>
 <span id="L475"><span class="lineNum">     475</span>              : template&lt;HasOutput C&gt;</span>
@@ -542,25 +542,25 @@
 <span id="L484"><span class="lineNum">     484</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
 <span id="L485"><span class="lineNum">     485</span>              : </span>
 <span id="L486"><span class="lineNum">     486</span>              : template&lt;TypedCommand C&gt;</span>
-<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC tlaBgGNC">        2007 : CommandInfo makeCommandInfo()</span></span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC tlaBgGNC">        2247 : CommandInfo makeCommandInfo()</span></span>
 <span id="L488"><span class="lineNum">     488</span>              : {</span>
-<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">        2007 :     CommandInfo info;</span></span>
-<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">        2007 :     info.command = C::id;</span></span>
-<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">        2007 :     info.title = C::title;</span></span>
-<span id="L492"><span class="lineNum">     492</span> <span class="tlaGNC">        2007 :     info.description = C::description;</span></span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">        2247 :     CommandInfo info;</span></span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">        2247 :     info.command = C::id;</span></span>
+<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">        2247 :     info.title = C::title;</span></span>
+<span id="L492"><span class="lineNum">     492</span> <span class="tlaGNC">        2247 :     info.description = C::description;</span></span>
 <span id="L493"><span class="lineNum">     493</span>              :     if constexpr (HasInput&lt;C&gt;) {</span>
-<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">         236 :         info.inputSchema = inputSchema&lt;C&gt;();</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">         293 :         info.inputSchema = inputSchema&lt;C&gt;();</span></span>
 <span id="L495"><span class="lineNum">     495</span>              :     }</span>
 <span id="L496"><span class="lineNum">     496</span>              :     if constexpr (HasOutput&lt;C&gt;) {</span>
 <span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">           6 :         info.outputSchema = outputSchema&lt;C&gt;();</span></span>
 <span id="L498"><span class="lineNum">     498</span>              :     }</span>
 <span id="L499"><span class="lineNum">     499</span>              :     if constexpr (HasDecoration&lt;C&gt;) {</span>
-<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">         451 :         info.decoration = C::decoration;</span></span>
+<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">         513 :         info.decoration = C::decoration;</span></span>
 <span id="L501"><span class="lineNum">     501</span>              :     }</span>
 <span id="L502"><span class="lineNum">     502</span>              : </span>
 <span id="L503"><span class="lineNum">     503</span>              :     static_assert(!HasAvailability&lt;C&gt;, &quot;`availability` is not correct, use `availabilities` instead&quot;);</span>
 <span id="L504"><span class="lineNum">     504</span>              :     if constexpr (HasAvailabilities&lt;C&gt;) {</span>
-<span id="L505"><span class="lineNum">     505</span> <span class="tlaGNC">        2001 :         info.availabilities = C::availabilities;</span></span>
+<span id="L505"><span class="lineNum">     505</span> <span class="tlaGNC">        2241 :         info.availabilities = C::availabilities;</span></span>
 <span id="L506"><span class="lineNum">     506</span>              :     }</span>
 <span id="L507"><span class="lineNum">     507</span>              : </span>
 <span id="L508"><span class="lineNum">     508</span>              :     if constexpr (HasAnnotations&lt;C&gt;) {</span>
@@ -568,14 +568,14 @@
 <span id="L510"><span class="lineNum">     510</span>              :     }</span>
 <span id="L511"><span class="lineNum">     511</span>              : </span>
 <span id="L512"><span class="lineNum">     512</span>              :     if constexpr (HasRedirect&lt;C&gt;) {</span>
-<span id="L513"><span class="lineNum">     513</span> <span class="tlaGNC">        1400 :         Params params;</span></span>
+<span id="L513"><span class="lineNum">     513</span> <span class="tlaGNC">        1524 :         Params params;</span></span>
 <span id="L514"><span class="lineNum">     514</span>              :         using Redirect = std::remove_cvref_t&lt;decltype(C::redirect)&gt;;</span>
 <span id="L515"><span class="lineNum">     515</span>              :         if constexpr (HasInput&lt;Redirect&gt;) {</span>
-<span id="L516"><span class="lineNum">     516</span> <span class="tlaGNC">        1400 :             params = toInputParams(C::redirect);</span></span>
+<span id="L516"><span class="lineNum">     516</span> <span class="tlaGNC">        1524 :             params = toInputParams(C::redirect);</span></span>
 <span id="L517"><span class="lineNum">     517</span>              :         }</span>
-<span id="L518"><span class="lineNum">     518</span> <span class="tlaGNC">        1400 :         info.redirect = std::make_pair(C::redirect.id, params);</span></span>
-<span id="L519"><span class="lineNum">     519</span> <span class="tlaGNC">        1400 :     }</span></span>
-<span id="L520"><span class="lineNum">     520</span> <span class="tlaGNC">        2007 :     return info;</span></span>
+<span id="L518"><span class="lineNum">     518</span> <span class="tlaGNC">        1524 :         info.redirect = std::make_pair(C::redirect.id, params);</span></span>
+<span id="L519"><span class="lineNum">     519</span> <span class="tlaGNC">        1524 :     }</span></span>
+<span id="L520"><span class="lineNum">     520</span> <span class="tlaGNC">        2247 :     return info;</span></span>
 <span id="L521"><span class="lineNum">     521</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
 <span id="L522"><span class="lineNum">     522</span>              : }</span>
         </pre>

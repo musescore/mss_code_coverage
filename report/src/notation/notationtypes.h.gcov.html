@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -243,252 +243,309 @@
 <span id="L185"><span class="lineNum">     185</span>              :     Next = static_cast&lt;unsigned char&gt;(MoveDirection::Right),</span>
 <span id="L186"><span class="lineNum">     186</span>              : };</span>
 <span id="L187"><span class="lineNum">     187</span>              : </span>
-<span id="L188"><span class="lineNum">     188</span>              : //! NOTE Lyrics-specific navigation, separate from `TextNavigateCommand`.</span>
-<span id="L189"><span class="lineNum">     189</span>              : //! Verse moves vertically between lyric verses; syllable advances with a hyphen.</span>
-<span id="L190"><span class="lineNum">     190</span>              : enum class LyricsNavigateAction : unsigned char</span>
-<span id="L191"><span class="lineNum">     191</span>              : {</span>
-<span id="L192"><span class="lineNum">     192</span>              :     NextVerse = 0,</span>
-<span id="L193"><span class="lineNum">     193</span>              :     PrevVerse,</span>
-<span id="L194"><span class="lineNum">     194</span>              :     NextSyllable</span>
+<span id="L188"><span class="lineNum">     188</span>              : //! NOTE Direction to swap a chord or rest with its neighbor. Values mirror the</span>
+<span id="L189"><span class="lineNum">     189</span>              : //! horizontal values of `MoveDirection` so the two convert with a plain cast.</span>
+<span id="L190"><span class="lineNum">     190</span>              : //! `Up`/`Down` are not valid here.</span>
+<span id="L191"><span class="lineNum">     191</span>              : enum class SwapDirection : unsigned char</span>
+<span id="L192"><span class="lineNum">     192</span>              : {</span>
+<span id="L193"><span class="lineNum">     193</span>              :     Left = static_cast&lt;unsigned char&gt;(MoveDirection::Left),</span>
+<span id="L194"><span class="lineNum">     194</span>              :     Right = static_cast&lt;unsigned char&gt;(MoveDirection::Right),</span>
 <span id="L195"><span class="lineNum">     195</span>              : };</span>
 <span id="L196"><span class="lineNum">     196</span>              : </span>
-<span id="L197"><span class="lineNum">     197</span>              : enum class SelectionTarget : unsigned char</span>
-<span id="L198"><span class="lineNum">     198</span>              : {</span>
-<span id="L199"><span class="lineNum">     199</span>              :     Undefined = 0,</span>
-<span id="L200"><span class="lineNum">     200</span>              :     FirstItem,</span>
-<span id="L201"><span class="lineNum">     201</span>              :     LastItem,</span>
-<span id="L202"><span class="lineNum">     202</span>              :     NextItem,</span>
-<span id="L203"><span class="lineNum">     203</span>              :     PrevItem,</span>
-<span id="L204"><span class="lineNum">     204</span>              :     NextSegment,</span>
-<span id="L205"><span class="lineNum">     205</span>              :     PrevSegment,</span>
-<span id="L206"><span class="lineNum">     206</span>              :     NextChord,</span>
-<span id="L207"><span class="lineNum">     207</span>              :     PrevChord,</span>
-<span id="L208"><span class="lineNum">     208</span>              :     NextMeasure,</span>
-<span id="L209"><span class="lineNum">     209</span>              :     PrevMeasure,</span>
-<span id="L210"><span class="lineNum">     210</span>              :     NextTrack,</span>
-<span id="L211"><span class="lineNum">     211</span>              :     PrevTrack,</span>
-<span id="L212"><span class="lineNum">     212</span>              :     NextFrame,</span>
-<span id="L213"><span class="lineNum">     213</span>              :     PrevFrame,</span>
-<span id="L214"><span class="lineNum">     214</span>              :     NextSystem,</span>
-<span id="L215"><span class="lineNum">     215</span>              :     PrevSystem,</span>
-<span id="L216"><span class="lineNum">     216</span>              :     AboveStaff,</span>
-<span id="L217"><span class="lineNum">     217</span>              :     BelowStaff,</span>
-<span id="L218"><span class="lineNum">     218</span>              :     UpNoteInChord,</span>
-<span id="L219"><span class="lineNum">     219</span>              :     DownNoteInChord,</span>
-<span id="L220"><span class="lineNum">     220</span>              :     TopNoteInChord,</span>
-<span id="L221"><span class="lineNum">     221</span>              :     BottomNoteInChord,</span>
-<span id="L222"><span class="lineNum">     222</span>              :     TopStaff,</span>
-<span id="L223"><span class="lineNum">     223</span>              :     EmptyTrailingMeasure,</span>
-<span id="L224"><span class="lineNum">     224</span>              :     Similar,</span>
-<span id="L225"><span class="lineNum">     225</span>              :     SimilarInStaff,</span>
-<span id="L226"><span class="lineNum">     226</span>              :     SimilarInRange,</span>
-<span id="L227"><span class="lineNum">     227</span>              :     NotesInChord,</span>
-<span id="L228"><span class="lineNum">     228</span>              :     All,</span>
-<span id="L229"><span class="lineNum">     229</span>              :     Section,</span>
-<span id="L230"><span class="lineNum">     230</span>              :     // Expand to ...</span>
-<span id="L231"><span class="lineNum">     231</span>              :     BeginSystem,</span>
-<span id="L232"><span class="lineNum">     232</span>              :     EndSystem,</span>
-<span id="L233"><span class="lineNum">     233</span>              :     BeginScore,</span>
-<span id="L234"><span class="lineNum">     234</span>              :     EndScore,</span>
-<span id="L235"><span class="lineNum">     235</span>              : };</span>
-<span id="L236"><span class="lineNum">     236</span>              : </span>
-<span id="L237"><span class="lineNum">     237</span>              : enum PlayMode {</span>
-<span id="L238"><span class="lineNum">     238</span>              :     NoPlay, PlayNote, PlayChord</span>
-<span id="L239"><span class="lineNum">     239</span>              : };</span>
-<span id="L240"><span class="lineNum">     240</span>              : </span>
-<span id="L241"><span class="lineNum">     241</span>              : enum class MoveSelectionType : unsigned char</span>
-<span id="L242"><span class="lineNum">     242</span>              : {</span>
-<span id="L243"><span class="lineNum">     243</span>              :     Undefined = 0,</span>
-<span id="L244"><span class="lineNum">     244</span>              :     EngravingItem,</span>
-<span id="L245"><span class="lineNum">     245</span>              :     Chord,</span>
-<span id="L246"><span class="lineNum">     246</span>              :     Measure,</span>
-<span id="L247"><span class="lineNum">     247</span>              :     Track,</span>
-<span id="L248"><span class="lineNum">     248</span>              :     Frame,</span>
-<span id="L249"><span class="lineNum">     249</span>              :     System,</span>
-<span id="L250"><span class="lineNum">     250</span>              :     String // TAB Staff</span>
-<span id="L251"><span class="lineNum">     251</span>              : };</span>
-<span id="L252"><span class="lineNum">     252</span>              : </span>
-<span id="L253"><span class="lineNum">     253</span>              : enum class AddRemoveSystemLockType : signed char</span>
-<span id="L254"><span class="lineNum">     254</span>              : {</span>
-<span id="L255"><span class="lineNum">     255</span>              :     AfterEachSystem = -1,</span>
-<span id="L256"><span class="lineNum">     256</span>              :     None = 0,</span>
-<span id="L257"><span class="lineNum">     257</span>              :     MeasuresInterval</span>
-<span id="L258"><span class="lineNum">     258</span>              : };</span>
-<span id="L259"><span class="lineNum">     259</span>              : </span>
-<span id="L260"><span class="lineNum">     260</span>              : enum class BoxType : unsigned char</span>
-<span id="L261"><span class="lineNum">     261</span>              : {</span>
-<span id="L262"><span class="lineNum">     262</span>              :     Unknown,</span>
-<span id="L263"><span class="lineNum">     263</span>              :     Vertical,</span>
-<span id="L264"><span class="lineNum">     264</span>              :     Horizontal,</span>
-<span id="L265"><span class="lineNum">     265</span>              :     Measure,</span>
-<span id="L266"><span class="lineNum">     266</span>              :     Text,</span>
-<span id="L267"><span class="lineNum">     267</span>              :     Fret</span>
-<span id="L268"><span class="lineNum">     268</span>              : };</span>
-<span id="L269"><span class="lineNum">     269</span>              : </span>
-<span id="L270"><span class="lineNum">     270</span>              : enum class AddBoxesTarget : unsigned char {</span>
-<span id="L271"><span class="lineNum">     271</span>              :     AfterSelection,</span>
-<span id="L272"><span class="lineNum">     272</span>              :     BeforeSelection,</span>
-<span id="L273"><span class="lineNum">     273</span>              :     AtStartOfScore,</span>
-<span id="L274"><span class="lineNum">     274</span>              :     AtEndOfScore</span>
-<span id="L275"><span class="lineNum">     275</span>              : };</span>
-<span id="L276"><span class="lineNum">     276</span>              : </span>
-<span id="L277"><span class="lineNum">     277</span>              : enum class NoteName : unsigned char</span>
-<span id="L278"><span class="lineNum">     278</span>              : {</span>
-<span id="L279"><span class="lineNum">     279</span>              :     C = 0,</span>
-<span id="L280"><span class="lineNum">     280</span>              :     D,</span>
-<span id="L281"><span class="lineNum">     281</span>              :     E,</span>
-<span id="L282"><span class="lineNum">     282</span>              :     F,</span>
-<span id="L283"><span class="lineNum">     283</span>              :     G,</span>
-<span id="L284"><span class="lineNum">     284</span>              :     A,</span>
-<span id="L285"><span class="lineNum">     285</span>              :     B</span>
-<span id="L286"><span class="lineNum">     286</span>              : };</span>
-<span id="L287"><span class="lineNum">     287</span>              : </span>
-<span id="L288"><span class="lineNum">     288</span>              : enum class PastingType : unsigned char {</span>
-<span id="L289"><span class="lineNum">     289</span>              :     Default,</span>
-<span id="L290"><span class="lineNum">     290</span>              :     Half,</span>
-<span id="L291"><span class="lineNum">     291</span>              :     Double,</span>
-<span id="L292"><span class="lineNum">     292</span>              :     Special</span>
-<span id="L293"><span class="lineNum">     293</span>              : };</span>
-<span id="L294"><span class="lineNum">     294</span>              : </span>
-<span id="L295"><span class="lineNum">     295</span>              : struct FilterElementsOptions</span>
-<span id="L296"><span class="lineNum">     296</span>              : {</span>
-<span id="L297"><span class="lineNum">     297</span>              :     ElementType elementType = ElementType::INVALID;</span>
-<span id="L298"><span class="lineNum">     298</span>              :     int staffStart = -1;</span>
-<span id="L299"><span class="lineNum">     299</span>              :     int staffEnd = -1;</span>
-<span id="L300"><span class="lineNum">     300</span>              :     int voice = -1;</span>
-<span id="L301"><span class="lineNum">     301</span>              :     const mu::engraving::System* system = nullptr;</span>
-<span id="L302"><span class="lineNum">     302</span>              :     Fraction durationTicks{ -1, 1 };</span>
-<span id="L303"><span class="lineNum">     303</span>              :     Fraction beat{ 0, 0 };</span>
-<span id="L304"><span class="lineNum">     304</span>              :     const mu::engraving::Measure* measure = nullptr;</span>
-<span id="L305"><span class="lineNum">     305</span>              : </span>
-<span id="L306"><span class="lineNum">     306</span>              :     bool bySubtype = false;</span>
-<span id="L307"><span class="lineNum">     307</span>              :     int subtype = -1;</span>
-<span id="L308"><span class="lineNum">     308</span>              : </span>
-<span id="L309"><span class="lineNum">     309</span>              :     bool isValid() const</span>
-<span id="L310"><span class="lineNum">     310</span>              :     {</span>
-<span id="L311"><span class="lineNum">     311</span>              :         return elementType != ElementType::INVALID;</span>
-<span id="L312"><span class="lineNum">     312</span>              :     }</span>
-<span id="L313"><span class="lineNum">     313</span>              : </span>
-<span id="L314"><span class="lineNum">     314</span> <span class="tlaUNC tlaBgUNC">           0 :     virtual ~FilterElementsOptions() = default;</span></span>
+<span id="L197"><span class="lineNum">     197</span>              : //! NOTE Horizontal navigation. Values mirror `MoveDirection` so they cast.</span>
+<span id="L198"><span class="lineNum">     198</span>              : enum class HorizontalDirection : unsigned char</span>
+<span id="L199"><span class="lineNum">     199</span>              : {</span>
+<span id="L200"><span class="lineNum">     200</span>              :     Left = static_cast&lt;unsigned char&gt;(MoveDirection::Left),</span>
+<span id="L201"><span class="lineNum">     201</span>              :     Right = static_cast&lt;unsigned char&gt;(MoveDirection::Right),</span>
+<span id="L202"><span class="lineNum">     202</span>              : };</span>
+<span id="L203"><span class="lineNum">     203</span>              : </span>
+<span id="L204"><span class="lineNum">     204</span>              : //! NOTE How far a horizontal move goes. `Quick` is the old `quickly` flag:</span>
+<span id="L205"><span class="lineNum">     205</span>              : //! a measure (or a beat boundary during playback) instead of the next element.</span>
+<span id="L206"><span class="lineNum">     206</span>              : enum class HorizontalMoveStep : unsigned char</span>
+<span id="L207"><span class="lineNum">     207</span>              : {</span>
+<span id="L208"><span class="lineNum">     208</span>              :     Element = 0,</span>
+<span id="L209"><span class="lineNum">     209</span>              :     Quick,</span>
+<span id="L210"><span class="lineNum">     210</span>              : };</span>
+<span id="L211"><span class="lineNum">     211</span>              : </span>
+<span id="L212"><span class="lineNum">     212</span>              : //! NOTE Vertical direction. Values mirror `MoveDirection` so they cast.</span>
+<span id="L213"><span class="lineNum">     213</span>              : enum class VerticalDirection : unsigned char</span>
+<span id="L214"><span class="lineNum">     214</span>              : {</span>
+<span id="L215"><span class="lineNum">     215</span>              :     Up = static_cast&lt;unsigned char&gt;(MoveDirection::Up),</span>
+<span id="L216"><span class="lineNum">     216</span>              :     Down = static_cast&lt;unsigned char&gt;(MoveDirection::Down),</span>
+<span id="L217"><span class="lineNum">     217</span>              : };</span>
+<span id="L218"><span class="lineNum">     218</span>              : </span>
+<span id="L219"><span class="lineNum">     219</span>              : //! NOTE Step of the vertical pitch command. `Chromatic` is the old `quickly = false`</span>
+<span id="L220"><span class="lineNum">     220</span>              : //! branch (a semitone when notes are selected). `Octave` is `quickly = true`.</span>
+<span id="L221"><span class="lineNum">     221</span>              : //! `Diatonic` moves by a scale step; accidentals then follow `DiatonicAlterationMode`.</span>
+<span id="L222"><span class="lineNum">     222</span>              : enum class PitchStep : unsigned char</span>
+<span id="L223"><span class="lineNum">     223</span>              : {</span>
+<span id="L224"><span class="lineNum">     224</span>              :     Chromatic = 0,</span>
+<span id="L225"><span class="lineNum">     225</span>              :     Octave,</span>
+<span id="L226"><span class="lineNum">     226</span>              :     Diatonic,</span>
+<span id="L227"><span class="lineNum">     227</span>              : };</span>
+<span id="L228"><span class="lineNum">     228</span>              : </span>
+<span id="L229"><span class="lineNum">     229</span>              : //! NOTE How a diatonic step treats accidentals.</span>
+<span id="L230"><span class="lineNum">     230</span>              : //! `Respell` takes the accidental already in force on the destination staff position.</span>
+<span id="L231"><span class="lineNum">     231</span>              : //! `KeepAlterations` keeps the degree alteration and also transposes keys and chord symbols.</span>
+<span id="L232"><span class="lineNum">     232</span>              : enum class DiatonicAlterationMode : unsigned char</span>
+<span id="L233"><span class="lineNum">     233</span>              : {</span>
+<span id="L234"><span class="lineNum">     234</span>              :     Respell = 0,</span>
+<span id="L235"><span class="lineNum">     235</span>              :     KeepAlterations,</span>
+<span id="L236"><span class="lineNum">     236</span>              : };</span>
+<span id="L237"><span class="lineNum">     237</span>              : </span>
+<span id="L238"><span class="lineNum">     238</span>              : //! NOTE Previous or next neighbour: a system for a measure, a page for a system.</span>
+<span id="L239"><span class="lineNum">     239</span>              : enum class AdjacentDirection : unsigned char</span>
+<span id="L240"><span class="lineNum">     240</span>              : {</span>
+<span id="L241"><span class="lineNum">     241</span>              :     Previous = 0,</span>
+<span id="L242"><span class="lineNum">     242</span>              :     Next,</span>
+<span id="L243"><span class="lineNum">     243</span>              : };</span>
+<span id="L244"><span class="lineNum">     244</span>              : </span>
+<span id="L245"><span class="lineNum">     245</span>              : //! NOTE Lyrics-specific navigation, separate from `TextNavigateCommand`.</span>
+<span id="L246"><span class="lineNum">     246</span>              : //! Verse moves vertically between lyric verses; syllable advances with a hyphen.</span>
+<span id="L247"><span class="lineNum">     247</span>              : enum class LyricsNavigateAction : unsigned char</span>
+<span id="L248"><span class="lineNum">     248</span>              : {</span>
+<span id="L249"><span class="lineNum">     249</span>              :     NextVerse = 0,</span>
+<span id="L250"><span class="lineNum">     250</span>              :     PrevVerse,</span>
+<span id="L251"><span class="lineNum">     251</span>              :     NextSyllable</span>
+<span id="L252"><span class="lineNum">     252</span>              : };</span>
+<span id="L253"><span class="lineNum">     253</span>              : </span>
+<span id="L254"><span class="lineNum">     254</span>              : enum class SelectionTarget : unsigned char</span>
+<span id="L255"><span class="lineNum">     255</span>              : {</span>
+<span id="L256"><span class="lineNum">     256</span>              :     Undefined = 0,</span>
+<span id="L257"><span class="lineNum">     257</span>              :     FirstItem,</span>
+<span id="L258"><span class="lineNum">     258</span>              :     LastItem,</span>
+<span id="L259"><span class="lineNum">     259</span>              :     NextItem,</span>
+<span id="L260"><span class="lineNum">     260</span>              :     PrevItem,</span>
+<span id="L261"><span class="lineNum">     261</span>              :     NextSegment,</span>
+<span id="L262"><span class="lineNum">     262</span>              :     PrevSegment,</span>
+<span id="L263"><span class="lineNum">     263</span>              :     NextChord,</span>
+<span id="L264"><span class="lineNum">     264</span>              :     PrevChord,</span>
+<span id="L265"><span class="lineNum">     265</span>              :     NextMeasure,</span>
+<span id="L266"><span class="lineNum">     266</span>              :     PrevMeasure,</span>
+<span id="L267"><span class="lineNum">     267</span>              :     NextTrack,</span>
+<span id="L268"><span class="lineNum">     268</span>              :     PrevTrack,</span>
+<span id="L269"><span class="lineNum">     269</span>              :     NextFrame,</span>
+<span id="L270"><span class="lineNum">     270</span>              :     PrevFrame,</span>
+<span id="L271"><span class="lineNum">     271</span>              :     NextSystem,</span>
+<span id="L272"><span class="lineNum">     272</span>              :     PrevSystem,</span>
+<span id="L273"><span class="lineNum">     273</span>              :     AboveStaff,</span>
+<span id="L274"><span class="lineNum">     274</span>              :     BelowStaff,</span>
+<span id="L275"><span class="lineNum">     275</span>              :     UpNoteInChord,</span>
+<span id="L276"><span class="lineNum">     276</span>              :     DownNoteInChord,</span>
+<span id="L277"><span class="lineNum">     277</span>              :     TopNoteInChord,</span>
+<span id="L278"><span class="lineNum">     278</span>              :     BottomNoteInChord,</span>
+<span id="L279"><span class="lineNum">     279</span>              :     TopStaff,</span>
+<span id="L280"><span class="lineNum">     280</span>              :     EmptyTrailingMeasure,</span>
+<span id="L281"><span class="lineNum">     281</span>              :     Similar,</span>
+<span id="L282"><span class="lineNum">     282</span>              :     SimilarInStaff,</span>
+<span id="L283"><span class="lineNum">     283</span>              :     SimilarInRange,</span>
+<span id="L284"><span class="lineNum">     284</span>              :     NotesInChord,</span>
+<span id="L285"><span class="lineNum">     285</span>              :     All,</span>
+<span id="L286"><span class="lineNum">     286</span>              :     Section,</span>
+<span id="L287"><span class="lineNum">     287</span>              :     // Expand to ...</span>
+<span id="L288"><span class="lineNum">     288</span>              :     BeginSystem,</span>
+<span id="L289"><span class="lineNum">     289</span>              :     EndSystem,</span>
+<span id="L290"><span class="lineNum">     290</span>              :     BeginScore,</span>
+<span id="L291"><span class="lineNum">     291</span>              :     EndScore,</span>
+<span id="L292"><span class="lineNum">     292</span>              : };</span>
+<span id="L293"><span class="lineNum">     293</span>              : </span>
+<span id="L294"><span class="lineNum">     294</span>              : enum PlayMode {</span>
+<span id="L295"><span class="lineNum">     295</span>              :     NoPlay, PlayNote, PlayChord</span>
+<span id="L296"><span class="lineNum">     296</span>              : };</span>
+<span id="L297"><span class="lineNum">     297</span>              : </span>
+<span id="L298"><span class="lineNum">     298</span>              : enum class MoveSelectionType : unsigned char</span>
+<span id="L299"><span class="lineNum">     299</span>              : {</span>
+<span id="L300"><span class="lineNum">     300</span>              :     Undefined = 0,</span>
+<span id="L301"><span class="lineNum">     301</span>              :     EngravingItem,</span>
+<span id="L302"><span class="lineNum">     302</span>              :     Chord,</span>
+<span id="L303"><span class="lineNum">     303</span>              :     Measure,</span>
+<span id="L304"><span class="lineNum">     304</span>              :     Track,</span>
+<span id="L305"><span class="lineNum">     305</span>              :     Frame,</span>
+<span id="L306"><span class="lineNum">     306</span>              :     System,</span>
+<span id="L307"><span class="lineNum">     307</span>              :     String // TAB Staff</span>
+<span id="L308"><span class="lineNum">     308</span>              : };</span>
+<span id="L309"><span class="lineNum">     309</span>              : </span>
+<span id="L310"><span class="lineNum">     310</span>              : enum class AddRemoveSystemLockType : signed char</span>
+<span id="L311"><span class="lineNum">     311</span>              : {</span>
+<span id="L312"><span class="lineNum">     312</span>              :     AfterEachSystem = -1,</span>
+<span id="L313"><span class="lineNum">     313</span>              :     None = 0,</span>
+<span id="L314"><span class="lineNum">     314</span>              :     MeasuresInterval</span>
 <span id="L315"><span class="lineNum">     315</span>              : };</span>
 <span id="L316"><span class="lineNum">     316</span>              : </span>
-<span id="L317"><span class="lineNum">     317</span>              : struct FilterNotesOptions : FilterElementsOptions</span>
+<span id="L317"><span class="lineNum">     317</span>              : enum class BoxType : unsigned char</span>
 <span id="L318"><span class="lineNum">     318</span>              : {</span>
-<span id="L319"><span class="lineNum">     319</span>              :     int pitch = -1;</span>
-<span id="L320"><span class="lineNum">     320</span>              :     int string = mu::engraving::INVALID_STRING_INDEX;</span>
-<span id="L321"><span class="lineNum">     321</span>              :     int tpc = mu::engraving::Tpc::TPC_INVALID;</span>
-<span id="L322"><span class="lineNum">     322</span>              :     mu::engraving::NoteHeadGroup notehead = mu::engraving::NoteHeadGroup::HEAD_INVALID;</span>
-<span id="L323"><span class="lineNum">     323</span>              :     mu::engraving::TDuration durationType = mu::engraving::TDuration();</span>
-<span id="L324"><span class="lineNum">     324</span>              :     mu::engraving::NoteType noteType = mu::engraving::NoteType::INVALID;</span>
+<span id="L319"><span class="lineNum">     319</span>              :     Unknown,</span>
+<span id="L320"><span class="lineNum">     320</span>              :     Vertical,</span>
+<span id="L321"><span class="lineNum">     321</span>              :     Horizontal,</span>
+<span id="L322"><span class="lineNum">     322</span>              :     Measure,</span>
+<span id="L323"><span class="lineNum">     323</span>              :     Text,</span>
+<span id="L324"><span class="lineNum">     324</span>              :     Fret</span>
 <span id="L325"><span class="lineNum">     325</span>              : };</span>
 <span id="L326"><span class="lineNum">     326</span>              : </span>
-<span id="L327"><span class="lineNum">     327</span>              : struct TransposeOptions</span>
-<span id="L328"><span class="lineNum">     328</span>              : {</span>
-<span id="L329"><span class="lineNum">     329</span>              :     TransposeMode mode = TransposeMode::UNKNOWN;</span>
-<span id="L330"><span class="lineNum">     330</span>              :     TransposeDirection direction = TransposeDirection::UNKNOWN;</span>
-<span id="L331"><span class="lineNum">     331</span>              :     Key key = Key::C;</span>
-<span id="L332"><span class="lineNum">     332</span>              :     int interval = 0;</span>
-<span id="L333"><span class="lineNum">     333</span>              :     bool needTransposeKeys = false;</span>
-<span id="L334"><span class="lineNum">     334</span>              :     bool needTransposeChordNames = false;</span>
-<span id="L335"><span class="lineNum">     335</span>              :     bool needTransposeDoubleSharpsFlats = false;</span>
-<span id="L336"><span class="lineNum">     336</span>              : };</span>
-<span id="L337"><span class="lineNum">     337</span>              : </span>
-<span id="L338"><span class="lineNum">     338</span>              : enum class ChangeDurationMode : unsigned char</span>
-<span id="L339"><span class="lineNum">     339</span>              : {</span>
-<span id="L340"><span class="lineNum">     340</span>              :     Double,</span>
-<span id="L341"><span class="lineNum">     341</span>              :     Halve,</span>
-<span id="L342"><span class="lineNum">     342</span>              :     DoubleDotted,</span>
-<span id="L343"><span class="lineNum">     343</span>              :     HalveDotted,</span>
-<span id="L344"><span class="lineNum">     344</span>              : };</span>
-<span id="L345"><span class="lineNum">     345</span>              : </span>
-<span id="L346"><span class="lineNum">     346</span>              : enum class ScoreConfigType : unsigned char</span>
-<span id="L347"><span class="lineNum">     347</span>              : {</span>
-<span id="L348"><span class="lineNum">     348</span>              :     ShowInvisibleElements,</span>
-<span id="L349"><span class="lineNum">     349</span>              :     ShowUnprintableElements,</span>
-<span id="L350"><span class="lineNum">     350</span>              :     ShowFrames,</span>
-<span id="L351"><span class="lineNum">     351</span>              :     ShowPageMargins,</span>
-<span id="L352"><span class="lineNum">     352</span>              :     ShowSoundFlags,</span>
-<span id="L353"><span class="lineNum">     353</span>              :     MarkIrregularMeasures</span>
-<span id="L354"><span class="lineNum">     354</span>              : };</span>
-<span id="L355"><span class="lineNum">     355</span>              : </span>
-<span id="L356"><span class="lineNum">     356</span>              : struct ScoreConfig</span>
-<span id="L357"><span class="lineNum">     357</span>              : {</span>
-<span id="L358"><span class="lineNum">     358</span>              :     std::map&lt;ScoreConfigType, bool&gt; config = {</span>
-<span id="L359"><span class="lineNum">     359</span>              :         { ScoreConfigType::ShowInvisibleElements, false },</span>
-<span id="L360"><span class="lineNum">     360</span>              :         { ScoreConfigType::ShowUnprintableElements, false },</span>
-<span id="L361"><span class="lineNum">     361</span>              :         { ScoreConfigType::ShowFrames, false },</span>
-<span id="L362"><span class="lineNum">     362</span>              :         { ScoreConfigType::ShowPageMargins, false },</span>
-<span id="L363"><span class="lineNum">     363</span>              :         { ScoreConfigType::ShowSoundFlags, false },</span>
-<span id="L364"><span class="lineNum">     364</span>              :         { ScoreConfigType::MarkIrregularMeasures, false },</span>
-<span id="L365"><span class="lineNum">     365</span>              :     };</span>
-<span id="L366"><span class="lineNum">     366</span>              : </span>
-<span id="L367"><span class="lineNum">     367</span> <span class="tlaUNC">           0 :     bool isShown(ScoreConfigType type) const</span></span>
-<span id="L368"><span class="lineNum">     368</span>              :     {</span>
-<span id="L369"><span class="lineNum">     369</span> <span class="tlaUNC">           0 :         auto it = config.find(type);</span></span>
-<span id="L370"><span class="lineNum">     370</span> <span class="tlaUNC">           0 :         if (it != config.end()) {</span></span>
-<span id="L371"><span class="lineNum">     371</span> <span class="tlaUNC">           0 :             return it-&gt;second;</span></span>
-<span id="L372"><span class="lineNum">     372</span>              :         }</span>
-<span id="L373"><span class="lineNum">     373</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L374"><span class="lineNum">     374</span>              :     }</span>
-<span id="L375"><span class="lineNum">     375</span>              : </span>
-<span id="L376"><span class="lineNum">     376</span> <span class="tlaUNC">           0 :     void setShown(ScoreConfigType type, bool show)</span></span>
-<span id="L377"><span class="lineNum">     377</span>              :     {</span>
-<span id="L378"><span class="lineNum">     378</span> <span class="tlaUNC">           0 :         config[type] = show;</span></span>
-<span id="L379"><span class="lineNum">     379</span> <span class="tlaUNC">           0 :     }</span></span>
-<span id="L380"><span class="lineNum">     380</span>              : </span>
-<span id="L381"><span class="lineNum">     381</span> <span class="tlaUNC">           0 :     bool operator==(const ScoreConfig&amp; other) const</span></span>
-<span id="L382"><span class="lineNum">     382</span>              :     {</span>
-<span id="L383"><span class="lineNum">     383</span> <span class="tlaUNC">           0 :         return config == other.config;</span></span>
-<span id="L384"><span class="lineNum">     384</span>              :     }</span>
-<span id="L385"><span class="lineNum">     385</span>              : };</span>
-<span id="L386"><span class="lineNum">     386</span>              : </span>
-<span id="L387"><span class="lineNum">     387</span>              : enum class BracketsType : unsigned char</span>
-<span id="L388"><span class="lineNum">     388</span>              : {</span>
-<span id="L389"><span class="lineNum">     389</span>              :     Brackets,</span>
-<span id="L390"><span class="lineNum">     390</span>              :     Braces,</span>
-<span id="L391"><span class="lineNum">     391</span>              :     Parentheses</span>
-<span id="L392"><span class="lineNum">     392</span>              : };</span>
-<span id="L393"><span class="lineNum">     393</span>              : </span>
-<span id="L394"><span class="lineNum">     394</span>              : //! NOTE Which end of an element (hairpin, gradual tempo change) is snapped to</span>
-<span id="L395"><span class="lineNum">     395</span>              : //! the adjacent item. Only `Prev` applies to hairpins, `Next` applies to both</span>
-<span id="L396"><span class="lineNum">     396</span>              : //! hairpins and gradual tempo changes.</span>
-<span id="L397"><span class="lineNum">     397</span>              : enum class SnapDirection : unsigned char</span>
-<span id="L398"><span class="lineNum">     398</span>              : {</span>
-<span id="L399"><span class="lineNum">     399</span>              :     Prev = 0,</span>
-<span id="L400"><span class="lineNum">     400</span>              :     Next</span>
+<span id="L327"><span class="lineNum">     327</span>              : enum class AddBoxesTarget : unsigned char {</span>
+<span id="L328"><span class="lineNum">     328</span>              :     AfterSelection,</span>
+<span id="L329"><span class="lineNum">     329</span>              :     BeforeSelection,</span>
+<span id="L330"><span class="lineNum">     330</span>              :     AtStartOfScore,</span>
+<span id="L331"><span class="lineNum">     331</span>              :     AtEndOfScore</span>
+<span id="L332"><span class="lineNum">     332</span>              : };</span>
+<span id="L333"><span class="lineNum">     333</span>              : </span>
+<span id="L334"><span class="lineNum">     334</span>              : enum class NoteName : unsigned char</span>
+<span id="L335"><span class="lineNum">     335</span>              : {</span>
+<span id="L336"><span class="lineNum">     336</span>              :     C = 0,</span>
+<span id="L337"><span class="lineNum">     337</span>              :     D,</span>
+<span id="L338"><span class="lineNum">     338</span>              :     E,</span>
+<span id="L339"><span class="lineNum">     339</span>              :     F,</span>
+<span id="L340"><span class="lineNum">     340</span>              :     G,</span>
+<span id="L341"><span class="lineNum">     341</span>              :     A,</span>
+<span id="L342"><span class="lineNum">     342</span>              :     B</span>
+<span id="L343"><span class="lineNum">     343</span>              : };</span>
+<span id="L344"><span class="lineNum">     344</span>              : </span>
+<span id="L345"><span class="lineNum">     345</span>              : enum class PastingType : unsigned char {</span>
+<span id="L346"><span class="lineNum">     346</span>              :     Default,</span>
+<span id="L347"><span class="lineNum">     347</span>              :     Half,</span>
+<span id="L348"><span class="lineNum">     348</span>              :     Double,</span>
+<span id="L349"><span class="lineNum">     349</span>              :     Special</span>
+<span id="L350"><span class="lineNum">     350</span>              : };</span>
+<span id="L351"><span class="lineNum">     351</span>              : </span>
+<span id="L352"><span class="lineNum">     352</span>              : struct FilterElementsOptions</span>
+<span id="L353"><span class="lineNum">     353</span>              : {</span>
+<span id="L354"><span class="lineNum">     354</span>              :     ElementType elementType = ElementType::INVALID;</span>
+<span id="L355"><span class="lineNum">     355</span>              :     int staffStart = -1;</span>
+<span id="L356"><span class="lineNum">     356</span>              :     int staffEnd = -1;</span>
+<span id="L357"><span class="lineNum">     357</span>              :     int voice = -1;</span>
+<span id="L358"><span class="lineNum">     358</span>              :     const mu::engraving::System* system = nullptr;</span>
+<span id="L359"><span class="lineNum">     359</span>              :     Fraction durationTicks{ -1, 1 };</span>
+<span id="L360"><span class="lineNum">     360</span>              :     Fraction beat{ 0, 0 };</span>
+<span id="L361"><span class="lineNum">     361</span>              :     const mu::engraving::Measure* measure = nullptr;</span>
+<span id="L362"><span class="lineNum">     362</span>              : </span>
+<span id="L363"><span class="lineNum">     363</span>              :     bool bySubtype = false;</span>
+<span id="L364"><span class="lineNum">     364</span>              :     int subtype = -1;</span>
+<span id="L365"><span class="lineNum">     365</span>              : </span>
+<span id="L366"><span class="lineNum">     366</span>              :     bool isValid() const</span>
+<span id="L367"><span class="lineNum">     367</span>              :     {</span>
+<span id="L368"><span class="lineNum">     368</span>              :         return elementType != ElementType::INVALID;</span>
+<span id="L369"><span class="lineNum">     369</span>              :     }</span>
+<span id="L370"><span class="lineNum">     370</span>              : </span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaUNC tlaBgUNC">           0 :     virtual ~FilterElementsOptions() = default;</span></span>
+<span id="L372"><span class="lineNum">     372</span>              : };</span>
+<span id="L373"><span class="lineNum">     373</span>              : </span>
+<span id="L374"><span class="lineNum">     374</span>              : struct FilterNotesOptions : FilterElementsOptions</span>
+<span id="L375"><span class="lineNum">     375</span>              : {</span>
+<span id="L376"><span class="lineNum">     376</span>              :     int pitch = -1;</span>
+<span id="L377"><span class="lineNum">     377</span>              :     int string = mu::engraving::INVALID_STRING_INDEX;</span>
+<span id="L378"><span class="lineNum">     378</span>              :     int tpc = mu::engraving::Tpc::TPC_INVALID;</span>
+<span id="L379"><span class="lineNum">     379</span>              :     mu::engraving::NoteHeadGroup notehead = mu::engraving::NoteHeadGroup::HEAD_INVALID;</span>
+<span id="L380"><span class="lineNum">     380</span>              :     mu::engraving::TDuration durationType = mu::engraving::TDuration();</span>
+<span id="L381"><span class="lineNum">     381</span>              :     mu::engraving::NoteType noteType = mu::engraving::NoteType::INVALID;</span>
+<span id="L382"><span class="lineNum">     382</span>              : };</span>
+<span id="L383"><span class="lineNum">     383</span>              : </span>
+<span id="L384"><span class="lineNum">     384</span>              : struct TransposeOptions</span>
+<span id="L385"><span class="lineNum">     385</span>              : {</span>
+<span id="L386"><span class="lineNum">     386</span>              :     TransposeMode mode = TransposeMode::UNKNOWN;</span>
+<span id="L387"><span class="lineNum">     387</span>              :     TransposeDirection direction = TransposeDirection::UNKNOWN;</span>
+<span id="L388"><span class="lineNum">     388</span>              :     Key key = Key::C;</span>
+<span id="L389"><span class="lineNum">     389</span>              :     int interval = 0;</span>
+<span id="L390"><span class="lineNum">     390</span>              :     bool needTransposeKeys = false;</span>
+<span id="L391"><span class="lineNum">     391</span>              :     bool needTransposeChordNames = false;</span>
+<span id="L392"><span class="lineNum">     392</span>              :     bool needTransposeDoubleSharpsFlats = false;</span>
+<span id="L393"><span class="lineNum">     393</span>              : };</span>
+<span id="L394"><span class="lineNum">     394</span>              : </span>
+<span id="L395"><span class="lineNum">     395</span>              : enum class ChangeDurationMode : unsigned char</span>
+<span id="L396"><span class="lineNum">     396</span>              : {</span>
+<span id="L397"><span class="lineNum">     397</span>              :     Double,</span>
+<span id="L398"><span class="lineNum">     398</span>              :     Halve,</span>
+<span id="L399"><span class="lineNum">     399</span>              :     DoubleDotted,</span>
+<span id="L400"><span class="lineNum">     400</span>              :     HalveDotted,</span>
 <span id="L401"><span class="lineNum">     401</span>              : };</span>
 <span id="L402"><span class="lineNum">     402</span>              : </span>
-<span id="L403"><span class="lineNum">     403</span>              : static constexpr int MAX_FRET = 14;</span>
-<span id="L404"><span class="lineNum">     404</span>              : </span>
-<span id="L405"><span class="lineNum">     405</span> <span class="tlaUNC">           0 : constexpr bool isNotesIntervalValid(int interval)</span></span>
-<span id="L406"><span class="lineNum">     406</span>              : {</span>
-<span id="L407"><span class="lineNum">     407</span> <span class="tlaUNC">           0 :     return interval &gt;= mu::engraving::MIN_NOTES_INTERVAL &amp;&amp; interval &lt;= mu::engraving::MAX_NOTES_INTERVAL</span></span>
-<span id="L408"><span class="lineNum">     408</span> <span class="tlaUNC">           0 :            &amp;&amp; interval != 0 &amp;&amp; interval != -1;</span></span>
-<span id="L409"><span class="lineNum">     409</span>              : }</span>
-<span id="L410"><span class="lineNum">     410</span>              : </span>
-<span id="L411"><span class="lineNum">     411</span> <span class="tlaUNC">           0 : constexpr bool isVoiceIndexValid(voice_idx_t voiceIndex)</span></span>
-<span id="L412"><span class="lineNum">     412</span>              : {</span>
-<span id="L413"><span class="lineNum">     413</span> <span class="tlaUNC">           0 :     return voiceIndex &lt; mu::engraving::MAX_VOICES;</span></span>
-<span id="L414"><span class="lineNum">     414</span>              : }</span>
-<span id="L415"><span class="lineNum">     415</span>              : </span>
-<span id="L416"><span class="lineNum">     416</span> <span class="tlaGNC tlaBgGNC">           6 : inline bool isVerticalBoxTextStyle(TextStyleType type)</span></span>
-<span id="L417"><span class="lineNum">     417</span>              : {</span>
-<span id="L418"><span class="lineNum">     418</span>              :     static const std::set&lt;TextStyleType&gt; types {</span>
-<span id="L419"><span class="lineNum">     419</span>              :         TextStyleType::TITLE,</span>
-<span id="L420"><span class="lineNum">     420</span>              :         TextStyleType::SUBTITLE,</span>
-<span id="L421"><span class="lineNum">     421</span>              :         TextStyleType::COMPOSER,</span>
-<span id="L422"><span class="lineNum">     422</span>              :         TextStyleType::LYRICIST,</span>
-<span id="L423"><span class="lineNum">     423</span>              :         TextStyleType::INSTRUMENT_EXCERPT,</span>
-<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">           8 :     };</span></span>
-<span id="L425"><span class="lineNum">     425</span>              : </span>
-<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">           6 :     return muse::contains(types, type);</span></span>
-<span id="L427"><span class="lineNum">     427</span>              : }</span>
-<span id="L428"><span class="lineNum">     428</span>              : </span>
-<span id="L429"><span class="lineNum">     429</span>              : static const mu::engraving::ElementTypeSet NOTE_REST_TYPES {</span>
-<span id="L430"><span class="lineNum">     430</span>              :     mu::engraving::ElementType::NOTE,</span>
-<span id="L431"><span class="lineNum">     431</span>              :     mu::engraving::ElementType::REST,</span>
-<span id="L432"><span class="lineNum">     432</span>              : };</span>
-<span id="L433"><span class="lineNum">     433</span>              : }</span>
+<span id="L403"><span class="lineNum">     403</span>              : enum class ScoreConfigType : unsigned char</span>
+<span id="L404"><span class="lineNum">     404</span>              : {</span>
+<span id="L405"><span class="lineNum">     405</span>              :     ShowInvisibleElements,</span>
+<span id="L406"><span class="lineNum">     406</span>              :     ShowUnprintableElements,</span>
+<span id="L407"><span class="lineNum">     407</span>              :     ShowFrames,</span>
+<span id="L408"><span class="lineNum">     408</span>              :     ShowPageMargins,</span>
+<span id="L409"><span class="lineNum">     409</span>              :     ShowSoundFlags,</span>
+<span id="L410"><span class="lineNum">     410</span>              :     MarkIrregularMeasures</span>
+<span id="L411"><span class="lineNum">     411</span>              : };</span>
+<span id="L412"><span class="lineNum">     412</span>              : </span>
+<span id="L413"><span class="lineNum">     413</span>              : struct ScoreConfig</span>
+<span id="L414"><span class="lineNum">     414</span>              : {</span>
+<span id="L415"><span class="lineNum">     415</span>              :     std::map&lt;ScoreConfigType, bool&gt; config = {</span>
+<span id="L416"><span class="lineNum">     416</span>              :         { ScoreConfigType::ShowInvisibleElements, false },</span>
+<span id="L417"><span class="lineNum">     417</span>              :         { ScoreConfigType::ShowUnprintableElements, false },</span>
+<span id="L418"><span class="lineNum">     418</span>              :         { ScoreConfigType::ShowFrames, false },</span>
+<span id="L419"><span class="lineNum">     419</span>              :         { ScoreConfigType::ShowPageMargins, false },</span>
+<span id="L420"><span class="lineNum">     420</span>              :         { ScoreConfigType::ShowSoundFlags, false },</span>
+<span id="L421"><span class="lineNum">     421</span>              :         { ScoreConfigType::MarkIrregularMeasures, false },</span>
+<span id="L422"><span class="lineNum">     422</span>              :     };</span>
+<span id="L423"><span class="lineNum">     423</span>              : </span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaUNC">           0 :     bool isShown(ScoreConfigType type) const</span></span>
+<span id="L425"><span class="lineNum">     425</span>              :     {</span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaUNC">           0 :         auto it = config.find(type);</span></span>
+<span id="L427"><span class="lineNum">     427</span> <span class="tlaUNC">           0 :         if (it != config.end()) {</span></span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaUNC">           0 :             return it-&gt;second;</span></span>
+<span id="L429"><span class="lineNum">     429</span>              :         }</span>
+<span id="L430"><span class="lineNum">     430</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L431"><span class="lineNum">     431</span>              :     }</span>
+<span id="L432"><span class="lineNum">     432</span>              : </span>
+<span id="L433"><span class="lineNum">     433</span> <span class="tlaUNC">           0 :     void setShown(ScoreConfigType type, bool show)</span></span>
+<span id="L434"><span class="lineNum">     434</span>              :     {</span>
+<span id="L435"><span class="lineNum">     435</span> <span class="tlaUNC">           0 :         config[type] = show;</span></span>
+<span id="L436"><span class="lineNum">     436</span> <span class="tlaUNC">           0 :     }</span></span>
+<span id="L437"><span class="lineNum">     437</span>              : </span>
+<span id="L438"><span class="lineNum">     438</span> <span class="tlaUNC">           0 :     bool operator==(const ScoreConfig&amp; other) const</span></span>
+<span id="L439"><span class="lineNum">     439</span>              :     {</span>
+<span id="L440"><span class="lineNum">     440</span> <span class="tlaUNC">           0 :         return config == other.config;</span></span>
+<span id="L441"><span class="lineNum">     441</span>              :     }</span>
+<span id="L442"><span class="lineNum">     442</span>              : };</span>
+<span id="L443"><span class="lineNum">     443</span>              : </span>
+<span id="L444"><span class="lineNum">     444</span>              : enum class BracketsType : unsigned char</span>
+<span id="L445"><span class="lineNum">     445</span>              : {</span>
+<span id="L446"><span class="lineNum">     446</span>              :     Brackets,</span>
+<span id="L447"><span class="lineNum">     447</span>              :     Braces,</span>
+<span id="L448"><span class="lineNum">     448</span>              :     Parentheses</span>
+<span id="L449"><span class="lineNum">     449</span>              : };</span>
+<span id="L450"><span class="lineNum">     450</span>              : </span>
+<span id="L451"><span class="lineNum">     451</span>              : //! NOTE Which end of an element (hairpin, gradual tempo change) is snapped to</span>
+<span id="L452"><span class="lineNum">     452</span>              : //! the adjacent item. Only `Prev` applies to hairpins, `Next` applies to both</span>
+<span id="L453"><span class="lineNum">     453</span>              : //! hairpins and gradual tempo changes.</span>
+<span id="L454"><span class="lineNum">     454</span>              : enum class SnapDirection : unsigned char</span>
+<span id="L455"><span class="lineNum">     455</span>              : {</span>
+<span id="L456"><span class="lineNum">     456</span>              :     Prev = 0,</span>
+<span id="L457"><span class="lineNum">     457</span>              :     Next</span>
+<span id="L458"><span class="lineNum">     458</span>              : };</span>
+<span id="L459"><span class="lineNum">     459</span>              : </span>
+<span id="L460"><span class="lineNum">     460</span>              : static constexpr int MAX_FRET = 14;</span>
+<span id="L461"><span class="lineNum">     461</span>              : </span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaUNC">           0 : constexpr bool isNotesIntervalValid(int interval)</span></span>
+<span id="L463"><span class="lineNum">     463</span>              : {</span>
+<span id="L464"><span class="lineNum">     464</span> <span class="tlaUNC">           0 :     return interval &gt;= mu::engraving::MIN_NOTES_INTERVAL &amp;&amp; interval &lt;= mu::engraving::MAX_NOTES_INTERVAL</span></span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaUNC">           0 :            &amp;&amp; interval != 0 &amp;&amp; interval != -1;</span></span>
+<span id="L466"><span class="lineNum">     466</span>              : }</span>
+<span id="L467"><span class="lineNum">     467</span>              : </span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaUNC">           0 : constexpr bool isVoiceIndexValid(voice_idx_t voiceIndex)</span></span>
+<span id="L469"><span class="lineNum">     469</span>              : {</span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaUNC">           0 :     return voiceIndex &lt; mu::engraving::MAX_VOICES;</span></span>
+<span id="L471"><span class="lineNum">     471</span>              : }</span>
+<span id="L472"><span class="lineNum">     472</span>              : </span>
+<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC tlaBgGNC">           6 : inline bool isVerticalBoxTextStyle(TextStyleType type)</span></span>
+<span id="L474"><span class="lineNum">     474</span>              : {</span>
+<span id="L475"><span class="lineNum">     475</span>              :     static const std::set&lt;TextStyleType&gt; types {</span>
+<span id="L476"><span class="lineNum">     476</span>              :         TextStyleType::TITLE,</span>
+<span id="L477"><span class="lineNum">     477</span>              :         TextStyleType::SUBTITLE,</span>
+<span id="L478"><span class="lineNum">     478</span>              :         TextStyleType::COMPOSER,</span>
+<span id="L479"><span class="lineNum">     479</span>              :         TextStyleType::LYRICIST,</span>
+<span id="L480"><span class="lineNum">     480</span>              :         TextStyleType::INSTRUMENT_EXCERPT,</span>
+<span id="L481"><span class="lineNum">     481</span> <span class="tlaGNC">           8 :     };</span></span>
+<span id="L482"><span class="lineNum">     482</span>              : </span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">           6 :     return muse::contains(types, type);</span></span>
+<span id="L484"><span class="lineNum">     484</span>              : }</span>
+<span id="L485"><span class="lineNum">     485</span>              : </span>
+<span id="L486"><span class="lineNum">     486</span>              : static const mu::engraving::ElementTypeSet NOTE_REST_TYPES {</span>
+<span id="L487"><span class="lineNum">     487</span>              :     mu::engraving::ElementType::NOTE,</span>
+<span id="L488"><span class="lineNum">     488</span>              :     mu::engraving::ElementType::REST,</span>
+<span id="L489"><span class="lineNum">     489</span>              : };</span>
+<span id="L490"><span class="lineNum">     490</span>              : }</span>
         </pre>
               </td>
             </tr>

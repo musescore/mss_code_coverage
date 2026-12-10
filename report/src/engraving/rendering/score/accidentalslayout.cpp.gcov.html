@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -130,15 +130,15 @@
 <span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">        3081 :     m_alignOffsetOctaves = style.styleB(Sid::alignOffsetOctaveAccidentals);</span></span>
 <span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">        3081 : }</span></span>
 <span id="L74"><span class="lineNum">      74</span>              : </span>
-<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">      111883 : void AccidentalsLayout::layoutAccidentals(const std::vector&lt;Chord*&gt;&amp; chords, LayoutContext&amp; ctx)</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">      114344 : void AccidentalsLayout::layoutAccidentals(const std::vector&lt;Chord*&gt;&amp; chords, LayoutContext&amp; ctx)</span></span>
 <span id="L76"><span class="lineNum">      76</span>              : {</span>
-<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">      111883 :     std::vector&lt;Accidental*&gt; allAccidentals;</span></span>
-<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">      111883 :     std::vector&lt;Accidental*&gt; redundantAccidentals;</span></span>
-<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">      111883 :     std::vector&lt;Accidental*&gt; invisibleAccidentals;</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">      114344 :     std::vector&lt;Accidental*&gt; allAccidentals;</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">      114344 :     std::vector&lt;Accidental*&gt; redundantAccidentals;</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">      114344 :     std::vector&lt;Accidental*&gt; invisibleAccidentals;</span></span>
 <span id="L80"><span class="lineNum">      80</span>              : </span>
-<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">      111883 :     collectAccidentals(chords, allAccidentals, redundantAccidentals, invisibleAccidentals);</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">      114344 :     collectAccidentals(chords, allAccidentals, redundantAccidentals, invisibleAccidentals);</span></span>
 <span id="L82"><span class="lineNum">      82</span>              : </span>
-<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">      111891 :     for (Accidental* acc : invisibleAccidentals) {</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">      114352 :     for (Accidental* acc : invisibleAccidentals) {</span></span>
 <span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">           8 :         acc-&gt;computeMag();</span></span>
 <span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">           8 :         TLayout::layoutAccidental(acc, acc-&gt;mutldata(), ctx.conf());</span></span>
 <span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">           8 :         double x = -acc-&gt;ldata()-&gt;bbox().width();</span></span>
@@ -146,8 +146,8 @@
 <span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">           8 :         acc-&gt;setPos(x, 0.0);</span></span>
 <span id="L89"><span class="lineNum">      89</span>              :     }</span>
 <span id="L90"><span class="lineNum">      90</span>              : </span>
-<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">      111883 :     if (allAccidentals.empty()) {</span></span>
-<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">      108802 :         return;</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">      114344 :     if (allAccidentals.empty()) {</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">      111263 :         return;</span></span>
 <span id="L93"><span class="lineNum">      93</span>              :     }</span>
 <span id="L94"><span class="lineNum">      94</span>              : </span>
 <span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">        3081 :     for (Accidental* acc : redundantAccidentals) {</span></span>
@@ -163,16 +163,16 @@
 <span id="L105"><span class="lineNum">     105</span>              : </span>
 <span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">        3081 :     AccidentalsLayoutContext accidentalsLayoutContext(std::move(allAccidentals), chords);</span></span>
 <span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">        3081 :     doAccidentalPlacement(accidentalsLayoutContext);</span></span>
-<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">      329487 : }</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">      336870 : }</span></span>
 <span id="L109"><span class="lineNum">     109</span>              : </span>
-<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">      111883 : void AccidentalsLayout::collectAccidentals(const std::vector&lt;Chord*&gt; chords, std::vector&lt;Accidental*&gt;&amp; allAccidentals,</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">      114344 : void AccidentalsLayout::collectAccidentals(const std::vector&lt;Chord*&gt; chords, std::vector&lt;Accidental*&gt;&amp; allAccidentals,</span></span>
 <span id="L111"><span class="lineNum">     111</span>              :                                            std::vector&lt;Accidental*&gt;&amp; redundantAccidentals, std::vector&lt;Accidental*&gt;&amp; invisibleAccidentals)</span>
 <span id="L112"><span class="lineNum">     112</span>              : {</span>
-<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">      168783 :     for (const Chord* chord : chords) {</span></span>
-<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">      121104 :         for (const Note* note : chord-&gt;notes()) {</span></span>
-<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">       64204 :             Accidental* acc = note-&gt;accidental();</span></span>
-<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">       64204 :             if (!acc) {</span></span>
-<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">       60146 :                 continue;</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">      172242 :     for (const Chord* chord : chords) {</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">      123115 :         for (const Note* note : chord-&gt;notes()) {</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">       65217 :             Accidental* acc = note-&gt;accidental();</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">       65217 :             if (!acc) {</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">       61159 :                 continue;</span></span>
 <span id="L118"><span class="lineNum">     118</span>              :             }</span>
 <span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">        4058 :             if (accidentalIsRedundant(acc, allAccidentals)) {</span></span>
 <span id="L120"><span class="lineNum">     120</span> <span class="tlaUNC tlaBgUNC">           0 :                 redundantAccidentals.push_back(acc);</span></span>
@@ -183,7 +183,7 @@
 <span id="L125"><span class="lineNum">     125</span>              :             }</span>
 <span id="L126"><span class="lineNum">     126</span>              :         }</span>
 <span id="L127"><span class="lineNum">     127</span>              :     }</span>
-<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">      111883 : }</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">      114344 : }</span></span>
 <span id="L129"><span class="lineNum">     129</span>              : </span>
 <span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">        4058 : bool AccidentalsLayout::accidentalIsRedundant(const Accidental* acc, const std::vector&lt;Accidental*&gt;&amp; allAccidentals)</span></span>
 <span id="L131"><span class="lineNum">     131</span>              : {</span>
@@ -806,65 +806,65 @@
 <span id="L748"><span class="lineNum">     748</span> <span class="tlaGNC">       26063 :     for (const ShapeElement&amp; accidentalElement : accShape.elements()) {</span></span>
 <span id="L749"><span class="lineNum">     749</span> <span class="tlaGNC">       17963 :         double accTop = accidentalElement.top();</span></span>
 <span id="L750"><span class="lineNum">     750</span> <span class="tlaGNC">       17963 :         double accBottom = accidentalElement.bottom();</span></span>
-<span id="L751"><span class="lineNum">     751</span> <span class="tlaGNC">      156314 :         for (const ShapeElement&amp; chordElement : ctx.chordsShape.elements()) {</span></span>
-<span id="L752"><span class="lineNum">     752</span> <span class="tlaGNC">      138351 :             double chordElementTop = chordElement.top();</span></span>
-<span id="L753"><span class="lineNum">     753</span> <span class="tlaGNC">      138351 :             double chordElementBottom = chordElement.bottom();</span></span>
-<span id="L754"><span class="lineNum">     754</span> <span class="tlaGNC">      138351 :             if (mu::engraving::intersects(accTop, accBottom, chordElementTop, chordElementBottom,</span></span>
+<span id="L751"><span class="lineNum">     751</span> <span class="tlaGNC">      155633 :         for (const ShapeElement&amp; chordElement : ctx.chordsShape.elements()) {</span></span>
+<span id="L752"><span class="lineNum">     752</span> <span class="tlaGNC">      137670 :             double chordElementTop = chordElement.top();</span></span>
+<span id="L753"><span class="lineNum">     753</span> <span class="tlaGNC">      137670 :             double chordElementBottom = chordElement.bottom();</span></span>
+<span id="L754"><span class="lineNum">     754</span> <span class="tlaGNC">      137670 :             if (mu::engraving::intersects(accTop, accBottom, chordElementTop, chordElementBottom,</span></span>
 <span id="L755"><span class="lineNum">     755</span>              :                                           ctx.verticalAccidentalToChordClearance())) {</span>
-<span id="L756"><span class="lineNum">     756</span> <span class="tlaGNC">       79445 :                 double padding = computePadding(acc, chordElement.item(), ctx);</span></span>
-<span id="L757"><span class="lineNum">     757</span> <span class="tlaGNC">       79445 :                 padding += additionalPaddingForVerticals(acc, chordElement.item(), ctx);</span></span>
-<span id="L758"><span class="lineNum">     758</span> <span class="tlaGNC">       79445 :                 dist = std::max(dist, accidentalElement.right() - chordElement.left() + padding);</span></span>
+<span id="L756"><span class="lineNum">     756</span> <span class="tlaGNC">       79241 :                 double padding = computePadding(acc, chordElement.item(), ctx);</span></span>
+<span id="L757"><span class="lineNum">     757</span> <span class="tlaGNC">       79241 :                 padding += additionalPaddingForVerticals(acc, chordElement.item(), ctx);</span></span>
+<span id="L758"><span class="lineNum">     758</span> <span class="tlaGNC">       79241 :                 dist = std::max(dist, accidentalElement.right() - chordElement.left() + padding);</span></span>
 <span id="L759"><span class="lineNum">     759</span>              :             }</span>
-<span id="L760"><span class="lineNum">     760</span> <span class="tlaGNC">      138351 :             dist = std::max(dist, kerningLimitationsIntoChord(acc, accShape, chordElement, ctx));</span></span>
+<span id="L760"><span class="lineNum">     760</span> <span class="tlaGNC">      137670 :             dist = std::max(dist, kerningLimitationsIntoChord(acc, accShape, chordElement, ctx));</span></span>
 <span id="L761"><span class="lineNum">     761</span>              :         }</span>
 <span id="L762"><span class="lineNum">     762</span>              :     }</span>
 <span id="L763"><span class="lineNum">     763</span>              : </span>
 <span id="L764"><span class="lineNum">     764</span> <span class="tlaGNC">        8100 :     return dist;</span></span>
 <span id="L765"><span class="lineNum">     765</span>              : }</span>
 <span id="L766"><span class="lineNum">     766</span>              : </span>
-<span id="L767"><span class="lineNum">     767</span> <span class="tlaGNC">      138351 : double AccidentalsLayout::kerningLimitationsIntoChord(Accidental* acc, const Shape&amp; accShape, const ShapeElement&amp; chordElement,</span></span>
+<span id="L767"><span class="lineNum">     767</span> <span class="tlaGNC">      137670 : double AccidentalsLayout::kerningLimitationsIntoChord(Accidental* acc, const Shape&amp; accShape, const ShapeElement&amp; chordElement,</span></span>
 <span id="L768"><span class="lineNum">     768</span>              :                                                       const AccidentalsLayoutContext&amp; ctx)</span>
 <span id="L769"><span class="lineNum">     769</span>              : {</span>
-<span id="L770"><span class="lineNum">     770</span> <span class="tlaGNC">      138351 :     const EngravingItem* chordItem = chordElement.item();</span></span>
-<span id="L771"><span class="lineNum">     771</span> <span class="tlaGNC">      138351 :     if (!chordItem) {</span></span>
+<span id="L770"><span class="lineNum">     770</span> <span class="tlaGNC">      137670 :     const EngravingItem* chordItem = chordElement.item();</span></span>
+<span id="L771"><span class="lineNum">     771</span> <span class="tlaGNC">      137670 :     if (!chordItem) {</span></span>
 <span id="L772"><span class="lineNum">     772</span> <span class="tlaUNC tlaBgUNC">           0 :         return 0.0;</span></span>
 <span id="L773"><span class="lineNum">     773</span>              :     }</span>
 <span id="L774"><span class="lineNum">     774</span>              : </span>
-<span id="L775"><span class="lineNum">     775</span> <span class="tlaGNC tlaBgGNC">      138351 :     AccidentalType accType = acc-&gt;accidentalType();</span></span>
-<span id="L776"><span class="lineNum">     776</span> <span class="tlaGNC">      138351 :     if (chordItem-&gt;isLedgerLine() &amp;&amp; (accType == AccidentalType::NATURAL || accType == AccidentalType::SHARP)) {</span></span>
+<span id="L775"><span class="lineNum">     775</span> <span class="tlaGNC tlaBgGNC">      137670 :     AccidentalType accType = acc-&gt;accidentalType();</span></span>
+<span id="L776"><span class="lineNum">     776</span> <span class="tlaGNC">      137670 :     if (chordItem-&gt;isLedgerLine() &amp;&amp; (accType == AccidentalType::NATURAL || accType == AccidentalType::SHARP)) {</span></span>
 <span id="L777"><span class="lineNum">     777</span> <span class="tlaGNC">       30427 :         if (chordItem-&gt;y() &gt; accShape.top() &amp;&amp; chordItem-&gt;y() &lt; accShape.bottom()) {</span></span>
 <span id="L778"><span class="lineNum">     778</span> <span class="tlaGNC">        8627 :             return accShape.right() - chordElement.left() + ctx.sharpAndNaturalLedgerLinePadding();</span></span>
 <span id="L779"><span class="lineNum">     779</span>              :         }</span>
 <span id="L780"><span class="lineNum">     780</span>              :     }</span>
 <span id="L781"><span class="lineNum">     781</span>              : </span>
-<span id="L782"><span class="lineNum">     782</span> <span class="tlaGNC">      129724 :     return 0.0;</span></span>
+<span id="L782"><span class="lineNum">     782</span> <span class="tlaGNC">      129043 :     return 0.0;</span></span>
 <span id="L783"><span class="lineNum">     783</span>              : }</span>
 <span id="L784"><span class="lineNum">     784</span>              : </span>
-<span id="L785"><span class="lineNum">     785</span> <span class="tlaGNC">       79445 : double AccidentalsLayout::computePadding(Accidental* acc, const EngravingItem* chordElement, const AccidentalsLayoutContext&amp; ctx)</span></span>
+<span id="L785"><span class="lineNum">     785</span> <span class="tlaGNC">       79241 : double AccidentalsLayout::computePadding(Accidental* acc, const EngravingItem* chordElement, const AccidentalsLayoutContext&amp; ctx)</span></span>
 <span id="L786"><span class="lineNum">     786</span>              : {</span>
-<span id="L787"><span class="lineNum">     787</span> <span class="tlaGNC">       79445 :     AccidentalType accType = acc-&gt;accidentalType();</span></span>
-<span id="L788"><span class="lineNum">     788</span> <span class="tlaGNC">       79445 :     bool isFlat = accType == AccidentalType::FLAT || accType == AccidentalType::FLAT2;</span></span>
+<span id="L787"><span class="lineNum">     787</span> <span class="tlaGNC">       79241 :     AccidentalType accType = acc-&gt;accidentalType();</span></span>
+<span id="L788"><span class="lineNum">     788</span> <span class="tlaGNC">       79241 :     bool isFlat = accType == AccidentalType::FLAT || accType == AccidentalType::FLAT2;</span></span>
 <span id="L789"><span class="lineNum">     789</span>              : </span>
-<span id="L790"><span class="lineNum">     790</span> <span class="tlaGNC">       79445 :     bool kernFlatIntoLedger = isFlat &amp;&amp; chordElement-&gt;isLedgerLine() &amp;&amp; chordElement-&gt;y() &gt; acc-&gt;note()-&gt;y();</span></span>
-<span id="L791"><span class="lineNum">     791</span> <span class="tlaGNC">       79445 :     if (kernFlatIntoLedger) {</span></span>
+<span id="L790"><span class="lineNum">     790</span> <span class="tlaGNC">       79241 :     bool kernFlatIntoLedger = isFlat &amp;&amp; chordElement-&gt;isLedgerLine() &amp;&amp; chordElement-&gt;y() &gt; acc-&gt;note()-&gt;y();</span></span>
+<span id="L791"><span class="lineNum">     791</span> <span class="tlaGNC">       79241 :     if (kernFlatIntoLedger) {</span></span>
 <span id="L792"><span class="lineNum">     792</span> <span class="tlaGNC">         148 :         return 0.0;</span></span>
 <span id="L793"><span class="lineNum">     793</span>              :     }</span>
 <span id="L794"><span class="lineNum">     794</span>              : </span>
-<span id="L795"><span class="lineNum">     795</span> <span class="tlaGNC">       79297 :     const double yApproxThresholdForSharpLedgerKerning = 1.1 * ctx.spatium();</span></span>
-<span id="L796"><span class="lineNum">     796</span> <span class="tlaGNC">       48393 :     bool kernSharpIntoLedger = accType == AccidentalType::SHARP &amp;&amp; chordElement-&gt;isLedgerLine()</span></span>
-<span id="L797"><span class="lineNum">     797</span> <span class="tlaGNC">      127690 :                                &amp;&amp; chordElement-&gt;y() &gt; acc-&gt;note()-&gt;y() + yApproxThresholdForSharpLedgerKerning;</span></span>
-<span id="L798"><span class="lineNum">     798</span> <span class="tlaGNC">       79297 :     if (kernSharpIntoLedger) {</span></span>
+<span id="L795"><span class="lineNum">     795</span> <span class="tlaGNC">       79093 :     const double yApproxThresholdForSharpLedgerKerning = 1.1 * ctx.spatium();</span></span>
+<span id="L796"><span class="lineNum">     796</span> <span class="tlaGNC">       48237 :     bool kernSharpIntoLedger = accType == AccidentalType::SHARP &amp;&amp; chordElement-&gt;isLedgerLine()</span></span>
+<span id="L797"><span class="lineNum">     797</span> <span class="tlaGNC">      127330 :                                &amp;&amp; chordElement-&gt;y() &gt; acc-&gt;note()-&gt;y() + yApproxThresholdForSharpLedgerKerning;</span></span>
+<span id="L798"><span class="lineNum">     798</span> <span class="tlaGNC">       79093 :     if (kernSharpIntoLedger) {</span></span>
 <span id="L799"><span class="lineNum">     799</span> <span class="tlaGNC">         580 :         return 0.0;</span></span>
 <span id="L800"><span class="lineNum">     800</span>              :     }</span>
 <span id="L801"><span class="lineNum">     801</span>              : </span>
-<span id="L802"><span class="lineNum">     802</span> <span class="tlaGNC">       78717 :     bool kernFlatIntoNote = isFlat &amp;&amp; chordElement-&gt;isNote() &amp;&amp; chordElement-&gt;y() &gt; acc-&gt;note()-&gt;y();</span></span>
-<span id="L803"><span class="lineNum">     803</span> <span class="tlaGNC">       78717 :     if (kernFlatIntoNote) {</span></span>
+<span id="L802"><span class="lineNum">     802</span> <span class="tlaGNC">       78513 :     bool kernFlatIntoNote = isFlat &amp;&amp; chordElement-&gt;isNote() &amp;&amp; chordElement-&gt;y() &gt; acc-&gt;note()-&gt;y();</span></span>
+<span id="L803"><span class="lineNum">     803</span> <span class="tlaGNC">       78513 :     if (kernFlatIntoNote) {</span></span>
 <span id="L804"><span class="lineNum">     804</span> <span class="tlaGNC">         550 :         return ctx.reducedFlatToNotePadding();</span></span>
 <span id="L805"><span class="lineNum">     805</span>              :     }</span>
 <span id="L806"><span class="lineNum">     806</span>              : </span>
-<span id="L807"><span class="lineNum">     807</span> <span class="tlaGNC">       78167 :     const PaddingTable&amp; paddingTable = acc-&gt;score()-&gt;paddingTables().horizontalPaddingTable();</span></span>
+<span id="L807"><span class="lineNum">     807</span> <span class="tlaGNC">       77963 :     const PaddingTable&amp; paddingTable = acc-&gt;score()-&gt;paddingTables().horizontalPaddingTable();</span></span>
 <span id="L808"><span class="lineNum">     808</span>              : </span>
-<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">       78167 :     return paddingTable.at(ElementType::ACCIDENTAL).at(chordElement-&gt;type()) * 0.5 * (acc-&gt;mag() + chordElement-&gt;mag());</span></span>
+<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">       77963 :     return paddingTable.at(ElementType::ACCIDENTAL).at(chordElement-&gt;type()) * 0.5 * (acc-&gt;mag() + chordElement-&gt;mag());</span></span>
 <span id="L810"><span class="lineNum">     810</span>              : }</span>
 <span id="L811"><span class="lineNum">     811</span>              : </span>
 <span id="L812"><span class="lineNum">     812</span> <span class="tlaGNC">        4436 : double AccidentalsLayout::minAccidentalToAccidentalGroupDistance(Accidental* acc, Shape accShape, const Shape&amp; accidentalsShape,</span></span>
@@ -985,12 +985,12 @@
 <span id="L927"><span class="lineNum">     927</span> <span class="tlaGNC">         135 :            + (accType2 == AccidentalType::NATURAL ? ctx.naturalKerningOfFourth() : ctx.flatKerningOfFourth());</span></span>
 <span id="L928"><span class="lineNum">     928</span>              : }</span>
 <span id="L929"><span class="lineNum">     929</span>              : </span>
-<span id="L930"><span class="lineNum">     930</span> <span class="tlaGNC">       87493 : double AccidentalsLayout::additionalPaddingForVerticals(const Accidental* acc, const EngravingItem* item,</span></span>
+<span id="L930"><span class="lineNum">     930</span> <span class="tlaGNC">       87289 : double AccidentalsLayout::additionalPaddingForVerticals(const Accidental* acc, const EngravingItem* item,</span></span>
 <span id="L931"><span class="lineNum">     931</span>              :                                                         const AccidentalsLayoutContext&amp; ctx)</span>
 <span id="L932"><span class="lineNum">     932</span>              : {</span>
-<span id="L933"><span class="lineNum">     933</span> <span class="tlaGNC">      102580 :     if (acc-&gt;accidentalType() != AccidentalType::NATURAL || acc-&gt;bracket() != AccidentalBracket::NONE</span></span>
-<span id="L934"><span class="lineNum">     934</span> <span class="tlaGNC">      102580 :         || (!item-&gt;isAccidental() &amp;&amp; !item-&gt;isStem())) {</span></span>
-<span id="L935"><span class="lineNum">     935</span> <span class="tlaGNC">       84424 :         return 0.0;</span></span>
+<span id="L933"><span class="lineNum">     933</span> <span class="tlaGNC">      102352 :     if (acc-&gt;accidentalType() != AccidentalType::NATURAL || acc-&gt;bracket() != AccidentalBracket::NONE</span></span>
+<span id="L934"><span class="lineNum">     934</span> <span class="tlaGNC">      102352 :         || (!item-&gt;isAccidental() &amp;&amp; !item-&gt;isStem())) {</span></span>
+<span id="L935"><span class="lineNum">     935</span> <span class="tlaGNC">       84220 :         return 0.0;</span></span>
 <span id="L936"><span class="lineNum">     936</span>              :     }</span>
 <span id="L937"><span class="lineNum">     937</span>              : </span>
 <span id="L938"><span class="lineNum">     938</span> <span class="tlaGNC">        3069 :     if (item-&gt;isAccidental()) {</span></span>
@@ -1032,7 +1032,7 @@
 <span id="L974"><span class="lineNum">     974</span>              : </span>
 <span id="L975"><span class="lineNum">     975</span>              :     // Sort vertical sets by column</span>
 <span id="L976"><span class="lineNum">     976</span> <span class="tlaGNC">         289 :     std::sort(vertSets.begin(), vertSets.end(), [&amp;](auto&amp; set1, auto&amp; set2) {</span></span>
-<span id="L977"><span class="lineNum">     977</span> <span class="tlaGNC">          41 :         return set1.front()-&gt;ldata()-&gt;column &lt; set2.front()-&gt;ldata()-&gt;column;</span></span>
+<span id="L977"><span class="lineNum">     977</span> <span class="tlaGNC">          36 :         return set1.front()-&gt;ldata()-&gt;column &lt; set2.front()-&gt;ldata()-&gt;column;</span></span>
 <span id="L978"><span class="lineNum">     978</span>              :     });</span>
 <span id="L979"><span class="lineNum">     979</span>              : </span>
 <span id="L980"><span class="lineNum">     980</span> <span class="tlaGNC">         289 :     alignVerticalSets(vertSets, ctx);</span></span>

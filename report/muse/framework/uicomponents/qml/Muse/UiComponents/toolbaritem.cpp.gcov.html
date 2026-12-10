@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">200</td>
+            <td class="headerCovTableEntry">160</td>
             <td class="headerCovTableEntry">0</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -136,7 +136,7 @@
 <span id="L78"><span class="lineNum">      78</span> <span class="tlaUNC">           0 :         commandDispatcher()-&gt;dispatch(rcommand::Command(intent), m_params);</span></span>
 <span id="L79"><span class="lineNum">      79</span>              :     } else {</span>
 <span id="L80"><span class="lineNum">      80</span>              : #ifdef MUSE_MODULE_ACTIONS_SUPPORT</span>
-<span id="L81"><span class="lineNum">      81</span> <span class="tlaUNC">           0 :         dispatcher()-&gt;dispatch(intent, m_args);</span></span>
+<span id="L81"><span class="lineNum">      81</span>              :         dispatcher()-&gt;dispatch(intent, m_args);</span>
 <span id="L82"><span class="lineNum">      82</span>              : #endif</span>
 <span id="L83"><span class="lineNum">      83</span>              :     }</span>
 <span id="L84"><span class="lineNum">      84</span> <span class="tlaUNC">           0 : }</span></span>
@@ -146,7 +146,7 @@
 <span id="L88"><span class="lineNum">      88</span> <span class="tlaUNC">           0 :     for (const MenuItem* menuItem : m_menuItems) {</span></span>
 <span id="L89"><span class="lineNum">      89</span> <span class="tlaUNC">           0 :         if (menuItem-&gt;id() == menuId) {</span></span>
 <span id="L90"><span class="lineNum">      90</span>              : #ifdef MUSE_MODULE_ACTIONS_SUPPORT</span>
-<span id="L91"><span class="lineNum">      91</span> <span class="tlaUNC">           0 :             dispatcher()-&gt;dispatch(menuItem-&gt;actionCode(), menuItem-&gt;args());</span></span>
+<span id="L91"><span class="lineNum">      91</span>              :             dispatcher()-&gt;dispatch(menuItem-&gt;actionCode(), menuItem-&gt;args());</span>
 <span id="L92"><span class="lineNum">      92</span>              : #endif</span>
 <span id="L93"><span class="lineNum">      93</span> <span class="tlaUNC">           0 :             return;</span></span>
 <span id="L94"><span class="lineNum">      94</span>              :         }</span>
@@ -423,66 +423,66 @@
 <span id="L365"><span class="lineNum">     365</span>              : </span>
 <span id="L366"><span class="lineNum">     366</span>              : #ifdef MUSE_MODULE_ACTIONS_SUPPORT</span>
 <span id="L367"><span class="lineNum">     367</span>              : </span>
-<span id="L368"><span class="lineNum">     368</span> <span class="tlaUNC">           0 : ToolBarItem::ToolBarItem(const UiAction&amp; action, ToolBarItemType::Type type, QObject* parent)</span></span>
-<span id="L369"><span class="lineNum">     369</span> <span class="tlaUNC">           0 :     : QObject(parent), Contextable(iocCtxForQmlObject(this))</span></span>
+<span id="L368"><span class="lineNum">     368</span>              : ToolBarItem::ToolBarItem(const UiAction&amp; action, ToolBarItemType::Type type, QObject* parent)</span>
+<span id="L369"><span class="lineNum">     369</span>              :     : QObject(parent), Contextable(iocCtxForQmlObject(this))</span>
 <span id="L370"><span class="lineNum">     370</span>              : {</span>
-<span id="L371"><span class="lineNum">     371</span> <span class="tlaUNC">           0 :     m_id = QString::fromStdString(action.code);</span></span>
-<span id="L372"><span class="lineNum">     372</span> <span class="tlaUNC">           0 :     m_type = type;</span></span>
+<span id="L371"><span class="lineNum">     371</span>              :     m_id = QString::fromStdString(action.code);</span>
+<span id="L372"><span class="lineNum">     372</span>              :     m_type = type;</span>
 <span id="L373"><span class="lineNum">     373</span>              : </span>
-<span id="L374"><span class="lineNum">     374</span> <span class="tlaUNC">           0 :     setAction(action);</span></span>
-<span id="L375"><span class="lineNum">     375</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L374"><span class="lineNum">     374</span>              :     setAction(action);</span>
+<span id="L375"><span class="lineNum">     375</span>              : }</span>
 <span id="L376"><span class="lineNum">     376</span>              : </span>
-<span id="L377"><span class="lineNum">     377</span> <span class="tlaUNC">           0 : void ToolBarItem::setAction(const UiAction&amp; action)</span></span>
+<span id="L377"><span class="lineNum">     377</span>              : void ToolBarItem::setAction(const UiAction&amp; action)</span>
 <span id="L378"><span class="lineNum">     378</span>              : {</span>
-<span id="L379"><span class="lineNum">     379</span> <span class="tlaUNC">           0 :     m_intents[Qt::NoModifier] = action.code;</span></span>
-<span id="L380"><span class="lineNum">     380</span> <span class="tlaUNC">           0 :     m_title = action.title;</span></span>
-<span id="L381"><span class="lineNum">     381</span> <span class="tlaUNC">           0 :     m_description = action.description;</span></span>
-<span id="L382"><span class="lineNum">     382</span> <span class="tlaUNC">           0 :     m_icon = action.iconCode;</span></span>
-<span id="L383"><span class="lineNum">     383</span> <span class="tlaUNC">           0 :     m_checkable = action.checkable == ui::Checkable::Yes;</span></span>
+<span id="L379"><span class="lineNum">     379</span>              :     m_intents[Qt::NoModifier] = action.code;</span>
+<span id="L380"><span class="lineNum">     380</span>              :     m_title = action.title;</span>
+<span id="L381"><span class="lineNum">     381</span>              :     m_description = action.description;</span>
+<span id="L382"><span class="lineNum">     382</span>              :     m_icon = action.iconCode;</span>
+<span id="L383"><span class="lineNum">     383</span>              :     m_checkable = action.checkable == ui::Checkable::Yes;</span>
 <span id="L384"><span class="lineNum">     384</span>              : </span>
-<span id="L385"><span class="lineNum">     385</span> <span class="tlaUNC">           0 :     emit itemChanged();</span></span>
-<span id="L386"><span class="lineNum">     386</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L385"><span class="lineNum">     385</span>              :     emit itemChanged();</span>
+<span id="L386"><span class="lineNum">     386</span>              : }</span>
 <span id="L387"><span class="lineNum">     387</span>              : </span>
-<span id="L388"><span class="lineNum">     388</span> <span class="tlaUNC">           0 : UiAction ToolBarItem::action() const</span></span>
+<span id="L388"><span class="lineNum">     388</span>              : UiAction ToolBarItem::action() const</span>
 <span id="L389"><span class="lineNum">     389</span>              : {</span>
-<span id="L390"><span class="lineNum">     390</span> <span class="tlaUNC">           0 :     UiAction action;</span></span>
-<span id="L391"><span class="lineNum">     391</span> <span class="tlaUNC">           0 :     action.code = intent();</span></span>
-<span id="L392"><span class="lineNum">     392</span> <span class="tlaUNC">           0 :     action.title = m_title;</span></span>
-<span id="L393"><span class="lineNum">     393</span> <span class="tlaUNC">           0 :     action.description = m_description;</span></span>
-<span id="L394"><span class="lineNum">     394</span> <span class="tlaUNC">           0 :     action.iconCode = m_icon;</span></span>
-<span id="L395"><span class="lineNum">     395</span> <span class="tlaUNC">           0 :     action.checkable = m_checkable ? ui::Checkable::Yes : ui::Checkable::No;</span></span>
-<span id="L396"><span class="lineNum">     396</span> <span class="tlaUNC">           0 :     return action;</span></span>
-<span id="L397"><span class="lineNum">     397</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L390"><span class="lineNum">     390</span>              :     UiAction action;</span>
+<span id="L391"><span class="lineNum">     391</span>              :     action.code = intent();</span>
+<span id="L392"><span class="lineNum">     392</span>              :     action.title = m_title;</span>
+<span id="L393"><span class="lineNum">     393</span>              :     action.description = m_description;</span>
+<span id="L394"><span class="lineNum">     394</span>              :     action.iconCode = m_icon;</span>
+<span id="L395"><span class="lineNum">     395</span>              :     action.checkable = m_checkable ? ui::Checkable::Yes : ui::Checkable::No;</span>
+<span id="L396"><span class="lineNum">     396</span>              :     return action;</span>
+<span id="L397"><span class="lineNum">     397</span>              : }</span>
 <span id="L398"><span class="lineNum">     398</span>              : </span>
-<span id="L399"><span class="lineNum">     399</span> <span class="tlaUNC">           0 : muse::actions::ActionCode ToolBarItem::actionCode() const</span></span>
+<span id="L399"><span class="lineNum">     399</span>              : muse::actions::ActionCode ToolBarItem::actionCode() const</span>
 <span id="L400"><span class="lineNum">     400</span>              : {</span>
-<span id="L401"><span class="lineNum">     401</span> <span class="tlaUNC">           0 :     return intent();</span></span>
+<span id="L401"><span class="lineNum">     401</span>              :     return intent();</span>
 <span id="L402"><span class="lineNum">     402</span>              : }</span>
 <span id="L403"><span class="lineNum">     403</span>              : </span>
-<span id="L404"><span class="lineNum">     404</span> <span class="tlaUNC">           0 : void ToolBarItem::setState(const UiActionState&amp; state)</span></span>
+<span id="L404"><span class="lineNum">     404</span>              : void ToolBarItem::setState(const UiActionState&amp; state)</span>
 <span id="L405"><span class="lineNum">     405</span>              : {</span>
-<span id="L406"><span class="lineNum">     406</span> <span class="tlaUNC">           0 :     if (m_enabled == state.enabled &amp;&amp; m_checked == state.checked) {</span></span>
-<span id="L407"><span class="lineNum">     407</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L406"><span class="lineNum">     406</span>              :     if (m_enabled == state.enabled &amp;&amp; m_checked == state.checked) {</span>
+<span id="L407"><span class="lineNum">     407</span>              :         return;</span>
 <span id="L408"><span class="lineNum">     408</span>              :     }</span>
 <span id="L409"><span class="lineNum">     409</span>              : </span>
-<span id="L410"><span class="lineNum">     410</span> <span class="tlaUNC">           0 :     m_enabled = state.enabled;</span></span>
-<span id="L411"><span class="lineNum">     411</span> <span class="tlaUNC">           0 :     m_checked = state.checked;</span></span>
-<span id="L412"><span class="lineNum">     412</span> <span class="tlaUNC">           0 :     emit stateChanged();</span></span>
+<span id="L410"><span class="lineNum">     410</span>              :     m_enabled = state.enabled;</span>
+<span id="L411"><span class="lineNum">     411</span>              :     m_checked = state.checked;</span>
+<span id="L412"><span class="lineNum">     412</span>              :     emit stateChanged();</span>
 <span id="L413"><span class="lineNum">     413</span>              : }</span>
 <span id="L414"><span class="lineNum">     414</span>              : </span>
-<span id="L415"><span class="lineNum">     415</span> <span class="tlaUNC">           0 : UiActionState ToolBarItem::state() const</span></span>
+<span id="L415"><span class="lineNum">     415</span>              : UiActionState ToolBarItem::state() const</span>
 <span id="L416"><span class="lineNum">     416</span>              : {</span>
-<span id="L417"><span class="lineNum">     417</span> <span class="tlaUNC">           0 :     return { m_enabled, m_checked };</span></span>
+<span id="L417"><span class="lineNum">     417</span>              :     return { m_enabled, m_checked };</span>
 <span id="L418"><span class="lineNum">     418</span>              : }</span>
 <span id="L419"><span class="lineNum">     419</span>              : </span>
-<span id="L420"><span class="lineNum">     420</span> <span class="tlaUNC">           0 : void ToolBarItem::setArgs(const muse::actions::ActionData&amp; args)</span></span>
+<span id="L420"><span class="lineNum">     420</span>              : void ToolBarItem::setArgs(const muse::actions::ActionData&amp; args)</span>
 <span id="L421"><span class="lineNum">     421</span>              : {</span>
-<span id="L422"><span class="lineNum">     422</span> <span class="tlaUNC">           0 :     m_args = args;</span></span>
-<span id="L423"><span class="lineNum">     423</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L422"><span class="lineNum">     422</span>              :     m_args = args;</span>
+<span id="L423"><span class="lineNum">     423</span>              : }</span>
 <span id="L424"><span class="lineNum">     424</span>              : </span>
-<span id="L425"><span class="lineNum">     425</span> <span class="tlaUNC">           0 : muse::actions::ActionData ToolBarItem::args() const</span></span>
+<span id="L425"><span class="lineNum">     425</span>              : muse::actions::ActionData ToolBarItem::args() const</span>
 <span id="L426"><span class="lineNum">     426</span>              : {</span>
-<span id="L427"><span class="lineNum">     427</span> <span class="tlaUNC">           0 :     return m_args;</span></span>
+<span id="L427"><span class="lineNum">     427</span>              :     return m_args;</span>
 <span id="L428"><span class="lineNum">     428</span>              : }</span>
 <span id="L429"><span class="lineNum">     429</span>              : </span>
 <span id="L430"><span class="lineNum">     430</span>              : #endif</span>

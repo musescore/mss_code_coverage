@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -315,7 +315,7 @@
 <span id="L257"><span class="lineNum">     257</span> <span class="tlaUNC">           0 : apiv1::Score* PluginAPI::curScore() const</span></span>
 <span id="L258"><span class="lineNum">     258</span>              : {</span>
 <span id="L259"><span class="lineNum">     259</span> <span class="tlaUNC">           0 :     if (currentScore()) {</span></span>
-<span id="L260"><span class="lineNum">     260</span> <span class="tlaUNC">           0 :         return wrap&lt;apiv1::Score&gt;(currentScore(), Ownership::SCORE);</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaUNC">           0 :         return wrap&lt;apiv1::Score&gt;(currentScore());</span></span>
 <span id="L261"><span class="lineNum">     261</span>              :     }</span>
 <span id="L262"><span class="lineNum">     262</span>              : </span>
 <span id="L263"><span class="lineNum">     263</span> <span class="tlaUNC">           0 :     return nullptr;</span></span>
@@ -382,7 +382,7 @@
 <span id="L324"><span class="lineNum">     324</span>              : </span>
 <span id="L325"><span class="lineNum">     325</span> <span class="tlaUNC">           0 :     mu::engraving::Score* score = helper()-&gt;readScore(name);</span></span>
 <span id="L326"><span class="lineNum">     326</span> <span class="tlaUNC">           0 :     if (score) {</span></span>
-<span id="L327"><span class="lineNum">     327</span> <span class="tlaUNC">           0 :         return wrap&lt;apiv1::Score&gt;(score, Ownership::SCORE);</span></span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaUNC">           0 :         return wrap&lt;apiv1::Score&gt;(score);</span></span>
 <span id="L328"><span class="lineNum">     328</span>              :     }</span>
 <span id="L329"><span class="lineNum">     329</span> <span class="tlaUNC">           0 :     return nullptr;</span></span>
 <span id="L330"><span class="lineNum">     330</span>              : }</span>
@@ -434,7 +434,7 @@
 <span id="L376"><span class="lineNum">     376</span>              : </span>
 <span id="L377"><span class="lineNum">     377</span> <span class="tlaUNC">           0 :     const ElementType type = ElementType(elementType);</span></span>
 <span id="L378"><span class="lineNum">     378</span> <span class="tlaUNC">           0 :     mu::engraving::EngravingItem* e = Factory::createItem(type, score-&gt;dummy());</span></span>
-<span id="L379"><span class="lineNum">     379</span> <span class="tlaUNC">           0 :     return wrap(e, Ownership::PLUGIN);</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaUNC">           0 :     return wrap(e, false);</span></span>
 <span id="L380"><span class="lineNum">     380</span>              : }</span>
 <span id="L381"><span class="lineNum">     381</span>              : </span>
 <span id="L382"><span class="lineNum">     382</span>              : //---------------------------------------------------------</span>
@@ -475,7 +475,7 @@
 <span id="L417"><span class="lineNum">     417</span> <span class="tlaUNC">           0 :     qApp-&gt;processEvents();</span></span>
 <span id="L418"><span class="lineNum">     418</span> <span class="tlaUNC">           0 :     Q_ASSERT(currentScore() == score);</span></span>
 <span id="L419"><span class="lineNum">     419</span> <span class="tlaUNC">           0 :     score-&gt;startCmd(TranslatableString(&quot;undoableAction&quot;, &quot;New score&quot;));</span></span>
-<span id="L420"><span class="lineNum">     420</span> <span class="tlaUNC">           0 :     return wrap&lt;Score&gt;(score, Ownership::SCORE);</span></span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaUNC">           0 :     return wrap&lt;Score&gt;(score);</span></span>
 <span id="L421"><span class="lineNum">     421</span>              : }</span>
 <span id="L422"><span class="lineNum">     422</span>              : </span>
 <span id="L423"><span class="lineNum">     423</span> <span class="tlaUNC">           0 : void PluginAPI::cmd(const QString&amp; s)</span></span>
@@ -489,9 +489,9 @@
 <span id="L431"><span class="lineNum">     431</span>              :         { &quot;paste-double&quot;, notation::PasteDoubleCommand::id },</span>
 <span id="L432"><span class="lineNum">     432</span>              :         { &quot;select-all&quot;, notation::SelectAllCommand::id },</span>
 <span id="L433"><span class="lineNum">     433</span>              :         { &quot;delete&quot;, notation::DeleteCommand::id },</span>
-<span id="L434"><span class="lineNum">     434</span>              :         { &quot;next-chord&quot;, notation::MOVE_RIGHT_COMMAND },</span>
-<span id="L435"><span class="lineNum">     435</span>              :         { &quot;prev-chord&quot;, notation::MOVE_LEFT_COMMAND },</span>
-<span id="L436"><span class="lineNum">     436</span>              :         { &quot;prev-measure&quot;, notation::MOVE_LEFT_QUICKLY_COMMAND }</span>
+<span id="L434"><span class="lineNum">     434</span>              :         { &quot;next-chord&quot;, notation::MoveRightCommand::id },</span>
+<span id="L435"><span class="lineNum">     435</span>              :         { &quot;prev-chord&quot;, notation::MoveLeftCommand::id },</span>
+<span id="L436"><span class="lineNum">     436</span>              :         { &quot;prev-measure&quot;, notation::MoveLeftQuicklyCommand::id }</span>
 <span id="L437"><span class="lineNum">     437</span> <span class="tlaUNC">           0 :     };</span></span>
 <span id="L438"><span class="lineNum">     438</span>              : </span>
 <span id="L439"><span class="lineNum">     439</span> <span class="tlaUNC">           0 :     commandDispatcher()-&gt;dispatch(COMPAT_CMD_MAP.value(s, muse::rcommand::Command(s.toStdString())));</span></span>

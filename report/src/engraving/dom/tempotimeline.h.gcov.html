@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
-            <td class="headerCovTableEntry">3</td>
-            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntry">4</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -86,44 +86,48 @@
 <span id="L28"><span class="lineNum">      28</span>              : </span>
 <span id="L29"><span class="lineNum">      29</span>              : #include &quot;engraving/automation/automationtypes.h&quot;</span>
 <span id="L30"><span class="lineNum">      30</span>              : #include &quot;engraving/types/bps.h&quot;</span>
-<span id="L31"><span class="lineNum">      31</span>              : </span>
-<span id="L32"><span class="lineNum">      32</span>              : namespace mu::engraving {</span>
-<span id="L33"><span class="lineNum">      33</span>              : using PausesMap = std::map&lt;int, double&gt;; // utick -&gt; held seconds</span>
-<span id="L34"><span class="lineNum">      34</span>              : using TempoValues = std::vector&lt;std::pair&lt;int, double&gt; &gt;; // utick -&gt; bps, sorted by utick, no duplicate uticks</span>
-<span id="L35"><span class="lineNum">      35</span>              : </span>
-<span id="L36"><span class="lineNum">      36</span>              : struct TempoTimePoint {</span>
-<span id="L37"><span class="lineNum">      37</span>              :     int utick = 0;</span>
-<span id="L38"><span class="lineNum">      38</span>              :     double time = 0.0;  // cumulative nominal elapsed time at utick, pauses already included</span>
-<span id="L39"><span class="lineNum">      39</span>              :     double bps = 0.0;   // tempo held flat from utick until the next point (or indefinitely, for the last one)</span>
-<span id="L40"><span class="lineNum">      40</span>              :     double pause = 0.0; // seconds held at utick before &quot;time&quot; was reached, if this point is a pause</span>
-<span id="L41"><span class="lineNum">      41</span>              : };</span>
-<span id="L42"><span class="lineNum">      42</span>              : </span>
-<span id="L43"><span class="lineNum">      43</span>              : class TempoTimeline</span>
-<span id="L44"><span class="lineNum">      44</span>              : {</span>
-<span id="L45"><span class="lineNum">      45</span>              : public:</span>
-<span id="L46"><span class="lineNum">      46</span>              :     void rebuild(const AutomationCurve&amp; tempoCurve, const PausesMap&amp; pauses);</span>
-<span id="L47"><span class="lineNum">      47</span>              :     void rebuild(const TempoValues&amp; tempoValues, const PausesMap&amp; pauses);</span>
-<span id="L48"><span class="lineNum">      48</span>              : </span>
-<span id="L49"><span class="lineNum">      49</span>              :     double utick2utime(int utick) const;</span>
-<span id="L50"><span class="lineNum">      50</span>              :     int utime2utick(double time) const;</span>
-<span id="L51"><span class="lineNum">      51</span>              :     BeatsPerSecond tempo(int utick) const;</span>
-<span id="L52"><span class="lineNum">      52</span>              : </span>
-<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC tlaBgGNC">        3246 :     const PausesMap&amp; pauses() const { return m_pauses; }</span></span>
-<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">          64 :     const std::vector&lt;TempoTimePoint&gt;&amp; points() const { return m_points; }</span></span>
+<span id="L31"><span class="lineNum">      31</span>              : #include &quot;engraving/types/constants.h&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>              : </span>
+<span id="L33"><span class="lineNum">      33</span>              : namespace mu::engraving {</span>
+<span id="L34"><span class="lineNum">      34</span>              : using PausesMap = std::map&lt;int, double&gt;; // utick -&gt; held seconds</span>
+<span id="L35"><span class="lineNum">      35</span>              : using TempoValues = std::vector&lt;std::pair&lt;int, double&gt; &gt;; // utick -&gt; bps, sorted by utick, no duplicate uticks</span>
+<span id="L36"><span class="lineNum">      36</span>              : </span>
+<span id="L37"><span class="lineNum">      37</span>              : struct TempoTimePoint {</span>
+<span id="L38"><span class="lineNum">      38</span>              :     int utick = 0;</span>
+<span id="L39"><span class="lineNum">      39</span>              :     double time = 0.0;  // cumulative nominal elapsed time at utick, pauses already included</span>
+<span id="L40"><span class="lineNum">      40</span>              :     double bps = 0.0;   // tempo held flat from utick until the next point (or indefinitely, for the last one)</span>
+<span id="L41"><span class="lineNum">      41</span>              :     double pause = 0.0; // seconds held at utick before &quot;time&quot; was reached, if this point is a pause</span>
+<span id="L42"><span class="lineNum">      42</span>              :     double pauseSum = 0.0; // pauses up to and including this point</span>
+<span id="L43"><span class="lineNum">      43</span>              : };</span>
+<span id="L44"><span class="lineNum">      44</span>              : </span>
+<span id="L45"><span class="lineNum">      45</span>              : class TempoTimeline</span>
+<span id="L46"><span class="lineNum">      46</span>              : {</span>
+<span id="L47"><span class="lineNum">      47</span>              : public:</span>
+<span id="L48"><span class="lineNum">      48</span>              :     void rebuild(const AutomationCurve&amp; tempoCurve, const PausesMap&amp; pauses);</span>
+<span id="L49"><span class="lineNum">      49</span>              :     void rebuild(const TempoValues&amp; tempoValues, const PausesMap&amp; pauses);</span>
+<span id="L50"><span class="lineNum">      50</span>              : </span>
+<span id="L51"><span class="lineNum">      51</span>              :     double utick2utime(int utick) const;</span>
+<span id="L52"><span class="lineNum">      52</span>              :     int utime2utick(double time) const;</span>
+<span id="L53"><span class="lineNum">      53</span>              :     BeatsPerSecond tempo(int utick) const;</span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC tlaBgGNC">           5 :     const BeatsPerSecond&amp; maxTempo() const { return m_maxTempo; }</span></span>
 <span id="L55"><span class="lineNum">      55</span>              : </span>
-<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">        2149 :     const BeatsPerSecond&amp; tempoMultiplier() const { return m_tempoMultiplier; }</span></span>
-<span id="L57"><span class="lineNum">      57</span>              :     void setTempoMultiplier(const BeatsPerSecond&amp; bps);</span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">        1623 :     const PausesMap&amp; pauses() const { return m_pauses; }</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          71 :     const std::vector&lt;TempoTimePoint&gt;&amp; points() const { return m_points; }</span></span>
 <span id="L58"><span class="lineNum">      58</span>              : </span>
-<span id="L59"><span class="lineNum">      59</span>              : private:</span>
-<span id="L60"><span class="lineNum">      60</span>              :     std::vector&lt;TempoTimePoint&gt; m_points; // sorted by utick for O(logN) lookup</span>
-<span id="L61"><span class="lineNum">      61</span>              :     PausesMap m_pauses;</span>
-<span id="L62"><span class="lineNum">      62</span>              :     BeatsPerSecond m_tempoMultiplier = 1.0;</span>
-<span id="L63"><span class="lineNum">      63</span>              : </span>
-<span id="L64"><span class="lineNum">      64</span>              :     mutable size_t m_utick2utimeHint = 0; // cached m_points index for utick2utime()</span>
-<span id="L65"><span class="lineNum">      65</span>              :     mutable size_t m_utime2utickHint = 0; // cached m_points index for utime2utick()</span>
-<span id="L66"><span class="lineNum">      66</span>              :     mutable size_t m_tempoHint = 0; // cached m_points index for tempo()</span>
-<span id="L67"><span class="lineNum">      67</span>              : };</span>
-<span id="L68"><span class="lineNum">      68</span>              : }</span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">        2186 :     const BeatsPerSecond&amp; tempoMultiplier() const { return m_tempoMultiplier; }</span></span>
+<span id="L60"><span class="lineNum">      60</span>              :     void setTempoMultiplier(const BeatsPerSecond&amp; bps);</span>
+<span id="L61"><span class="lineNum">      61</span>              : </span>
+<span id="L62"><span class="lineNum">      62</span>              : private:</span>
+<span id="L63"><span class="lineNum">      63</span>              :     std::vector&lt;TempoTimePoint&gt; m_points; // sorted by utick for O(logN) lookup</span>
+<span id="L64"><span class="lineNum">      64</span>              :     PausesMap m_pauses;</span>
+<span id="L65"><span class="lineNum">      65</span>              :     BeatsPerSecond m_tempoMultiplier = 1.0;</span>
+<span id="L66"><span class="lineNum">      66</span>              :     BeatsPerSecond m_maxTempo = Constants::DEFAULT_TEMPO;</span>
+<span id="L67"><span class="lineNum">      67</span>              : </span>
+<span id="L68"><span class="lineNum">      68</span>              :     mutable size_t m_utick2utimeHint = 0; // cached m_points index for utick2utime()</span>
+<span id="L69"><span class="lineNum">      69</span>              :     mutable size_t m_utime2utickHint = 0; // cached m_points index for utime2utick()</span>
+<span id="L70"><span class="lineNum">      70</span>              :     mutable size_t m_tempoHint = 0; // cached m_points index for tempo()</span>
+<span id="L71"><span class="lineNum">      71</span>              : };</span>
+<span id="L72"><span class="lineNum">      72</span>              : }</span>
         </pre>
               </td>
             </tr>

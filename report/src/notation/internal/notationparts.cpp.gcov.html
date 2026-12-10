@@ -31,13 +31,13 @@
             <td class="headerValue">filtered_coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryLo">7.5&nbsp;%</td>
-            <td class="headerCovTableEntry">570</td>
+            <td class="headerCovTableEntryLo">7.6&nbsp;%</td>
+            <td class="headerCovTableEntry">566</td>
             <td class="headerCovTableEntry">43</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 04:15:22</td>
+            <td class="headerValue">2026-12-10 04:02:13</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -120,15 +120,15 @@
 <span id="L62"><span class="lineNum">      62</span> <span class="tlaUNC">           0 :     return config;</span></span>
 <span id="L63"><span class="lineNum">      63</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L64"><span class="lineNum">      64</span>              : </span>
-<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC tlaBgGNC">          10 : NotationParts::NotationParts(IGetScore* getScore, INotationInteractionPtr interaction, INotationUndoStackPtr undoStack,</span></span>
-<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">          10 :                              INotationStylePtr style)</span></span>
-<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">          10 :     : m_getScore(getScore), m_undoStack(undoStack), m_interaction(interaction), m_style(style)</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC tlaBgGNC">          16 : NotationParts::NotationParts(IGetScore* getScore, INotationInteractionPtr interaction, INotationUndoStackPtr undoStack,</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">          16 :                              INotationStylePtr style)</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">          16 :     : m_getScore(getScore), m_undoStack(undoStack), m_interaction(interaction), m_style(style)</span></span>
 <span id="L68"><span class="lineNum">      68</span>              : {</span>
-<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">          10 :     m_getScore-&gt;scoreInited().onNotify(this, [this]() {</span></span>
-<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">          10 :         listenUndoStackChanges();</span></span>
-<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">          10 :         listenStyleChanges();</span></span>
-<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">          10 :     });</span></span>
-<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">          10 : }</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">          16 :     m_getScore-&gt;scoreInited().onNotify(this, [this]() {</span></span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">          16 :         listenUndoStackChanges();</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">          16 :         listenStyleChanges();</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">          16 :     });</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">          16 : }</span></span>
 <span id="L74"><span class="lineNum">      74</span>              : </span>
 <span id="L75"><span class="lineNum">      75</span> <span class="tlaUNC tlaBgUNC">           0 : NotifyList&lt;const Part*&gt; NotationParts::partList() const</span></span>
 <span id="L76"><span class="lineNum">      76</span>              : {</span>
@@ -518,572 +518,569 @@
 <span id="L460"><span class="lineNum">     460</span> <span class="tlaUNC">           0 :     notifyAboutPartChanged(part);</span></span>
 <span id="L461"><span class="lineNum">     461</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L462"><span class="lineNum">     462</span>              : </span>
-<span id="L463"><span class="lineNum">     463</span> <span class="tlaUNC">           0 : void NotationParts::removeParts(const IDList&amp; partsIds)</span></span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaUNC">           0 : void NotationParts::removeItems(const ItemsRemoval&amp; removal)</span></span>
 <span id="L464"><span class="lineNum">     464</span>              : {</span>
 <span id="L465"><span class="lineNum">     465</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
 <span id="L466"><span class="lineNum">     466</span>              : </span>
-<span id="L467"><span class="lineNum">     467</span> <span class="tlaUNC">           0 :     std::vector&lt;Part*&gt; partsToRemove = parts(partsIds);</span></span>
-<span id="L468"><span class="lineNum">     468</span> <span class="tlaUNC">           0 :     if (partsToRemove.empty()) {</span></span>
-<span id="L469"><span class="lineNum">     469</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L470"><span class="lineNum">     470</span>              :     }</span>
-<span id="L471"><span class="lineNum">     471</span>              : </span>
-<span id="L472"><span class="lineNum">     472</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
-<span id="L473"><span class="lineNum">     473</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Remove instruments&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L474"><span class="lineNum">     474</span> <span class="tlaUNC">           0 :         EditPart::removeParts(tx, score(), partsToRemove);</span></span>
-<span id="L475"><span class="lineNum">     475</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L476"><span class="lineNum">     476</span>              : </span>
-<span id="L477"><span class="lineNum">     477</span> <span class="tlaUNC">           0 :     for (const Part* part : partsToRemove) {</span></span>
-<span id="L478"><span class="lineNum">     478</span> <span class="tlaUNC">           0 :         notifyAboutPartRemoved(part);</span></span>
-<span id="L479"><span class="lineNum">     479</span>              :     }</span>
-<span id="L480"><span class="lineNum">     480</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L481"><span class="lineNum">     481</span>              : </span>
-<span id="L482"><span class="lineNum">     482</span> <span class="tlaUNC">           0 : void NotationParts::removeStaves(const IDList&amp; stavesIds)</span></span>
-<span id="L483"><span class="lineNum">     483</span>              : {</span>
-<span id="L484"><span class="lineNum">     484</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaUNC">           0 :     const std::vector&lt;Part*&gt; partsToRemove = parts(removal.partIds);</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaUNC">           0 :     const std::vector&lt;Staff*&gt; stavesToRemove = staves(removal.staffIds);</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaUNC">           0 :     const std::vector&lt;Staff*&gt; markingStaves = staves(removal.systemObjectStaffIds);</span></span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaUNC">           0 :     if (partsToRemove.empty() &amp;&amp; stavesToRemove.empty() &amp;&amp; markingStaves.empty()) {</span></span>
+<span id="L471"><span class="lineNum">     471</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L472"><span class="lineNum">     472</span>              :     }</span>
+<span id="L473"><span class="lineNum">     473</span>              : </span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaUNC">           0 :     const TranslatableString actionName = [&amp;partsToRemove, &amp;stavesToRemove]() {</span></span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaUNC">           0 :         if (!partsToRemove.empty()) {</span></span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaUNC">           0 :             return TranslatableString(&quot;undoableAction&quot;, &quot;Remove instruments&quot;);</span></span>
+<span id="L477"><span class="lineNum">     477</span>              :         }</span>
+<span id="L478"><span class="lineNum">     478</span>              : </span>
+<span id="L479"><span class="lineNum">     479</span> <span class="tlaUNC">           0 :         if (!stavesToRemove.empty()) {</span></span>
+<span id="L480"><span class="lineNum">     480</span> <span class="tlaUNC">           0 :             return TranslatableString(&quot;undoableAction&quot;, &quot;Remove staves&quot;);</span></span>
+<span id="L481"><span class="lineNum">     481</span>              :         }</span>
+<span id="L482"><span class="lineNum">     482</span>              : </span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaUNC">           0 :         return TranslatableString(&quot;undoableAction&quot;, &quot;Remove system markings&quot;);</span></span>
+<span id="L484"><span class="lineNum">     484</span> <span class="tlaUNC">           0 :     }();</span></span>
 <span id="L485"><span class="lineNum">     485</span>              : </span>
-<span id="L486"><span class="lineNum">     486</span> <span class="tlaUNC">           0 :     std::vector&lt;Staff*&gt; stavesToRemove = staves(stavesIds);</span></span>
-<span id="L487"><span class="lineNum">     487</span> <span class="tlaUNC">           0 :     if (stavesToRemove.empty()) {</span></span>
-<span id="L488"><span class="lineNum">     488</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L489"><span class="lineNum">     489</span>              :     }</span>
-<span id="L490"><span class="lineNum">     490</span>              : </span>
-<span id="L491"><span class="lineNum">     491</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
-<span id="L492"><span class="lineNum">     492</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Remove staves&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L493"><span class="lineNum">     493</span> <span class="tlaUNC">           0 :         EditPart::removeStaves(tx, score(), stavesToRemove);</span></span>
-<span id="L494"><span class="lineNum">     494</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L495"><span class="lineNum">     495</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L496"><span class="lineNum">     496</span>              : </span>
-<span id="L497"><span class="lineNum">     497</span> <span class="tlaUNC">           0 : bool NotationParts::setPartsLayout(const PartsLayout&amp; layout)</span></span>
-<span id="L498"><span class="lineNum">     498</span>              : {</span>
-<span id="L499"><span class="lineNum">     499</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
-<span id="L500"><span class="lineNum">     500</span>              : </span>
-<span id="L501"><span class="lineNum">     501</span> <span class="tlaUNC">           0 :     const EditPart::PartsLayout editPartLayout { editPartPlacements(layout.parts), editPartSystemObjectsMoves(layout.systemObjects) };</span></span>
-<span id="L502"><span class="lineNum">     502</span> <span class="tlaUNC">           0 :     if (!EditPart::isValidPartsLayout(score(), editPartLayout)) {</span></span>
-<span id="L503"><span class="lineNum">     503</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L504"><span class="lineNum">     504</span>              :     }</span>
-<span id="L505"><span class="lineNum">     505</span>              : </span>
-<span id="L506"><span class="lineNum">     506</span> <span class="tlaUNC">           0 :     if (!EditPart::partsLayoutChangesScore(score(), editPartLayout)) {</span></span>
-<span id="L507"><span class="lineNum">     507</span> <span class="tlaUNC">           0 :         return true;</span></span>
-<span id="L508"><span class="lineNum">     508</span>              :     }</span>
-<span id="L509"><span class="lineNum">     509</span>              : </span>
-<span id="L510"><span class="lineNum">     510</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
-<span id="L511"><span class="lineNum">     511</span> <span class="tlaUNC">           0 :     const muse::Ret ret = transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Move instruments&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L512"><span class="lineNum">     512</span> <span class="tlaUNC">           0 :         EditPart::setPartsLayout(tx, score(), editPartLayout);</span></span>
-<span id="L513"><span class="lineNum">     513</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L514"><span class="lineNum">     514</span>              : </span>
-<span id="L515"><span class="lineNum">     515</span> <span class="tlaUNC">           0 :     return ret.success();</span></span>
-<span id="L516"><span class="lineNum">     516</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L517"><span class="lineNum">     517</span>              : </span>
-<span id="L518"><span class="lineNum">     518</span> <span class="tlaUNC">           0 : void NotationParts::reorderStaves(const IDList&amp; staffIds)</span></span>
-<span id="L519"><span class="lineNum">     519</span>              : {</span>
-<span id="L520"><span class="lineNum">     520</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
-<span id="L521"><span class="lineNum">     521</span>              : </span>
-<span id="L522"><span class="lineNum">     522</span> <span class="tlaUNC">           0 :     const std::vector&lt;Staff*&gt; orderedStaves = staves(staffIds);</span></span>
-<span id="L523"><span class="lineNum">     523</span> <span class="tlaUNC">           0 :     if (!EditPart::reorderStavesChangesScore(orderedStaves)) {</span></span>
-<span id="L524"><span class="lineNum">     524</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L525"><span class="lineNum">     525</span>              :     }</span>
-<span id="L526"><span class="lineNum">     526</span>              : </span>
-<span id="L527"><span class="lineNum">     527</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
-<span id="L528"><span class="lineNum">     528</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Move staves&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L529"><span class="lineNum">     529</span> <span class="tlaUNC">           0 :         EditPart::reorderStaves(tx, score(), orderedStaves);</span></span>
-<span id="L530"><span class="lineNum">     530</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L531"><span class="lineNum">     531</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L532"><span class="lineNum">     532</span>              : </span>
-<span id="L533"><span class="lineNum">     533</span> <span class="tlaUNC">           0 : bool NotationParts::appendStaff(Staff* staff, const ID&amp; destinationPartId)</span></span>
-<span id="L534"><span class="lineNum">     534</span>              : {</span>
-<span id="L535"><span class="lineNum">     535</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
-<span id="L536"><span class="lineNum">     536</span>              : </span>
-<span id="L537"><span class="lineNum">     537</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(staff) {</span></span>
-<span id="L538"><span class="lineNum">     538</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L539"><span class="lineNum">     539</span>              :     }</span>
-<span id="L540"><span class="lineNum">     540</span>              : </span>
-<span id="L541"><span class="lineNum">     541</span> <span class="tlaUNC">           0 :     Part* destinationPart = score()-&gt;partById(destinationPartId);</span></span>
-<span id="L542"><span class="lineNum">     542</span> <span class="tlaUNC">           0 :     if (!destinationPart) {</span></span>
-<span id="L543"><span class="lineNum">     543</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L544"><span class="lineNum">     544</span>              :     }</span>
-<span id="L545"><span class="lineNum">     545</span>              : </span>
-<span id="L546"><span class="lineNum">     546</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Add staff&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L547"><span class="lineNum">     547</span> <span class="tlaUNC">           0 :         EditPart::appendStaff(tx, score(), staff, destinationPart);</span></span>
-<span id="L548"><span class="lineNum">     548</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L549"><span class="lineNum">     549</span>              : </span>
-<span id="L550"><span class="lineNum">     550</span> <span class="tlaUNC">           0 :     return true;</span></span>
-<span id="L551"><span class="lineNum">     551</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L552"><span class="lineNum">     552</span>              : </span>
-<span id="L553"><span class="lineNum">     553</span> <span class="tlaUNC">           0 : bool NotationParts::appendLinkedStaff(Staff* staff, const muse::ID&amp; sourceStaffId, const muse::ID&amp; destinationPartId)</span></span>
-<span id="L554"><span class="lineNum">     554</span>              : {</span>
-<span id="L555"><span class="lineNum">     555</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
-<span id="L556"><span class="lineNum">     556</span>              : </span>
-<span id="L557"><span class="lineNum">     557</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(staff) {</span></span>
-<span id="L558"><span class="lineNum">     558</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L559"><span class="lineNum">     559</span>              :     }</span>
-<span id="L560"><span class="lineNum">     560</span>              : </span>
-<span id="L561"><span class="lineNum">     561</span> <span class="tlaUNC">           0 :     Staff* sourceStaff = score()-&gt;staffById(sourceStaffId);</span></span>
-<span id="L562"><span class="lineNum">     562</span> <span class="tlaUNC">           0 :     Part* destinationPart = score()-&gt;partById(destinationPartId);</span></span>
-<span id="L563"><span class="lineNum">     563</span> <span class="tlaUNC">           0 :     if (!sourceStaff || !destinationPart) {</span></span>
-<span id="L564"><span class="lineNum">     564</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L565"><span class="lineNum">     565</span>              :     }</span>
-<span id="L566"><span class="lineNum">     566</span>              : </span>
-<span id="L567"><span class="lineNum">     567</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Add linked staff&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L568"><span class="lineNum">     568</span> <span class="tlaUNC">           0 :         EditPart::appendLinkedStaff(tx, score(), staff, sourceStaff, destinationPart);</span></span>
-<span id="L569"><span class="lineNum">     569</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L570"><span class="lineNum">     570</span>              : </span>
-<span id="L571"><span class="lineNum">     571</span> <span class="tlaUNC">           0 :     return true;</span></span>
-<span id="L572"><span class="lineNum">     572</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L573"><span class="lineNum">     573</span>              : </span>
-<span id="L574"><span class="lineNum">     574</span> <span class="tlaUNC">           0 : void NotationParts::insertPart(Part* part, size_t index)</span></span>
-<span id="L575"><span class="lineNum">     575</span>              : {</span>
-<span id="L576"><span class="lineNum">     576</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
-<span id="L577"><span class="lineNum">     577</span>              : </span>
-<span id="L578"><span class="lineNum">     578</span> <span class="tlaUNC">           0 :     if (!part) {</span></span>
-<span id="L579"><span class="lineNum">     579</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L580"><span class="lineNum">     580</span>              :     }</span>
-<span id="L581"><span class="lineNum">     581</span>              : </span>
-<span id="L582"><span class="lineNum">     582</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Add instrument&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L583"><span class="lineNum">     583</span> <span class="tlaUNC">           0 :         EditPart::insertPart(tx, score(), part, index);</span></span>
-<span id="L584"><span class="lineNum">     584</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L585"><span class="lineNum">     585</span>              : </span>
-<span id="L586"><span class="lineNum">     586</span> <span class="tlaUNC">           0 :     notifyAboutPartAdded(part);</span></span>
-<span id="L587"><span class="lineNum">     587</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L588"><span class="lineNum">     588</span>              : </span>
-<span id="L589"><span class="lineNum">     589</span> <span class="tlaUNC">           0 : void NotationParts::replacePart(const ID&amp; partId, Part* newPart)</span></span>
-<span id="L590"><span class="lineNum">     590</span>              : {</span>
-<span id="L591"><span class="lineNum">     591</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
-<span id="L592"><span class="lineNum">     592</span>              : </span>
-<span id="L593"><span class="lineNum">     593</span> <span class="tlaUNC">           0 :     Part* part = score()-&gt;partById(partId);</span></span>
-<span id="L594"><span class="lineNum">     594</span> <span class="tlaUNC">           0 :     if (!part || !newPart) {</span></span>
-<span id="L595"><span class="lineNum">     595</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L596"><span class="lineNum">     596</span>              :     }</span>
-<span id="L597"><span class="lineNum">     597</span>              : </span>
-<span id="L598"><span class="lineNum">     598</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Reset instrument formatting&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L599"><span class="lineNum">     599</span> <span class="tlaUNC">           0 :         EditPart::replacePart(tx, score(), part, newPart);</span></span>
-<span id="L600"><span class="lineNum">     600</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L601"><span class="lineNum">     601</span>              : </span>
-<span id="L602"><span class="lineNum">     602</span> <span class="tlaUNC">           0 :     notifyAboutPartReplaced(part, newPart);</span></span>
-<span id="L603"><span class="lineNum">     603</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L604"><span class="lineNum">     604</span>              : </span>
-<span id="L605"><span class="lineNum">     605</span> <span class="tlaUNC">           0 : void NotationParts::replaceInstrument(const InstrumentKey&amp; instrumentKey, const Instrument&amp; newInstrument, const StaffType* newStaffType)</span></span>
-<span id="L606"><span class="lineNum">     606</span>              : {</span>
-<span id="L607"><span class="lineNum">     607</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
-<span id="L608"><span class="lineNum">     608</span>              : </span>
-<span id="L609"><span class="lineNum">     609</span> <span class="tlaUNC">           0 :     Part* part = score()-&gt;partById(instrumentKey.partId);</span></span>
-<span id="L610"><span class="lineNum">     610</span> <span class="tlaUNC">           0 :     if (!part) {</span></span>
-<span id="L611"><span class="lineNum">     611</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L612"><span class="lineNum">     612</span>              :     }</span>
-<span id="L613"><span class="lineNum">     613</span>              : </span>
-<span id="L614"><span class="lineNum">     614</span> <span class="tlaUNC">           0 :     bool replaced = false;</span></span>
+<span id="L486"><span class="lineNum">     486</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaUNC">           0 :     transaction(actionName, [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L488"><span class="lineNum">     488</span>              :         // Markings first: their staves may belong to removed parts</span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaUNC">           0 :         EditPart::removeSystemObjects(tx, score(), markingStaves);</span></span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaUNC">           0 :         EditPart::removeStaves(tx, score(), stavesToRemove);</span></span>
+<span id="L491"><span class="lineNum">     491</span> <span class="tlaUNC">           0 :         EditPart::removeParts(tx, score(), partsToRemove);</span></span>
+<span id="L492"><span class="lineNum">     492</span> <span class="tlaUNC">           0 :     });</span></span>
+<span id="L493"><span class="lineNum">     493</span>              : </span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaUNC">           0 :     for (const Part* part : partsToRemove) {</span></span>
+<span id="L495"><span class="lineNum">     495</span> <span class="tlaUNC">           0 :         notifyAboutPartRemoved(part);</span></span>
+<span id="L496"><span class="lineNum">     496</span>              :     }</span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L498"><span class="lineNum">     498</span>              : </span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaUNC">           0 : bool NotationParts::setPartsLayout(const PartsLayout&amp; layout)</span></span>
+<span id="L500"><span class="lineNum">     500</span>              : {</span>
+<span id="L501"><span class="lineNum">     501</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
+<span id="L502"><span class="lineNum">     502</span>              : </span>
+<span id="L503"><span class="lineNum">     503</span> <span class="tlaUNC">           0 :     const EditPart::PartsLayout editPartLayout { editPartPlacements(layout.parts), editPartSystemObjectsMoves(layout.systemObjects) };</span></span>
+<span id="L504"><span class="lineNum">     504</span> <span class="tlaUNC">           0 :     if (!EditPart::isValidPartsLayout(score(), editPartLayout)) {</span></span>
+<span id="L505"><span class="lineNum">     505</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L506"><span class="lineNum">     506</span>              :     }</span>
+<span id="L507"><span class="lineNum">     507</span>              : </span>
+<span id="L508"><span class="lineNum">     508</span> <span class="tlaUNC">           0 :     if (!EditPart::partsLayoutChangesScore(score(), editPartLayout)) {</span></span>
+<span id="L509"><span class="lineNum">     509</span> <span class="tlaUNC">           0 :         return true;</span></span>
+<span id="L510"><span class="lineNum">     510</span>              :     }</span>
+<span id="L511"><span class="lineNum">     511</span>              : </span>
+<span id="L512"><span class="lineNum">     512</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
+<span id="L513"><span class="lineNum">     513</span> <span class="tlaUNC">           0 :     const muse::Ret ret = transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Move instruments&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L514"><span class="lineNum">     514</span> <span class="tlaUNC">           0 :         EditPart::setPartsLayout(tx, score(), editPartLayout);</span></span>
+<span id="L515"><span class="lineNum">     515</span> <span class="tlaUNC">           0 :     });</span></span>
+<span id="L516"><span class="lineNum">     516</span>              : </span>
+<span id="L517"><span class="lineNum">     517</span> <span class="tlaUNC">           0 :     return ret.success();</span></span>
+<span id="L518"><span class="lineNum">     518</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L519"><span class="lineNum">     519</span>              : </span>
+<span id="L520"><span class="lineNum">     520</span> <span class="tlaUNC">           0 : void NotationParts::reorderStaves(const IDList&amp; staffIds)</span></span>
+<span id="L521"><span class="lineNum">     521</span>              : {</span>
+<span id="L522"><span class="lineNum">     522</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
+<span id="L523"><span class="lineNum">     523</span>              : </span>
+<span id="L524"><span class="lineNum">     524</span> <span class="tlaUNC">           0 :     const std::vector&lt;Staff*&gt; orderedStaves = staves(staffIds);</span></span>
+<span id="L525"><span class="lineNum">     525</span> <span class="tlaUNC">           0 :     if (!EditPart::reorderStavesChangesScore(orderedStaves)) {</span></span>
+<span id="L526"><span class="lineNum">     526</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L527"><span class="lineNum">     527</span>              :     }</span>
+<span id="L528"><span class="lineNum">     528</span>              : </span>
+<span id="L529"><span class="lineNum">     529</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
+<span id="L530"><span class="lineNum">     530</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Move staves&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L531"><span class="lineNum">     531</span> <span class="tlaUNC">           0 :         EditPart::reorderStaves(tx, score(), orderedStaves);</span></span>
+<span id="L532"><span class="lineNum">     532</span> <span class="tlaUNC">           0 :     });</span></span>
+<span id="L533"><span class="lineNum">     533</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L534"><span class="lineNum">     534</span>              : </span>
+<span id="L535"><span class="lineNum">     535</span> <span class="tlaUNC">           0 : bool NotationParts::appendStaff(Staff* staff, const ID&amp; destinationPartId)</span></span>
+<span id="L536"><span class="lineNum">     536</span>              : {</span>
+<span id="L537"><span class="lineNum">     537</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
+<span id="L538"><span class="lineNum">     538</span>              : </span>
+<span id="L539"><span class="lineNum">     539</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(staff) {</span></span>
+<span id="L540"><span class="lineNum">     540</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L541"><span class="lineNum">     541</span>              :     }</span>
+<span id="L542"><span class="lineNum">     542</span>              : </span>
+<span id="L543"><span class="lineNum">     543</span> <span class="tlaUNC">           0 :     Part* destinationPart = score()-&gt;partById(destinationPartId);</span></span>
+<span id="L544"><span class="lineNum">     544</span> <span class="tlaUNC">           0 :     if (!destinationPart) {</span></span>
+<span id="L545"><span class="lineNum">     545</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L546"><span class="lineNum">     546</span>              :     }</span>
+<span id="L547"><span class="lineNum">     547</span>              : </span>
+<span id="L548"><span class="lineNum">     548</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Add staff&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L549"><span class="lineNum">     549</span> <span class="tlaUNC">           0 :         EditPart::appendStaff(tx, score(), staff, destinationPart);</span></span>
+<span id="L550"><span class="lineNum">     550</span> <span class="tlaUNC">           0 :     });</span></span>
+<span id="L551"><span class="lineNum">     551</span>              : </span>
+<span id="L552"><span class="lineNum">     552</span> <span class="tlaUNC">           0 :     return true;</span></span>
+<span id="L553"><span class="lineNum">     553</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L554"><span class="lineNum">     554</span>              : </span>
+<span id="L555"><span class="lineNum">     555</span> <span class="tlaUNC">           0 : bool NotationParts::appendLinkedStaff(Staff* staff, const muse::ID&amp; sourceStaffId, const muse::ID&amp; destinationPartId)</span></span>
+<span id="L556"><span class="lineNum">     556</span>              : {</span>
+<span id="L557"><span class="lineNum">     557</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
+<span id="L558"><span class="lineNum">     558</span>              : </span>
+<span id="L559"><span class="lineNum">     559</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(staff) {</span></span>
+<span id="L560"><span class="lineNum">     560</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L561"><span class="lineNum">     561</span>              :     }</span>
+<span id="L562"><span class="lineNum">     562</span>              : </span>
+<span id="L563"><span class="lineNum">     563</span> <span class="tlaUNC">           0 :     Staff* sourceStaff = score()-&gt;staffById(sourceStaffId);</span></span>
+<span id="L564"><span class="lineNum">     564</span> <span class="tlaUNC">           0 :     Part* destinationPart = score()-&gt;partById(destinationPartId);</span></span>
+<span id="L565"><span class="lineNum">     565</span> <span class="tlaUNC">           0 :     if (!sourceStaff || !destinationPart) {</span></span>
+<span id="L566"><span class="lineNum">     566</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L567"><span class="lineNum">     567</span>              :     }</span>
+<span id="L568"><span class="lineNum">     568</span>              : </span>
+<span id="L569"><span class="lineNum">     569</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Add linked staff&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L570"><span class="lineNum">     570</span> <span class="tlaUNC">           0 :         EditPart::appendLinkedStaff(tx, score(), staff, sourceStaff, destinationPart);</span></span>
+<span id="L571"><span class="lineNum">     571</span> <span class="tlaUNC">           0 :     });</span></span>
+<span id="L572"><span class="lineNum">     572</span>              : </span>
+<span id="L573"><span class="lineNum">     573</span> <span class="tlaUNC">           0 :     return true;</span></span>
+<span id="L574"><span class="lineNum">     574</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L575"><span class="lineNum">     575</span>              : </span>
+<span id="L576"><span class="lineNum">     576</span> <span class="tlaUNC">           0 : void NotationParts::insertPart(Part* part, size_t index)</span></span>
+<span id="L577"><span class="lineNum">     577</span>              : {</span>
+<span id="L578"><span class="lineNum">     578</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
+<span id="L579"><span class="lineNum">     579</span>              : </span>
+<span id="L580"><span class="lineNum">     580</span> <span class="tlaUNC">           0 :     if (!part) {</span></span>
+<span id="L581"><span class="lineNum">     581</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L582"><span class="lineNum">     582</span>              :     }</span>
+<span id="L583"><span class="lineNum">     583</span>              : </span>
+<span id="L584"><span class="lineNum">     584</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Add instrument&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L585"><span class="lineNum">     585</span> <span class="tlaUNC">           0 :         EditPart::insertPart(tx, score(), part, index);</span></span>
+<span id="L586"><span class="lineNum">     586</span> <span class="tlaUNC">           0 :     });</span></span>
+<span id="L587"><span class="lineNum">     587</span>              : </span>
+<span id="L588"><span class="lineNum">     588</span> <span class="tlaUNC">           0 :     notifyAboutPartAdded(part);</span></span>
+<span id="L589"><span class="lineNum">     589</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L590"><span class="lineNum">     590</span>              : </span>
+<span id="L591"><span class="lineNum">     591</span> <span class="tlaUNC">           0 : void NotationParts::replacePart(const ID&amp; partId, Part* newPart)</span></span>
+<span id="L592"><span class="lineNum">     592</span>              : {</span>
+<span id="L593"><span class="lineNum">     593</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
+<span id="L594"><span class="lineNum">     594</span>              : </span>
+<span id="L595"><span class="lineNum">     595</span> <span class="tlaUNC">           0 :     Part* part = score()-&gt;partById(partId);</span></span>
+<span id="L596"><span class="lineNum">     596</span> <span class="tlaUNC">           0 :     if (!part || !newPart) {</span></span>
+<span id="L597"><span class="lineNum">     597</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L598"><span class="lineNum">     598</span>              :     }</span>
+<span id="L599"><span class="lineNum">     599</span>              : </span>
+<span id="L600"><span class="lineNum">     600</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Reset instrument formatting&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L601"><span class="lineNum">     601</span> <span class="tlaUNC">           0 :         EditPart::replacePart(tx, score(), part, newPart);</span></span>
+<span id="L602"><span class="lineNum">     602</span> <span class="tlaUNC">           0 :     });</span></span>
+<span id="L603"><span class="lineNum">     603</span>              : </span>
+<span id="L604"><span class="lineNum">     604</span> <span class="tlaUNC">           0 :     notifyAboutPartReplaced(part, newPart);</span></span>
+<span id="L605"><span class="lineNum">     605</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L606"><span class="lineNum">     606</span>              : </span>
+<span id="L607"><span class="lineNum">     607</span> <span class="tlaUNC">           0 : void NotationParts::replaceInstrument(const InstrumentKey&amp; instrumentKey, const Instrument&amp; newInstrument, const StaffType* newStaffType)</span></span>
+<span id="L608"><span class="lineNum">     608</span>              : {</span>
+<span id="L609"><span class="lineNum">     609</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
+<span id="L610"><span class="lineNum">     610</span>              : </span>
+<span id="L611"><span class="lineNum">     611</span> <span class="tlaUNC">           0 :     Part* part = score()-&gt;partById(instrumentKey.partId);</span></span>
+<span id="L612"><span class="lineNum">     612</span> <span class="tlaUNC">           0 :     if (!part) {</span></span>
+<span id="L613"><span class="lineNum">     613</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L614"><span class="lineNum">     614</span>              :     }</span>
 <span id="L615"><span class="lineNum">     615</span>              : </span>
-<span id="L616"><span class="lineNum">     616</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Replace instrument&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L617"><span class="lineNum">     617</span> <span class="tlaUNC">           0 :         replaced = EditPart::replaceInstrument(tx, score(), part, instrumentKey.tick, newInstrument, newStaffType);</span></span>
-<span id="L618"><span class="lineNum">     618</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L619"><span class="lineNum">     619</span>              : </span>
-<span id="L620"><span class="lineNum">     620</span> <span class="tlaUNC">           0 :     if (replaced) {</span></span>
-<span id="L621"><span class="lineNum">     621</span> <span class="tlaUNC">           0 :         notifyAboutPartChanged(part);</span></span>
-<span id="L622"><span class="lineNum">     622</span>              :     }</span>
-<span id="L623"><span class="lineNum">     623</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L624"><span class="lineNum">     624</span>              : </span>
-<span id="L625"><span class="lineNum">     625</span> <span class="tlaUNC">           0 : void NotationParts::replaceDrumset(const InstrumentKey&amp; instrumentKey, const Drumset&amp; newDrumset, bool undoable)</span></span>
-<span id="L626"><span class="lineNum">     626</span>              : {</span>
-<span id="L627"><span class="lineNum">     627</span> <span class="tlaUNC">           0 :     Part* part = score()-&gt;partById(instrumentKey.partId);</span></span>
-<span id="L628"><span class="lineNum">     628</span> <span class="tlaUNC">           0 :     if (!part) {</span></span>
-<span id="L629"><span class="lineNum">     629</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L630"><span class="lineNum">     630</span>              :     }</span>
-<span id="L631"><span class="lineNum">     631</span>              : </span>
-<span id="L632"><span class="lineNum">     632</span> <span class="tlaUNC">           0 :     auto replace = [this, part, &amp;instrumentKey, &amp;newDrumset, undoable](engraving::Transaction&amp; tx) {</span></span>
-<span id="L633"><span class="lineNum">     633</span> <span class="tlaUNC">           0 :         for (const auto&amp; pair : part-&gt;instruments()) {</span></span>
-<span id="L634"><span class="lineNum">     634</span> <span class="tlaUNC">           0 :             const Instrument* instrument = pair.second;</span></span>
-<span id="L635"><span class="lineNum">     635</span> <span class="tlaUNC">           0 :             if (instrument &amp;&amp; instrument-&gt;drumset() &amp;&amp; instrument-&gt;id() == instrumentKey.instrumentId) {</span></span>
-<span id="L636"><span class="lineNum">     636</span> <span class="tlaUNC">           0 :                 EditPart::replaceDrumset(tx, score(), part, Fraction::fromTicks(pair.first), newDrumset, undoable);</span></span>
-<span id="L637"><span class="lineNum">     637</span>              :             }</span>
-<span id="L638"><span class="lineNum">     638</span>              :         }</span>
-<span id="L639"><span class="lineNum">     639</span> <span class="tlaUNC">           0 :     };</span></span>
-<span id="L640"><span class="lineNum">     640</span>              : </span>
-<span id="L641"><span class="lineNum">     641</span> <span class="tlaUNC">           0 :     if (undoable) {</span></span>
-<span id="L642"><span class="lineNum">     642</span> <span class="tlaUNC">           0 :         transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Edit drumset&quot;), replace);</span></span>
-<span id="L643"><span class="lineNum">     643</span>              :     } else {</span>
-<span id="L644"><span class="lineNum">     644</span> <span class="tlaUNC">           0 :         replace(score()-&gt;transactionManager()-&gt;currentOrDummyTransaction());</span></span>
-<span id="L645"><span class="lineNum">     645</span>              :     }</span>
-<span id="L646"><span class="lineNum">     646</span>              : </span>
-<span id="L647"><span class="lineNum">     647</span> <span class="tlaUNC">           0 :     notifyAboutPartChanged(part);</span></span>
-<span id="L648"><span class="lineNum">     648</span> <span class="tlaUNC">           0 :     m_interaction-&gt;noteInput()-&gt;stateChanged().notify();</span></span>
-<span id="L649"><span class="lineNum">     649</span>              : }</span>
-<span id="L650"><span class="lineNum">     650</span>              : </span>
-<span id="L651"><span class="lineNum">     651</span> <span class="tlaUNC">           0 : const std::vector&lt;Staff*&gt;&amp; NotationParts::systemObjectStaves() const</span></span>
-<span id="L652"><span class="lineNum">     652</span>              : {</span>
-<span id="L653"><span class="lineNum">     653</span> <span class="tlaUNC">           0 :     return m_systemObjectStaves;</span></span>
-<span id="L654"><span class="lineNum">     654</span>              : }</span>
-<span id="L655"><span class="lineNum">     655</span>              : </span>
-<span id="L656"><span class="lineNum">     656</span> <span class="tlaUNC">           0 : muse::async::Notification NotationParts::systemObjectStavesChanged() const</span></span>
-<span id="L657"><span class="lineNum">     657</span>              : {</span>
-<span id="L658"><span class="lineNum">     658</span> <span class="tlaUNC">           0 :     return m_systemObjectStavesChanged;</span></span>
-<span id="L659"><span class="lineNum">     659</span>              : }</span>
-<span id="L660"><span class="lineNum">     660</span>              : </span>
-<span id="L661"><span class="lineNum">     661</span> <span class="tlaUNC">           0 : void NotationParts::addSystemObjects(const muse::IDList&amp; stavesIds)</span></span>
-<span id="L662"><span class="lineNum">     662</span>              : {</span>
-<span id="L663"><span class="lineNum">     663</span> <span class="tlaUNC">           0 :     std::vector&lt;Staff*&gt; staves = this-&gt;staves(stavesIds);</span></span>
-<span id="L664"><span class="lineNum">     664</span> <span class="tlaUNC">           0 :     if (staves.empty()) {</span></span>
-<span id="L665"><span class="lineNum">     665</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L666"><span class="lineNum">     666</span>              :     }</span>
-<span id="L667"><span class="lineNum">     667</span>              : </span>
-<span id="L668"><span class="lineNum">     668</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Add system markings&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L669"><span class="lineNum">     669</span> <span class="tlaUNC">           0 :         EditPart::addSystemObjects(tx, score(), staves);</span></span>
-<span id="L670"><span class="lineNum">     670</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L671"><span class="lineNum">     671</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L672"><span class="lineNum">     672</span>              : </span>
-<span id="L673"><span class="lineNum">     673</span> <span class="tlaUNC">           0 : void NotationParts::removeSystemObjects(const IDList&amp; stavesIds)</span></span>
-<span id="L674"><span class="lineNum">     674</span>              : {</span>
-<span id="L675"><span class="lineNum">     675</span> <span class="tlaUNC">           0 :     std::vector&lt;Staff*&gt; staves = this-&gt;staves(stavesIds);</span></span>
-<span id="L676"><span class="lineNum">     676</span> <span class="tlaUNC">           0 :     if (staves.empty()) {</span></span>
-<span id="L677"><span class="lineNum">     677</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L678"><span class="lineNum">     678</span>              :     }</span>
-<span id="L679"><span class="lineNum">     679</span>              : </span>
-<span id="L680"><span class="lineNum">     680</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Remove system markings&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L681"><span class="lineNum">     681</span> <span class="tlaUNC">           0 :         EditPart::removeSystemObjects(tx, score(), staves);</span></span>
-<span id="L682"><span class="lineNum">     682</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L683"><span class="lineNum">     683</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L684"><span class="lineNum">     684</span>              : </span>
-<span id="L685"><span class="lineNum">     685</span> <span class="tlaUNC">           0 : void NotationParts::toggleStaveSharing(bool on)</span></span>
-<span id="L686"><span class="lineNum">     686</span>              : {</span>
-<span id="L687"><span class="lineNum">     687</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Toggle stave sharing&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L688"><span class="lineNum">     688</span> <span class="tlaUNC">           0 :         EditStaveSharing::toggleStaveSharing(tx, score(), on);</span></span>
-<span id="L689"><span class="lineNum">     689</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L690"><span class="lineNum">     690</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L691"><span class="lineNum">     691</span>              : </span>
-<span id="L692"><span class="lineNum">     692</span> <span class="tlaUNC">           0 : const SharedPart* NotationParts::movePartsToNewSharedPart(const IDList&amp; partIds)</span></span>
-<span id="L693"><span class="lineNum">     693</span>              : {</span>
-<span id="L694"><span class="lineNum">     694</span> <span class="tlaUNC">           0 :     std::vector&lt;Part*&gt; parts = this-&gt;parts(partIds);</span></span>
-<span id="L695"><span class="lineNum">     695</span> <span class="tlaUNC">           0 :     if (parts.empty()) {</span></span>
-<span id="L696"><span class="lineNum">     696</span> <span class="tlaUNC">           0 :         return nullptr;</span></span>
-<span id="L697"><span class="lineNum">     697</span>              :     }</span>
-<span id="L698"><span class="lineNum">     698</span>              : </span>
-<span id="L699"><span class="lineNum">     699</span> <span class="tlaUNC">           0 :     SharedPart* sharedPart = nullptr;</span></span>
+<span id="L616"><span class="lineNum">     616</span> <span class="tlaUNC">           0 :     bool replaced = false;</span></span>
+<span id="L617"><span class="lineNum">     617</span>              : </span>
+<span id="L618"><span class="lineNum">     618</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Replace instrument&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L619"><span class="lineNum">     619</span> <span class="tlaUNC">           0 :         replaced = EditPart::replaceInstrument(tx, score(), part, instrumentKey.tick, newInstrument, newStaffType);</span></span>
+<span id="L620"><span class="lineNum">     620</span> <span class="tlaUNC">           0 :     });</span></span>
+<span id="L621"><span class="lineNum">     621</span>              : </span>
+<span id="L622"><span class="lineNum">     622</span> <span class="tlaUNC">           0 :     if (replaced) {</span></span>
+<span id="L623"><span class="lineNum">     623</span> <span class="tlaUNC">           0 :         notifyAboutPartChanged(part);</span></span>
+<span id="L624"><span class="lineNum">     624</span>              :     }</span>
+<span id="L625"><span class="lineNum">     625</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L626"><span class="lineNum">     626</span>              : </span>
+<span id="L627"><span class="lineNum">     627</span> <span class="tlaUNC">           0 : void NotationParts::replaceDrumset(const InstrumentKey&amp; instrumentKey, const Drumset&amp; newDrumset, bool undoable)</span></span>
+<span id="L628"><span class="lineNum">     628</span>              : {</span>
+<span id="L629"><span class="lineNum">     629</span> <span class="tlaUNC">           0 :     Part* part = score()-&gt;partById(instrumentKey.partId);</span></span>
+<span id="L630"><span class="lineNum">     630</span> <span class="tlaUNC">           0 :     if (!part) {</span></span>
+<span id="L631"><span class="lineNum">     631</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L632"><span class="lineNum">     632</span>              :     }</span>
+<span id="L633"><span class="lineNum">     633</span>              : </span>
+<span id="L634"><span class="lineNum">     634</span> <span class="tlaUNC">           0 :     auto replace = [this, part, &amp;instrumentKey, &amp;newDrumset, undoable](engraving::Transaction&amp; tx) {</span></span>
+<span id="L635"><span class="lineNum">     635</span> <span class="tlaUNC">           0 :         for (const auto&amp; pair : part-&gt;instruments()) {</span></span>
+<span id="L636"><span class="lineNum">     636</span> <span class="tlaUNC">           0 :             const Instrument* instrument = pair.second;</span></span>
+<span id="L637"><span class="lineNum">     637</span> <span class="tlaUNC">           0 :             if (instrument &amp;&amp; instrument-&gt;drumset() &amp;&amp; instrument-&gt;id() == instrumentKey.instrumentId) {</span></span>
+<span id="L638"><span class="lineNum">     638</span> <span class="tlaUNC">           0 :                 EditPart::replaceDrumset(tx, score(), part, Fraction::fromTicks(pair.first), newDrumset, undoable);</span></span>
+<span id="L639"><span class="lineNum">     639</span>              :             }</span>
+<span id="L640"><span class="lineNum">     640</span>              :         }</span>
+<span id="L641"><span class="lineNum">     641</span> <span class="tlaUNC">           0 :     };</span></span>
+<span id="L642"><span class="lineNum">     642</span>              : </span>
+<span id="L643"><span class="lineNum">     643</span> <span class="tlaUNC">           0 :     if (undoable) {</span></span>
+<span id="L644"><span class="lineNum">     644</span> <span class="tlaUNC">           0 :         transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Edit drumset&quot;), replace);</span></span>
+<span id="L645"><span class="lineNum">     645</span>              :     } else {</span>
+<span id="L646"><span class="lineNum">     646</span> <span class="tlaUNC">           0 :         replace(score()-&gt;transactionManager()-&gt;currentOrDummyTransaction());</span></span>
+<span id="L647"><span class="lineNum">     647</span>              :     }</span>
+<span id="L648"><span class="lineNum">     648</span>              : </span>
+<span id="L649"><span class="lineNum">     649</span> <span class="tlaUNC">           0 :     notifyAboutPartChanged(part);</span></span>
+<span id="L650"><span class="lineNum">     650</span> <span class="tlaUNC">           0 :     m_interaction-&gt;noteInput()-&gt;stateChanged().notify();</span></span>
+<span id="L651"><span class="lineNum">     651</span>              : }</span>
+<span id="L652"><span class="lineNum">     652</span>              : </span>
+<span id="L653"><span class="lineNum">     653</span> <span class="tlaUNC">           0 : const std::vector&lt;Staff*&gt;&amp; NotationParts::systemObjectStaves() const</span></span>
+<span id="L654"><span class="lineNum">     654</span>              : {</span>
+<span id="L655"><span class="lineNum">     655</span> <span class="tlaUNC">           0 :     return m_systemObjectStaves;</span></span>
+<span id="L656"><span class="lineNum">     656</span>              : }</span>
+<span id="L657"><span class="lineNum">     657</span>              : </span>
+<span id="L658"><span class="lineNum">     658</span> <span class="tlaUNC">           0 : muse::async::Notification NotationParts::systemObjectStavesChanged() const</span></span>
+<span id="L659"><span class="lineNum">     659</span>              : {</span>
+<span id="L660"><span class="lineNum">     660</span> <span class="tlaUNC">           0 :     return m_systemObjectStavesChanged;</span></span>
+<span id="L661"><span class="lineNum">     661</span>              : }</span>
+<span id="L662"><span class="lineNum">     662</span>              : </span>
+<span id="L663"><span class="lineNum">     663</span> <span class="tlaUNC">           0 : void NotationParts::addSystemObjects(const muse::IDList&amp; stavesIds)</span></span>
+<span id="L664"><span class="lineNum">     664</span>              : {</span>
+<span id="L665"><span class="lineNum">     665</span> <span class="tlaUNC">           0 :     std::vector&lt;Staff*&gt; staves = this-&gt;staves(stavesIds);</span></span>
+<span id="L666"><span class="lineNum">     666</span> <span class="tlaUNC">           0 :     if (staves.empty()) {</span></span>
+<span id="L667"><span class="lineNum">     667</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L668"><span class="lineNum">     668</span>              :     }</span>
+<span id="L669"><span class="lineNum">     669</span>              : </span>
+<span id="L670"><span class="lineNum">     670</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Add system markings&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L671"><span class="lineNum">     671</span> <span class="tlaUNC">           0 :         EditPart::addSystemObjects(tx, score(), staves);</span></span>
+<span id="L672"><span class="lineNum">     672</span> <span class="tlaUNC">           0 :     });</span></span>
+<span id="L673"><span class="lineNum">     673</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L674"><span class="lineNum">     674</span>              : </span>
+<span id="L675"><span class="lineNum">     675</span> <span class="tlaUNC">           0 : void NotationParts::toggleStaveSharing(bool on)</span></span>
+<span id="L676"><span class="lineNum">     676</span>              : {</span>
+<span id="L677"><span class="lineNum">     677</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Toggle stave sharing&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L678"><span class="lineNum">     678</span> <span class="tlaUNC">           0 :         EditStaveSharing::toggleStaveSharing(tx, score(), on);</span></span>
+<span id="L679"><span class="lineNum">     679</span> <span class="tlaUNC">           0 :     });</span></span>
+<span id="L680"><span class="lineNum">     680</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L681"><span class="lineNum">     681</span>              : </span>
+<span id="L682"><span class="lineNum">     682</span> <span class="tlaUNC">           0 : bool NotationParts::canShareStaves(const Part* part) const</span></span>
+<span id="L683"><span class="lineNum">     683</span>              : {</span>
+<span id="L684"><span class="lineNum">     684</span> <span class="tlaUNC">           0 :     return part &amp;&amp; EditStaveSharing::canShareStaves(part);</span></span>
+<span id="L685"><span class="lineNum">     685</span>              : }</span>
+<span id="L686"><span class="lineNum">     686</span>              : </span>
+<span id="L687"><span class="lineNum">     687</span> <span class="tlaUNC">           0 : const SharedPart* NotationParts::movePartsToNewSharedPart(const IDList&amp; partIds)</span></span>
+<span id="L688"><span class="lineNum">     688</span>              : {</span>
+<span id="L689"><span class="lineNum">     689</span> <span class="tlaUNC">           0 :     std::vector&lt;Part*&gt; parts = this-&gt;parts(partIds);</span></span>
+<span id="L690"><span class="lineNum">     690</span> <span class="tlaUNC">           0 :     if (parts.empty()) {</span></span>
+<span id="L691"><span class="lineNum">     691</span> <span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L692"><span class="lineNum">     692</span>              :     }</span>
+<span id="L693"><span class="lineNum">     693</span>              : </span>
+<span id="L694"><span class="lineNum">     694</span> <span class="tlaUNC">           0 :     SharedPart* sharedPart = nullptr;</span></span>
+<span id="L695"><span class="lineNum">     695</span>              : </span>
+<span id="L696"><span class="lineNum">     696</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
+<span id="L697"><span class="lineNum">     697</span> <span class="tlaUNC">           0 :     const muse::Ret ret = transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Create shared staves&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L698"><span class="lineNum">     698</span> <span class="tlaUNC">           0 :         sharedPart = EditPart::movePartsToNewSharedPart(tx, score(), parts);</span></span>
+<span id="L699"><span class="lineNum">     699</span> <span class="tlaUNC">           0 :     });</span></span>
 <span id="L700"><span class="lineNum">     700</span>              : </span>
-<span id="L701"><span class="lineNum">     701</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
-<span id="L702"><span class="lineNum">     702</span> <span class="tlaUNC">           0 :     const muse::Ret ret = transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Create shared staves&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L703"><span class="lineNum">     703</span> <span class="tlaUNC">           0 :         sharedPart = EditPart::movePartsToNewSharedPart(tx, score(), parts);</span></span>
-<span id="L704"><span class="lineNum">     704</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L705"><span class="lineNum">     705</span>              : </span>
-<span id="L706"><span class="lineNum">     706</span> <span class="tlaUNC">           0 :     return ret ? sharedPart : nullptr;</span></span>
-<span id="L707"><span class="lineNum">     707</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L708"><span class="lineNum">     708</span>              : </span>
-<span id="L709"><span class="lineNum">     709</span> <span class="tlaUNC">           0 : void NotationParts::movePartsToSharedPart(const IDList&amp; partIds, const ID&amp; sharedPartId)</span></span>
-<span id="L710"><span class="lineNum">     710</span>              : {</span>
-<span id="L711"><span class="lineNum">     711</span> <span class="tlaUNC">           0 :     Part* sharedPart = score()-&gt;partById(sharedPartId);</span></span>
-<span id="L712"><span class="lineNum">     712</span> <span class="tlaUNC">           0 :     if (!sharedPart || !sharedPart-&gt;isSharedPart()) {</span></span>
-<span id="L713"><span class="lineNum">     713</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L701"><span class="lineNum">     701</span> <span class="tlaUNC">           0 :     return ret ? sharedPart : nullptr;</span></span>
+<span id="L702"><span class="lineNum">     702</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L703"><span class="lineNum">     703</span>              : </span>
+<span id="L704"><span class="lineNum">     704</span> <span class="tlaUNC">           0 : bool NotationParts::movePartsToSharedPart(const IDList&amp; partIds, const ID&amp; sharedPartId)</span></span>
+<span id="L705"><span class="lineNum">     705</span>              : {</span>
+<span id="L706"><span class="lineNum">     706</span> <span class="tlaUNC">           0 :     Part* sharedPart = score()-&gt;partById(sharedPartId);</span></span>
+<span id="L707"><span class="lineNum">     707</span> <span class="tlaUNC">           0 :     if (!sharedPart || !sharedPart-&gt;isSharedPart()) {</span></span>
+<span id="L708"><span class="lineNum">     708</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L709"><span class="lineNum">     709</span>              :     }</span>
+<span id="L710"><span class="lineNum">     710</span>              : </span>
+<span id="L711"><span class="lineNum">     711</span> <span class="tlaUNC">           0 :     std::vector&lt;Part*&gt; parts = this-&gt;parts(partIds);</span></span>
+<span id="L712"><span class="lineNum">     712</span> <span class="tlaUNC">           0 :     if (!EditPart::movePartsToSharedPartChangesScore(parts, toSharedPart(sharedPart))) {</span></span>
+<span id="L713"><span class="lineNum">     713</span> <span class="tlaUNC">           0 :         return false;</span></span>
 <span id="L714"><span class="lineNum">     714</span>              :     }</span>
 <span id="L715"><span class="lineNum">     715</span>              : </span>
-<span id="L716"><span class="lineNum">     716</span> <span class="tlaUNC">           0 :     std::vector&lt;Part*&gt; parts = this-&gt;parts(partIds);</span></span>
-<span id="L717"><span class="lineNum">     717</span> <span class="tlaUNC">           0 :     if (parts.empty()) {</span></span>
-<span id="L718"><span class="lineNum">     718</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L719"><span class="lineNum">     719</span>              :     }</span>
+<span id="L716"><span class="lineNum">     716</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
+<span id="L717"><span class="lineNum">     717</span> <span class="tlaUNC">           0 :     const muse::Ret ret = transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Add to shared staves&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L718"><span class="lineNum">     718</span> <span class="tlaUNC">           0 :         EditPart::movePartsToSharedPart(tx, score(), parts, toSharedPart(sharedPart));</span></span>
+<span id="L719"><span class="lineNum">     719</span> <span class="tlaUNC">           0 :     });</span></span>
 <span id="L720"><span class="lineNum">     720</span>              : </span>
-<span id="L721"><span class="lineNum">     721</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
-<span id="L722"><span class="lineNum">     722</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Add to shared staves&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L723"><span class="lineNum">     723</span> <span class="tlaUNC">           0 :         EditPart::movePartsToSharedPart(tx, score(), parts, toSharedPart(sharedPart));</span></span>
-<span id="L724"><span class="lineNum">     724</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L725"><span class="lineNum">     725</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L726"><span class="lineNum">     726</span>              : </span>
-<span id="L727"><span class="lineNum">     727</span> <span class="tlaUNC">           0 : void NotationParts::ungroupSharedPart(const ID&amp; sharedPartId)</span></span>
-<span id="L728"><span class="lineNum">     728</span>              : {</span>
-<span id="L729"><span class="lineNum">     729</span> <span class="tlaUNC">           0 :     Part* sharedPart = score()-&gt;partById(sharedPartId);</span></span>
-<span id="L730"><span class="lineNum">     730</span> <span class="tlaUNC">           0 :     if (!sharedPart || !sharedPart-&gt;isSharedPart()) {</span></span>
-<span id="L731"><span class="lineNum">     731</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L732"><span class="lineNum">     732</span>              :     }</span>
-<span id="L733"><span class="lineNum">     733</span>              : </span>
-<span id="L734"><span class="lineNum">     734</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
-<span id="L735"><span class="lineNum">     735</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Ungroup shared staves&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
-<span id="L736"><span class="lineNum">     736</span> <span class="tlaUNC">           0 :         EditPart::removeParts(tx, score(), { sharedPart });</span></span>
-<span id="L737"><span class="lineNum">     737</span> <span class="tlaUNC">           0 :     });</span></span>
-<span id="L738"><span class="lineNum">     738</span>              : }</span>
-<span id="L739"><span class="lineNum">     739</span>              : </span>
-<span id="L740"><span class="lineNum">     740</span> <span class="tlaGNC tlaBgGNC">          10 : Notification NotationParts::partsChanged() const</span></span>
-<span id="L741"><span class="lineNum">     741</span>              : {</span>
-<span id="L742"><span class="lineNum">     742</span> <span class="tlaGNC">          10 :     return m_partsChanged;</span></span>
-<span id="L743"><span class="lineNum">     743</span>              : }</span>
-<span id="L744"><span class="lineNum">     744</span>              : </span>
-<span id="L745"><span class="lineNum">     745</span> <span class="tlaUNC tlaBgUNC">           0 : Notification NotationParts::scoreOrderChanged() const</span></span>
-<span id="L746"><span class="lineNum">     746</span>              : {</span>
-<span id="L747"><span class="lineNum">     747</span> <span class="tlaUNC">           0 :     return m_scoreOrderChanged;</span></span>
-<span id="L748"><span class="lineNum">     748</span>              : }</span>
-<span id="L749"><span class="lineNum">     749</span>              : </span>
-<span id="L750"><span class="lineNum">     750</span> <span class="tlaUNC">           0 : Notification NotationParts::sharedPartsChanged() const</span></span>
-<span id="L751"><span class="lineNum">     751</span>              : {</span>
-<span id="L752"><span class="lineNum">     752</span> <span class="tlaUNC">           0 :     return m_sharedPartsChanged;</span></span>
-<span id="L753"><span class="lineNum">     753</span>              : }</span>
-<span id="L754"><span class="lineNum">     754</span>              : </span>
-<span id="L755"><span class="lineNum">     755</span> <span class="tlaGNC tlaBgGNC">          50 : mu::engraving::Score* NotationParts::score() const</span></span>
-<span id="L756"><span class="lineNum">     756</span>              : {</span>
-<span id="L757"><span class="lineNum">     757</span> <span class="tlaGNC">          50 :     return m_getScore-&gt;score();</span></span>
-<span id="L758"><span class="lineNum">     758</span>              : }</span>
-<span id="L759"><span class="lineNum">     759</span>              : </span>
-<span id="L760"><span class="lineNum">     760</span> <span class="tlaUNC tlaBgUNC">           0 : muse::Ret NotationParts::transaction(const TranslatableString&amp; actionName, const std::function&lt;void(engraving::Transaction&amp;)&gt;&amp; func)</span></span>
-<span id="L761"><span class="lineNum">     761</span>              : {</span>
-<span id="L762"><span class="lineNum">     762</span> <span class="tlaUNC">           0 :     muse::Ret ret = muse::make_ok();</span></span>
-<span id="L763"><span class="lineNum">     763</span>              : </span>
-<span id="L764"><span class="lineNum">     764</span> <span class="tlaUNC">           0 :     if (m_undoStack-&gt;isLocked()) {</span></span>
-<span id="L765"><span class="lineNum">     765</span> <span class="tlaUNC">           0 :         func(score()-&gt;transactionManager()-&gt;currentOrDummyTransaction());</span></span>
-<span id="L766"><span class="lineNum">     766</span>              :     } else {</span>
-<span id="L767"><span class="lineNum">     767</span> <span class="tlaUNC">           0 :         ret = m_undoStack-&gt;transaction(actionName, func);</span></span>
-<span id="L768"><span class="lineNum">     768</span>              :     }</span>
-<span id="L769"><span class="lineNum">     769</span>              : </span>
-<span id="L770"><span class="lineNum">     770</span> <span class="tlaUNC">           0 :     m_partsChanged.notify();</span></span>
+<span id="L721"><span class="lineNum">     721</span> <span class="tlaUNC">           0 :     return ret.success();</span></span>
+<span id="L722"><span class="lineNum">     722</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L723"><span class="lineNum">     723</span>              : </span>
+<span id="L724"><span class="lineNum">     724</span> <span class="tlaUNC">           0 : void NotationParts::ungroupSharedPart(const ID&amp; sharedPartId)</span></span>
+<span id="L725"><span class="lineNum">     725</span>              : {</span>
+<span id="L726"><span class="lineNum">     726</span> <span class="tlaUNC">           0 :     Part* sharedPart = score()-&gt;partById(sharedPartId);</span></span>
+<span id="L727"><span class="lineNum">     727</span> <span class="tlaUNC">           0 :     if (!sharedPart || !sharedPart-&gt;isSharedPart()) {</span></span>
+<span id="L728"><span class="lineNum">     728</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L729"><span class="lineNum">     729</span>              :     }</span>
+<span id="L730"><span class="lineNum">     730</span>              : </span>
+<span id="L731"><span class="lineNum">     731</span> <span class="tlaUNC">           0 :     endInteractionWithScore();</span></span>
+<span id="L732"><span class="lineNum">     732</span> <span class="tlaUNC">           0 :     transaction(TranslatableString(&quot;undoableAction&quot;, &quot;Ungroup shared staves&quot;), [&amp;](engraving::Transaction&amp; tx) {</span></span>
+<span id="L733"><span class="lineNum">     733</span> <span class="tlaUNC">           0 :         EditPart::removeParts(tx, score(), { sharedPart });</span></span>
+<span id="L734"><span class="lineNum">     734</span> <span class="tlaUNC">           0 :     });</span></span>
+<span id="L735"><span class="lineNum">     735</span>              : }</span>
+<span id="L736"><span class="lineNum">     736</span>              : </span>
+<span id="L737"><span class="lineNum">     737</span> <span class="tlaGNC tlaBgGNC">          16 : Notification NotationParts::partsChanged() const</span></span>
+<span id="L738"><span class="lineNum">     738</span>              : {</span>
+<span id="L739"><span class="lineNum">     739</span> <span class="tlaGNC">          16 :     return m_partsChanged;</span></span>
+<span id="L740"><span class="lineNum">     740</span>              : }</span>
+<span id="L741"><span class="lineNum">     741</span>              : </span>
+<span id="L742"><span class="lineNum">     742</span> <span class="tlaUNC tlaBgUNC">           0 : Notification NotationParts::scoreOrderChanged() const</span></span>
+<span id="L743"><span class="lineNum">     743</span>              : {</span>
+<span id="L744"><span class="lineNum">     744</span> <span class="tlaUNC">           0 :     return m_scoreOrderChanged;</span></span>
+<span id="L745"><span class="lineNum">     745</span>              : }</span>
+<span id="L746"><span class="lineNum">     746</span>              : </span>
+<span id="L747"><span class="lineNum">     747</span> <span class="tlaUNC">           0 : Notification NotationParts::sharedPartsChanged() const</span></span>
+<span id="L748"><span class="lineNum">     748</span>              : {</span>
+<span id="L749"><span class="lineNum">     749</span> <span class="tlaUNC">           0 :     return m_sharedPartsChanged;</span></span>
+<span id="L750"><span class="lineNum">     750</span>              : }</span>
+<span id="L751"><span class="lineNum">     751</span>              : </span>
+<span id="L752"><span class="lineNum">     752</span> <span class="tlaGNC tlaBgGNC">          80 : mu::engraving::Score* NotationParts::score() const</span></span>
+<span id="L753"><span class="lineNum">     753</span>              : {</span>
+<span id="L754"><span class="lineNum">     754</span> <span class="tlaGNC">          80 :     return m_getScore-&gt;score();</span></span>
+<span id="L755"><span class="lineNum">     755</span>              : }</span>
+<span id="L756"><span class="lineNum">     756</span>              : </span>
+<span id="L757"><span class="lineNum">     757</span> <span class="tlaUNC tlaBgUNC">           0 : muse::Ret NotationParts::transaction(const TranslatableString&amp; actionName, const std::function&lt;void(engraving::Transaction&amp;)&gt;&amp; func)</span></span>
+<span id="L758"><span class="lineNum">     758</span>              : {</span>
+<span id="L759"><span class="lineNum">     759</span> <span class="tlaUNC">           0 :     muse::Ret ret = muse::make_ok();</span></span>
+<span id="L760"><span class="lineNum">     760</span>              : </span>
+<span id="L761"><span class="lineNum">     761</span> <span class="tlaUNC">           0 :     if (m_undoStack-&gt;isLocked()) {</span></span>
+<span id="L762"><span class="lineNum">     762</span> <span class="tlaUNC">           0 :         func(score()-&gt;transactionManager()-&gt;currentOrDummyTransaction());</span></span>
+<span id="L763"><span class="lineNum">     763</span>              :     } else {</span>
+<span id="L764"><span class="lineNum">     764</span> <span class="tlaUNC">           0 :         ret = m_undoStack-&gt;transaction(actionName, func);</span></span>
+<span id="L765"><span class="lineNum">     765</span>              :     }</span>
+<span id="L766"><span class="lineNum">     766</span>              : </span>
+<span id="L767"><span class="lineNum">     767</span> <span class="tlaUNC">           0 :     m_partsChanged.notify();</span></span>
+<span id="L768"><span class="lineNum">     768</span>              : </span>
+<span id="L769"><span class="lineNum">     769</span> <span class="tlaUNC">           0 :     return ret;</span></span>
+<span id="L770"><span class="lineNum">     770</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L771"><span class="lineNum">     771</span>              : </span>
-<span id="L772"><span class="lineNum">     772</span> <span class="tlaUNC">           0 :     return ret;</span></span>
-<span id="L773"><span class="lineNum">     773</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L774"><span class="lineNum">     774</span>              : </span>
-<span id="L775"><span class="lineNum">     775</span> <span class="tlaGNC tlaBgGNC">          10 : void NotationParts::listenUndoStackChanges()</span></span>
-<span id="L776"><span class="lineNum">     776</span>              : {</span>
-<span id="L777"><span class="lineNum">     777</span> <span class="tlaGNC">          10 :     if (!score()) {</span></span>
-<span id="L778"><span class="lineNum">     778</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
-<span id="L779"><span class="lineNum">     779</span>              :     }</span>
-<span id="L780"><span class="lineNum">     780</span>              : </span>
-<span id="L781"><span class="lineNum">     781</span> <span class="tlaGNC tlaBgGNC">          10 :     updatePartsAndSystemObjectStaves();</span></span>
-<span id="L782"><span class="lineNum">     782</span>              : </span>
-<span id="L783"><span class="lineNum">     783</span> <span class="tlaGNC">          10 :     m_undoStack-&gt;changesChannel().onReceive(this, [this](const ScoreChanges&amp; changes) {</span></span>
-<span id="L784"><span class="lineNum">     784</span> <span class="tlaGNC">           7 :         if (changes.isTextEditing || changes.changedTypes.empty() || m_ignoreUndoStackChanges) {</span></span>
-<span id="L785"><span class="lineNum">     785</span> <span class="tlaUNC tlaBgUNC">           0 :             return;</span></span>
-<span id="L786"><span class="lineNum">     786</span>              :         }</span>
-<span id="L787"><span class="lineNum">     787</span>              : </span>
-<span id="L788"><span class="lineNum">     788</span>              :         static const ElementTypeSet TYPES_TO_CHECK {</span>
-<span id="L789"><span class="lineNum">     789</span>              :             ElementType::SCORE,</span>
-<span id="L790"><span class="lineNum">     790</span>              :             ElementType::STAFF,</span>
-<span id="L791"><span class="lineNum">     791</span>              :             ElementType::PART,</span>
-<span id="L792"><span class="lineNum">     792</span>              :             ElementType::SHARED_PART,</span>
-<span id="L793"><span class="lineNum">     793</span> <span class="tlaGNC tlaBgGNC">           9 :         };</span></span>
-<span id="L794"><span class="lineNum">     794</span>              : </span>
-<span id="L795"><span class="lineNum">     795</span> <span class="tlaGNC">          35 :         for (ElementType type : TYPES_TO_CHECK) {</span></span>
-<span id="L796"><span class="lineNum">     796</span> <span class="tlaGNC">          28 :             if (muse::contains(changes.changedTypes, type)) {</span></span>
-<span id="L797"><span class="lineNum">     797</span> <span class="tlaUNC tlaBgUNC">           0 :                 updatePartsAndSystemObjectStaves(changes);</span></span>
-<span id="L798"><span class="lineNum">     798</span> <span class="tlaUNC">           0 :                 return;</span></span>
-<span id="L799"><span class="lineNum">     799</span>              :             }</span>
-<span id="L800"><span class="lineNum">     800</span>              :         }</span>
-<span id="L801"><span class="lineNum">     801</span>              :     });</span>
-<span id="L802"><span class="lineNum">     802</span> <span class="tlaGNC tlaBgGNC">          10 : }</span></span>
-<span id="L803"><span class="lineNum">     803</span>              : </span>
-<span id="L804"><span class="lineNum">     804</span> <span class="tlaGNC">          10 : void NotationParts::updatePartsAndSystemObjectStaves(const mu::engraving::ScoreChanges&amp; changes)</span></span>
-<span id="L805"><span class="lineNum">     805</span>              : {</span>
-<span id="L806"><span class="lineNum">     806</span> <span class="tlaGNC">          10 :     const bool partsChanged = m_parts != score()-&gt;parts();</span></span>
-<span id="L807"><span class="lineNum">     807</span> <span class="tlaGNC">          10 :     m_parts = score()-&gt;parts();</span></span>
-<span id="L808"><span class="lineNum">     808</span>              : </span>
-<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">          10 :     std::vector&lt;Staff*&gt; newSystemObjectStaves = score()-&gt;systemObjectStavesWithTopStaff();</span></span>
-<span id="L810"><span class="lineNum">     810</span> <span class="tlaGNC">          10 :     const bool systemObjectStavesChanged = m_systemObjectStaves != newSystemObjectStaves;</span></span>
-<span id="L811"><span class="lineNum">     811</span> <span class="tlaGNC">          10 :     m_systemObjectStaves = std::move(newSystemObjectStaves);</span></span>
-<span id="L812"><span class="lineNum">     812</span>              : </span>
-<span id="L813"><span class="lineNum">     813</span> <span class="tlaGNC">          10 :     if (partsChanged) {</span></span>
-<span id="L814"><span class="lineNum">     814</span> <span class="tlaGNC">          10 :         m_partChangedNotifier.changed();</span></span>
-<span id="L815"><span class="lineNum">     815</span>              :     }</span>
-<span id="L816"><span class="lineNum">     816</span>              : </span>
-<span id="L817"><span class="lineNum">     817</span> <span class="tlaGNC">          10 :     if (systemObjectStavesChanged) {</span></span>
-<span id="L818"><span class="lineNum">     818</span> <span class="tlaGNC">          10 :         m_systemObjectStavesChanged.notify();</span></span>
-<span id="L819"><span class="lineNum">     819</span>              :     }</span>
-<span id="L820"><span class="lineNum">     820</span>              : </span>
-<span id="L821"><span class="lineNum">     821</span> <span class="tlaGNC">          10 :     if (muse::contains(changes.changedTypes, ElementType::SHARED_PART)) {</span></span>
-<span id="L822"><span class="lineNum">     822</span> <span class="tlaUNC tlaBgUNC">           0 :         m_sharedPartsChanged.notify();</span></span>
-<span id="L823"><span class="lineNum">     823</span>              :     }</span>
+<span id="L772"><span class="lineNum">     772</span> <span class="tlaGNC tlaBgGNC">          16 : void NotationParts::listenUndoStackChanges()</span></span>
+<span id="L773"><span class="lineNum">     773</span>              : {</span>
+<span id="L774"><span class="lineNum">     774</span> <span class="tlaGNC">          16 :     if (!score()) {</span></span>
+<span id="L775"><span class="lineNum">     775</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
+<span id="L776"><span class="lineNum">     776</span>              :     }</span>
+<span id="L777"><span class="lineNum">     777</span>              : </span>
+<span id="L778"><span class="lineNum">     778</span> <span class="tlaGNC tlaBgGNC">          16 :     updatePartsAndSystemObjectStaves();</span></span>
+<span id="L779"><span class="lineNum">     779</span>              : </span>
+<span id="L780"><span class="lineNum">     780</span> <span class="tlaGNC">          16 :     m_undoStack-&gt;changesChannel().onReceive(this, [this](const ScoreChanges&amp; changes) {</span></span>
+<span id="L781"><span class="lineNum">     781</span> <span class="tlaGNC">           7 :         if (changes.isTextEditing || changes.changedTypes.empty() || m_ignoreUndoStackChanges) {</span></span>
+<span id="L782"><span class="lineNum">     782</span> <span class="tlaUNC tlaBgUNC">           0 :             return;</span></span>
+<span id="L783"><span class="lineNum">     783</span>              :         }</span>
+<span id="L784"><span class="lineNum">     784</span>              : </span>
+<span id="L785"><span class="lineNum">     785</span>              :         static const ElementTypeSet TYPES_TO_CHECK {</span>
+<span id="L786"><span class="lineNum">     786</span>              :             ElementType::SCORE,</span>
+<span id="L787"><span class="lineNum">     787</span>              :             ElementType::STAFF,</span>
+<span id="L788"><span class="lineNum">     788</span>              :             ElementType::PART,</span>
+<span id="L789"><span class="lineNum">     789</span>              :             ElementType::SHARED_PART,</span>
+<span id="L790"><span class="lineNum">     790</span> <span class="tlaGNC tlaBgGNC">           9 :         };</span></span>
+<span id="L791"><span class="lineNum">     791</span>              : </span>
+<span id="L792"><span class="lineNum">     792</span> <span class="tlaGNC">          35 :         for (ElementType type : TYPES_TO_CHECK) {</span></span>
+<span id="L793"><span class="lineNum">     793</span> <span class="tlaGNC">          28 :             if (muse::contains(changes.changedTypes, type)) {</span></span>
+<span id="L794"><span class="lineNum">     794</span> <span class="tlaUNC tlaBgUNC">           0 :                 updatePartsAndSystemObjectStaves(changes);</span></span>
+<span id="L795"><span class="lineNum">     795</span> <span class="tlaUNC">           0 :                 return;</span></span>
+<span id="L796"><span class="lineNum">     796</span>              :             }</span>
+<span id="L797"><span class="lineNum">     797</span>              :         }</span>
+<span id="L798"><span class="lineNum">     798</span>              :     });</span>
+<span id="L799"><span class="lineNum">     799</span> <span class="tlaGNC tlaBgGNC">          16 : }</span></span>
+<span id="L800"><span class="lineNum">     800</span>              : </span>
+<span id="L801"><span class="lineNum">     801</span> <span class="tlaGNC">          16 : void NotationParts::updatePartsAndSystemObjectStaves(const mu::engraving::ScoreChanges&amp; changes)</span></span>
+<span id="L802"><span class="lineNum">     802</span>              : {</span>
+<span id="L803"><span class="lineNum">     803</span> <span class="tlaGNC">          16 :     const bool partsChanged = m_parts != score()-&gt;parts();</span></span>
+<span id="L804"><span class="lineNum">     804</span> <span class="tlaGNC">          16 :     m_parts = score()-&gt;parts();</span></span>
+<span id="L805"><span class="lineNum">     805</span>              : </span>
+<span id="L806"><span class="lineNum">     806</span> <span class="tlaGNC">          16 :     std::vector&lt;Staff*&gt; newSystemObjectStaves = score()-&gt;systemObjectStavesWithTopStaff();</span></span>
+<span id="L807"><span class="lineNum">     807</span> <span class="tlaGNC">          16 :     const bool systemObjectStavesChanged = m_systemObjectStaves != newSystemObjectStaves;</span></span>
+<span id="L808"><span class="lineNum">     808</span> <span class="tlaGNC">          16 :     m_systemObjectStaves = std::move(newSystemObjectStaves);</span></span>
+<span id="L809"><span class="lineNum">     809</span>              : </span>
+<span id="L810"><span class="lineNum">     810</span> <span class="tlaGNC">          16 :     if (partsChanged) {</span></span>
+<span id="L811"><span class="lineNum">     811</span> <span class="tlaGNC">          16 :         m_partChangedNotifier.changed();</span></span>
+<span id="L812"><span class="lineNum">     812</span>              :     }</span>
+<span id="L813"><span class="lineNum">     813</span>              : </span>
+<span id="L814"><span class="lineNum">     814</span> <span class="tlaGNC">          16 :     if (systemObjectStavesChanged) {</span></span>
+<span id="L815"><span class="lineNum">     815</span> <span class="tlaGNC">          16 :         m_systemObjectStavesChanged.notify();</span></span>
+<span id="L816"><span class="lineNum">     816</span>              :     }</span>
+<span id="L817"><span class="lineNum">     817</span>              : </span>
+<span id="L818"><span class="lineNum">     818</span> <span class="tlaGNC">          16 :     if (muse::contains(changes.changedTypes, ElementType::SHARED_PART)) {</span></span>
+<span id="L819"><span class="lineNum">     819</span> <span class="tlaUNC tlaBgUNC">           0 :         m_sharedPartsChanged.notify();</span></span>
+<span id="L820"><span class="lineNum">     820</span>              :     }</span>
+<span id="L821"><span class="lineNum">     821</span>              : </span>
+<span id="L822"><span class="lineNum">     822</span> <span class="tlaGNC tlaBgGNC">          16 :     std::vector&lt;Staff*&gt; removedStaves;</span></span>
+<span id="L823"><span class="lineNum">     823</span> <span class="tlaGNC">          16 :     std::vector&lt;Staff*&gt; addedStaves;</span></span>
 <span id="L824"><span class="lineNum">     824</span>              : </span>
-<span id="L825"><span class="lineNum">     825</span> <span class="tlaGNC tlaBgGNC">          10 :     std::vector&lt;Staff*&gt; removedStaves;</span></span>
-<span id="L826"><span class="lineNum">     826</span> <span class="tlaGNC">          10 :     std::vector&lt;Staff*&gt; addedStaves;</span></span>
-<span id="L827"><span class="lineNum">     827</span>              : </span>
-<span id="L828"><span class="lineNum">     828</span> <span class="tlaGNC">          10 :     bool stavesSorted = false;</span></span>
-<span id="L829"><span class="lineNum">     829</span>              : </span>
-<span id="L830"><span class="lineNum">     830</span> <span class="tlaGNC">          10 :     for (auto&amp; pair : changes.changedObjects) {</span></span>
-<span id="L831"><span class="lineNum">     831</span> <span class="tlaUNC tlaBgUNC">           0 :         if (muse::contains(pair.second, CommandType::SortStaves)) {</span></span>
-<span id="L832"><span class="lineNum">     832</span> <span class="tlaUNC">           0 :             stavesSorted = true;</span></span>
-<span id="L833"><span class="lineNum">     833</span> <span class="tlaUNC">           0 :             continue;</span></span>
-<span id="L834"><span class="lineNum">     834</span>              :         }</span>
-<span id="L835"><span class="lineNum">     835</span>              : </span>
-<span id="L836"><span class="lineNum">     836</span> <span class="tlaUNC">           0 :         if (!pair.first-&gt;isStaff()) {</span></span>
-<span id="L837"><span class="lineNum">     837</span> <span class="tlaUNC">           0 :             continue;</span></span>
-<span id="L838"><span class="lineNum">     838</span>              :         }</span>
-<span id="L839"><span class="lineNum">     839</span>              : </span>
-<span id="L840"><span class="lineNum">     840</span> <span class="tlaUNC">           0 :         Staff* staff = toStaff(pair.first);</span></span>
-<span id="L841"><span class="lineNum">     841</span>              : </span>
-<span id="L842"><span class="lineNum">     842</span> <span class="tlaUNC">           0 :         if (muse::contains(pair.second, CommandType::RemoveStaff)) {</span></span>
-<span id="L843"><span class="lineNum">     843</span> <span class="tlaUNC">           0 :             removedStaves.push_back(staff);</span></span>
-<span id="L844"><span class="lineNum">     844</span> <span class="tlaUNC">           0 :         } else if (muse::contains(pair.second, CommandType::InsertStaff)) {</span></span>
-<span id="L845"><span class="lineNum">     845</span> <span class="tlaUNC">           0 :             addedStaves.push_back(staff);</span></span>
-<span id="L846"><span class="lineNum">     846</span>              :         }</span>
-<span id="L847"><span class="lineNum">     847</span>              :     }</span>
-<span id="L848"><span class="lineNum">     848</span>              : </span>
-<span id="L849"><span class="lineNum">     849</span> <span class="tlaGNC tlaBgGNC">          10 :     if (stavesSorted &amp;&amp; !partsChanged) {</span></span>
-<span id="L850"><span class="lineNum">     850</span> <span class="tlaUNC tlaBgUNC">           0 :         m_partChangedNotifier.changed();</span></span>
-<span id="L851"><span class="lineNum">     851</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L852"><span class="lineNum">     852</span>              :     }</span>
-<span id="L853"><span class="lineNum">     853</span>              : </span>
-<span id="L854"><span class="lineNum">     854</span> <span class="tlaGNC tlaBgGNC">          10 :     for (Staff* staff : removedStaves) {</span></span>
-<span id="L855"><span class="lineNum">     855</span> <span class="tlaUNC tlaBgUNC">           0 :         notifyAboutStaffRemoved(staff);</span></span>
-<span id="L856"><span class="lineNum">     856</span>              :     }</span>
-<span id="L857"><span class="lineNum">     857</span>              : </span>
-<span id="L858"><span class="lineNum">     858</span> <span class="tlaGNC tlaBgGNC">          10 :     for (Staff* staff: addedStaves) {</span></span>
-<span id="L859"><span class="lineNum">     859</span> <span class="tlaUNC tlaBgUNC">           0 :         notifyAboutStaffAdded(staff);</span></span>
-<span id="L860"><span class="lineNum">     860</span>              :     }</span>
-<span id="L861"><span class="lineNum">     861</span> <span class="tlaGNC tlaBgGNC">          10 : }</span></span>
-<span id="L862"><span class="lineNum">     862</span>              : </span>
-<span id="L863"><span class="lineNum">     863</span> <span class="tlaGNC">          10 : void NotationParts::listenStyleChanges()</span></span>
-<span id="L864"><span class="lineNum">     864</span>              : {</span>
-<span id="L865"><span class="lineNum">     865</span> <span class="tlaGNC">          10 :     if (!score()) {</span></span>
-<span id="L866"><span class="lineNum">     866</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
-<span id="L867"><span class="lineNum">     867</span>              :     }</span>
+<span id="L825"><span class="lineNum">     825</span> <span class="tlaGNC">          16 :     bool stavesSorted = false;</span></span>
+<span id="L826"><span class="lineNum">     826</span>              : </span>
+<span id="L827"><span class="lineNum">     827</span> <span class="tlaGNC">          16 :     for (auto&amp; pair : changes.changedObjects) {</span></span>
+<span id="L828"><span class="lineNum">     828</span> <span class="tlaUNC tlaBgUNC">           0 :         if (muse::contains(pair.second, CommandType::SortStaves)) {</span></span>
+<span id="L829"><span class="lineNum">     829</span> <span class="tlaUNC">           0 :             stavesSorted = true;</span></span>
+<span id="L830"><span class="lineNum">     830</span> <span class="tlaUNC">           0 :             continue;</span></span>
+<span id="L831"><span class="lineNum">     831</span>              :         }</span>
+<span id="L832"><span class="lineNum">     832</span>              : </span>
+<span id="L833"><span class="lineNum">     833</span> <span class="tlaUNC">           0 :         if (!pair.first-&gt;isStaff()) {</span></span>
+<span id="L834"><span class="lineNum">     834</span> <span class="tlaUNC">           0 :             continue;</span></span>
+<span id="L835"><span class="lineNum">     835</span>              :         }</span>
+<span id="L836"><span class="lineNum">     836</span>              : </span>
+<span id="L837"><span class="lineNum">     837</span> <span class="tlaUNC">           0 :         Staff* staff = toStaff(pair.first);</span></span>
+<span id="L838"><span class="lineNum">     838</span>              : </span>
+<span id="L839"><span class="lineNum">     839</span> <span class="tlaUNC">           0 :         if (muse::contains(pair.second, CommandType::RemoveStaff)) {</span></span>
+<span id="L840"><span class="lineNum">     840</span> <span class="tlaUNC">           0 :             removedStaves.push_back(staff);</span></span>
+<span id="L841"><span class="lineNum">     841</span> <span class="tlaUNC">           0 :         } else if (muse::contains(pair.second, CommandType::InsertStaff)) {</span></span>
+<span id="L842"><span class="lineNum">     842</span> <span class="tlaUNC">           0 :             addedStaves.push_back(staff);</span></span>
+<span id="L843"><span class="lineNum">     843</span>              :         }</span>
+<span id="L844"><span class="lineNum">     844</span>              :     }</span>
+<span id="L845"><span class="lineNum">     845</span>              : </span>
+<span id="L846"><span class="lineNum">     846</span> <span class="tlaGNC tlaBgGNC">          16 :     if (stavesSorted &amp;&amp; !partsChanged) {</span></span>
+<span id="L847"><span class="lineNum">     847</span> <span class="tlaUNC tlaBgUNC">           0 :         m_partChangedNotifier.changed();</span></span>
+<span id="L848"><span class="lineNum">     848</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L849"><span class="lineNum">     849</span>              :     }</span>
+<span id="L850"><span class="lineNum">     850</span>              : </span>
+<span id="L851"><span class="lineNum">     851</span> <span class="tlaGNC tlaBgGNC">          16 :     for (Staff* staff : removedStaves) {</span></span>
+<span id="L852"><span class="lineNum">     852</span> <span class="tlaUNC tlaBgUNC">           0 :         notifyAboutStaffRemoved(staff);</span></span>
+<span id="L853"><span class="lineNum">     853</span>              :     }</span>
+<span id="L854"><span class="lineNum">     854</span>              : </span>
+<span id="L855"><span class="lineNum">     855</span> <span class="tlaGNC tlaBgGNC">          16 :     for (Staff* staff: addedStaves) {</span></span>
+<span id="L856"><span class="lineNum">     856</span> <span class="tlaUNC tlaBgUNC">           0 :         notifyAboutStaffAdded(staff);</span></span>
+<span id="L857"><span class="lineNum">     857</span>              :     }</span>
+<span id="L858"><span class="lineNum">     858</span> <span class="tlaGNC tlaBgGNC">          16 : }</span></span>
+<span id="L859"><span class="lineNum">     859</span>              : </span>
+<span id="L860"><span class="lineNum">     860</span> <span class="tlaGNC">          16 : void NotationParts::listenStyleChanges()</span></span>
+<span id="L861"><span class="lineNum">     861</span>              : {</span>
+<span id="L862"><span class="lineNum">     862</span> <span class="tlaGNC">          16 :     if (!score()) {</span></span>
+<span id="L863"><span class="lineNum">     863</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
+<span id="L864"><span class="lineNum">     864</span>              :     }</span>
+<span id="L865"><span class="lineNum">     865</span>              : </span>
+<span id="L866"><span class="lineNum">     866</span> <span class="tlaGNC tlaBgGNC">          16 :     m_style-&gt;styleChanged().onNotify(this, [this]{ m_sharedPartsChanged.notify(); });</span></span>
+<span id="L867"><span class="lineNum">     867</span>              : }</span>
 <span id="L868"><span class="lineNum">     868</span>              : </span>
-<span id="L869"><span class="lineNum">     869</span> <span class="tlaGNC tlaBgGNC">          10 :     m_style-&gt;styleChanged().onNotify(this, [this]{ m_sharedPartsChanged.notify(); });</span></span>
-<span id="L870"><span class="lineNum">     870</span>              : }</span>
-<span id="L871"><span class="lineNum">     871</span>              : </span>
-<span id="L872"><span class="lineNum">     872</span> <span class="tlaUNC tlaBgUNC">           0 : std::vector&lt;EditPart::PartEntry&gt; NotationParts::partEntries(const PartInstrumentList&amp; parts) const</span></span>
-<span id="L873"><span class="lineNum">     873</span>              : {</span>
-<span id="L874"><span class="lineNum">     874</span> <span class="tlaUNC">           0 :     std::vector&lt;EditPart::PartEntry&gt; entries;</span></span>
-<span id="L875"><span class="lineNum">     875</span> <span class="tlaUNC">           0 :     entries.reserve(parts.size());</span></span>
-<span id="L876"><span class="lineNum">     876</span>              : </span>
-<span id="L877"><span class="lineNum">     877</span> <span class="tlaUNC">           0 :     for (const PartInstrument&amp; pi : parts) {</span></span>
-<span id="L878"><span class="lineNum">     878</span> <span class="tlaUNC">           0 :         if (pi.isExistingPart) {</span></span>
-<span id="L879"><span class="lineNum">     879</span> <span class="tlaUNC">           0 :             entries.push_back({ score()-&gt;partById(pi.partId), nullptr, pi.isSoloist });</span></span>
-<span id="L880"><span class="lineNum">     880</span>              :         } else {</span>
-<span id="L881"><span class="lineNum">     881</span> <span class="tlaUNC">           0 :             entries.push_back({ nullptr, &amp;pi.instrumentTemplate, pi.isSoloist, pi.tablatureOption });</span></span>
-<span id="L882"><span class="lineNum">     882</span>              :         }</span>
-<span id="L883"><span class="lineNum">     883</span>              :     }</span>
+<span id="L869"><span class="lineNum">     869</span> <span class="tlaUNC tlaBgUNC">           0 : std::vector&lt;EditPart::PartEntry&gt; NotationParts::partEntries(const PartInstrumentList&amp; parts) const</span></span>
+<span id="L870"><span class="lineNum">     870</span>              : {</span>
+<span id="L871"><span class="lineNum">     871</span> <span class="tlaUNC">           0 :     std::vector&lt;EditPart::PartEntry&gt; entries;</span></span>
+<span id="L872"><span class="lineNum">     872</span> <span class="tlaUNC">           0 :     entries.reserve(parts.size());</span></span>
+<span id="L873"><span class="lineNum">     873</span>              : </span>
+<span id="L874"><span class="lineNum">     874</span> <span class="tlaUNC">           0 :     for (const PartInstrument&amp; pi : parts) {</span></span>
+<span id="L875"><span class="lineNum">     875</span> <span class="tlaUNC">           0 :         if (pi.isExistingPart) {</span></span>
+<span id="L876"><span class="lineNum">     876</span> <span class="tlaUNC">           0 :             entries.push_back({ score()-&gt;partById(pi.partId), nullptr, pi.isSoloist });</span></span>
+<span id="L877"><span class="lineNum">     877</span>              :         } else {</span>
+<span id="L878"><span class="lineNum">     878</span> <span class="tlaUNC">           0 :             entries.push_back({ nullptr, &amp;pi.instrumentTemplate, pi.isSoloist, pi.tablatureOption });</span></span>
+<span id="L879"><span class="lineNum">     879</span>              :         }</span>
+<span id="L880"><span class="lineNum">     880</span>              :     }</span>
+<span id="L881"><span class="lineNum">     881</span>              : </span>
+<span id="L882"><span class="lineNum">     882</span> <span class="tlaUNC">           0 :     return entries;</span></span>
+<span id="L883"><span class="lineNum">     883</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L884"><span class="lineNum">     884</span>              : </span>
-<span id="L885"><span class="lineNum">     885</span> <span class="tlaUNC">           0 :     return entries;</span></span>
-<span id="L886"><span class="lineNum">     886</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L887"><span class="lineNum">     887</span>              : </span>
-<span id="L888"><span class="lineNum">     888</span> <span class="tlaUNC">           0 : std::vector&lt;Staff*&gt; NotationParts::staves(const IDList&amp; stavesIds) const</span></span>
-<span id="L889"><span class="lineNum">     889</span>              : {</span>
-<span id="L890"><span class="lineNum">     890</span> <span class="tlaUNC">           0 :     std::vector&lt;Staff*&gt; staves;</span></span>
-<span id="L891"><span class="lineNum">     891</span> <span class="tlaUNC">           0 :     staves.reserve(stavesIds.size());</span></span>
-<span id="L892"><span class="lineNum">     892</span>              : </span>
-<span id="L893"><span class="lineNum">     893</span> <span class="tlaUNC">           0 :     for (const ID&amp; staffId : stavesIds) {</span></span>
-<span id="L894"><span class="lineNum">     894</span> <span class="tlaUNC">           0 :         if (Staff* staff = score()-&gt;staffById(staffId)) {</span></span>
-<span id="L895"><span class="lineNum">     895</span> <span class="tlaUNC">           0 :             staves.push_back(staff);</span></span>
-<span id="L896"><span class="lineNum">     896</span>              :         }</span>
-<span id="L897"><span class="lineNum">     897</span>              :     }</span>
+<span id="L885"><span class="lineNum">     885</span> <span class="tlaUNC">           0 : std::vector&lt;Staff*&gt; NotationParts::staves(const IDList&amp; stavesIds) const</span></span>
+<span id="L886"><span class="lineNum">     886</span>              : {</span>
+<span id="L887"><span class="lineNum">     887</span> <span class="tlaUNC">           0 :     std::vector&lt;Staff*&gt; staves;</span></span>
+<span id="L888"><span class="lineNum">     888</span> <span class="tlaUNC">           0 :     staves.reserve(stavesIds.size());</span></span>
+<span id="L889"><span class="lineNum">     889</span>              : </span>
+<span id="L890"><span class="lineNum">     890</span> <span class="tlaUNC">           0 :     for (const ID&amp; staffId : stavesIds) {</span></span>
+<span id="L891"><span class="lineNum">     891</span> <span class="tlaUNC">           0 :         if (Staff* staff = score()-&gt;staffById(staffId)) {</span></span>
+<span id="L892"><span class="lineNum">     892</span> <span class="tlaUNC">           0 :             staves.push_back(staff);</span></span>
+<span id="L893"><span class="lineNum">     893</span>              :         }</span>
+<span id="L894"><span class="lineNum">     894</span>              :     }</span>
+<span id="L895"><span class="lineNum">     895</span>              : </span>
+<span id="L896"><span class="lineNum">     896</span> <span class="tlaUNC">           0 :     return staves;</span></span>
+<span id="L897"><span class="lineNum">     897</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L898"><span class="lineNum">     898</span>              : </span>
-<span id="L899"><span class="lineNum">     899</span> <span class="tlaUNC">           0 :     return staves;</span></span>
-<span id="L900"><span class="lineNum">     900</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L901"><span class="lineNum">     901</span>              : </span>
-<span id="L902"><span class="lineNum">     902</span> <span class="tlaUNC">           0 : std::vector&lt;Part*&gt; NotationParts::parts(const IDList&amp; partsIds) const</span></span>
-<span id="L903"><span class="lineNum">     903</span>              : {</span>
-<span id="L904"><span class="lineNum">     904</span> <span class="tlaUNC">           0 :     std::vector&lt;Part*&gt; parts;</span></span>
-<span id="L905"><span class="lineNum">     905</span> <span class="tlaUNC">           0 :     parts.reserve(partsIds.size());</span></span>
-<span id="L906"><span class="lineNum">     906</span>              : </span>
-<span id="L907"><span class="lineNum">     907</span> <span class="tlaUNC">           0 :     for (const ID&amp; partId : partsIds) {</span></span>
-<span id="L908"><span class="lineNum">     908</span> <span class="tlaUNC">           0 :         if (Part* part = score()-&gt;partById(partId)) {</span></span>
-<span id="L909"><span class="lineNum">     909</span> <span class="tlaUNC">           0 :             parts.push_back(part);</span></span>
-<span id="L910"><span class="lineNum">     910</span>              :         }</span>
-<span id="L911"><span class="lineNum">     911</span>              :     }</span>
+<span id="L899"><span class="lineNum">     899</span> <span class="tlaUNC">           0 : std::vector&lt;Part*&gt; NotationParts::parts(const IDList&amp; partsIds) const</span></span>
+<span id="L900"><span class="lineNum">     900</span>              : {</span>
+<span id="L901"><span class="lineNum">     901</span> <span class="tlaUNC">           0 :     std::vector&lt;Part*&gt; parts;</span></span>
+<span id="L902"><span class="lineNum">     902</span> <span class="tlaUNC">           0 :     parts.reserve(partsIds.size());</span></span>
+<span id="L903"><span class="lineNum">     903</span>              : </span>
+<span id="L904"><span class="lineNum">     904</span> <span class="tlaUNC">           0 :     for (const ID&amp; partId : partsIds) {</span></span>
+<span id="L905"><span class="lineNum">     905</span> <span class="tlaUNC">           0 :         if (Part* part = score()-&gt;partById(partId)) {</span></span>
+<span id="L906"><span class="lineNum">     906</span> <span class="tlaUNC">           0 :             parts.push_back(part);</span></span>
+<span id="L907"><span class="lineNum">     907</span>              :         }</span>
+<span id="L908"><span class="lineNum">     908</span>              :     }</span>
+<span id="L909"><span class="lineNum">     909</span>              : </span>
+<span id="L910"><span class="lineNum">     910</span> <span class="tlaUNC">           0 :     return parts;</span></span>
+<span id="L911"><span class="lineNum">     911</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L912"><span class="lineNum">     912</span>              : </span>
-<span id="L913"><span class="lineNum">     913</span> <span class="tlaUNC">           0 :     return parts;</span></span>
-<span id="L914"><span class="lineNum">     914</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L915"><span class="lineNum">     915</span>              : </span>
-<span id="L916"><span class="lineNum">     916</span> <span class="tlaUNC">           0 : std::vector&lt;EditPart::PartPlacement&gt; NotationParts::editPartPlacements(const std::vector&lt;PartPlacement&gt;&amp; placements) const</span></span>
-<span id="L917"><span class="lineNum">     917</span>              : {</span>
-<span id="L918"><span class="lineNum">     918</span> <span class="tlaUNC">           0 :     std::vector&lt;EditPart::PartPlacement&gt; result;</span></span>
-<span id="L919"><span class="lineNum">     919</span> <span class="tlaUNC">           0 :     result.reserve(placements.size());</span></span>
-<span id="L920"><span class="lineNum">     920</span>              : </span>
-<span id="L921"><span class="lineNum">     921</span> <span class="tlaUNC">           0 :     const bool canChangeSharedParts = score()-&gt;isMaster();</span></span>
-<span id="L922"><span class="lineNum">     922</span>              : </span>
-<span id="L923"><span class="lineNum">     923</span> <span class="tlaUNC">           0 :     for (const PartPlacement&amp; placement : placements) {</span></span>
-<span id="L924"><span class="lineNum">     924</span> <span class="tlaUNC">           0 :         Part* part = score()-&gt;partById(placement.partId);</span></span>
-<span id="L925"><span class="lineNum">     925</span> <span class="tlaUNC">           0 :         if (!part) {</span></span>
-<span id="L926"><span class="lineNum">     926</span> <span class="tlaUNC">           0 :             continue;</span></span>
-<span id="L927"><span class="lineNum">     927</span>              :         }</span>
-<span id="L928"><span class="lineNum">     928</span>              : </span>
-<span id="L929"><span class="lineNum">     929</span> <span class="tlaUNC">           0 :         EditPart::PartPlacement editPartPlacement { part, part-&gt;sharedPart() };</span></span>
-<span id="L930"><span class="lineNum">     930</span>              : </span>
-<span id="L931"><span class="lineNum">     931</span> <span class="tlaUNC">           0 :         if (canChangeSharedParts) {</span></span>
-<span id="L932"><span class="lineNum">     932</span> <span class="tlaUNC">           0 :             if (!placement.sharedPartId) {</span></span>
-<span id="L933"><span class="lineNum">     933</span> <span class="tlaUNC">           0 :                 editPartPlacement.sharedPart = nullptr;</span></span>
-<span id="L934"><span class="lineNum">     934</span> <span class="tlaUNC">           0 :             } else if (Part* sharedPart = score()-&gt;partById(*placement.sharedPartId); sharedPart &amp;&amp; sharedPart-&gt;isSharedPart()) {</span></span>
-<span id="L935"><span class="lineNum">     935</span> <span class="tlaUNC">           0 :                 editPartPlacement.sharedPart = toSharedPart(sharedPart);</span></span>
-<span id="L936"><span class="lineNum">     936</span>              :             }</span>
-<span id="L937"><span class="lineNum">     937</span>              :             // else: unknown shared part, membership stays as it is</span>
-<span id="L938"><span class="lineNum">     938</span>              :         }</span>
+<span id="L913"><span class="lineNum">     913</span> <span class="tlaUNC">           0 : std::vector&lt;EditPart::PartPlacement&gt; NotationParts::editPartPlacements(const std::vector&lt;PartPlacement&gt;&amp; placements) const</span></span>
+<span id="L914"><span class="lineNum">     914</span>              : {</span>
+<span id="L915"><span class="lineNum">     915</span> <span class="tlaUNC">           0 :     std::vector&lt;EditPart::PartPlacement&gt; result;</span></span>
+<span id="L916"><span class="lineNum">     916</span> <span class="tlaUNC">           0 :     result.reserve(placements.size());</span></span>
+<span id="L917"><span class="lineNum">     917</span>              : </span>
+<span id="L918"><span class="lineNum">     918</span> <span class="tlaUNC">           0 :     const bool canChangeSharedParts = score()-&gt;isMaster();</span></span>
+<span id="L919"><span class="lineNum">     919</span>              : </span>
+<span id="L920"><span class="lineNum">     920</span> <span class="tlaUNC">           0 :     for (const PartPlacement&amp; placement : placements) {</span></span>
+<span id="L921"><span class="lineNum">     921</span> <span class="tlaUNC">           0 :         Part* part = score()-&gt;partById(placement.partId);</span></span>
+<span id="L922"><span class="lineNum">     922</span> <span class="tlaUNC">           0 :         if (!part) {</span></span>
+<span id="L923"><span class="lineNum">     923</span> <span class="tlaUNC">           0 :             continue;</span></span>
+<span id="L924"><span class="lineNum">     924</span>              :         }</span>
+<span id="L925"><span class="lineNum">     925</span>              : </span>
+<span id="L926"><span class="lineNum">     926</span> <span class="tlaUNC">           0 :         EditPart::PartPlacement editPartPlacement { part, part-&gt;sharedPart() };</span></span>
+<span id="L927"><span class="lineNum">     927</span>              : </span>
+<span id="L928"><span class="lineNum">     928</span> <span class="tlaUNC">           0 :         if (canChangeSharedParts) {</span></span>
+<span id="L929"><span class="lineNum">     929</span> <span class="tlaUNC">           0 :             if (!placement.sharedPartId) {</span></span>
+<span id="L930"><span class="lineNum">     930</span> <span class="tlaUNC">           0 :                 editPartPlacement.sharedPart = nullptr;</span></span>
+<span id="L931"><span class="lineNum">     931</span> <span class="tlaUNC">           0 :             } else if (Part* sharedPart = score()-&gt;partById(*placement.sharedPartId); sharedPart &amp;&amp; sharedPart-&gt;isSharedPart()) {</span></span>
+<span id="L932"><span class="lineNum">     932</span> <span class="tlaUNC">           0 :                 editPartPlacement.sharedPart = toSharedPart(sharedPart);</span></span>
+<span id="L933"><span class="lineNum">     933</span>              :             }</span>
+<span id="L934"><span class="lineNum">     934</span>              :             // else: unknown shared part, membership stays as it is</span>
+<span id="L935"><span class="lineNum">     935</span>              :         }</span>
+<span id="L936"><span class="lineNum">     936</span>              : </span>
+<span id="L937"><span class="lineNum">     937</span> <span class="tlaUNC">           0 :         result.push_back(editPartPlacement);</span></span>
+<span id="L938"><span class="lineNum">     938</span>              :     }</span>
 <span id="L939"><span class="lineNum">     939</span>              : </span>
-<span id="L940"><span class="lineNum">     940</span> <span class="tlaUNC">           0 :         result.push_back(editPartPlacement);</span></span>
-<span id="L941"><span class="lineNum">     941</span>              :     }</span>
+<span id="L940"><span class="lineNum">     940</span> <span class="tlaUNC">           0 :     return result;</span></span>
+<span id="L941"><span class="lineNum">     941</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L942"><span class="lineNum">     942</span>              : </span>
-<span id="L943"><span class="lineNum">     943</span> <span class="tlaUNC">           0 :     return result;</span></span>
-<span id="L944"><span class="lineNum">     944</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L945"><span class="lineNum">     945</span>              : </span>
-<span id="L946"><span class="lineNum">     946</span> <span class="tlaUNC">           0 : std::vector&lt;EditPart::SystemObjectsMove&gt; NotationParts::editPartSystemObjectsMoves(const std::vector&lt;SystemObjectsMove&gt;&amp; moves) const</span></span>
-<span id="L947"><span class="lineNum">     947</span>              : {</span>
-<span id="L948"><span class="lineNum">     948</span> <span class="tlaUNC">           0 :     std::vector&lt;EditPart::SystemObjectsMove&gt; result;</span></span>
-<span id="L949"><span class="lineNum">     949</span> <span class="tlaUNC">           0 :     result.reserve(moves.size());</span></span>
-<span id="L950"><span class="lineNum">     950</span>              : </span>
-<span id="L951"><span class="lineNum">     951</span> <span class="tlaUNC">           0 :     for (const SystemObjectsMove&amp; move : moves) {</span></span>
-<span id="L952"><span class="lineNum">     952</span> <span class="tlaUNC">           0 :         result.push_back({ score()-&gt;staffById(move.staffId), score()-&gt;staffById(move.destinationStaffId), move.belowBottomStaff });</span></span>
-<span id="L953"><span class="lineNum">     953</span>              :     }</span>
+<span id="L943"><span class="lineNum">     943</span> <span class="tlaUNC">           0 : std::vector&lt;EditPart::SystemObjectsMove&gt; NotationParts::editPartSystemObjectsMoves(const std::vector&lt;SystemObjectsMove&gt;&amp; moves) const</span></span>
+<span id="L944"><span class="lineNum">     944</span>              : {</span>
+<span id="L945"><span class="lineNum">     945</span> <span class="tlaUNC">           0 :     std::vector&lt;EditPart::SystemObjectsMove&gt; result;</span></span>
+<span id="L946"><span class="lineNum">     946</span> <span class="tlaUNC">           0 :     result.reserve(moves.size());</span></span>
+<span id="L947"><span class="lineNum">     947</span>              : </span>
+<span id="L948"><span class="lineNum">     948</span> <span class="tlaUNC">           0 :     for (const SystemObjectsMove&amp; move : moves) {</span></span>
+<span id="L949"><span class="lineNum">     949</span> <span class="tlaUNC">           0 :         result.push_back({ score()-&gt;staffById(move.staffId), score()-&gt;staffById(move.destinationStaffId), move.belowBottomStaff });</span></span>
+<span id="L950"><span class="lineNum">     950</span>              :     }</span>
+<span id="L951"><span class="lineNum">     951</span>              : </span>
+<span id="L952"><span class="lineNum">     952</span> <span class="tlaUNC">           0 :     return result;</span></span>
+<span id="L953"><span class="lineNum">     953</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L954"><span class="lineNum">     954</span>              : </span>
-<span id="L955"><span class="lineNum">     955</span> <span class="tlaUNC">           0 :     return result;</span></span>
-<span id="L956"><span class="lineNum">     956</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L957"><span class="lineNum">     957</span>              : </span>
-<span id="L958"><span class="lineNum">     958</span> <span class="tlaUNC">           0 : void NotationParts::endInteractionWithScore()</span></span>
-<span id="L959"><span class="lineNum">     959</span>              : {</span>
-<span id="L960"><span class="lineNum">     960</span> <span class="tlaUNC">           0 :     m_interaction-&gt;clearSelection();</span></span>
-<span id="L961"><span class="lineNum">     961</span> <span class="tlaUNC">           0 :     m_interaction-&gt;noteInput()-&gt;endNoteInput(/*resetState=*/ true);</span></span>
-<span id="L962"><span class="lineNum">     962</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L963"><span class="lineNum">     963</span>              : </span>
-<span id="L964"><span class="lineNum">     964</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutPartChanged(const Part* part) const</span></span>
-<span id="L965"><span class="lineNum">     965</span>              : {</span>
-<span id="L966"><span class="lineNum">     966</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(part) {</span></span>
-<span id="L967"><span class="lineNum">     967</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L968"><span class="lineNum">     968</span>              :     }</span>
+<span id="L955"><span class="lineNum">     955</span> <span class="tlaUNC">           0 : void NotationParts::endInteractionWithScore()</span></span>
+<span id="L956"><span class="lineNum">     956</span>              : {</span>
+<span id="L957"><span class="lineNum">     957</span> <span class="tlaUNC">           0 :     m_interaction-&gt;clearSelection();</span></span>
+<span id="L958"><span class="lineNum">     958</span> <span class="tlaUNC">           0 :     m_interaction-&gt;noteInput()-&gt;endNoteInput(/*resetState=*/ true);</span></span>
+<span id="L959"><span class="lineNum">     959</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L960"><span class="lineNum">     960</span>              : </span>
+<span id="L961"><span class="lineNum">     961</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutPartChanged(const Part* part) const</span></span>
+<span id="L962"><span class="lineNum">     962</span>              : {</span>
+<span id="L963"><span class="lineNum">     963</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(part) {</span></span>
+<span id="L964"><span class="lineNum">     964</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L965"><span class="lineNum">     965</span>              :     }</span>
+<span id="L966"><span class="lineNum">     966</span>              : </span>
+<span id="L967"><span class="lineNum">     967</span> <span class="tlaUNC">           0 :     m_partChangedNotifier.itemChanged(part);</span></span>
+<span id="L968"><span class="lineNum">     968</span>              : }</span>
 <span id="L969"><span class="lineNum">     969</span>              : </span>
-<span id="L970"><span class="lineNum">     970</span> <span class="tlaUNC">           0 :     m_partChangedNotifier.itemChanged(part);</span></span>
-<span id="L971"><span class="lineNum">     971</span>              : }</span>
-<span id="L972"><span class="lineNum">     972</span>              : </span>
-<span id="L973"><span class="lineNum">     973</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutPartAdded(const Part* part) const</span></span>
-<span id="L974"><span class="lineNum">     974</span>              : {</span>
-<span id="L975"><span class="lineNum">     975</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(part) {</span></span>
-<span id="L976"><span class="lineNum">     976</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L977"><span class="lineNum">     977</span>              :     }</span>
+<span id="L970"><span class="lineNum">     970</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutPartAdded(const Part* part) const</span></span>
+<span id="L971"><span class="lineNum">     971</span>              : {</span>
+<span id="L972"><span class="lineNum">     972</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(part) {</span></span>
+<span id="L973"><span class="lineNum">     973</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L974"><span class="lineNum">     974</span>              :     }</span>
+<span id="L975"><span class="lineNum">     975</span>              : </span>
+<span id="L976"><span class="lineNum">     976</span> <span class="tlaUNC">           0 :     m_partChangedNotifier.itemAdded(part);</span></span>
+<span id="L977"><span class="lineNum">     977</span>              : }</span>
 <span id="L978"><span class="lineNum">     978</span>              : </span>
-<span id="L979"><span class="lineNum">     979</span> <span class="tlaUNC">           0 :     m_partChangedNotifier.itemAdded(part);</span></span>
-<span id="L980"><span class="lineNum">     980</span>              : }</span>
-<span id="L981"><span class="lineNum">     981</span>              : </span>
-<span id="L982"><span class="lineNum">     982</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutPartRemoved(const Part* part) const</span></span>
-<span id="L983"><span class="lineNum">     983</span>              : {</span>
-<span id="L984"><span class="lineNum">     984</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(part) {</span></span>
-<span id="L985"><span class="lineNum">     985</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L986"><span class="lineNum">     986</span>              :     }</span>
+<span id="L979"><span class="lineNum">     979</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutPartRemoved(const Part* part) const</span></span>
+<span id="L980"><span class="lineNum">     980</span>              : {</span>
+<span id="L981"><span class="lineNum">     981</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(part) {</span></span>
+<span id="L982"><span class="lineNum">     982</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L983"><span class="lineNum">     983</span>              :     }</span>
+<span id="L984"><span class="lineNum">     984</span>              : </span>
+<span id="L985"><span class="lineNum">     985</span> <span class="tlaUNC">           0 :     m_partChangedNotifier.itemRemoved(part);</span></span>
+<span id="L986"><span class="lineNum">     986</span>              : }</span>
 <span id="L987"><span class="lineNum">     987</span>              : </span>
-<span id="L988"><span class="lineNum">     988</span> <span class="tlaUNC">           0 :     m_partChangedNotifier.itemRemoved(part);</span></span>
-<span id="L989"><span class="lineNum">     989</span>              : }</span>
-<span id="L990"><span class="lineNum">     990</span>              : </span>
-<span id="L991"><span class="lineNum">     991</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutPartReplaced(const Part* oldPart, const Part* newPart) const</span></span>
-<span id="L992"><span class="lineNum">     992</span>              : {</span>
-<span id="L993"><span class="lineNum">     993</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(oldPart &amp;&amp; newPart) {</span></span>
-<span id="L994"><span class="lineNum">     994</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L995"><span class="lineNum">     995</span>              :     }</span>
+<span id="L988"><span class="lineNum">     988</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutPartReplaced(const Part* oldPart, const Part* newPart) const</span></span>
+<span id="L989"><span class="lineNum">     989</span>              : {</span>
+<span id="L990"><span class="lineNum">     990</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(oldPart &amp;&amp; newPart) {</span></span>
+<span id="L991"><span class="lineNum">     991</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L992"><span class="lineNum">     992</span>              :     }</span>
+<span id="L993"><span class="lineNum">     993</span>              : </span>
+<span id="L994"><span class="lineNum">     994</span> <span class="tlaUNC">           0 :     m_partChangedNotifier.itemReplaced(oldPart, newPart);</span></span>
+<span id="L995"><span class="lineNum">     995</span>              : }</span>
 <span id="L996"><span class="lineNum">     996</span>              : </span>
-<span id="L997"><span class="lineNum">     997</span> <span class="tlaUNC">           0 :     m_partChangedNotifier.itemReplaced(oldPart, newPart);</span></span>
-<span id="L998"><span class="lineNum">     998</span>              : }</span>
-<span id="L999"><span class="lineNum">     999</span>              : </span>
-<span id="L1000"><span class="lineNum">    1000</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutStaffChanged(const Staff* staff) const</span></span>
-<span id="L1001"><span class="lineNum">    1001</span>              : {</span>
-<span id="L1002"><span class="lineNum">    1002</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(staff &amp;&amp; staff-&gt;part()) {</span></span>
-<span id="L1003"><span class="lineNum">    1003</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1004"><span class="lineNum">    1004</span>              :     }</span>
-<span id="L1005"><span class="lineNum">    1005</span>              : </span>
-<span id="L1006"><span class="lineNum">    1006</span> <span class="tlaUNC">           0 :     ChangedNotifier&lt;const Staff*&gt;&amp; notifier = m_staffChangedNotifierMap[staff-&gt;part()-&gt;id()];</span></span>
-<span id="L1007"><span class="lineNum">    1007</span> <span class="tlaUNC">           0 :     notifier.itemChanged(staff);</span></span>
-<span id="L1008"><span class="lineNum">    1008</span>              : }</span>
-<span id="L1009"><span class="lineNum">    1009</span>              : </span>
-<span id="L1010"><span class="lineNum">    1010</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutStaffAdded(const Staff* staff) const</span></span>
-<span id="L1011"><span class="lineNum">    1011</span>              : {</span>
-<span id="L1012"><span class="lineNum">    1012</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(staff &amp;&amp; staff-&gt;part()) {</span></span>
-<span id="L1013"><span class="lineNum">    1013</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1014"><span class="lineNum">    1014</span>              :     }</span>
-<span id="L1015"><span class="lineNum">    1015</span>              : </span>
-<span id="L1016"><span class="lineNum">    1016</span> <span class="tlaUNC">           0 :     ChangedNotifier&lt;const Staff*&gt;&amp; notifier = m_staffChangedNotifierMap[staff-&gt;part()-&gt;id()];</span></span>
-<span id="L1017"><span class="lineNum">    1017</span> <span class="tlaUNC">           0 :     notifier.itemAdded(staff);</span></span>
-<span id="L1018"><span class="lineNum">    1018</span>              : }</span>
-<span id="L1019"><span class="lineNum">    1019</span>              : </span>
-<span id="L1020"><span class="lineNum">    1020</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutStaffRemoved(const Staff* staff) const</span></span>
-<span id="L1021"><span class="lineNum">    1021</span>              : {</span>
-<span id="L1022"><span class="lineNum">    1022</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(staff &amp;&amp; staff-&gt;part()) {</span></span>
-<span id="L1023"><span class="lineNum">    1023</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1024"><span class="lineNum">    1024</span>              :     }</span>
-<span id="L1025"><span class="lineNum">    1025</span>              : </span>
-<span id="L1026"><span class="lineNum">    1026</span> <span class="tlaUNC">           0 :     ChangedNotifier&lt;const Staff*&gt;&amp; notifier = m_staffChangedNotifierMap[staff-&gt;part()-&gt;id()];</span></span>
-<span id="L1027"><span class="lineNum">    1027</span> <span class="tlaUNC">           0 :     notifier.itemRemoved(staff);</span></span>
-<span id="L1028"><span class="lineNum">    1028</span>              : }</span>
+<span id="L997"><span class="lineNum">     997</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutStaffChanged(const Staff* staff) const</span></span>
+<span id="L998"><span class="lineNum">     998</span>              : {</span>
+<span id="L999"><span class="lineNum">     999</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(staff &amp;&amp; staff-&gt;part()) {</span></span>
+<span id="L1000"><span class="lineNum">    1000</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1001"><span class="lineNum">    1001</span>              :     }</span>
+<span id="L1002"><span class="lineNum">    1002</span>              : </span>
+<span id="L1003"><span class="lineNum">    1003</span> <span class="tlaUNC">           0 :     ChangedNotifier&lt;const Staff*&gt;&amp; notifier = m_staffChangedNotifierMap[staff-&gt;part()-&gt;id()];</span></span>
+<span id="L1004"><span class="lineNum">    1004</span> <span class="tlaUNC">           0 :     notifier.itemChanged(staff);</span></span>
+<span id="L1005"><span class="lineNum">    1005</span>              : }</span>
+<span id="L1006"><span class="lineNum">    1006</span>              : </span>
+<span id="L1007"><span class="lineNum">    1007</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutStaffAdded(const Staff* staff) const</span></span>
+<span id="L1008"><span class="lineNum">    1008</span>              : {</span>
+<span id="L1009"><span class="lineNum">    1009</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(staff &amp;&amp; staff-&gt;part()) {</span></span>
+<span id="L1010"><span class="lineNum">    1010</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1011"><span class="lineNum">    1011</span>              :     }</span>
+<span id="L1012"><span class="lineNum">    1012</span>              : </span>
+<span id="L1013"><span class="lineNum">    1013</span> <span class="tlaUNC">           0 :     ChangedNotifier&lt;const Staff*&gt;&amp; notifier = m_staffChangedNotifierMap[staff-&gt;part()-&gt;id()];</span></span>
+<span id="L1014"><span class="lineNum">    1014</span> <span class="tlaUNC">           0 :     notifier.itemAdded(staff);</span></span>
+<span id="L1015"><span class="lineNum">    1015</span>              : }</span>
+<span id="L1016"><span class="lineNum">    1016</span>              : </span>
+<span id="L1017"><span class="lineNum">    1017</span> <span class="tlaUNC">           0 : void NotationParts::notifyAboutStaffRemoved(const Staff* staff) const</span></span>
+<span id="L1018"><span class="lineNum">    1018</span>              : {</span>
+<span id="L1019"><span class="lineNum">    1019</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(staff &amp;&amp; staff-&gt;part()) {</span></span>
+<span id="L1020"><span class="lineNum">    1020</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1021"><span class="lineNum">    1021</span>              :     }</span>
+<span id="L1022"><span class="lineNum">    1022</span>              : </span>
+<span id="L1023"><span class="lineNum">    1023</span> <span class="tlaUNC">           0 :     ChangedNotifier&lt;const Staff*&gt;&amp; notifier = m_staffChangedNotifierMap[staff-&gt;part()-&gt;id()];</span></span>
+<span id="L1024"><span class="lineNum">    1024</span> <span class="tlaUNC">           0 :     notifier.itemRemoved(staff);</span></span>
+<span id="L1025"><span class="lineNum">    1025</span>              : }</span>
         </pre>
               </td>
             </tr>
