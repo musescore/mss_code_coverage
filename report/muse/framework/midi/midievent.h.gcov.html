@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -153,8 +153,8 @@
 <span id="L95"><span class="lineNum">      95</span>              :         JRTimestamp = 0x02</span>
 <span id="L96"><span class="lineNum">      96</span>              :     };</span>
 <span id="L97"><span class="lineNum">      97</span>              : </span>
-<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC tlaBgGNC">          11 :     Event()</span></span>
-<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">          11 :         : m_data({ 0, 0, 0, 0 }) {}</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC tlaBgGNC">          12 :     Event()</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">          12 :         : m_data({ 0, 0, 0, 0 }) {}</span></span>
 <span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">           9 :     Event(const std::array&lt;uint32_t, 4&gt;&amp; d)</span></span>
 <span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">           9 :         : m_data(d) {}</span></span>
 <span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">          16 :     Event(Opcode opcode, MessageType type = MessageType::ChannelVoice20)</span></span>
@@ -326,10 +326,10 @@
 <span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">           2 :         return m_data &lt; other.m_data;</span></span>
 <span id="L269"><span class="lineNum">     269</span>              :     }</span>
 <span id="L270"><span class="lineNum">     270</span>              : </span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">          88 :     bool isChannelVoice() const { return messageType() == MessageType::ChannelVoice10 || messageType() == MessageType::ChannelVoice20; }</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">          91 :     bool isChannelVoice() const { return messageType() == MessageType::ChannelVoice10 || messageType() == MessageType::ChannelVoice20; }</span></span>
 <span id="L272"><span class="lineNum">     272</span> <span class="tlaUNC tlaBgUNC">           0 :     bool isChannelVoice20() const { return messageType() == MessageType::ChannelVoice20; }</span></span>
 <span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC tlaBgGNC">           9 :     bool isMessageTypeIn(const std::set&lt;MessageType&gt;&amp; types) const { return types.find(messageType()) != types.end(); }</span></span>
-<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">          44 :     bool isOpcodeIn(const std::set&lt;Opcode&gt;&amp; opcodes) const { return opcodes.find(opcode()) != opcodes.end(); }</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">          46 :     bool isOpcodeIn(const std::set&lt;Opcode&gt;&amp; opcodes) const { return opcodes.find(opcode()) != opcodes.end(); }</span></span>
 <span id="L275"><span class="lineNum">     275</span>              : </span>
 <span id="L276"><span class="lineNum">     276</span>              :     //! check UMP for correct structure</span>
 <span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           3 :     bool isValid() const</span></span>
@@ -370,13 +370,13 @@
 <span id="L312"><span class="lineNum">     312</span> <span class="tlaUNC tlaBgUNC">           0 :         return false;</span></span>
 <span id="L313"><span class="lineNum">     313</span>              :     }</span>
 <span id="L314"><span class="lineNum">     314</span>              : </span>
-<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC tlaBgGNC">         202 :     MessageType messageType() const { return static_cast&lt;MessageType&gt;(m_data[0] &gt;&gt; 28); }</span></span>
-<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">          19 :     void setMessageType(MessageType type)</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC tlaBgGNC">         206 :     MessageType messageType() const { return static_cast&lt;MessageType&gt;(m_data[0] &gt;&gt; 28); }</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">          20 :     void setMessageType(MessageType type)</span></span>
 <span id="L317"><span class="lineNum">     317</span>              :     {</span>
-<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">          19 :         uint32_t mask = static_cast&lt;uint32_t&gt;(type) &lt;&lt; 28;</span></span>
-<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">          19 :         m_data[0] &amp;= 0x0FFFFFFF;</span></span>
-<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">          19 :         m_data[0] |= mask;</span></span>
-<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">          19 :     }</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">          20 :         uint32_t mask = static_cast&lt;uint32_t&gt;(type) &lt;&lt; 28;</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">          20 :         m_data[0] &amp;= 0x0FFFFFFF;</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">          20 :         m_data[0] |= mask;</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">          20 :     }</span></span>
 <span id="L322"><span class="lineNum">     322</span>              : </span>
 <span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">           4 :     channel_t group() const { return (m_data[0] &gt;&gt; 24) &amp; 0b00001111; }</span></span>
 <span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">           4 :     void setGroup(channel_t group)</span></span>
@@ -387,19 +387,19 @@
 <span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">           4 :         m_data[0] |= mask;</span></span>
 <span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">           4 :     }</span></span>
 <span id="L331"><span class="lineNum">     331</span>              : </span>
-<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">          63 :     Opcode opcode() const</span></span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">          65 :     Opcode opcode() const</span></span>
 <span id="L333"><span class="lineNum">     333</span>              :     {</span>
-<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">          63 :         assertChannelVoice();</span></span>
-<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">          63 :         return static_cast&lt;Opcode&gt;((m_data[0] &gt;&gt; 20) &amp; 0b00001111);</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">          65 :         assertChannelVoice();</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">          65 :         return static_cast&lt;Opcode&gt;((m_data[0] &gt;&gt; 20) &amp; 0b00001111);</span></span>
 <span id="L336"><span class="lineNum">     336</span>              :     }</span>
 <span id="L337"><span class="lineNum">     337</span>              : </span>
-<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">          16 :     void setOpcode(Opcode code)</span></span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">          17 :     void setOpcode(Opcode code)</span></span>
 <span id="L339"><span class="lineNum">     339</span>              :     {</span>
-<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">          16 :         assertChannelVoice();</span></span>
-<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">          16 :         uint32_t mask = static_cast&lt;uint32_t&gt;(code) &lt;&lt; 20;</span></span>
-<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">          16 :         m_data[0] &amp;= 0xFF0FFFFF;</span></span>
-<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">          16 :         m_data[0] |= mask;</span></span>
-<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">          16 :     }</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">          17 :         assertChannelVoice();</span></span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">          17 :         uint32_t mask = static_cast&lt;uint32_t&gt;(code) &lt;&lt; 20;</span></span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">          17 :         m_data[0] &amp;= 0xFF0FFFFF;</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">          17 :         m_data[0] |= mask;</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">          17 :     }</span></span>
 <span id="L345"><span class="lineNum">     345</span>              : </span>
 <span id="L346"><span class="lineNum">     346</span> <span class="tlaUNC tlaBgUNC">           0 :     uint8_t status() const</span></span>
 <span id="L347"><span class="lineNum">     347</span>              :     {</span>
@@ -442,16 +442,16 @@
 <span id="L384"><span class="lineNum">     384</span>              :         return 0;</span>
 <span id="L385"><span class="lineNum">     385</span>              :     }</span>
 <span id="L386"><span class="lineNum">     386</span>              : </span>
-<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC tlaBgGNC">           4 :     void setNote(uint8_t value)</span></span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC tlaBgGNC">           5 :     void setNote(uint8_t value)</span></span>
 <span id="L388"><span class="lineNum">     388</span>              :     {</span>
-<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">           8 :         assertOpcode({ Opcode::NoteOn, Opcode::NoteOff, Opcode::PolyPressure,</span></span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">          10 :         assertOpcode({ Opcode::NoteOn, Opcode::NoteOff, Opcode::PolyPressure,</span></span>
 <span id="L390"><span class="lineNum">     390</span>              :                        Opcode::PerNotePitchBend, Opcode::PerNoteManagement,</span>
 <span id="L391"><span class="lineNum">     391</span>              :                        Opcode::RegisteredPerNoteController, Opcode::AssignablePerNoteController });</span>
-<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">           4 :         assert(value &lt; 128);</span></span>
-<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">           4 :         uint32_t mask = value &lt;&lt; 8;</span></span>
-<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">           4 :         m_data[0] &amp;= 0xFFFF00FF;</span></span>
-<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">           4 :         m_data[0] |= mask;</span></span>
-<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">           4 :     }</span></span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">           5 :         assert(value &lt; 128);</span></span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">           5 :         uint32_t mask = value &lt;&lt; 8;</span></span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">           5 :         m_data[0] &amp;= 0xFFFF00FF;</span></span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">           5 :         m_data[0] |= mask;</span></span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">           5 :     }</span></span>
 <span id="L397"><span class="lineNum">     397</span>              : </span>
 <span id="L398"><span class="lineNum">     398</span>              :     //! return note from Pitch attribute (for NoteOn &amp; NoteOff) events) if exists else return note()</span>
 <span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">           1 :     uint8_t pitchNote() const</span></span>
@@ -504,17 +504,17 @@
 <span id="L446"><span class="lineNum">     446</span>              :         return 0;</span>
 <span id="L447"><span class="lineNum">     447</span>              :     }</span>
 <span id="L448"><span class="lineNum">     448</span>              : </span>
-<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC tlaBgGNC">           4 :     void setVelocity7(uint8_t value)</span></span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC tlaBgGNC">           5 :     void setVelocity7(uint8_t value)</span></span>
 <span id="L450"><span class="lineNum">     450</span>              :     {</span>
-<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">           8 :         assertOpcode({ Opcode::NoteOn, Opcode::NoteOff });</span></span>
-<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">           4 :         assert(value &lt; 128);</span></span>
+<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">          10 :         assertOpcode({ Opcode::NoteOn, Opcode::NoteOff });</span></span>
+<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">           5 :         assert(value &lt; 128);</span></span>
 <span id="L453"><span class="lineNum">     453</span>              : </span>
-<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">           4 :         switch (messageType()) {</span></span>
-<span id="L455"><span class="lineNum">     455</span> <span class="tlaGNC">           2 :         case MessageType::ChannelVoice10: {</span></span>
-<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">           2 :             uint32_t mask = value &amp; 0x7F;</span></span>
-<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">           2 :             m_data[0] &amp;= 0xFFFFFF00;</span></span>
-<span id="L458"><span class="lineNum">     458</span> <span class="tlaGNC">           2 :             m_data[0] |= mask;</span></span>
-<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">           2 :         } break;</span></span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">           5 :         switch (messageType()) {</span></span>
+<span id="L455"><span class="lineNum">     455</span> <span class="tlaGNC">           3 :         case MessageType::ChannelVoice10: {</span></span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">           3 :             uint32_t mask = value &amp; 0x7F;</span></span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">           3 :             m_data[0] &amp;= 0xFFFFFF00;</span></span>
+<span id="L458"><span class="lineNum">     458</span> <span class="tlaGNC">           3 :             m_data[0] |= mask;</span></span>
+<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">           3 :         } break;</span></span>
 <span id="L460"><span class="lineNum">     460</span> <span class="tlaGNC">           2 :         case MessageType::ChannelVoice20: {</span></span>
 <span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">           2 :             uint32_t mask = scaleUp(value, 7, 16) &lt;&lt; 16;</span></span>
 <span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">           2 :             m_data[1] &amp;= 0x0000FFFF;</span></span>
@@ -522,7 +522,7 @@
 <span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">           2 :         } break;</span></span>
 <span id="L465"><span class="lineNum">     465</span> <span class="tlaUNC tlaBgUNC">           0 :         default: assert(false);</span></span>
 <span id="L466"><span class="lineNum">     466</span>              :         }</span>
-<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC tlaBgGNC">           4 :     }</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC tlaBgGNC">           5 :     }</span></span>
 <span id="L468"><span class="lineNum">     468</span>              : </span>
 <span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">           1 :     uint16_t velocity16() const</span></span>
 <span id="L470"><span class="lineNum">     470</span>              :     {</span>
@@ -1254,16 +1254,16 @@
 <span id="L1196"><span class="lineNum">    1196</span>              : #endif</span>
 <span id="L1197"><span class="lineNum">    1197</span> <span class="tlaGNC">           9 :     }</span></span>
 <span id="L1198"><span class="lineNum">    1198</span>              : </span>
-<span id="L1199"><span class="lineNum">    1199</span> <span class="tlaGNC">          87 :     void assertChannelVoice() const { assert(isChannelVoice()); }</span></span>
+<span id="L1199"><span class="lineNum">    1199</span> <span class="tlaGNC">          90 :     void assertChannelVoice() const { assert(isChannelVoice()); }</span></span>
 <span id="L1200"><span class="lineNum">    1200</span>              : </span>
-<span id="L1201"><span class="lineNum">    1201</span> <span class="tlaGNC">          41 :     void assertOpcode(const std::set&lt;Opcode&gt;&amp; supportedOpcodes) const</span></span>
+<span id="L1201"><span class="lineNum">    1201</span> <span class="tlaGNC">          43 :     void assertOpcode(const std::set&lt;Opcode&gt;&amp; supportedOpcodes) const</span></span>
 <span id="L1202"><span class="lineNum">    1202</span>              :     {</span>
 <span id="L1203"><span class="lineNum">    1203</span>              : #ifdef NDEBUG</span>
 <span id="L1204"><span class="lineNum">    1204</span>              :         UNUSED(supportedOpcodes);</span>
 <span id="L1205"><span class="lineNum">    1205</span>              : #else</span>
-<span id="L1206"><span class="lineNum">    1206</span> <span class="tlaGNC">          41 :         assert(isOpcodeIn(supportedOpcodes));</span></span>
+<span id="L1206"><span class="lineNum">    1206</span> <span class="tlaGNC">          43 :         assert(isOpcodeIn(supportedOpcodes));</span></span>
 <span id="L1207"><span class="lineNum">    1207</span>              : #endif</span>
-<span id="L1208"><span class="lineNum">    1208</span> <span class="tlaGNC">          41 :     }</span></span>
+<span id="L1208"><span class="lineNum">    1208</span> <span class="tlaGNC">          43 :     }</span></span>
 <span id="L1209"><span class="lineNum">    1209</span>              : </span>
 <span id="L1210"><span class="lineNum">    1210</span> <span class="tlaGNC">           2 :     static uint32_t scaleUp(uint32_t srcVal, size_t srcBits, size_t dstBits)</span></span>
 <span id="L1211"><span class="lineNum">    1211</span>              :     {</span>

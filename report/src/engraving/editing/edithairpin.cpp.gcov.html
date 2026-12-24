@@ -31,13 +31,13 @@
             <td class="headerValue">filtered_coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">119</td>
-            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntryLo">13.8&nbsp;%</td>
+            <td class="headerCovTableEntry">138</td>
+            <td class="headerCovTableEntry">19</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -285,6 +285,35 @@
 <span id="L227"><span class="lineNum">     227</span>              : </span>
 <span id="L228"><span class="lineNum">     228</span> <span class="tlaUNC">           0 :     return hairpin;</span></span>
 <span id="L229"><span class="lineNum">     229</span>              : }</span>
+<span id="L230"><span class="lineNum">     230</span>              : </span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC tlaBgGNC">           5 : void EditHairpin::autoFlipHairpinsType(Transaction&amp;, Dynamic* dynamic)</span></span>
+<span id="L232"><span class="lineNum">     232</span>              : {</span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           5 :     dynamic-&gt;findAdjacentHairpins();</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           5 :     if (Hairpin* leftHp = dynamic-&gt;leftHairpin()) {</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">           4 :         const Dynamic* startDyn = leftHp-&gt;dynamicSnappedBefore();</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">           4 :         if (startDyn</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">           4 :             &amp;&amp; !(startDyn-&gt;dynamicType() == DynamicType::OTHER || startDyn-&gt;dynamicType() &gt;= DynamicType::FP)</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">           8 :             &amp;&amp; !leftHp-&gt;isLineType()) {</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">           4 :             if (int(startDyn-&gt;dynamicType()) &gt; int(dynamic-&gt;dynamicType())) {</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">           2 :                 leftHp-&gt;undoChangeProperty(Pid::HAIRPIN_TYPE, int(HairpinType::DIM_HAIRPIN));</span></span>
+<span id="L241"><span class="lineNum">     241</span>              :             } else {</span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">           2 :                 leftHp-&gt;undoChangeProperty(Pid::HAIRPIN_TYPE, int(HairpinType::CRESC_HAIRPIN));</span></span>
+<span id="L243"><span class="lineNum">     243</span>              :             }</span>
+<span id="L244"><span class="lineNum">     244</span>              :         }</span>
+<span id="L245"><span class="lineNum">     245</span>              :     }</span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">           5 :     if (Hairpin* rightHp = dynamic-&gt;rightHairpin()) {</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">           5 :         const Dynamic* endDyn = rightHp-&gt;dynamicSnappedAfter();</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">           5 :         if (endDyn</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">           5 :             &amp;&amp; !(endDyn-&gt;dynamicType() == DynamicType::OTHER || endDyn-&gt;dynamicType() &gt;= DynamicType::FP)</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">          10 :             &amp;&amp; !rightHp-&gt;isLineType()) {</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">           5 :             if (int(endDyn-&gt;dynamicType()) &gt; int(dynamic-&gt;dynamicType())) {</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">           4 :                 rightHp-&gt;undoChangeProperty(Pid::HAIRPIN_TYPE, int(HairpinType::CRESC_HAIRPIN));</span></span>
+<span id="L253"><span class="lineNum">     253</span>              :             } else {</span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">           1 :                 rightHp-&gt;undoChangeProperty(Pid::HAIRPIN_TYPE, int(HairpinType::DIM_HAIRPIN));</span></span>
+<span id="L255"><span class="lineNum">     255</span>              :             }</span>
+<span id="L256"><span class="lineNum">     256</span>              :         }</span>
+<span id="L257"><span class="lineNum">     257</span>              :     }</span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">           5 : }</span></span>
         </pre>
               </td>
             </tr>

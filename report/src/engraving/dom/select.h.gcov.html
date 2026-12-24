@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -171,132 +171,133 @@
 <span id="L113"><span class="lineNum">     113</span> <span class="tlaUNC tlaBgUNC">           0 :     Selection() { m_score = 0; m_state = SelState::NONE; }</span></span>
 <span id="L114"><span class="lineNum">     114</span>              :     Selection(Score*);</span>
 <span id="L115"><span class="lineNum">     115</span> <span class="tlaUNC">           0 :     Score* score() const { return m_score; }</span></span>
-<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC tlaBgGNC">       12268 :     SelState state() const { return m_state; }</span></span>
-<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">         329 :     bool isNone() const { return m_state == SelState::NONE; }</span></span>
-<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">       13354 :     bool isRange() const { return m_state == SelState::RANGE; }</span></span>
-<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">        2596 :     bool isList() const { return m_state == SelState::LIST; }</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC tlaBgGNC">       14235 :     SelState state() const { return m_state; }</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">         380 :     bool isNone() const { return m_state == SelState::NONE; }</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">       15995 :     bool isRange() const { return m_state == SelState::RANGE; }</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">        3208 :     bool isList() const { return m_state == SelState::LIST; }</span></span>
 <span id="L120"><span class="lineNum">     120</span>              :     void setState(SelState s);</span>
 <span id="L121"><span class="lineNum">     121</span>              : </span>
 <span id="L122"><span class="lineNum">     122</span>              :     //! NOTE If locked, the selected items should not be changed.</span>
 <span id="L123"><span class="lineNum">     123</span>              :     void lock(const String&amp; reason) { m_lockReason = reason; }</span>
 <span id="L124"><span class="lineNum">     124</span>              :     void unlock(const String&amp; /*reason*/) { m_lockReason.clear(); }    // reason for clarity</span>
-<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">       52609 :     bool isLocked() const { return !m_lockReason.isEmpty(); }</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">       56662 :     bool isLocked() const { return !m_lockReason.isEmpty(); }</span></span>
 <span id="L126"><span class="lineNum">     126</span> <span class="tlaUNC tlaBgUNC">           0 :     const String&amp; lockReason() const { return m_lockReason; }</span></span>
 <span id="L127"><span class="lineNum">     127</span>              : </span>
-<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC tlaBgGNC">        7025 :     const std::vector&lt;EngravingItem*&gt;&amp; elements() const { return m_el; }</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC tlaBgGNC">        8019 :     const std::vector&lt;EngravingItem*&gt;&amp; elements() const { return m_el; }</span></span>
 <span id="L129"><span class="lineNum">     129</span>              :     std::vector&lt;EngravingItem*&gt; elements(ElementType type) const;</span>
 <span id="L130"><span class="lineNum">     130</span>              :     std::vector&lt;Note*&gt; noteList(track_idx_t track = muse::nidx) const;</span>
 <span id="L131"><span class="lineNum">     131</span>              : </span>
 <span id="L132"><span class="lineNum">     132</span>              :     const std::list&lt;EngravingItem*&gt; uniqueElements() const;</span>
 <span id="L133"><span class="lineNum">     133</span>              :     std::vector&lt;Note*&gt; uniqueNotes(track_idx_t track = muse::nidx, bool tied = true) const;</span>
 <span id="L134"><span class="lineNum">     134</span>              : </span>
-<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">         854 :     bool isSingle() const { return (m_state == SelState::LIST) &amp;&amp; (m_el.size() == 1); }</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">         996 :     bool isSingle() const { return (m_state == SelState::LIST) &amp;&amp; (m_el.size() == 1); }</span></span>
 <span id="L136"><span class="lineNum">     136</span>              :     bool elementsSelected(const ElementTypeSet&amp; types) const;</span>
-<span id="L137"><span class="lineNum">     137</span>              : </span>
-<span id="L138"><span class="lineNum">     138</span>              :     void add(EngravingItem*);</span>
-<span id="L139"><span class="lineNum">     139</span>              :     void deselectAll();</span>
-<span id="L140"><span class="lineNum">     140</span>              :     void remove(EngravingItem*);</span>
-<span id="L141"><span class="lineNum">     141</span>              :     void clear();</span>
-<span id="L142"><span class="lineNum">     142</span>              :     EngravingItem* element() const;</span>
-<span id="L143"><span class="lineNum">     143</span>              :     ChordRest* cr() const;</span>
-<span id="L144"><span class="lineNum">     144</span>              :     ChordRest* firstChordRest(track_idx_t track = muse::nidx) const;</span>
-<span id="L145"><span class="lineNum">     145</span>              :     ChordRest* lastChordRest(track_idx_t track = muse::nidx) const;</span>
-<span id="L146"><span class="lineNum">     146</span>              :     Measure* findMeasure() const;</span>
-<span id="L147"><span class="lineNum">     147</span>              :     MeasureBase* startMeasureBase() const;</span>
-<span id="L148"><span class="lineNum">     148</span>              :     MeasureBase* endMeasureBase() const;</span>
-<span id="L149"><span class="lineNum">     149</span>              :     std::vector&lt;MeasureBase*&gt; measureBasesInSelection() const;</span>
-<span id="L150"><span class="lineNum">     150</span>              :     std::vector&lt;System*&gt; selectedSystems() const;</span>
-<span id="L151"><span class="lineNum">     151</span>              :     std::vector&lt;Page*&gt; pagesContainingSelection() const;</span>
-<span id="L152"><span class="lineNum">     152</span>              :     void update();</span>
-<span id="L153"><span class="lineNum">     153</span>              :     void updateState();</span>
-<span id="L154"><span class="lineNum">     154</span>              :     void dump();</span>
-<span id="L155"><span class="lineNum">     155</span>              :     String mimeType() const;</span>
-<span id="L156"><span class="lineNum">     156</span>              :     muse::ByteArray mimeData() const;</span>
-<span id="L157"><span class="lineNum">     157</span>              : </span>
-<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">         176 :     Segment* startSegment() const { return m_startSegment; }</span></span>
-<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">         431 :     Segment* endSegment() const { return m_endSegment; }</span></span>
-<span id="L160"><span class="lineNum">     160</span>              :     void setStartSegment(Segment* s);</span>
-<span id="L161"><span class="lineNum">     161</span>              :     void setEndSegment(Segment* s);</span>
-<span id="L162"><span class="lineNum">     162</span>              : </span>
-<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">         206 :     Box* startBox() const { return m_startBox; }</span></span>
-<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">         206 :     Box* endBox() const { return m_endBox; }</span></span>
-<span id="L165"><span class="lineNum">     165</span>              : </span>
-<span id="L166"><span class="lineNum">     166</span>              :     void setRange(Segment* startSegment, Segment* endSegment, staff_idx_t staffStart, staff_idx_t staffEnd, Box* startBox = nullptr,</span>
-<span id="L167"><span class="lineNum">     167</span>              :                   Box* endBox = nullptr);</span>
-<span id="L168"><span class="lineNum">     168</span>              :     void setRangeTicks(const Fraction&amp; tick1, const Fraction&amp; tick2, staff_idx_t staffStart, staff_idx_t staffEnd, Box* startBox = nullptr,</span>
-<span id="L169"><span class="lineNum">     169</span>              :                        Box* endBox = nullptr);</span>
-<span id="L170"><span class="lineNum">     170</span>              : </span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaUNC tlaBgUNC">           0 :     Segment* activeSegment() const { return m_activeSegment; }</span></span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC tlaBgGNC">        1966 :     void setActiveSegment(Segment* s) { m_activeSegment = s; }</span></span>
-<span id="L173"><span class="lineNum">     173</span>              :     ChordRest* activeCR() const;</span>
-<span id="L174"><span class="lineNum">     174</span>              :     bool isStartActive() const;</span>
-<span id="L175"><span class="lineNum">     175</span>              :     bool isEndActive() const;</span>
-<span id="L176"><span class="lineNum">     176</span>              :     ChordRest* currentCR() const;</span>
-<span id="L177"><span class="lineNum">     177</span>              :     Fraction tickStart() const;</span>
-<span id="L178"><span class="lineNum">     178</span>              :     Fraction tickEnd() const;</span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">         631 :     staff_idx_t staffStart() const { return m_staffStart; }</span></span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">         682 :     staff_idx_t staffEnd() const { return m_staffEnd; }</span></span>
-<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">          10 :     track_idx_t activeTrack() const { return m_activeTrack; }</span></span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaUNC tlaBgUNC">           0 :     void setStaffStart(int v) { m_staffStart = v; }</span></span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaUNC">           0 :     void setStaffEnd(int v) { m_staffEnd = v; }</span></span>
-<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC tlaBgGNC">        2396 :     void setActiveTrack(track_idx_t v) { m_activeTrack = v; }</span></span>
-<span id="L185"><span class="lineNum">     185</span>              :     muse::Ret canCopy() const;</span>
-<span id="L186"><span class="lineNum">     186</span>              :     void updateSelectedElements();</span>
-<span id="L187"><span class="lineNum">     187</span>              :     bool measureBaseRange(MeasureBase** mb1, MeasureBase** mb2) const;</span>
-<span id="L188"><span class="lineNum">     188</span>              :     void extendRangeSelection(ChordRest* cr);</span>
-<span id="L189"><span class="lineNum">     189</span>              :     void extendRangeSelection(Segment* seg, Segment* segAfter, staff_idx_t staffIdx, const Fraction&amp; tick, const Fraction&amp; etick,</span>
-<span id="L190"><span class="lineNum">     190</span>              :                               Box* box = nullptr);</span>
-<span id="L191"><span class="lineNum">     191</span>              :     bool rangeContainsMultiNoteChords() const;</span>
-<span id="L192"><span class="lineNum">     192</span>              : </span>
-<span id="L193"><span class="lineNum">     193</span>              : private:</span>
-<span id="L194"><span class="lineNum">     194</span>              :     muse::ByteArray staffMimeData() const;</span>
-<span id="L195"><span class="lineNum">     195</span>              :     muse::ByteArray symbolListMimeData() const;</span>
-<span id="L196"><span class="lineNum">     196</span>              :     SelectionFilter selectionFilter() const;</span>
-<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">        8334 :     bool canSelect(const EngravingItem* e) const { return selectionFilter().canSelect(e); }</span></span>
-<span id="L198"><span class="lineNum">     198</span>              :     bool canSelectNoteIdx(size_t noteIdx, size_t totalNotesInChord, bool rangeContainsMultiNoteChords) const;</span>
-<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">       24605 :     bool canSelectVoice(track_idx_t track) const { return selectionFilter().canSelectVoice(track); }</span></span>
-<span id="L200"><span class="lineNum">     200</span>              :     void appendFiltered(EngravingItem* e);</span>
-<span id="L201"><span class="lineNum">     201</span>              :     void appendFiltered(const std::unordered_set&lt;EngravingItem*&gt;&amp; elems);</span>
-<span id="L202"><span class="lineNum">     202</span>              :     void appendChordRest(ChordRest* cr);</span>
-<span id="L203"><span class="lineNum">     203</span>              :     void appendTupletHierarchy(Tuplet* innermostTuplet);</span>
-<span id="L204"><span class="lineNum">     204</span>              :     void appendGuitarBend(GuitarBend* guitarBend);</span>
-<span id="L205"><span class="lineNum">     205</span>              : </span>
-<span id="L206"><span class="lineNum">     206</span>              :     ChordRest* firstChordRestInRange(track_idx_t preferredTrack = muse::nidx) const;</span>
-<span id="L207"><span class="lineNum">     207</span>              :     ChordRest* lastChordRestInRange(track_idx_t preferredTrack = muse::nidx) const;</span>
-<span id="L208"><span class="lineNum">     208</span>              : </span>
-<span id="L209"><span class="lineNum">     209</span>              :     void validateBoxesAndSegments(); // Checks that the Boxes/segments match (asserts and clears the Box if not)</span>
-<span id="L210"><span class="lineNum">     210</span>              : </span>
-<span id="L211"><span class="lineNum">     211</span>              :     bool rangeIsValid() const;</span>
-<span id="L212"><span class="lineNum">     212</span>              : </span>
-<span id="L213"><span class="lineNum">     213</span>              :     Score* m_score = nullptr;</span>
-<span id="L214"><span class="lineNum">     214</span>              :     SelState m_state = SelState::NONE;</span>
-<span id="L215"><span class="lineNum">     215</span>              :     std::vector&lt;EngravingItem*&gt; m_el;            // valid in mode SelState::LIST</span>
-<span id="L216"><span class="lineNum">     216</span>              : </span>
-<span id="L217"><span class="lineNum">     217</span>              :     staff_idx_t m_staffStart = 0;            // valid if selState is SelState::RANGE</span>
-<span id="L218"><span class="lineNum">     218</span>              :     staff_idx_t m_staffEnd = 0;</span>
-<span id="L219"><span class="lineNum">     219</span>              : </span>
-<span id="L220"><span class="lineNum">     220</span>              :     Segment* m_startSegment = nullptr;</span>
-<span id="L221"><span class="lineNum">     221</span>              :     Segment* m_endSegment = nullptr; // next segment after selection</span>
-<span id="L222"><span class="lineNum">     222</span>              : </span>
-<span id="L223"><span class="lineNum">     223</span>              :     Box* m_startBox = nullptr;</span>
-<span id="L224"><span class="lineNum">     224</span>              :     Box* m_endBox = nullptr; // the last Box included in the selection</span>
-<span id="L225"><span class="lineNum">     225</span>              : </span>
-<span id="L226"><span class="lineNum">     226</span>              :     Fraction m_plannedTick1 { -1, 1 };   // Will be actually selected on updateSelectedElements() call.</span>
-<span id="L227"><span class="lineNum">     227</span>              :     Fraction m_plannedTick2 { -1, 1 };   // Used by setRangeTicks() to restore proper selection after</span>
-<span id="L228"><span class="lineNum">     228</span>              :     // command end in case some changes are expected to segments'</span>
-<span id="L229"><span class="lineNum">     229</span>              :     // structure (e.g. MMRests reconstruction).</span>
-<span id="L230"><span class="lineNum">     230</span>              : </span>
-<span id="L231"><span class="lineNum">     231</span>              :     Segment* m_activeSegment = nullptr;</span>
-<span id="L232"><span class="lineNum">     232</span>              :     track_idx_t m_activeTrack = 0;</span>
-<span id="L233"><span class="lineNum">     233</span>              : </span>
-<span id="L234"><span class="lineNum">     234</span>              :     Fraction m_currentTick;    // tracks the most recent selection</span>
-<span id="L235"><span class="lineNum">     235</span>              :     track_idx_t m_currentTrack = 0;</span>
-<span id="L236"><span class="lineNum">     236</span>              : </span>
-<span id="L237"><span class="lineNum">     237</span>              :     bool m_rangeContainsMultiNoteChords = false; // cached - calculating this isn't free</span>
-<span id="L238"><span class="lineNum">     238</span>              : </span>
-<span id="L239"><span class="lineNum">     239</span>              :     String m_lockReason;</span>
-<span id="L240"><span class="lineNum">     240</span>              : };</span>
-<span id="L241"><span class="lineNum">     241</span>              : } // namespace mu::engraving</span>
+<span id="L137"><span class="lineNum">     137</span>              :     bool isOnSharedStave() const;</span>
+<span id="L138"><span class="lineNum">     138</span>              : </span>
+<span id="L139"><span class="lineNum">     139</span>              :     void add(EngravingItem*);</span>
+<span id="L140"><span class="lineNum">     140</span>              :     void deselectAll();</span>
+<span id="L141"><span class="lineNum">     141</span>              :     void remove(EngravingItem*);</span>
+<span id="L142"><span class="lineNum">     142</span>              :     void clear();</span>
+<span id="L143"><span class="lineNum">     143</span>              :     EngravingItem* element() const;</span>
+<span id="L144"><span class="lineNum">     144</span>              :     ChordRest* cr() const;</span>
+<span id="L145"><span class="lineNum">     145</span>              :     ChordRest* firstChordRest(track_idx_t track = muse::nidx) const;</span>
+<span id="L146"><span class="lineNum">     146</span>              :     ChordRest* lastChordRest(track_idx_t track = muse::nidx) const;</span>
+<span id="L147"><span class="lineNum">     147</span>              :     Measure* findMeasure() const;</span>
+<span id="L148"><span class="lineNum">     148</span>              :     MeasureBase* startMeasureBase() const;</span>
+<span id="L149"><span class="lineNum">     149</span>              :     MeasureBase* endMeasureBase() const;</span>
+<span id="L150"><span class="lineNum">     150</span>              :     std::vector&lt;MeasureBase*&gt; measureBasesInSelection() const;</span>
+<span id="L151"><span class="lineNum">     151</span>              :     std::vector&lt;System*&gt; selectedSystems() const;</span>
+<span id="L152"><span class="lineNum">     152</span>              :     std::vector&lt;Page*&gt; pagesContainingSelection() const;</span>
+<span id="L153"><span class="lineNum">     153</span>              :     void update();</span>
+<span id="L154"><span class="lineNum">     154</span>              :     void updateState();</span>
+<span id="L155"><span class="lineNum">     155</span>              :     void dump();</span>
+<span id="L156"><span class="lineNum">     156</span>              :     String mimeType() const;</span>
+<span id="L157"><span class="lineNum">     157</span>              :     muse::ByteArray mimeData() const;</span>
+<span id="L158"><span class="lineNum">     158</span>              : </span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">         222 :     Segment* startSegment() const { return m_startSegment; }</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">         477 :     Segment* endSegment() const { return m_endSegment; }</span></span>
+<span id="L161"><span class="lineNum">     161</span>              :     void setStartSegment(Segment* s);</span>
+<span id="L162"><span class="lineNum">     162</span>              :     void setEndSegment(Segment* s);</span>
+<span id="L163"><span class="lineNum">     163</span>              : </span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">         215 :     Box* startBox() const { return m_startBox; }</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">         215 :     Box* endBox() const { return m_endBox; }</span></span>
+<span id="L166"><span class="lineNum">     166</span>              : </span>
+<span id="L167"><span class="lineNum">     167</span>              :     void setRange(Segment* startSegment, Segment* endSegment, staff_idx_t staffStart, staff_idx_t staffEnd, Box* startBox = nullptr,</span>
+<span id="L168"><span class="lineNum">     168</span>              :                   Box* endBox = nullptr);</span>
+<span id="L169"><span class="lineNum">     169</span>              :     void setRangeTicks(const Fraction&amp; tick1, const Fraction&amp; tick2, staff_idx_t staffStart, staff_idx_t staffEnd, Box* startBox = nullptr,</span>
+<span id="L170"><span class="lineNum">     170</span>              :                        Box* endBox = nullptr);</span>
+<span id="L171"><span class="lineNum">     171</span>              : </span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaUNC tlaBgUNC">           0 :     Segment* activeSegment() const { return m_activeSegment; }</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC tlaBgGNC">        2243 :     void setActiveSegment(Segment* s) { m_activeSegment = s; }</span></span>
+<span id="L174"><span class="lineNum">     174</span>              :     ChordRest* activeCR() const;</span>
+<span id="L175"><span class="lineNum">     175</span>              :     bool isStartActive() const;</span>
+<span id="L176"><span class="lineNum">     176</span>              :     bool isEndActive() const;</span>
+<span id="L177"><span class="lineNum">     177</span>              :     ChordRest* currentCR() const;</span>
+<span id="L178"><span class="lineNum">     178</span>              :     Fraction tickStart() const;</span>
+<span id="L179"><span class="lineNum">     179</span>              :     Fraction tickEnd() const;</span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">         678 :     staff_idx_t staffStart() const { return m_staffStart; }</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">         729 :     staff_idx_t staffEnd() const { return m_staffEnd; }</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          10 :     track_idx_t activeTrack() const { return m_activeTrack; }</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaUNC tlaBgUNC">           0 :     void setStaffStart(int v) { m_staffStart = v; }</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaUNC">           0 :     void setStaffEnd(int v) { m_staffEnd = v; }</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC tlaBgGNC">        2761 :     void setActiveTrack(track_idx_t v) { m_activeTrack = v; }</span></span>
+<span id="L186"><span class="lineNum">     186</span>              :     muse::Ret canCopy() const;</span>
+<span id="L187"><span class="lineNum">     187</span>              :     void updateSelectedElements();</span>
+<span id="L188"><span class="lineNum">     188</span>              :     bool measureBaseRange(MeasureBase** mb1, MeasureBase** mb2) const;</span>
+<span id="L189"><span class="lineNum">     189</span>              :     void extendRangeSelection(ChordRest* cr);</span>
+<span id="L190"><span class="lineNum">     190</span>              :     void extendRangeSelection(Segment* seg, Segment* segAfter, staff_idx_t staffIdx, const Fraction&amp; tick, const Fraction&amp; etick,</span>
+<span id="L191"><span class="lineNum">     191</span>              :                               Box* box = nullptr);</span>
+<span id="L192"><span class="lineNum">     192</span>              :     bool rangeContainsMultiNoteChords() const;</span>
+<span id="L193"><span class="lineNum">     193</span>              : </span>
+<span id="L194"><span class="lineNum">     194</span>              : private:</span>
+<span id="L195"><span class="lineNum">     195</span>              :     muse::ByteArray staffMimeData() const;</span>
+<span id="L196"><span class="lineNum">     196</span>              :     muse::ByteArray symbolListMimeData() const;</span>
+<span id="L197"><span class="lineNum">     197</span>              :     SelectionFilter selectionFilter() const;</span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">        9151 :     bool canSelect(const EngravingItem* e) const { return selectionFilter().canSelect(e); }</span></span>
+<span id="L199"><span class="lineNum">     199</span>              :     bool canSelectNoteIdx(size_t noteIdx, size_t totalNotesInChord, bool rangeContainsMultiNoteChords) const;</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">       26301 :     bool canSelectVoice(track_idx_t track) const { return selectionFilter().canSelectVoice(track); }</span></span>
+<span id="L201"><span class="lineNum">     201</span>              :     void appendFiltered(EngravingItem* e);</span>
+<span id="L202"><span class="lineNum">     202</span>              :     void appendFiltered(const std::unordered_set&lt;EngravingItem*&gt;&amp; elems);</span>
+<span id="L203"><span class="lineNum">     203</span>              :     void appendChordRest(ChordRest* cr);</span>
+<span id="L204"><span class="lineNum">     204</span>              :     void appendTupletHierarchy(Tuplet* innermostTuplet);</span>
+<span id="L205"><span class="lineNum">     205</span>              :     void appendGuitarBend(GuitarBend* guitarBend);</span>
+<span id="L206"><span class="lineNum">     206</span>              : </span>
+<span id="L207"><span class="lineNum">     207</span>              :     ChordRest* firstChordRestInRange(track_idx_t preferredTrack = muse::nidx) const;</span>
+<span id="L208"><span class="lineNum">     208</span>              :     ChordRest* lastChordRestInRange(track_idx_t preferredTrack = muse::nidx) const;</span>
+<span id="L209"><span class="lineNum">     209</span>              : </span>
+<span id="L210"><span class="lineNum">     210</span>              :     void validateBoxesAndSegments(); // Checks that the Boxes/segments match (asserts and clears the Box if not)</span>
+<span id="L211"><span class="lineNum">     211</span>              : </span>
+<span id="L212"><span class="lineNum">     212</span>              :     bool rangeIsValid() const;</span>
+<span id="L213"><span class="lineNum">     213</span>              : </span>
+<span id="L214"><span class="lineNum">     214</span>              :     Score* m_score = nullptr;</span>
+<span id="L215"><span class="lineNum">     215</span>              :     SelState m_state = SelState::NONE;</span>
+<span id="L216"><span class="lineNum">     216</span>              :     std::vector&lt;EngravingItem*&gt; m_el;            // valid in mode SelState::LIST</span>
+<span id="L217"><span class="lineNum">     217</span>              : </span>
+<span id="L218"><span class="lineNum">     218</span>              :     staff_idx_t m_staffStart = 0;            // valid if selState is SelState::RANGE</span>
+<span id="L219"><span class="lineNum">     219</span>              :     staff_idx_t m_staffEnd = 0;</span>
+<span id="L220"><span class="lineNum">     220</span>              : </span>
+<span id="L221"><span class="lineNum">     221</span>              :     Segment* m_startSegment = nullptr;</span>
+<span id="L222"><span class="lineNum">     222</span>              :     Segment* m_endSegment = nullptr; // next segment after selection</span>
+<span id="L223"><span class="lineNum">     223</span>              : </span>
+<span id="L224"><span class="lineNum">     224</span>              :     Box* m_startBox = nullptr;</span>
+<span id="L225"><span class="lineNum">     225</span>              :     Box* m_endBox = nullptr; // the last Box included in the selection</span>
+<span id="L226"><span class="lineNum">     226</span>              : </span>
+<span id="L227"><span class="lineNum">     227</span>              :     Fraction m_plannedTick1 { -1, 1 };   // Will be actually selected on updateSelectedElements() call.</span>
+<span id="L228"><span class="lineNum">     228</span>              :     Fraction m_plannedTick2 { -1, 1 };   // Used by setRangeTicks() to restore proper selection after</span>
+<span id="L229"><span class="lineNum">     229</span>              :     // command end in case some changes are expected to segments'</span>
+<span id="L230"><span class="lineNum">     230</span>              :     // structure (e.g. MMRests reconstruction).</span>
+<span id="L231"><span class="lineNum">     231</span>              : </span>
+<span id="L232"><span class="lineNum">     232</span>              :     Segment* m_activeSegment = nullptr;</span>
+<span id="L233"><span class="lineNum">     233</span>              :     track_idx_t m_activeTrack = 0;</span>
+<span id="L234"><span class="lineNum">     234</span>              : </span>
+<span id="L235"><span class="lineNum">     235</span>              :     Fraction m_currentTick;    // tracks the most recent selection</span>
+<span id="L236"><span class="lineNum">     236</span>              :     track_idx_t m_currentTrack = 0;</span>
+<span id="L237"><span class="lineNum">     237</span>              : </span>
+<span id="L238"><span class="lineNum">     238</span>              :     bool m_rangeContainsMultiNoteChords = false; // cached - calculating this isn't free</span>
+<span id="L239"><span class="lineNum">     239</span>              : </span>
+<span id="L240"><span class="lineNum">     240</span>              :     String m_lockReason;</span>
+<span id="L241"><span class="lineNum">     241</span>              : };</span>
+<span id="L242"><span class="lineNum">     242</span>              : } // namespace mu::engraving</span>
         </pre>
               </td>
             </tr>

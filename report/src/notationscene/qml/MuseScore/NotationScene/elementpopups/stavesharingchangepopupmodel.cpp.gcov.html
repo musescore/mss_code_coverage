@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">155</td>
+            <td class="headerCovTableEntry">170</td>
             <td class="headerCovTableEntry">0</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -316,56 +316,83 @@
 <span id="L258"><span class="lineNum">     258</span> <span class="tlaUNC">           0 :     refreshTrackMappingItems();</span></span>
 <span id="L259"><span class="lineNum">     259</span>              : }</span>
 <span id="L260"><span class="lineNum">     260</span>              : </span>
-<span id="L261"><span class="lineNum">     261</span> <span class="tlaUNC">           0 : void StaveSharingChangePopupModel::setTrackMappingStave(int row, int staveIndex)</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaUNC">           0 : track_idx_t StaveSharingChangePopupModel::lowestAvailableTrack(const TrackMappingItem* item, staff_idx_t destStaff) const</span></span>
 <span id="L262"><span class="lineNum">     262</span>              : {</span>
-<span id="L263"><span class="lineNum">     263</span> <span class="tlaUNC">           0 :     if (row &lt; 0 || row &gt;= m_trackMappings.size()) {</span></span>
-<span id="L264"><span class="lineNum">     264</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L265"><span class="lineNum">     265</span>              :     }</span>
-<span id="L266"><span class="lineNum">     266</span>              : </span>
-<span id="L267"><span class="lineNum">     267</span> <span class="tlaUNC">           0 :     SharedPart* part = sharedPart();</span></span>
-<span id="L268"><span class="lineNum">     268</span> <span class="tlaUNC">           0 :     if (!part) {</span></span>
-<span id="L269"><span class="lineNum">     269</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L270"><span class="lineNum">     270</span>              :     }</span>
-<span id="L271"><span class="lineNum">     271</span>              : </span>
-<span id="L272"><span class="lineNum">     272</span> <span class="tlaUNC">           0 :     TrackMappingItem* item = m_trackMappings.at(row);</span></span>
-<span id="L273"><span class="lineNum">     273</span>              : </span>
-<span id="L274"><span class="lineNum">     274</span> <span class="tlaUNC">           0 :     staff_idx_t sharedFirstStaff = track2staff(part-&gt;trackRange().startTrack);</span></span>
-<span id="L275"><span class="lineNum">     275</span> <span class="tlaUNC">           0 :     staff_idx_t destStaff = sharedFirstStaff + static_cast&lt;staff_idx_t&gt;(staveIndex - 1);</span></span>
-<span id="L276"><span class="lineNum">     276</span> <span class="tlaUNC">           0 :     voice_idx_t voice = static_cast&lt;voice_idx_t&gt;(item-&gt;voiceIndex() - 1);</span></span>
-<span id="L277"><span class="lineNum">     277</span>              : </span>
-<span id="L278"><span class="lineNum">     278</span> <span class="tlaUNC">           0 :     setTrackMapping(item, staff2track(destStaff, voice));</span></span>
-<span id="L279"><span class="lineNum">     279</span>              : }</span>
-<span id="L280"><span class="lineNum">     280</span>              : </span>
-<span id="L281"><span class="lineNum">     281</span> <span class="tlaUNC">           0 : void StaveSharingChangePopupModel::setTrackMappingVoice(int row, int voiceIndex)</span></span>
-<span id="L282"><span class="lineNum">     282</span>              : {</span>
-<span id="L283"><span class="lineNum">     283</span> <span class="tlaUNC">           0 :     if (row &lt; 0 || row &gt;= m_trackMappings.size()) {</span></span>
-<span id="L284"><span class="lineNum">     284</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L285"><span class="lineNum">     285</span>              :     }</span>
-<span id="L286"><span class="lineNum">     286</span>              : </span>
-<span id="L287"><span class="lineNum">     287</span> <span class="tlaUNC">           0 :     SharedPart* part = sharedPart();</span></span>
-<span id="L288"><span class="lineNum">     288</span> <span class="tlaUNC">           0 :     if (!part) {</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaUNC">           0 :     StaveSharingChange* change = toStaveSharingChange(m_item);</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaUNC">           0 :     const StaveSharingState* state = change ? change-&gt;staveSharingState() : nullptr;</span></span>
+<span id="L265"><span class="lineNum">     265</span>              : </span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaUNC">           0 :     const SharedTrackMap userMap = state ? state-&gt;userTrackMap().value_or(SharedTrackMap()) : SharedTrackMap();</span></span>
+<span id="L267"><span class="lineNum">     267</span>              : </span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaUNC">           0 :     std::set&lt;track_idx_t&gt; usedTracks;</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaUNC">           0 :     for (const auto&amp; [originTrack, sharedTrack] : userMap) {</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaUNC">           0 :         if (originTrack != item-&gt;originTrack) {</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaUNC">           0 :             usedTracks.insert(sharedTrack);</span></span>
+<span id="L272"><span class="lineNum">     272</span>              :         }</span>
+<span id="L273"><span class="lineNum">     273</span>              :     }</span>
+<span id="L274"><span class="lineNum">     274</span>              : </span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaUNC">           0 :     for (voice_idx_t voice = 0; voice &lt; VOICES; ++voice) {</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaUNC">           0 :         const track_idx_t track = staff2track(destStaff, voice);</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaUNC">           0 :         if (!muse::contains(usedTracks, track)) {</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaUNC">           0 :             return track;</span></span>
+<span id="L279"><span class="lineNum">     279</span>              :         }</span>
+<span id="L280"><span class="lineNum">     280</span>              :     }</span>
+<span id="L281"><span class="lineNum">     281</span>              : </span>
+<span id="L282"><span class="lineNum">     282</span>              :     // All voices taken - keep the current voice</span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaUNC">           0 :     return staff2track(destStaff, static_cast&lt;voice_idx_t&gt;(item-&gt;voiceIndex() - 1));</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L285"><span class="lineNum">     285</span>              : </span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaUNC">           0 : void StaveSharingChangePopupModel::setTrackMappingStave(int row, int staveIndex)</span></span>
+<span id="L287"><span class="lineNum">     287</span>              : {</span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaUNC">           0 :     if (row &lt; 0 || row &gt;= m_trackMappings.size()) {</span></span>
 <span id="L289"><span class="lineNum">     289</span> <span class="tlaUNC">           0 :         return;</span></span>
 <span id="L290"><span class="lineNum">     290</span>              :     }</span>
 <span id="L291"><span class="lineNum">     291</span>              : </span>
-<span id="L292"><span class="lineNum">     292</span> <span class="tlaUNC">           0 :     TrackMappingItem* item = m_trackMappings.at(row);</span></span>
-<span id="L293"><span class="lineNum">     293</span>              : </span>
-<span id="L294"><span class="lineNum">     294</span> <span class="tlaUNC">           0 :     staff_idx_t sharedFirstStaff = track2staff(part-&gt;trackRange().startTrack);</span></span>
-<span id="L295"><span class="lineNum">     295</span> <span class="tlaUNC">           0 :     staff_idx_t destStaff = sharedFirstStaff + static_cast&lt;staff_idx_t&gt;(item-&gt;staveIndex() - 1);</span></span>
-<span id="L296"><span class="lineNum">     296</span> <span class="tlaUNC">           0 :     voice_idx_t voice = static_cast&lt;voice_idx_t&gt;(voiceIndex - 1);</span></span>
-<span id="L297"><span class="lineNum">     297</span>              : </span>
-<span id="L298"><span class="lineNum">     298</span> <span class="tlaUNC">           0 :     setTrackMapping(item, staff2track(destStaff, voice));</span></span>
-<span id="L299"><span class="lineNum">     299</span>              : }</span>
-<span id="L300"><span class="lineNum">     300</span>              : </span>
-<span id="L301"><span class="lineNum">     301</span> <span class="tlaUNC">           0 : void StaveSharingChangePopupModel::init()</span></span>
-<span id="L302"><span class="lineNum">     302</span>              : {</span>
-<span id="L303"><span class="lineNum">     303</span> <span class="tlaUNC">           0 :     AbstractElementPopupModel::init();</span></span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaUNC">           0 :     SharedPart* part = sharedPart();</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaUNC">           0 :     if (!part) {</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L295"><span class="lineNum">     295</span>              :     }</span>
+<span id="L296"><span class="lineNum">     296</span>              : </span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaUNC">           0 :     TrackMappingItem* item = m_trackMappings.at(row);</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaUNC">           0 :     if (staveIndex == item-&gt;staveIndex()) {</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L300"><span class="lineNum">     300</span>              :     }</span>
+<span id="L301"><span class="lineNum">     301</span>              : </span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaUNC">           0 :     staff_idx_t sharedFirstStaff = track2staff(part-&gt;trackRange().startTrack);</span></span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaUNC">           0 :     staff_idx_t destStaff = sharedFirstStaff + static_cast&lt;staff_idx_t&gt;(staveIndex - 1);</span></span>
 <span id="L304"><span class="lineNum">     304</span>              : </span>
-<span id="L305"><span class="lineNum">     305</span> <span class="tlaUNC">           0 :     emit sharedPartNameChanged();</span></span>
-<span id="L306"><span class="lineNum">     306</span> <span class="tlaUNC">           0 :     emit isUserMapValidChanged();</span></span>
-<span id="L307"><span class="lineNum">     307</span> <span class="tlaUNC">           0 :     emit resetToDefaultChanged();</span></span>
-<span id="L308"><span class="lineNum">     308</span>              : </span>
-<span id="L309"><span class="lineNum">     309</span> <span class="tlaUNC">           0 :     refreshTrackMappingItems();</span></span>
-<span id="L310"><span class="lineNum">     310</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaUNC">           0 :     setTrackMapping(item, lowestAvailableTrack(item, destStaff));</span></span>
+<span id="L306"><span class="lineNum">     306</span>              : }</span>
+<span id="L307"><span class="lineNum">     307</span>              : </span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaUNC">           0 : void StaveSharingChangePopupModel::setTrackMappingVoice(int row, int voiceIndex)</span></span>
+<span id="L309"><span class="lineNum">     309</span>              : {</span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaUNC">           0 :     if (row &lt; 0 || row &gt;= m_trackMappings.size()) {</span></span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L312"><span class="lineNum">     312</span>              :     }</span>
+<span id="L313"><span class="lineNum">     313</span>              : </span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaUNC">           0 :     SharedPart* part = sharedPart();</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaUNC">           0 :     if (!part) {</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L317"><span class="lineNum">     317</span>              :     }</span>
+<span id="L318"><span class="lineNum">     318</span>              : </span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaUNC">           0 :     TrackMappingItem* item = m_trackMappings.at(row);</span></span>
+<span id="L320"><span class="lineNum">     320</span>              : </span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaUNC">           0 :     staff_idx_t sharedFirstStaff = track2staff(part-&gt;trackRange().startTrack);</span></span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaUNC">           0 :     staff_idx_t destStaff = sharedFirstStaff + static_cast&lt;staff_idx_t&gt;(item-&gt;staveIndex() - 1);</span></span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaUNC">           0 :     voice_idx_t voice = static_cast&lt;voice_idx_t&gt;(voiceIndex - 1);</span></span>
+<span id="L324"><span class="lineNum">     324</span>              : </span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaUNC">           0 :     setTrackMapping(item, staff2track(destStaff, voice));</span></span>
+<span id="L326"><span class="lineNum">     326</span>              : }</span>
+<span id="L327"><span class="lineNum">     327</span>              : </span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaUNC">           0 : void StaveSharingChangePopupModel::init()</span></span>
+<span id="L329"><span class="lineNum">     329</span>              : {</span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaUNC">           0 :     AbstractElementPopupModel::init();</span></span>
+<span id="L331"><span class="lineNum">     331</span>              : </span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaUNC">           0 :     emit sharedPartNameChanged();</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaUNC">           0 :     emit isUserMapValidChanged();</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaUNC">           0 :     emit resetToDefaultChanged();</span></span>
+<span id="L335"><span class="lineNum">     335</span>              : </span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaUNC">           0 :     refreshTrackMappingItems();</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaUNC">           0 : }</span></span>
         </pre>
               </td>
             </tr>

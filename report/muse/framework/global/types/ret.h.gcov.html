@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -172,7 +172,7 @@
 <span id="L114"><span class="lineNum">     114</span>              :         MuseSoundsLast = 5999</span>
 <span id="L115"><span class="lineNum">     115</span>              :     };</span>
 <span id="L116"><span class="lineNum">     116</span>              : </span>
-<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC tlaBgGNC">        6561 :     Ret() = default;</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC tlaBgGNC">        7120 :     Ret() = default;</span></span>
 <span id="L118"><span class="lineNum">     118</span>              :     Ret(bool arg);</span>
 <span id="L119"><span class="lineNum">     119</span>              :     explicit Ret(int c);</span>
 <span id="L120"><span class="lineNum">     120</span>              :     explicit Ret(Code c);</span>
@@ -187,20 +187,20 @@
 <span id="L129"><span class="lineNum">     129</span>              :     void setData(const std::string&amp; key, const std::any&amp; val);</span>
 <span id="L130"><span class="lineNum">     130</span>              : </span>
 <span id="L131"><span class="lineNum">     131</span>              :     template&lt;typename DataType&gt;</span>
-<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">          68 :     DataType data(const std::string&amp; key, const DataType&amp; defaultValue) const</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">         132 :     DataType data(const std::string&amp; key, const DataType&amp; defaultValue) const</span></span>
 <span id="L133"><span class="lineNum">     133</span>              :     {</span>
 <span id="L134"><span class="lineNum">     134</span>              :         static_assert(!std::is_reference_v&lt;DataType&gt;, &quot;DataType must not be a reference&quot;);</span>
 <span id="L135"><span class="lineNum">     135</span>              :         static_assert(!std::is_pointer_v&lt;DataType&gt;, &quot;DataType must not be a pointer&quot;);</span>
 <span id="L136"><span class="lineNum">     136</span>              : </span>
-<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">          68 :         const auto it = m_data.find(key);</span></span>
-<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">          68 :         if (it == m_data.end()) {</span></span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">          16 :             return defaultValue;</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">         132 :         const auto it = m_data.find(key);</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">         132 :         if (it == m_data.end()) {</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">          21 :             return defaultValue;</span></span>
 <span id="L140"><span class="lineNum">     140</span>              :         }</span>
 <span id="L141"><span class="lineNum">     141</span>              : </span>
-<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">          52 :         if (it-&gt;second.type() == typeid(DataType)) {</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">         111 :         if (it-&gt;second.type() == typeid(DataType)) {</span></span>
 <span id="L143"><span class="lineNum">     143</span>              :             try</span>
 <span id="L144"><span class="lineNum">     144</span>              :             {</span>
-<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">          52 :                 return std::any_cast&lt;DataType&gt;(it-&gt;second);</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">         111 :                 return std::any_cast&lt;DataType&gt;(it-&gt;second);</span></span>
 <span id="L146"><span class="lineNum">     146</span>              :             }</span>
 <span id="L147"><span class="lineNum">     147</span> <span class="tlaUNC tlaBgUNC">           0 :             catch (const std::bad_any_cast&amp; e)</span></span>
 <span id="L148"><span class="lineNum">     148</span>              :             {</span>
@@ -220,10 +220,10 @@
 <span id="L162"><span class="lineNum">     162</span>              : </span>
 <span id="L163"><span class="lineNum">     163</span>              :     inline Ret&amp; operator=(int c) { m_code = c; return *this; }</span>
 <span id="L164"><span class="lineNum">     164</span> <span class="tlaUNC">           0 :     inline Ret&amp; operator=(bool arg) { m_code = arg ? int(Code::Ok) : int(Code::UnknownError); return *this; }</span></span>
-<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC tlaBgGNC">       23144 :     inline operator bool() const {</span></span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">       23144 :         return success();</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC tlaBgGNC">       25246 :     inline operator bool() const {</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">       25246 :         return success();</span></span>
 <span id="L167"><span class="lineNum">     167</span>              :     }</span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">       19884 :     inline bool operator!() const { return !success(); }</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">       21655 :     inline bool operator!() const { return !success(); }</span></span>
 <span id="L169"><span class="lineNum">     169</span>              : </span>
 <span id="L170"><span class="lineNum">     170</span>              :     std::string toString() const;</span>
 <span id="L171"><span class="lineNum">     171</span>              : </span>
@@ -233,19 +233,19 @@
 <span id="L175"><span class="lineNum">     175</span>              :     std::map&lt;std::string, std::any&gt; m_data;</span>
 <span id="L176"><span class="lineNum">     176</span>              : };</span>
 <span id="L177"><span class="lineNum">     177</span>              : </span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">       19135 : inline muse::Ret make_ok()</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">       21210 : inline muse::Ret make_ok()</span></span>
 <span id="L179"><span class="lineNum">     179</span>              : {</span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">       19135 :     return Ret(static_cast&lt;int&gt;(Ret::Code::Ok));</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">       21210 :     return Ret(static_cast&lt;int&gt;(Ret::Code::Ok));</span></span>
 <span id="L181"><span class="lineNum">     181</span>              : }</span>
 <span id="L182"><span class="lineNum">     182</span>              : </span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">        2998 : inline muse::Ret make_ret(Ret::Code e)</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">        3411 : inline muse::Ret make_ret(Ret::Code e)</span></span>
 <span id="L184"><span class="lineNum">     184</span>              : {</span>
-<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">        2998 :     return Ret(static_cast&lt;int&gt;(e));</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">        3411 :     return Ret(static_cast&lt;int&gt;(e));</span></span>
 <span id="L186"><span class="lineNum">     186</span>              : }</span>
 <span id="L187"><span class="lineNum">     187</span>              : </span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">           9 : inline muse::Ret make_ret(Ret::Code e, const std::string&amp; text)</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">          12 : inline muse::Ret make_ret(Ret::Code e, const std::string&amp; text)</span></span>
 <span id="L189"><span class="lineNum">     189</span>              : {</span>
-<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">          18 :     return Ret(static_cast&lt;int&gt;(e), text);</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">          24 :     return Ret(static_cast&lt;int&gt;(e), text);</span></span>
 <span id="L191"><span class="lineNum">     191</span>              : }</span>
 <span id="L192"><span class="lineNum">     192</span>              : </span>
 <span id="L193"><span class="lineNum">     193</span> <span class="tlaUNC tlaBgUNC">           0 : inline muse::Ret make_ret(Ret::Code e, const char* text)</span></span>

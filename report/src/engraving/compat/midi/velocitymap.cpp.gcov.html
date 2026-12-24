@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -191,11 +191,11 @@
 <span id="L133"><span class="lineNum">     133</span>              : ///   return value at tick position.</span>
 <span id="L134"><span class="lineNum">     134</span>              : //---------------------------------------------------------</span>
 <span id="L135"><span class="lineNum">     135</span>              : </span>
-<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">        2540 : int VelocityMap::val(Fraction tick) const</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">        2556 : int VelocityMap::val(Fraction tick) const</span></span>
 <span id="L137"><span class="lineNum">     137</span>              : {</span>
-<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">        2540 :     auto eventIter = upper_bound(tick);</span></span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">        2540 :     if (eventIter == begin()) {</span></span>
-<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">         264 :         return DEFAULT_VALUE;</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">        2556 :     auto eventIter = upper_bound(tick);</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">        2556 :     if (eventIter == begin()) {</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">         280 :         return DEFAULT_VALUE;</span></span>
 <span id="L141"><span class="lineNum">     141</span>              :     }</span>
 <span id="L142"><span class="lineNum">     142</span>              : </span>
 <span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">        2276 :     eventIter--;</span></span>
@@ -251,9 +251,9 @@
 <span id="L193"><span class="lineNum">     193</span>              : ///   put the hairpins in size order if they start at the same point</span>
 <span id="L194"><span class="lineNum">     194</span>              : //---------------------------------------------------------</span>
 <span id="L195"><span class="lineNum">     195</span>              : </span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">        1864 : void VelocityMap::sortHairpins()</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">        1904 : void VelocityMap::sortHairpins()</span></span>
 <span id="L197"><span class="lineNum">     197</span>              : {</span>
-<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">        2176 :     for (auto&amp; tick : muse::uniqueKeys(*this)) {</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">        2216 :     for (auto&amp; tick : muse::uniqueKeys(*this)) {</span></span>
 <span id="L199"><span class="lineNum">     199</span>              :         // hairpinEvents will contain all the hairpins at this tick</span>
 <span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">         312 :         std::vector&lt;VelocityEvent&gt; hairpinEvents;</span></span>
 <span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">         312 :         auto values = this-&gt;equal_range(tick);</span></span>
@@ -274,25 +274,25 @@
 <span id="L216"><span class="lineNum">     216</span> <span class="tlaUNC">           0 :                 insert({ tick, event });</span></span>
 <span id="L217"><span class="lineNum">     217</span>              :             }</span>
 <span id="L218"><span class="lineNum">     218</span>              :         }</span>
-<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC tlaBgGNC">        2176 :     }</span></span>
-<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">        1864 : }</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC tlaBgGNC">        2216 :     }</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">        1904 : }</span></span>
 <span id="L221"><span class="lineNum">     221</span>              : </span>
 <span id="L222"><span class="lineNum">     222</span>              : //---------------------------------------------------------</span>
 <span id="L223"><span class="lineNum">     223</span>              : //   resolveHairpinCollisions</span>
 <span id="L224"><span class="lineNum">     224</span>              : ///   remove any hairpins that are completely enclosed within other hairpins</span>
 <span id="L225"><span class="lineNum">     225</span>              : //---------------------------------------------------------</span>
 <span id="L226"><span class="lineNum">     226</span>              : </span>
-<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">        1864 : void VelocityMap::resolveHairpinCollisions()</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">        1904 : void VelocityMap::resolveHairpinCollisions()</span></span>
 <span id="L228"><span class="lineNum">     228</span>              : {</span>
-<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">        1864 :     Fraction currentHairpinEnd = Fraction(-1, 1);        // end point of hairpin we're in</span></span>
-<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">        1864 :     bool inHairpin = false;                              // whether we're in a hairpin or not</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">        1904 :     Fraction currentHairpinEnd = Fraction(-1, 1);        // end point of hairpin we're in</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">        1904 :     bool inHairpin = false;                              // whether we're in a hairpin or not</span></span>
 <span id="L231"><span class="lineNum">     231</span>              : </span>
 <span id="L232"><span class="lineNum">     232</span>              :     // Keep a record of the endpoints</span>
-<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">        1864 :     EndPointsVector endPoints;</span></span>
-<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">        1864 :     std::vector&lt;bool&gt; startsInHairpin;</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">        1904 :     EndPointsVector endPoints;</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">        1904 :     std::vector&lt;bool&gt; startsInHairpin;</span></span>
 <span id="L235"><span class="lineNum">     235</span>              : </span>
-<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">        1864 :     auto i = begin();</span></span>
-<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">        2212 :     while (i != end()) {</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">        1904 :     auto i = begin();</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">        2252 :     while (i != end()) {</span></span>
 <span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">         348 :         Fraction tick = i-&gt;first;</span></span>
 <span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">         348 :         VelocityEvent&amp; event = i-&gt;second;</span></span>
 <span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">         348 :         Fraction etick = tick + event.m_length;</span></span>
@@ -325,21 +325,21 @@
 <span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">         348 :         i++;</span></span>
 <span id="L268"><span class="lineNum">     268</span>              :     }</span>
 <span id="L269"><span class="lineNum">     269</span>              : </span>
-<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">        1864 :     adjustCollidingHairpinsLength(startsInHairpin, endPoints);</span></span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">        1864 : }</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">        1904 :     adjustCollidingHairpinsLength(startsInHairpin, endPoints);</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">        1904 : }</span></span>
 <span id="L272"><span class="lineNum">     272</span>              : </span>
 <span id="L273"><span class="lineNum">     273</span>              : //---------------------------------------------------------</span>
 <span id="L274"><span class="lineNum">     274</span>              : //   adjustCollidingHairpinsLength</span>
 <span id="L275"><span class="lineNum">     275</span>              : ///   readjust lengths of any colliding hairpins</span>
 <span id="L276"><span class="lineNum">     276</span>              : //---------------------------------------------------------</span>
 <span id="L277"><span class="lineNum">     277</span>              : </span>
-<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">        1864 : void VelocityMap::adjustCollidingHairpinsLength(std::vector&lt;bool&gt;&amp; startsInHairpin, EndPointsVector&amp; endPoints)</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">        1904 : void VelocityMap::adjustCollidingHairpinsLength(std::vector&lt;bool&gt;&amp; startsInHairpin, EndPointsVector&amp; endPoints)</span></span>
 <span id="L279"><span class="lineNum">     279</span>              : {</span>
 <span id="L280"><span class="lineNum">     280</span>              :     // moveTo stores the events that need to be moved to a Fraction position</span>
-<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">        1864 :     std::map&lt;Fraction, VelocityEvent&gt; moveTo;</span></span>
-<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">        1864 :     auto i = begin();</span></span>
-<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">        1864 :     int j = -1;</span></span>
-<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">        2212 :     while (i != end()) {</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">        1904 :     std::map&lt;Fraction, VelocityEvent&gt; moveTo;</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">        1904 :     auto i = begin();</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">        1904 :     int j = -1;</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">        2252 :     while (i != end()) {</span></span>
 <span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">         348 :         Fraction tick = i-&gt;first;</span></span>
 <span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">         348 :         VelocityEvent&amp; event = i-&gt;second;</span></span>
 <span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">         348 :         if (event.m_type != VelocityEventType::HAIRPIN) {</span></span>
@@ -361,21 +361,21 @@
 <span id="L303"><span class="lineNum">     303</span>              :     }</span>
 <span id="L304"><span class="lineNum">     304</span>              : </span>
 <span id="L305"><span class="lineNum">     305</span>              :     // Re-insert the events that we need to move in their new positions</span>
-<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC tlaBgGNC">        1864 :     for (auto k = moveTo.begin(); k != moveTo.end(); k++) {</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC tlaBgGNC">        1904 :     for (auto k = moveTo.begin(); k != moveTo.end(); k++) {</span></span>
 <span id="L307"><span class="lineNum">     307</span> <span class="tlaUNC tlaBgUNC">           0 :         insert({ k-&gt;first, k-&gt;second });</span></span>
 <span id="L308"><span class="lineNum">     308</span>              :     }</span>
-<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC tlaBgGNC">        1864 : }</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC tlaBgGNC">        1904 : }</span></span>
 <span id="L310"><span class="lineNum">     310</span>              : </span>
 <span id="L311"><span class="lineNum">     311</span>              : //---------------------------------------------------------</span>
 <span id="L312"><span class="lineNum">     312</span>              : //   resolveDynamicInsideHairpinCollisions</span>
 <span id="L313"><span class="lineNum">     313</span>              : ///   if dynamic is inside the hairpin, shorten hairpin length up to this dynamic</span>
 <span id="L314"><span class="lineNum">     314</span>              : //---------------------------------------------------------</span>
 <span id="L315"><span class="lineNum">     315</span>              : </span>
-<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">        1864 : void VelocityMap::resolveDynamicInsideHairpinCollisions()</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">        1904 : void VelocityMap::resolveDynamicInsideHairpinCollisions()</span></span>
 <span id="L317"><span class="lineNum">     317</span>              : {</span>
-<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">        1864 :     auto lastEventIt = end();</span></span>
-<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">        1864 :     auto i = begin();</span></span>
-<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">        2212 :     while (i != end()) {</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">        1904 :     auto lastEventIt = end();</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">        1904 :     auto i = begin();</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">        2252 :     while (i != end()) {</span></span>
 <span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">         348 :         VelocityEvent&amp; event = i-&gt;second;</span></span>
 <span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">         316 :         if (event.m_type == VelocityEventType::DYNAMIC &amp;&amp; lastEventIt != end()</span></span>
 <span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">         664 :             &amp;&amp; lastEventIt-&gt;second.m_type == VelocityEventType::HAIRPIN) {</span></span>
@@ -390,7 +390,7 @@
 <span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">         348 :         lastEventIt = i;</span></span>
 <span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">         348 :         i++;</span></span>
 <span id="L334"><span class="lineNum">     334</span>              :     }</span>
-<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">        1864 : }</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">        1904 : }</span></span>
 <span id="L336"><span class="lineNum">     336</span>              : </span>
 <span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">          32 : bool VelocityMap::dynamicExistsOnTick(Fraction tick) const</span></span>
 <span id="L338"><span class="lineNum">     338</span>              : {</span>
@@ -431,16 +431,16 @@
 <span id="L373"><span class="lineNum">     373</span> <span class="tlaUNC tlaBgUNC">           0 :     return VelocityEvent();</span></span>
 <span id="L374"><span class="lineNum">     374</span>              : }</span>
 <span id="L375"><span class="lineNum">     375</span>              : </span>
-<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC tlaBgGNC">        1864 : void VelocityMap::addMissingDynamicsAfterHairpins()</span></span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC tlaBgGNC">        1904 : void VelocityMap::addMissingDynamicsAfterHairpins()</span></span>
 <span id="L377"><span class="lineNum">     377</span>              : {</span>
 <span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">          20 :     auto nextDynamicVal = [](int previousDynamicValue, ChangeDirection hairpinDirection) {</span></span>
 <span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">          20 :         int newVal</span></span>
 <span id="L380"><span class="lineNum">     380</span>              :             = (hairpinDirection</span>
 <span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">          20 :                == ChangeDirection::INCREASING ? previousDynamicValue + VelocityMap::STEP : previousDynamicValue - VelocityMap::STEP);</span></span>
-<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">          20 :         return std::clamp(newVal, VelocityMap::MIN_VALUE, VelocityMap::MAX_VALUE);</span></span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">          40 :         return std::clamp(newVal, VelocityMap::MIN_VALUE, VelocityMap::MAX_VALUE);</span></span>
 <span id="L383"><span class="lineNum">     383</span>              :     };</span>
 <span id="L384"><span class="lineNum">     384</span>              : </span>
-<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">        2220 :     for (auto it = begin(); it != end(); it++) {</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">        2260 :     for (auto it = begin(); it != end(); it++) {</span></span>
 <span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">         356 :         auto&amp; event = it-&gt;second;</span></span>
 <span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">         356 :         if (event.m_type == VelocityEventType::HAIRPIN &amp;&amp; event.m_value == 0) {</span></span>
 <span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">          32 :             Fraction startHairpinTick = it-&gt;first;</span></span>
@@ -465,16 +465,16 @@
 <span id="L407"><span class="lineNum">     407</span>              :             }</span>
 <span id="L408"><span class="lineNum">     408</span>              :         }</span>
 <span id="L409"><span class="lineNum">     409</span>              :     }</span>
-<span id="L410"><span class="lineNum">     410</span> <span class="tlaGNC">        1864 : }</span></span>
+<span id="L410"><span class="lineNum">     410</span> <span class="tlaGNC">        1904 : }</span></span>
 <span id="L411"><span class="lineNum">     411</span>              : </span>
 <span id="L412"><span class="lineNum">     412</span>              : //---------------------------------------------------------</span>
 <span id="L413"><span class="lineNum">     413</span>              : //   fillHairpinsCache</span>
 <span id="L414"><span class="lineNum">     414</span>              : ///   cache start and end values for each hairpin</span>
 <span id="L415"><span class="lineNum">     415</span>              : //---------------------------------------------------------</span>
 <span id="L416"><span class="lineNum">     416</span>              : </span>
-<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">        1864 : void VelocityMap::fillHairpinsCache()</span></span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">        1904 : void VelocityMap::fillHairpinsCache()</span></span>
 <span id="L418"><span class="lineNum">     418</span>              : {</span>
-<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">        2220 :     for (auto i = begin(); i != end(); i++) {</span></span>
+<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">        2260 :     for (auto i = begin(); i != end(); i++) {</span></span>
 <span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">         356 :         Fraction tick = i-&gt;first;</span></span>
 <span id="L421"><span class="lineNum">     421</span> <span class="tlaGNC">         356 :         auto&amp; event = i-&gt;second;</span></span>
 <span id="L422"><span class="lineNum">     422</span> <span class="tlaGNC">         356 :         if (event.m_type != VelocityEventType::HAIRPIN) {</span></span>
@@ -569,33 +569,33 @@
 <span id="L511"><span class="lineNum">     511</span> <span class="tlaUNC tlaBgUNC">           0 :             event.m_cachedEndVal = event.m_cachedStartVal;</span></span>
 <span id="L512"><span class="lineNum">     512</span>              :         }</span>
 <span id="L513"><span class="lineNum">     513</span>              :     }</span>
-<span id="L514"><span class="lineNum">     514</span> <span class="tlaGNC tlaBgGNC">        1864 : }</span></span>
+<span id="L514"><span class="lineNum">     514</span> <span class="tlaGNC tlaBgGNC">        1904 : }</span></span>
 <span id="L515"><span class="lineNum">     515</span>              : </span>
 <span id="L516"><span class="lineNum">     516</span>              : //---------------------------------------------------------</span>
 <span id="L517"><span class="lineNum">     517</span>              : //   setup</span>
 <span id="L518"><span class="lineNum">     518</span>              : //---------------------------------------------------------</span>
 <span id="L519"><span class="lineNum">     519</span>              : </span>
-<span id="L520"><span class="lineNum">     520</span> <span class="tlaGNC">        1864 : void VelocityMap::setup()</span></span>
+<span id="L520"><span class="lineNum">     520</span> <span class="tlaGNC">        1904 : void VelocityMap::setup()</span></span>
 <span id="L521"><span class="lineNum">     521</span>              : {</span>
-<span id="L522"><span class="lineNum">     522</span> <span class="tlaGNC">        1864 :     sortHairpins();</span></span>
-<span id="L523"><span class="lineNum">     523</span> <span class="tlaGNC">        1864 :     resolveHairpinCollisions();</span></span>
-<span id="L524"><span class="lineNum">     524</span> <span class="tlaGNC">        1864 :     resolveDynamicInsideHairpinCollisions();</span></span>
-<span id="L525"><span class="lineNum">     525</span> <span class="tlaGNC">        1864 :     addMissingDynamicsAfterHairpins();</span></span>
-<span id="L526"><span class="lineNum">     526</span> <span class="tlaGNC">        1864 :     fillHairpinsCache();</span></span>
-<span id="L527"><span class="lineNum">     527</span> <span class="tlaGNC">        1864 : }</span></span>
+<span id="L522"><span class="lineNum">     522</span> <span class="tlaGNC">        1904 :     sortHairpins();</span></span>
+<span id="L523"><span class="lineNum">     523</span> <span class="tlaGNC">        1904 :     resolveHairpinCollisions();</span></span>
+<span id="L524"><span class="lineNum">     524</span> <span class="tlaGNC">        1904 :     resolveDynamicInsideHairpinCollisions();</span></span>
+<span id="L525"><span class="lineNum">     525</span> <span class="tlaGNC">        1904 :     addMissingDynamicsAfterHairpins();</span></span>
+<span id="L526"><span class="lineNum">     526</span> <span class="tlaGNC">        1904 :     fillHairpinsCache();</span></span>
+<span id="L527"><span class="lineNum">     527</span> <span class="tlaGNC">        1904 : }</span></span>
 <span id="L528"><span class="lineNum">     528</span>              : </span>
 <span id="L529"><span class="lineNum">     529</span>              : //---------------------------------------------------------</span>
 <span id="L530"><span class="lineNum">     530</span>              : //   changesInRange</span>
 <span id="L531"><span class="lineNum">     531</span>              : ///   returns a list of changes in a range, and their start and end points</span>
 <span id="L532"><span class="lineNum">     532</span>              : //---------------------------------------------------------</span>
 <span id="L533"><span class="lineNum">     533</span>              : </span>
-<span id="L534"><span class="lineNum">     534</span> <span class="tlaGNC">         168 : std::vector&lt;std::pair&lt;Fraction, Fraction&gt; &gt; VelocityMap::changesInRange(Fraction stick, Fraction etick) const</span></span>
+<span id="L534"><span class="lineNum">     534</span> <span class="tlaGNC">         176 : std::vector&lt;std::pair&lt;Fraction, Fraction&gt; &gt; VelocityMap::changesInRange(Fraction stick, Fraction etick) const</span></span>
 <span id="L535"><span class="lineNum">     535</span>              : {</span>
-<span id="L536"><span class="lineNum">     536</span> <span class="tlaGNC">         168 :     std::vector&lt;std::pair&lt;Fraction, Fraction&gt; &gt; tempChanges;</span></span>
+<span id="L536"><span class="lineNum">     536</span> <span class="tlaGNC">         176 :     std::vector&lt;std::pair&lt;Fraction, Fraction&gt; &gt; tempChanges;</span></span>
 <span id="L537"><span class="lineNum">     537</span>              : </span>
 <span id="L538"><span class="lineNum">     538</span>              :     // Force a new event on every noteon, in case the velocity has changed</span>
-<span id="L539"><span class="lineNum">     539</span> <span class="tlaGNC">         168 :     tempChanges.push_back(std::make_pair(stick, stick));</span></span>
-<span id="L540"><span class="lineNum">     540</span> <span class="tlaGNC">         185 :     for (auto iter = lower_bound(stick); iter != end(); iter++) {</span></span>
+<span id="L539"><span class="lineNum">     539</span> <span class="tlaGNC">         176 :     tempChanges.push_back(std::make_pair(stick, stick));</span></span>
+<span id="L540"><span class="lineNum">     540</span> <span class="tlaGNC">         193 :     for (auto iter = lower_bound(stick); iter != end(); iter++) {</span></span>
 <span id="L541"><span class="lineNum">     541</span> <span class="tlaGNC">          75 :         Fraction tick = iter-&gt;first;</span></span>
 <span id="L542"><span class="lineNum">     542</span> <span class="tlaGNC">          75 :         if (tick &gt; etick) {</span></span>
 <span id="L543"><span class="lineNum">     543</span> <span class="tlaGNC">          58 :             break;</span></span>
@@ -612,8 +612,8 @@
 <span id="L554"><span class="lineNum">     554</span>              :     }</span>
 <span id="L555"><span class="lineNum">     555</span>              : </span>
 <span id="L556"><span class="lineNum">     556</span>              :     // And also go back one and try to find hairpin coming into this range</span>
-<span id="L557"><span class="lineNum">     557</span> <span class="tlaGNC">         168 :     auto iter = lower_bound(stick);</span></span>
-<span id="L558"><span class="lineNum">     558</span> <span class="tlaGNC">         168 :     if (iter != begin()) {</span></span>
+<span id="L557"><span class="lineNum">     557</span> <span class="tlaGNC">         176 :     auto iter = lower_bound(stick);</span></span>
+<span id="L558"><span class="lineNum">     558</span> <span class="tlaGNC">         176 :     if (iter != begin()) {</span></span>
 <span id="L559"><span class="lineNum">     559</span> <span class="tlaGNC">          36 :         iter--;</span></span>
 <span id="L560"><span class="lineNum">     560</span> <span class="tlaGNC">          36 :         auto&amp; event = iter-&gt;second;</span></span>
 <span id="L561"><span class="lineNum">     561</span> <span class="tlaGNC">          36 :         if (event.m_type == VelocityEventType::HAIRPIN) {</span></span>
@@ -623,7 +623,7 @@
 <span id="L565"><span class="lineNum">     565</span>              :             }</span>
 <span id="L566"><span class="lineNum">     566</span>              :         }</span>
 <span id="L567"><span class="lineNum">     567</span>              :     }</span>
-<span id="L568"><span class="lineNum">     568</span> <span class="tlaGNC tlaBgGNC">         168 :     return tempChanges;</span></span>
+<span id="L568"><span class="lineNum">     568</span> <span class="tlaGNC tlaBgGNC">         176 :     return tempChanges;</span></span>
 <span id="L569"><span class="lineNum">     569</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
 <span id="L570"><span class="lineNum">     570</span>              : </span>
 <span id="L571"><span class="lineNum">     571</span>              : //---------------------------------------------------------</span>

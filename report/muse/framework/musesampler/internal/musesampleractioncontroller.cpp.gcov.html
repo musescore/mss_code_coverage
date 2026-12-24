@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -93,15 +93,15 @@
 <span id="L35"><span class="lineNum">      35</span>              : {</span>
 <span id="L36"><span class="lineNum">      36</span> <span class="tlaUNC">           0 :     m_museSamplerResolver = resolver;</span></span>
 <span id="L37"><span class="lineNum">      37</span>              : </span>
-<span id="L38"><span class="lineNum">      38</span> <span class="tlaUNC">           0 :     commandDispatcher()-&gt;onRequest(this, MUSESAMPLER_CHECK_COMMAND, [this]() { checkMuseSampler(); return muse::make_ok(); });</span></span>
-<span id="L39"><span class="lineNum">      39</span> <span class="tlaUNC">           0 :     commandDispatcher()-&gt;onRequest(this, MUSESAMPLER_RELOAD_COMMAND, [this]() { reloadMuseSampler(); return muse::make_ok(); });</span></span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaUNC">           0 :     commandDispatcher()-&gt;onRequest&lt;CheckCommand&gt;(this, [this]() { checkMuseSampler(); return muse::make_ok(); });</span></span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaUNC">           0 :     commandDispatcher()-&gt;onRequest&lt;ReloadCommand&gt;(this, [this]() { reloadMuseSampler(); return muse::make_ok(); });</span></span>
 <span id="L40"><span class="lineNum">      40</span>              : </span>
 <span id="L41"><span class="lineNum">      41</span>              :     // compat</span>
 <span id="L42"><span class="lineNum">      42</span>              :     {</span>
 <span id="L43"><span class="lineNum">      43</span>              :         using namespace muse::rcommand;</span>
 <span id="L44"><span class="lineNum">      44</span>              :         static const std::vector&lt;ActionToCommand&gt; actionToCommands = {</span>
-<span id="L45"><span class="lineNum">      45</span> <span class="tlaUNC">           0 :             { &quot;musesampler-check&quot;, MUSESAMPLER_CHECK_COMMAND, {} },</span></span>
-<span id="L46"><span class="lineNum">      46</span>              :             { &quot;musesampler-reload&quot;, MUSESAMPLER_RELOAD_COMMAND, {} }</span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaUNC">           0 :             { &quot;musesampler-check&quot;, CheckCommand::id, {} },</span></span>
+<span id="L46"><span class="lineNum">      46</span>              :             { &quot;musesampler-reload&quot;, ReloadCommand::id, {} }</span>
 <span id="L47"><span class="lineNum">      47</span> <span class="tlaUNC">           0 :         };</span></span>
 <span id="L48"><span class="lineNum">      48</span>              : </span>
 <span id="L49"><span class="lineNum">      49</span> <span class="tlaUNC">           0 :         rcommand::registerActionToCommand(this, actionToCommands, commandDispatcher(), dispatcher());</span></span>

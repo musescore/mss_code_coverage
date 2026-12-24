@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -82,30 +82,35 @@
 <span id="L24"><span class="lineNum">      24</span>              : </span>
 <span id="L25"><span class="lineNum">      25</span>              : #include &quot;modularity/imoduleinterface.h&quot;</span>
 <span id="L26"><span class="lineNum">      26</span>              : #include &quot;async/promise.h&quot;</span>
-<span id="L27"><span class="lineNum">      27</span>              : #include &quot;types/ret.h&quot;</span>
-<span id="L28"><span class="lineNum">      28</span>              : </span>
-<span id="L29"><span class="lineNum">      29</span>              : #include &quot;project/types/projectfile.h&quot;</span>
-<span id="L30"><span class="lineNum">      30</span>              : </span>
-<span id="L31"><span class="lineNum">      31</span>              : namespace mu::appshell {</span>
-<span id="L32"><span class="lineNum">      32</span>              : class IStartupScenario : MODULE_CONTEXT_INTERFACE</span>
-<span id="L33"><span class="lineNum">      33</span>              : {</span>
-<span id="L34"><span class="lineNum">      34</span> <span class="tlaUNC tlaBgUNC">           0 :     INTERFACE_ID(IStartupScenario)</span></span>
-<span id="L35"><span class="lineNum">      35</span>              : </span>
-<span id="L36"><span class="lineNum">      36</span>              : public:</span>
-<span id="L37"><span class="lineNum">      37</span> <span class="tlaUNC">           0 :     virtual ~IStartupScenario() = default;</span></span>
-<span id="L38"><span class="lineNum">      38</span>              : </span>
-<span id="L39"><span class="lineNum">      39</span>              :     virtual void setStartupType(const std::optional&lt;std::string&gt;&amp; type) = 0;</span>
-<span id="L40"><span class="lineNum">      40</span>              : </span>
-<span id="L41"><span class="lineNum">      41</span>              :     virtual bool isStartWithNewFileAsSecondaryInstance() const = 0;</span>
-<span id="L42"><span class="lineNum">      42</span>              : </span>
-<span id="L43"><span class="lineNum">      43</span>              :     virtual const project::ProjectFile&amp; startupScoreFile() const = 0;</span>
-<span id="L44"><span class="lineNum">      44</span>              :     virtual void setStartupScoreFile(const std::optional&lt;project::ProjectFile&gt;&amp; file) = 0;</span>
-<span id="L45"><span class="lineNum">      45</span>              : </span>
-<span id="L46"><span class="lineNum">      46</span>              :     virtual void runOnSplashScreen() = 0;</span>
-<span id="L47"><span class="lineNum">      47</span>              :     virtual muse::async::Promise&lt;muse::Ret&gt; runAfterSplashScreen() = 0;</span>
-<span id="L48"><span class="lineNum">      48</span>              :     virtual bool startupCompleted() const = 0;</span>
-<span id="L49"><span class="lineNum">      49</span>              : };</span>
-<span id="L50"><span class="lineNum">      50</span>              : }</span>
+<span id="L27"><span class="lineNum">      27</span>              : #include &quot;async/notification.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>              : #include &quot;types/ret.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>              : </span>
+<span id="L30"><span class="lineNum">      30</span>              : #include &quot;project/types/projectfile.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>              : </span>
+<span id="L32"><span class="lineNum">      32</span>              : namespace mu::appshell {</span>
+<span id="L33"><span class="lineNum">      33</span>              : class IStartupScenario : MODULE_CONTEXT_INTERFACE</span>
+<span id="L34"><span class="lineNum">      34</span>              : {</span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaUNC tlaBgUNC">           0 :     INTERFACE_ID(IStartupScenario)</span></span>
+<span id="L36"><span class="lineNum">      36</span>              : </span>
+<span id="L37"><span class="lineNum">      37</span>              : public:</span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaUNC">           0 :     virtual ~IStartupScenario() = default;</span></span>
+<span id="L39"><span class="lineNum">      39</span>              : </span>
+<span id="L40"><span class="lineNum">      40</span>              :     virtual void setStartupType(const std::optional&lt;std::string&gt;&amp; type) = 0;</span>
+<span id="L41"><span class="lineNum">      41</span>              : </span>
+<span id="L42"><span class="lineNum">      42</span>              :     virtual bool isStartWithNewFileAsSecondaryInstance() const = 0;</span>
+<span id="L43"><span class="lineNum">      43</span>              : </span>
+<span id="L44"><span class="lineNum">      44</span>              :     virtual const project::ProjectFile&amp; startupScoreFile() const = 0;</span>
+<span id="L45"><span class="lineNum">      45</span>              :     virtual void setStartupScoreFile(const std::optional&lt;project::ProjectFile&gt;&amp; file) = 0;</span>
+<span id="L46"><span class="lineNum">      46</span>              : </span>
+<span id="L47"><span class="lineNum">      47</span>              :     virtual void runOnSplashScreen() = 0;</span>
+<span id="L48"><span class="lineNum">      48</span>              :     virtual muse::async::Promise&lt;muse::Ret&gt; runAfterSplashScreen() = 0;</span>
+<span id="L49"><span class="lineNum">      49</span>              : </span>
+<span id="L50"><span class="lineNum">      50</span>              :     //! NOTE Notified when the startup page has been opened, before the startup actions (e.g. opening a score) run</span>
+<span id="L51"><span class="lineNum">      51</span>              :     virtual muse::async::Notification startupPageOpened() const = 0;</span>
+<span id="L52"><span class="lineNum">      52</span>              : </span>
+<span id="L53"><span class="lineNum">      53</span>              :     virtual bool startupCompleted() const = 0;</span>
+<span id="L54"><span class="lineNum">      54</span>              : };</span>
+<span id="L55"><span class="lineNum">      55</span>              : }</span>
         </pre>
               </td>
             </tr>

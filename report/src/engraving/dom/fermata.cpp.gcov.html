@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -203,12 +203,12 @@
 <span id="L145"><span class="lineNum">     145</span>              : //   setProperty</span>
 <span id="L146"><span class="lineNum">     146</span>              : //---------------------------------------------------------</span>
 <span id="L147"><span class="lineNum">     147</span>              : </span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">         281 : bool Fermata::setProperty(Pid propertyId, const PropertyValue&amp; v)</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">         282 : bool Fermata::setProperty(Pid propertyId, const PropertyValue&amp; v)</span></span>
 <span id="L149"><span class="lineNum">     149</span>              : {</span>
-<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">         281 :     switch (propertyId) {</span></span>
-<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">           2 :     case Pid::FERMATA_TYPE:</span></span>
-<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">           2 :         setFermataTypeAndTimeStretch(v.value&lt;FermataType&gt;());</span></span>
-<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">           2 :         break;</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">         282 :     switch (propertyId) {</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">           3 :     case Pid::FERMATA_TYPE:</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">           3 :         setFermataTypeAndTimeStretch(v.value&lt;FermataType&gt;());</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">           3 :         break;</span></span>
 <span id="L154"><span class="lineNum">     154</span> <span class="tlaUNC tlaBgUNC">           0 :     case Pid::SYMBOL:</span></span>
 <span id="L155"><span class="lineNum">     155</span> <span class="tlaUNC">           0 :         setFermataTypeAndTimeStretch(fermataTypeFromSymId(v.value&lt;SymId&gt;()));</span></span>
 <span id="L156"><span class="lineNum">     156</span> <span class="tlaUNC">           0 :         break;</span></span>
@@ -221,30 +221,30 @@
 <span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">         277 :     default:</span></span>
 <span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">         277 :         return EngravingItem::setProperty(propertyId, v);</span></span>
 <span id="L165"><span class="lineNum">     165</span>              :     }</span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">           4 :     triggerLayout();</span></span>
-<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">           4 :     return true;</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">           5 :     triggerLayout();</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">           5 :     return true;</span></span>
 <span id="L168"><span class="lineNum">     168</span>              : }</span>
 <span id="L169"><span class="lineNum">     169</span>              : </span>
 <span id="L170"><span class="lineNum">     170</span>              : //---------------------------------------------------------</span>
 <span id="L171"><span class="lineNum">     171</span>              : //   propertyDefault</span>
 <span id="L172"><span class="lineNum">     172</span>              : //---------------------------------------------------------</span>
 <span id="L173"><span class="lineNum">     173</span>              : </span>
-<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">        1909 : PropertyValue Fermata::propertyDefault(Pid propertyId) const</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">        1910 : PropertyValue Fermata::propertyDefault(Pid propertyId) const</span></span>
 <span id="L175"><span class="lineNum">     175</span>              : {</span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">        1909 :     switch (propertyId) {</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">        1910 :     switch (propertyId) {</span></span>
 <span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">         152 :     case Pid::PLACEMENT:</span></span>
 <span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">         152 :         return track() &amp; 1 ? PlacementV::BELOW : PlacementV::ABOVE;</span></span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">         300 :     case Pid::TIME_STRETCH:</span></span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">         300 :         switch (fermataType()) {</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">         301 :     case Pid::TIME_STRETCH:</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">         301 :         switch (fermataType()) {</span></span>
 <span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">           1 :         case FermataType::VeryShort:</span></span>
 <span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">           1 :             return 1.25;</span></span>
 <span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">          38 :         case FermataType::Short:</span></span>
 <span id="L184"><span class="lineNum">     184</span>              :         case FermataType::ShortHenze:</span>
 <span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">          38 :             return 1.5;</span></span>
-<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">         219 :         case FermataType::Normal:</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">         220 :         case FermataType::Normal:</span></span>
 <span id="L187"><span class="lineNum">     187</span>              :         case FermataType::Curlew:</span>
 <span id="L188"><span class="lineNum">     188</span>              :         case FermataType::Undefined:</span>
-<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">         219 :             return 2.0;</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">         220 :             return 2.0;</span></span>
 <span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">          24 :         case FermataType::Long:</span></span>
 <span id="L191"><span class="lineNum">     191</span>              :         case FermataType::LongHenze:</span>
 <span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">          24 :             return 3.0;</span></span>
@@ -290,11 +290,11 @@
 <span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">        9968 :     return m;</span></span>
 <span id="L233"><span class="lineNum">     233</span>              : }</span>
 <span id="L234"><span class="lineNum">     234</span>              : </span>
-<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">         158 : void Fermata::setFermataTypeAndTimeStretch(FermataType type)</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">         159 : void Fermata::setFermataTypeAndTimeStretch(FermataType type)</span></span>
 <span id="L236"><span class="lineNum">     236</span>              : {</span>
-<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">         158 :     m_fermataType = type;</span></span>
-<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">         158 :     m_timeStretch = m_timeStretch == -1 ? propertyDefault(Pid::TIME_STRETCH).value&lt;double&gt;() : -1;</span></span>
-<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">         158 : }</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">         159 :     m_fermataType = type;</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">         159 :     m_timeStretch = m_timeStretch == -1 ? propertyDefault(Pid::TIME_STRETCH).value&lt;double&gt;() : -1;</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">         159 : }</span></span>
 <span id="L240"><span class="lineNum">     240</span>              : </span>
 <span id="L241"><span class="lineNum">     241</span>              : struct FermataSymIds {</span>
 <span id="L242"><span class="lineNum">     242</span>              :     SymId above = SymId::noSym;</span>

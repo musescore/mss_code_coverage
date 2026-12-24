@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">11</td>
+            <td class="headerCovTableEntry">15</td>
             <td class="headerCovTableEntry">0</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -86,58 +86,62 @@
 <span id="L28"><span class="lineNum">      28</span>              : using namespace muse::rcommand;</span>
 <span id="L29"><span class="lineNum">      29</span>              : using namespace mu::playback;</span>
 <span id="L30"><span class="lineNum">      30</span>              : </span>
-<span id="L31"><span class="lineNum">      31</span>              : static const std::vector&lt;CommandInfo&gt; s_commandInfos = {</span>
-<span id="L32"><span class="lineNum">      32</span>              :     makeCommandInfo&lt;TogglePlayCommand&gt;(),</span>
-<span id="L33"><span class="lineNum">      33</span>              :     makeCommandInfo&lt;PlayCommand&gt;(),</span>
-<span id="L34"><span class="lineNum">      34</span>              :     makeCommandInfo&lt;PlaySelectionCommand&gt;(),</span>
-<span id="L35"><span class="lineNum">      35</span>              :     makeCommandInfo&lt;PauseCommand&gt;(),</span>
-<span id="L36"><span class="lineNum">      36</span>              :     makeCommandInfo&lt;PauseAndSelectCommand&gt;(),</span>
-<span id="L37"><span class="lineNum">      37</span>              :     makeCommandInfo&lt;StopCommand&gt;(),</span>
-<span id="L38"><span class="lineNum">      38</span>              :     makeCommandInfo&lt;RewindCommand&gt;(),</span>
-<span id="L39"><span class="lineNum">      39</span>              :     makeCommandInfo&lt;ToggleLoopCommand&gt;(),</span>
-<span id="L40"><span class="lineNum">      40</span>              :     makeCommandInfo&lt;AddLoopCommand&gt;(),</span>
-<span id="L41"><span class="lineNum">      41</span>              :     makeCommandInfo&lt;LoopInCommand&gt;(),</span>
-<span id="L42"><span class="lineNum">      42</span>              :     makeCommandInfo&lt;LoopOutCommand&gt;(),</span>
-<span id="L43"><span class="lineNum">      43</span>              :     makeCommandInfo&lt;ToggleMetronomeCommand&gt;(),</span>
-<span id="L44"><span class="lineNum">      44</span>              :     makeCommandInfo&lt;OpenPlaybackSetupCommand&gt;(),</span>
-<span id="L45"><span class="lineNum">      45</span>              :     makeCommandInfo&lt;ToggleMidiCommand&gt;(),</span>
-<span id="L46"><span class="lineNum">      46</span>              :     makeCommandInfo&lt;SetMidiInputPitchCommand&gt;(),</span>
-<span id="L47"><span class="lineNum">      47</span>              :     makeCommandInfo&lt;MidiInputWrittenPitchCommand&gt;(),</span>
-<span id="L48"><span class="lineNum">      48</span>              :     makeCommandInfo&lt;MidiInputSoundingPitchCommand&gt;(),</span>
-<span id="L49"><span class="lineNum">      49</span>              :     makeCommandInfo&lt;ToggleRepeatsCommand&gt;(),</span>
-<span id="L50"><span class="lineNum">      50</span>              :     makeCommandInfo&lt;ToggleChordSymbolsCommand&gt;(),</span>
-<span id="L51"><span class="lineNum">      51</span>              :     makeCommandInfo&lt;ToggleHearPlaybackWhenEditingCommand&gt;(),</span>
-<span id="L52"><span class="lineNum">      52</span>              :     makeCommandInfo&lt;TogglePanCommand&gt;(),</span>
-<span id="L53"><span class="lineNum">      53</span>              :     makeCommandInfo&lt;ToggleCountInCommand&gt;(),</span>
-<span id="L54"><span class="lineNum">      54</span>              :     makeCommandInfo&lt;ClearOnlineSoundsCacheCommand&gt;(),</span>
-<span id="L55"><span class="lineNum">      55</span>              :     makeCommandInfo&lt;ProcessOnlineSoundsCommand&gt;(),</span>
-<span id="L56"><span class="lineNum">      56</span>              :     makeCommandInfo&lt;ReloadPlaybackCacheCommand&gt;(),</span>
-<span id="L57"><span class="lineNum">      57</span>              :     makeCommandInfo&lt;ToggleMixerSectionCommand&gt;(),</span>
-<span id="L58"><span class="lineNum">      58</span>              :     makeCommandInfo&lt;ToggleAuxSendCommand&gt;(),</span>
-<span id="L59"><span class="lineNum">      59</span>              :     makeCommandInfo&lt;ToggleAuxChannelCommand&gt;(),</span>
-<span id="L60"><span class="lineNum">      60</span>              : };</span>
-<span id="L61"><span class="lineNum">      61</span>              : </span>
-<span id="L62"><span class="lineNum">      62</span> <span class="tlaUNC tlaBgUNC">           0 : std::string PlaybackCommandsRegister::moduleName() const</span></span>
-<span id="L63"><span class="lineNum">      63</span>              : {</span>
-<span id="L64"><span class="lineNum">      64</span> <span class="tlaUNC">           0 :     return &quot;playback&quot;;</span></span>
-<span id="L65"><span class="lineNum">      65</span>              : }</span>
-<span id="L66"><span class="lineNum">      66</span>              : </span>
-<span id="L67"><span class="lineNum">      67</span> <span class="tlaUNC">           0 : const std::vector&lt;muse::rcommand::Command&gt;&amp; PlaybackCommandsRegister::commandList() const</span></span>
-<span id="L68"><span class="lineNum">      68</span>              : {</span>
-<span id="L69"><span class="lineNum">      69</span> <span class="tlaUNC">           0 :     static std::vector&lt;muse::rcommand::Command&gt; commands;</span></span>
-<span id="L70"><span class="lineNum">      70</span> <span class="tlaUNC">           0 :     if (commands.empty()) {</span></span>
-<span id="L71"><span class="lineNum">      71</span> <span class="tlaUNC">           0 :         commands.reserve(s_commandInfos.size());</span></span>
-<span id="L72"><span class="lineNum">      72</span> <span class="tlaUNC">           0 :         for (const auto&amp; info : s_commandInfos) {</span></span>
-<span id="L73"><span class="lineNum">      73</span> <span class="tlaUNC">           0 :             commands.push_back(info.command);</span></span>
-<span id="L74"><span class="lineNum">      74</span>              :         }</span>
-<span id="L75"><span class="lineNum">      75</span>              :     }</span>
-<span id="L76"><span class="lineNum">      76</span> <span class="tlaUNC">           0 :     return commands;</span></span>
-<span id="L77"><span class="lineNum">      77</span>              : }</span>
-<span id="L78"><span class="lineNum">      78</span>              : </span>
-<span id="L79"><span class="lineNum">      79</span> <span class="tlaUNC">           0 : const std::vector&lt;CommandInfo&gt;&amp; PlaybackCommandsRegister::commandInfoList() const</span></span>
-<span id="L80"><span class="lineNum">      80</span>              : {</span>
-<span id="L81"><span class="lineNum">      81</span> <span class="tlaUNC">           0 :     return s_commandInfos;</span></span>
-<span id="L82"><span class="lineNum">      82</span>              : }</span>
+<span id="L31"><span class="lineNum">      31</span> <span class="tlaUNC tlaBgUNC">           0 : static const std::vector&lt;CommandInfo&gt;&amp; s_commandInfos()</span></span>
+<span id="L32"><span class="lineNum">      32</span>              : {</span>
+<span id="L33"><span class="lineNum">      33</span>              :     static const std::vector&lt;CommandInfo&gt; infos = {</span>
+<span id="L34"><span class="lineNum">      34</span>              :         makeCommandInfo&lt;TogglePlayCommand&gt;(),</span>
+<span id="L35"><span class="lineNum">      35</span>              :         makeCommandInfo&lt;PlayCommand&gt;(),</span>
+<span id="L36"><span class="lineNum">      36</span>              :         makeCommandInfo&lt;PlaySelectionCommand&gt;(),</span>
+<span id="L37"><span class="lineNum">      37</span>              :         makeCommandInfo&lt;PauseCommand&gt;(),</span>
+<span id="L38"><span class="lineNum">      38</span>              :         makeCommandInfo&lt;PauseAndSelectCommand&gt;(),</span>
+<span id="L39"><span class="lineNum">      39</span>              :         makeCommandInfo&lt;StopCommand&gt;(),</span>
+<span id="L40"><span class="lineNum">      40</span>              :         makeCommandInfo&lt;RewindCommand&gt;(),</span>
+<span id="L41"><span class="lineNum">      41</span>              :         makeCommandInfo&lt;ToggleLoopCommand&gt;(),</span>
+<span id="L42"><span class="lineNum">      42</span>              :         makeCommandInfo&lt;AddLoopCommand&gt;(),</span>
+<span id="L43"><span class="lineNum">      43</span>              :         makeCommandInfo&lt;LoopInCommand&gt;(),</span>
+<span id="L44"><span class="lineNum">      44</span>              :         makeCommandInfo&lt;LoopOutCommand&gt;(),</span>
+<span id="L45"><span class="lineNum">      45</span>              :         makeCommandInfo&lt;ToggleMetronomeCommand&gt;(),</span>
+<span id="L46"><span class="lineNum">      46</span>              :         makeCommandInfo&lt;OpenPlaybackSetupCommand&gt;(),</span>
+<span id="L47"><span class="lineNum">      47</span>              :         makeCommandInfo&lt;ToggleMidiCommand&gt;(),</span>
+<span id="L48"><span class="lineNum">      48</span>              :         makeCommandInfo&lt;SetMidiInputPitchCommand&gt;(),</span>
+<span id="L49"><span class="lineNum">      49</span>              :         makeCommandInfo&lt;MidiInputWrittenPitchCommand&gt;(),</span>
+<span id="L50"><span class="lineNum">      50</span>              :         makeCommandInfo&lt;MidiInputSoundingPitchCommand&gt;(),</span>
+<span id="L51"><span class="lineNum">      51</span>              :         makeCommandInfo&lt;ToggleRepeatsCommand&gt;(),</span>
+<span id="L52"><span class="lineNum">      52</span>              :         makeCommandInfo&lt;ToggleChordSymbolsCommand&gt;(),</span>
+<span id="L53"><span class="lineNum">      53</span>              :         makeCommandInfo&lt;ToggleHearPlaybackWhenEditingCommand&gt;(),</span>
+<span id="L54"><span class="lineNum">      54</span>              :         makeCommandInfo&lt;TogglePanCommand&gt;(),</span>
+<span id="L55"><span class="lineNum">      55</span>              :         makeCommandInfo&lt;ToggleCountInCommand&gt;(),</span>
+<span id="L56"><span class="lineNum">      56</span>              :         makeCommandInfo&lt;ClearOnlineSoundsCacheCommand&gt;(),</span>
+<span id="L57"><span class="lineNum">      57</span>              :         makeCommandInfo&lt;ProcessOnlineSoundsCommand&gt;(),</span>
+<span id="L58"><span class="lineNum">      58</span>              :         makeCommandInfo&lt;ReloadPlaybackCacheCommand&gt;(),</span>
+<span id="L59"><span class="lineNum">      59</span>              :         makeCommandInfo&lt;ToggleMixerSectionCommand&gt;(),</span>
+<span id="L60"><span class="lineNum">      60</span>              :         makeCommandInfo&lt;ToggleAuxSendCommand&gt;(),</span>
+<span id="L61"><span class="lineNum">      61</span>              :         makeCommandInfo&lt;ToggleAuxChannelCommand&gt;(),</span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaUNC">           0 :     };</span></span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaUNC">           0 :     return infos;</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L65"><span class="lineNum">      65</span>              : </span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaUNC">           0 : std::string PlaybackCommandsRegister::moduleName() const</span></span>
+<span id="L67"><span class="lineNum">      67</span>              : {</span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaUNC">           0 :     return &quot;playback&quot;;</span></span>
+<span id="L69"><span class="lineNum">      69</span>              : }</span>
+<span id="L70"><span class="lineNum">      70</span>              : </span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaUNC">           0 : const std::vector&lt;muse::rcommand::Command&gt;&amp; PlaybackCommandsRegister::commandList() const</span></span>
+<span id="L72"><span class="lineNum">      72</span>              : {</span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaUNC">           0 :     static std::vector&lt;muse::rcommand::Command&gt; commands;</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaUNC">           0 :     if (commands.empty()) {</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaUNC">           0 :         commands.reserve(s_commandInfos().size());</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaUNC">           0 :         for (const auto&amp; info : s_commandInfos()) {</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaUNC">           0 :             commands.push_back(info.command);</span></span>
+<span id="L78"><span class="lineNum">      78</span>              :         }</span>
+<span id="L79"><span class="lineNum">      79</span>              :     }</span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaUNC">           0 :     return commands;</span></span>
+<span id="L81"><span class="lineNum">      81</span>              : }</span>
+<span id="L82"><span class="lineNum">      82</span>              : </span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaUNC">           0 : const std::vector&lt;CommandInfo&gt;&amp; PlaybackCommandsRegister::commandInfoList() const</span></span>
+<span id="L84"><span class="lineNum">      84</span>              : {</span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaUNC">           0 :     return s_commandInfos();</span></span>
+<span id="L86"><span class="lineNum">      86</span>              : }</span>
         </pre>
               </td>
             </tr>

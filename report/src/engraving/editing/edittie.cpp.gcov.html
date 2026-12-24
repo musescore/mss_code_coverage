@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -117,12 +117,12 @@
 <span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">          46 :     m_active = oldActive;</span></span>
 <span id="L60"><span class="lineNum">      60</span>              : }</span>
 <span id="L61"><span class="lineNum">      61</span>              : </span>
-<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">          25 : std::vector&lt;Note*&gt; EditTie::cmdTieNoteList(const Selection&amp; selection, bool noteEntryMode)</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">          27 : std::vector&lt;Note*&gt; EditTie::cmdTieNoteList(const Selection&amp; selection, bool noteEntryMode)</span></span>
 <span id="L63"><span class="lineNum">      63</span>              : {</span>
-<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">          25 :     EngravingItem* el = selection.element();</span></span>
-<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">          25 :     if (Note* n = InputState::note(el)) {</span></span>
-<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">          22 :         if (noteEntryMode) {</span></span>
-<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">          12 :             return n-&gt;chord()-&gt;notes();</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">          27 :     EngravingItem* el = selection.element();</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">          27 :     if (Note* n = InputState::note(el)) {</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">          24 :         if (noteEntryMode) {</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">          14 :             return n-&gt;chord()-&gt;notes();</span></span>
 <span id="L68"><span class="lineNum">      68</span>              :         } else {</span>
 <span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">          30 :             return { n };</span></span>
 <span id="L70"><span class="lineNum">      70</span>              :         }</span>
@@ -135,61 +135,61 @@
 <span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC tlaBgGNC">           3 :     return selection.noteList();</span></span>
 <span id="L78"><span class="lineNum">      78</span>              : }</span>
 <span id="L79"><span class="lineNum">      79</span>              : </span>
-<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">          25 : static Tie* createAndAddTie(Note* startNote, Note* endNote)</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">          27 : static Tie* createAndAddTie(Note* startNote, Note* endNote)</span></span>
 <span id="L81"><span class="lineNum">      81</span>              : {</span>
-<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">          25 :     Score* score = startNote-&gt;score();</span></span>
-<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">          25 :     Tie* tie = endNote ? Factory::createTie(startNote) : Factory::createPartialTie(startNote);</span></span>
-<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">          25 :     tie-&gt;setStartNote(startNote);</span></span>
-<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">          25 :     tie-&gt;setTrack(startNote-&gt;track());</span></span>
-<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">          25 :     tie-&gt;setTick(startNote-&gt;chord()-&gt;segment()-&gt;tick());</span></span>
-<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">          25 :     if (endNote) {</span></span>
-<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">          23 :         if (endNote-&gt;tieBack()) {</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">          27 :     Score* score = startNote-&gt;score();</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">          27 :     Tie* tie = endNote ? Factory::createTie(startNote) : Factory::createPartialTie(startNote);</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">          27 :     tie-&gt;setStartNote(startNote);</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">          27 :     tie-&gt;setTrack(startNote-&gt;track());</span></span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">          27 :     tie-&gt;setTick(startNote-&gt;chord()-&gt;segment()-&gt;tick());</span></span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">          27 :     if (endNote) {</span></span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">          25 :         if (endNote-&gt;tieBack()) {</span></span>
 <span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">           1 :             score-&gt;undoRemoveElement(endNote-&gt;tieBack());</span></span>
 <span id="L90"><span class="lineNum">      90</span>              :         }</span>
-<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">          23 :         tie-&gt;setEndNote(endNote);</span></span>
-<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">          23 :         tie-&gt;setTicks(endNote-&gt;chord()-&gt;segment()-&gt;tick() - startNote-&gt;chord()-&gt;segment()-&gt;tick());</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">          25 :         tie-&gt;setEndNote(endNote);</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">          25 :         tie-&gt;setTicks(endNote-&gt;chord()-&gt;segment()-&gt;tick() - startNote-&gt;chord()-&gt;segment()-&gt;tick());</span></span>
 <span id="L93"><span class="lineNum">      93</span>              :     }</span>
-<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">          25 :     score-&gt;undoAddElement(tie);</span></span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">          27 :     score-&gt;undoAddElement(tie);</span></span>
 <span id="L95"><span class="lineNum">      95</span>              : </span>
-<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">          25 :     tie-&gt;addTiesToJumpPoints();</span></span>
-<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">          25 :     if (!tie-&gt;endNote() &amp;&amp; tie-&gt;tieJumpPoints() &amp;&amp; tie-&gt;tieJumpPoints()-&gt;empty()) {</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">          27 :     tie-&gt;addTiesToJumpPoints();</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">          27 :     if (!tie-&gt;endNote() &amp;&amp; tie-&gt;tieJumpPoints() &amp;&amp; tie-&gt;tieJumpPoints()-&gt;empty()) {</span></span>
 <span id="L98"><span class="lineNum">      98</span> <span class="tlaUNC tlaBgUNC">           0 :         score-&gt;undoRemoveElement(tie);</span></span>
 <span id="L99"><span class="lineNum">      99</span> <span class="tlaUNC">           0 :         tie = nullptr;</span></span>
 <span id="L100"><span class="lineNum">     100</span>              :     }</span>
 <span id="L101"><span class="lineNum">     101</span>              : </span>
-<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC tlaBgGNC">          25 :     return tie;</span></span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC tlaBgGNC">          27 :     return tie;</span></span>
 <span id="L103"><span class="lineNum">     103</span>              : }</span>
 <span id="L104"><span class="lineNum">     104</span>              : </span>
-<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">          15 : muse::Ret EditTie::cmdAddTie(Score* score, bool addToChord)</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">          17 : muse::Ret EditTie::cmdAddTie(Score* score, bool addToChord)</span></span>
 <span id="L106"><span class="lineNum">     106</span>              : {</span>
-<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">          15 :     std::vector&lt;Note*&gt; noteList = cmdTieNoteList(score-&gt;selection(), score-&gt;noteEntryMode());</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">          17 :     std::vector&lt;Note*&gt; noteList = cmdTieNoteList(score-&gt;selection(), score-&gt;noteEntryMode());</span></span>
 <span id="L108"><span class="lineNum">     108</span>              : </span>
 <span id="L109"><span class="lineNum">     109</span>              :     // with a tuplet waiting, the tie key ties into it from the chord that ends at the input position (none after a</span>
 <span id="L110"><span class="lineNum">     110</span>              :     // gap), not from the chord selected there</span>
-<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">          15 :     InputState&amp; is = score-&gt;inputState();</span></span>
-<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">          15 :     if (score-&gt;noteEntryMode() &amp;&amp; is.pendingTupletHere() &amp;&amp; is.segment() &amp;&amp; !is.beyondScore()) {</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">          17 :     InputState&amp; is = score-&gt;inputState();</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">          17 :     if (score-&gt;noteEntryMode() &amp;&amp; is.pendingTupletHere() &amp;&amp; is.segment() &amp;&amp; !is.beyondScore()) {</span></span>
 <span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">           4 :         const Segment* before = is.segment()-&gt;prev1();</span></span>
 <span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">           4 :         const ChordRest* prev = before ? before-&gt;nextChordRest(is.track(), /*backwards*/ true) : nullptr;</span></span>
 <span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">           7 :         noteList = prev &amp;&amp; prev-&gt;isChord() &amp;&amp; prev-&gt;endTick() == is.tick() ? toChord(prev)-&gt;notes() : std::vector&lt;Note*&gt;();</span></span>
 <span id="L116"><span class="lineNum">     116</span>              :     }</span>
 <span id="L117"><span class="lineNum">     117</span>              : </span>
-<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">          15 :     if (noteList.empty()) {</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">          17 :     if (noteList.empty()) {</span></span>
 <span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">           1 :         LOGD(&quot;no notes selected&quot;);</span></span>
 <span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">           1 :         return muse::make_ok();</span></span>
 <span id="L121"><span class="lineNum">     121</span>              :     }</span>
 <span id="L122"><span class="lineNum">     122</span>              : </span>
-<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">          20 :     std::sort(noteList.begin(), noteList.end(), [](const Note* a, const Note* b) { return a-&gt;track() &lt; b-&gt;track(); });</span></span>
-<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">          14 :     track_idx_t track = noteList.at(0)-&gt;track();</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">          22 :     std::sort(noteList.begin(), noteList.end(), [](const Note* a, const Note* b) { return a-&gt;track() &lt; b-&gt;track(); });</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">          16 :     track_idx_t track = noteList.at(0)-&gt;track();</span></span>
 <span id="L125"><span class="lineNum">     125</span>              : </span>
-<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">          14 :     std::vector&lt;EngravingItem*&gt; toSelect;</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">          16 :     std::vector&lt;EngravingItem*&gt; toSelect;</span></span>
 <span id="L127"><span class="lineNum">     127</span>              : </span>
-<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">          14 :     score-&gt;startCmd(TranslatableString(&quot;undoableAction&quot;, &quot;Add tie&quot;));</span></span>
-<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">          14 :     Chord* lastAddedChord = nullptr;</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">          16 :     score-&gt;startCmd(TranslatableString(&quot;undoableAction&quot;, &quot;Add tie&quot;));</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">          16 :     Chord* lastAddedChord = nullptr;</span></span>
 <span id="L130"><span class="lineNum">     130</span>              : </span>
-<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          14 :     Transaction&amp; tx = score-&gt;transactionManager()-&gt;currentOrDummyTransaction();</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          16 :     Transaction&amp; tx = score-&gt;transactionManager()-&gt;currentOrDummyTransaction();</span></span>
 <span id="L132"><span class="lineNum">     132</span>              : </span>
-<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">          29 :     for (Note* note : noteList) {</span></span>
-<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">          17 :         if (note-&gt;tieFor()) {</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">          33 :     for (Note* note : noteList) {</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">          19 :         if (note-&gt;tieFor()) {</span></span>
 <span id="L135"><span class="lineNum">     135</span> <span class="tlaUNC tlaBgUNC">           0 :             LOGD(&quot;cmdAddTie: note %p has already tie? noteFor: %p&quot;, note, note-&gt;tieFor());</span></span>
 <span id="L136"><span class="lineNum">     136</span> <span class="tlaUNC">           0 :             if (addToChord) {</span></span>
 <span id="L137"><span class="lineNum">     137</span> <span class="tlaUNC">           0 :                 continue;</span></span>
@@ -198,20 +198,20 @@
 <span id="L140"><span class="lineNum">     140</span>              :             }</span>
 <span id="L141"><span class="lineNum">     141</span>              :         }</span>
 <span id="L142"><span class="lineNum">     142</span>              : </span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC tlaBgGNC">          17 :         ChordRest* cr = nullptr;</span></span>
-<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">          17 :         Chord* c = note-&gt;chord();</span></span>
-<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">          17 :         int staffMove = c-&gt;staffMove();</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC tlaBgGNC">          19 :         ChordRest* cr = nullptr;</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">          19 :         Chord* c = note-&gt;chord();</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">          19 :         int staffMove = c-&gt;staffMove();</span></span>
 <span id="L146"><span class="lineNum">     146</span>              : </span>
 <span id="L147"><span class="lineNum">     147</span>              :         // set cursor at position after note</span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">          17 :         if (c-&gt;isGraceBefore()) {</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">          19 :         if (c-&gt;isGraceBefore()) {</span></span>
 <span id="L149"><span class="lineNum">     149</span>              :             // tie grace note before to main note</span>
 <span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">           1 :             cr = toChord(c-&gt;ownershipParent());</span></span>
 <span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">           1 :             addToChord = true;</span></span>
 <span id="L152"><span class="lineNum">     152</span>              :         } else {</span>
-<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">          16 :             is.setTrack(note-&gt;chord()-&gt;track());</span></span>
-<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          16 :             is.setSegment(note-&gt;chord()-&gt;segment());</span></span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">          16 :             is.moveToNextInputPos();</span></span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">          16 :             if (is.pendingTupletHere()) {</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">          18 :             is.setTrack(note-&gt;chord()-&gt;track());</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          18 :             is.setSegment(note-&gt;chord()-&gt;segment());</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">          18 :             is.moveToNextInputPos();</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">          18 :             if (is.pendingTupletHere()) {</span></span>
 <span id="L157"><span class="lineNum">     157</span>              :                 // the tied note takes up the waiting tuplet, which past the end appends the measure itself; an</span>
 <span id="L158"><span class="lineNum">     158</span>              :                 // unmapped drum leaves it waiting</span>
 <span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">           5 :                 if (is.drumset() &amp;&amp; !is.drumset()-&gt;isValid(note-&gt;pitch())) {</span></span>
@@ -221,29 +221,29 @@
 <span id="L163"><span class="lineNum">     163</span>              :                     // refused: the error rolls the whole command back</span>
 <span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">           2 :                     break;</span></span>
 <span id="L165"><span class="lineNum">     165</span>              :                 }</span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">          11 :             } else if (is.beyondScore()) {</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">          13 :             } else if (is.beyondScore()) {</span></span>
 <span id="L167"><span class="lineNum">     167</span> <span class="tlaUNC tlaBgUNC">           0 :                 score-&gt;appendMeasures(1);</span></span>
 <span id="L168"><span class="lineNum">     168</span> <span class="tlaUNC">           0 :                 is.moveToNextInputPos();</span></span>
 <span id="L169"><span class="lineNum">     169</span>              :             }</span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC tlaBgGNC">          14 :             is.setLastSegment(is.segment());</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC tlaBgGNC">          16 :             is.setLastSegment(is.segment());</span></span>
 <span id="L171"><span class="lineNum">     171</span>              : </span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">          14 :             if (!is.cr()) {</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">          16 :             if (!is.cr()) {</span></span>
 <span id="L173"><span class="lineNum">     173</span> <span class="tlaUNC tlaBgUNC">           0 :                 score-&gt;expandVoice();</span></span>
 <span id="L174"><span class="lineNum">     174</span>              :             }</span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC tlaBgGNC">          14 :             cr = is.cr();</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC tlaBgGNC">          16 :             cr = is.cr();</span></span>
 <span id="L176"><span class="lineNum">     176</span>              :         }</span>
-<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">          15 :         if (!cr) {</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">          17 :         if (!cr) {</span></span>
 <span id="L178"><span class="lineNum">     178</span> <span class="tlaUNC tlaBgUNC">           0 :             break;</span></span>
 <span id="L179"><span class="lineNum">     179</span>              :         }</span>
 <span id="L180"><span class="lineNum">     180</span>              : </span>
-<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC tlaBgGNC">          15 :         bool addFlag = lastAddedChord != nullptr;</span></span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          15 :         if (c-&gt;track() != track) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC tlaBgGNC">          17 :         bool addFlag = lastAddedChord != nullptr;</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          17 :         if (c-&gt;track() != track) {</span></span>
 <span id="L183"><span class="lineNum">     183</span> <span class="tlaUNC tlaBgUNC">           0 :             addFlag = false;</span></span>
 <span id="L184"><span class="lineNum">     184</span> <span class="tlaUNC">           0 :             track = c-&gt;track();</span></span>
 <span id="L185"><span class="lineNum">     185</span>              :         }</span>
 <span id="L186"><span class="lineNum">     186</span>              :         // try to re-use existing note or chord</span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC tlaBgGNC">          15 :         Note* n = nullptr;</span></span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">          15 :         if (addToChord &amp;&amp; cr-&gt;isChord()) {</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC tlaBgGNC">          17 :         Note* n = nullptr;</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">          17 :         if (addToChord &amp;&amp; cr-&gt;isChord()) {</span></span>
 <span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">           1 :             Chord* chord = toChord(cr);</span></span>
 <span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">           1 :             Note* nn = chord-&gt;findNote(note-&gt;pitch());</span></span>
 <span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">           1 :             if (nn &amp;&amp; nn-&gt;tpc() == note-&gt;tpc()) {</span></span>
@@ -254,56 +254,56 @@
 <span id="L196"><span class="lineNum">     196</span>              :         }</span>
 <span id="L197"><span class="lineNum">     197</span>              : </span>
 <span id="L198"><span class="lineNum">     198</span>              :         // if no note to re-use, create one</span>
-<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC tlaBgGNC">          15 :         NoteVal nval(note-&gt;noteVal());</span></span>
-<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">          15 :         if (!n) {</span></span>
-<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">          14 :             n = NoteInput::addPitch(tx, score, nval, addFlag);</span></span>
-<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">          14 :             if (staffMove != 0) {</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC tlaBgGNC">          17 :         NoteVal nval(note-&gt;noteVal());</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">          17 :         if (!n) {</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">          16 :             n = NoteInput::addPitch(tx, score, nval, addFlag);</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">          16 :             if (staffMove != 0) {</span></span>
 <span id="L203"><span class="lineNum">     203</span> <span class="tlaUNC tlaBgUNC">           0 :                 score-&gt;undo(new ChangeChordStaffMove(n-&gt;chord(), staffMove));</span></span>
 <span id="L204"><span class="lineNum">     204</span>              :             }</span>
 <span id="L205"><span class="lineNum">     205</span>              :         } else {</span>
 <span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC tlaBgGNC">           1 :             score-&gt;select(n);</span></span>
 <span id="L207"><span class="lineNum">     207</span>              :         }</span>
 <span id="L208"><span class="lineNum">     208</span>              : </span>
-<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">          15 :         if (n) {</span></span>
-<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">          15 :             if (!lastAddedChord) {</span></span>
-<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">          12 :                 lastAddedChord = n-&gt;chord();</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">          17 :         if (n) {</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">          17 :             if (!lastAddedChord) {</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">          14 :                 lastAddedChord = n-&gt;chord();</span></span>
 <span id="L212"><span class="lineNum">     212</span>              :             }</span>
 <span id="L213"><span class="lineNum">     213</span>              :             // n is not necessarily next note if duration span over measure</span>
-<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">          15 :             Note* nnote = searchTieNote(note);</span></span>
-<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">          15 :             while (nnote) {</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">          17 :             Note* nnote = searchTieNote(note);</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">          17 :             while (nnote) {</span></span>
 <span id="L216"><span class="lineNum">     216</span>              :                 // DEBUG: if duration spans over measure</span>
 <span id="L217"><span class="lineNum">     217</span>              :                 // this does not set line for intermediate notes</span>
 <span id="L218"><span class="lineNum">     218</span>              :                 // tpc was set correctly already</span>
 <span id="L219"><span class="lineNum">     219</span>              :                 //n-&gt;setLine(note-&gt;line());</span>
 <span id="L220"><span class="lineNum">     220</span>              :                 //n-&gt;setTpc(note-&gt;tpc());</span>
-<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">          15 :                 createAndAddTie(note, nnote);</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">          17 :                 createAndAddTie(note, nnote);</span></span>
 <span id="L222"><span class="lineNum">     222</span>              : </span>
-<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">          15 :                 if (!addFlag || nnote-&gt;chord()-&gt;tick() &gt;= lastAddedChord-&gt;tick() || nnote-&gt;chord()-&gt;isGrace()) {</span></span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">          15 :                     break;</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">          17 :                 if (!addFlag || nnote-&gt;chord()-&gt;tick() &gt;= lastAddedChord-&gt;tick() || nnote-&gt;chord()-&gt;isGrace()) {</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">          17 :                     break;</span></span>
 <span id="L225"><span class="lineNum">     225</span>              :                 } else {</span>
 <span id="L226"><span class="lineNum">     226</span> <span class="tlaUNC tlaBgUNC">           0 :                     note = nnote;</span></span>
 <span id="L227"><span class="lineNum">     227</span> <span class="tlaUNC">           0 :                     is.setLastSegment(is.segment());</span></span>
 <span id="L228"><span class="lineNum">     228</span> <span class="tlaUNC">           0 :                     nnote = NoteInput::addPitch(tx, score, nval, true);</span></span>
 <span id="L229"><span class="lineNum">     229</span>              :                 }</span>
 <span id="L230"><span class="lineNum">     230</span>              :             }</span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC tlaBgGNC">          15 :             if (staffMove != 0) {</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC tlaBgGNC">          17 :             if (staffMove != 0) {</span></span>
 <span id="L232"><span class="lineNum">     232</span> <span class="tlaUNC tlaBgUNC">           0 :                 for (Note* tiedNote : n-&gt;tiedNotes()) {</span></span>
 <span id="L233"><span class="lineNum">     233</span> <span class="tlaUNC">           0 :                     score-&gt;undo(new ChangeChordStaffMove(tiedNote-&gt;chord(), staffMove));</span></span>
 <span id="L234"><span class="lineNum">     234</span> <span class="tlaUNC">           0 :                 }</span></span>
 <span id="L235"><span class="lineNum">     235</span>              :             }</span>
 <span id="L236"><span class="lineNum">     236</span>              :         }</span>
-<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC tlaBgGNC">          15 :         toSelect.push_back(n);</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC tlaBgGNC">          17 :         toSelect.push_back(n);</span></span>
 <span id="L238"><span class="lineNum">     238</span>              :     }</span>
-<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">          14 :     if (lastAddedChord) {</span></span>
-<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">          12 :         NoteInput::nextInputPos(tx, score, lastAddedChord, false);</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">          16 :     if (lastAddedChord) {</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">          14 :         NoteInput::nextInputPos(tx, score, lastAddedChord, false);</span></span>
 <span id="L241"><span class="lineNum">     241</span>              :     }</span>
-<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">          29 :     for (EngravingItem* e : toSelect) {</span></span>
-<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">          15 :         if (score-&gt;canReselectItem(e)) {</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">          33 :     for (EngravingItem* e : toSelect) {</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">          17 :         if (score-&gt;canReselectItem(e)) {</span></span>
 <span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">           3 :             score-&gt;select(e, SelectType::ADD);</span></span>
 <span id="L245"><span class="lineNum">     245</span>              :         }</span>
 <span id="L246"><span class="lineNum">     246</span>              :     }</span>
-<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">          14 :     return score-&gt;endCmd();</span></span>
-<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">          15 : }</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">          16 :     return score-&gt;endCmd();</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">          17 : }</span></span>
 <span id="L249"><span class="lineNum">     249</span>              : </span>
 <span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">          10 : Tie* EditTie::cmdToggleTie(Score* score)</span></span>
 <span id="L251"><span class="lineNum">     251</span>              : {</span>

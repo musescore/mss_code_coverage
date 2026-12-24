@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -104,15 +104,15 @@
 <span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC tlaBgGNC">          51 :     m_openStreams.clear();</span></span>
 <span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">         102 : }</span></span>
 <span id="L48"><span class="lineNum">      48</span>              : </span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">       18594 : Ret FileSystem::exists(const io::path_t&amp; path) const</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">       20092 : Ret FileSystem::exists(const io::path_t&amp; path) const</span></span>
 <span id="L50"><span class="lineNum">      50</span>              : {</span>
-<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">       18594 :     QFileInfo fileInfo(path.toQString());</span></span>
-<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">       18594 :     if (!fileInfo.exists()) {</span></span>
-<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">        3383 :         return make_ret(Err::FSNotExist);</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">       20092 :     QFileInfo fileInfo(path.toQString());</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">       20092 :     if (!fileInfo.exists()) {</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">        3780 :         return make_ret(Err::FSNotExist);</span></span>
 <span id="L54"><span class="lineNum">      54</span>              :     }</span>
 <span id="L55"><span class="lineNum">      55</span>              : </span>
-<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">       15211 :     return make_ret(Err::NoError);</span></span>
-<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">       18594 : }</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">       16312 :     return make_ret(Err::NoError);</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">       20092 : }</span></span>
 <span id="L58"><span class="lineNum">      58</span>              : </span>
 <span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">        1286 : Ret FileSystem::remove(const io::path_t&amp; path_, bool onlyIfEmpty)</span></span>
 <span id="L60"><span class="lineNum">      60</span>              : {</span>
@@ -207,54 +207,54 @@
 <span id="L149"><span class="lineNum">     149</span> <span class="tlaUNC">           0 :     return make_ret(Ret::Code::Ok);</span></span>
 <span id="L150"><span class="lineNum">     150</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L151"><span class="lineNum">     151</span>              : </span>
-<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC tlaBgGNC">        3103 : RetVal&lt;ByteArray&gt; FileSystem::readFile(const io::path_t&amp; filePath) const</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC tlaBgGNC">        3105 : RetVal&lt;ByteArray&gt; FileSystem::readFile(const io::path_t&amp; filePath) const</span></span>
 <span id="L153"><span class="lineNum">     153</span>              : {</span>
-<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">        3103 :     RetVal&lt;ByteArray&gt; result;</span></span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">        3103 :     Ret ret = exists(filePath);</span></span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">        3103 :     if (!ret) {</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">        3105 :     RetVal&lt;ByteArray&gt; result;</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">        3105 :     Ret ret = exists(filePath);</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">        3105 :     if (!ret) {</span></span>
 <span id="L157"><span class="lineNum">     157</span> <span class="tlaUNC tlaBgUNC">           0 :         result.ret = ret;</span></span>
 <span id="L158"><span class="lineNum">     158</span> <span class="tlaUNC">           0 :         return result;</span></span>
 <span id="L159"><span class="lineNum">     159</span>              :     }</span>
 <span id="L160"><span class="lineNum">     160</span>              : </span>
-<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC tlaBgGNC">        3103 :     QFile file(filePath.toQString());</span></span>
-<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">        3103 :     if (!file.open(QIODevice::ReadOnly)) {</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC tlaBgGNC">        3105 :     QFile file(filePath.toQString());</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">        3105 :     if (!file.open(QIODevice::ReadOnly)) {</span></span>
 <span id="L163"><span class="lineNum">     163</span> <span class="tlaUNC tlaBgUNC">           0 :         result.ret = make_ret(Err::FSReadError);</span></span>
 <span id="L164"><span class="lineNum">     164</span> <span class="tlaUNC">           0 :         return result;</span></span>
 <span id="L165"><span class="lineNum">     165</span>              :     }</span>
 <span id="L166"><span class="lineNum">     166</span>              : </span>
-<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC tlaBgGNC">        3103 :     qint64 size = file.size();</span></span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">        3103 :     result.val.resize(static_cast&lt;size_t&gt;(size));</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC tlaBgGNC">        3105 :     qint64 size = file.size();</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">        3105 :     result.val.resize(static_cast&lt;size_t&gt;(size));</span></span>
 <span id="L169"><span class="lineNum">     169</span>              : </span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">        3103 :     file.read(reinterpret_cast&lt;char*&gt;(result.val.data()), size);</span></span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">        3103 :     file.close();</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">        3105 :     file.read(reinterpret_cast&lt;char*&gt;(result.val.data()), size);</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">        3105 :     file.close();</span></span>
 <span id="L172"><span class="lineNum">     172</span>              : </span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">        3103 :     result.ret = make_ret(Err::NoError);</span></span>
-<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">        3103 :     return result;</span></span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">        3103 : }</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">        3105 :     result.ret = make_ret(Err::NoError);</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">        3105 :     return result;</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">        3105 : }</span></span>
 <span id="L176"><span class="lineNum">     176</span>              : </span>
-<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">        5864 : Ret FileSystem::readFile(const io::path_t&amp; filePath, ByteArray&amp; data) const</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">        6427 : Ret FileSystem::readFile(const io::path_t&amp; filePath, ByteArray&amp; data) const</span></span>
 <span id="L178"><span class="lineNum">     178</span>              : {</span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">        5864 :     Ret ret = muse::make_ok();</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">        6427 :     Ret ret = muse::make_ok();</span></span>
 <span id="L180"><span class="lineNum">     180</span>              : </span>
-<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">        5864 :     QFile file(filePath.toQString());</span></span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">        5864 :     if (!file.open(QIODevice::ReadOnly)) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">        6427 :     QFile file(filePath.toQString());</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">        6427 :     if (!file.open(QIODevice::ReadOnly)) {</span></span>
 <span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">           1 :         ret = make_ret(Err::FSReadError);</span></span>
 <span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">           1 :         ret.setText(file.errorString().toStdString());</span></span>
 <span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">           1 :         return ret;</span></span>
 <span id="L186"><span class="lineNum">     186</span>              :     }</span>
 <span id="L187"><span class="lineNum">     187</span>              : </span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">        5863 :     qint64 size = file.size();</span></span>
-<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">        5863 :     data.resize(static_cast&lt;size_t&gt;(size));</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">        6426 :     qint64 size = file.size();</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">        6426 :     data.resize(static_cast&lt;size_t&gt;(size));</span></span>
 <span id="L190"><span class="lineNum">     190</span>              : </span>
-<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">        5863 :     if (file.read(reinterpret_cast&lt;char*&gt;(data.data()), size) == -1) {</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">        6426 :     if (file.read(reinterpret_cast&lt;char*&gt;(data.data()), size) == -1) {</span></span>
 <span id="L192"><span class="lineNum">     192</span> <span class="tlaUNC tlaBgUNC">           0 :         ret = make_ret(Err::FSReadError);</span></span>
 <span id="L193"><span class="lineNum">     193</span> <span class="tlaUNC">           0 :         ret.setText(file.errorString().toStdString());</span></span>
 <span id="L194"><span class="lineNum">     194</span>              :     }</span>
 <span id="L195"><span class="lineNum">     195</span>              : </span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC tlaBgGNC">        5863 :     file.close();</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC tlaBgGNC">        6426 :     file.close();</span></span>
 <span id="L197"><span class="lineNum">     197</span>              : </span>
-<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">        5863 :     return ret;</span></span>
-<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">        5864 : }</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">        6426 :     return ret;</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">        6427 : }</span></span>
 <span id="L200"><span class="lineNum">     200</span>              : </span>
 <span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">        3603 : Ret FileSystem::writeFile(const io::path_t&amp; filePath, const ByteArray&amp; data)</span></span>
 <span id="L202"><span class="lineNum">     202</span>              : {</span>
@@ -347,19 +347,19 @@
 <span id="L289"><span class="lineNum">     289</span> <span class="tlaUNC">           0 :     return RetVal&lt;uint64_t&gt;::make_ok(static_cast&lt;uint64_t&gt;(storage.bytesAvailable()));</span></span>
 <span id="L290"><span class="lineNum">     290</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L291"><span class="lineNum">     291</span>              : </span>
-<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC tlaBgGNC">         163 : RetVal&lt;io::paths_t&gt; FileSystem::scanFiles(const io::path_t&amp; rootDir, const std::vector&lt;std::string&gt;&amp; nameFilters, ScanMode mode) const</span></span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC tlaBgGNC">         167 : RetVal&lt;io::paths_t&gt; FileSystem::scanFiles(const io::path_t&amp; rootDir, const std::vector&lt;std::string&gt;&amp; nameFilters, ScanMode mode) const</span></span>
 <span id="L293"><span class="lineNum">     293</span>              : {</span>
-<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">         163 :     RetVal&lt;io::paths_t&gt; result;</span></span>
-<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">         163 :     Ret ret = exists(rootDir);</span></span>
-<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">         163 :     if (!ret) {</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">         167 :     RetVal&lt;io::paths_t&gt; result;</span></span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">         167 :     Ret ret = exists(rootDir);</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">         167 :     if (!ret) {</span></span>
 <span id="L297"><span class="lineNum">     297</span> <span class="tlaUNC tlaBgUNC">           0 :         result.ret = ret;</span></span>
 <span id="L298"><span class="lineNum">     298</span> <span class="tlaUNC">           0 :         return result;</span></span>
 <span id="L299"><span class="lineNum">     299</span>              :     }</span>
 <span id="L300"><span class="lineNum">     300</span>              : </span>
-<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC tlaBgGNC">         163 :     QDirIterator::IteratorFlags flags = QDirIterator::NoIteratorFlags;</span></span>
-<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">         163 :     QDir::Filters filters = QDir::NoDotAndDotDot | QDir::Readable;</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC tlaBgGNC">         167 :     QDirIterator::IteratorFlags flags = QDirIterator::NoIteratorFlags;</span></span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">         167 :     QDir::Filters filters = QDir::NoDotAndDotDot | QDir::Readable;</span></span>
 <span id="L303"><span class="lineNum">     303</span>              : </span>
-<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">         163 :     switch (mode) {</span></span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">         167 :     switch (mode) {</span></span>
 <span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">          53 :     case ScanMode::FilesInCurrentDir:</span></span>
 <span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">          53 :         filters |= QDir::Files;</span></span>
 <span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">          53 :         break;</span></span>
@@ -369,26 +369,26 @@
 <span id="L311"><span class="lineNum">     311</span> <span class="tlaUNC">           0 :     case ScanMode::FilesAndFoldersInCurrentDir:</span></span>
 <span id="L312"><span class="lineNum">     312</span> <span class="tlaUNC">           0 :         filters |= QDir::Files | QDir::Dirs;</span></span>
 <span id="L313"><span class="lineNum">     313</span> <span class="tlaUNC">           0 :         break;</span></span>
-<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC tlaBgGNC">         110 :     case ScanMode::FilesInCurrentDirAndSubdirs:</span></span>
-<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">         110 :         flags |= QDirIterator::Subdirectories;</span></span>
-<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">         110 :         filters |= QDir::Files;</span></span>
-<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">         110 :         break;</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC tlaBgGNC">         114 :     case ScanMode::FilesInCurrentDirAndSubdirs:</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">         114 :         flags |= QDirIterator::Subdirectories;</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">         114 :         filters |= QDir::Files;</span></span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">         114 :         break;</span></span>
 <span id="L318"><span class="lineNum">     318</span>              :     }</span>
 <span id="L319"><span class="lineNum">     319</span>              : </span>
-<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">         163 :     QStringList qnameFilters;</span></span>
-<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">         226 :     for (const std::string&amp; f : nameFilters) {</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">         167 :     QStringList qnameFilters;</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">         230 :     for (const std::string&amp; f : nameFilters) {</span></span>
 <span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">          63 :         qnameFilters &lt;&lt; QString::fromStdString(f);</span></span>
 <span id="L323"><span class="lineNum">     323</span>              :     }</span>
 <span id="L324"><span class="lineNum">     324</span>              : </span>
-<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">         163 :     QDirIterator it(rootDir.toQString(), qnameFilters, filters, flags);</span></span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">         167 :     QDirIterator it(rootDir.toQString(), qnameFilters, filters, flags);</span></span>
 <span id="L326"><span class="lineNum">     326</span>              : </span>
-<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">         741 :     while (it.hasNext()) {</span></span>
-<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">         578 :         result.val.push_back(it.next());</span></span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">         769 :     while (it.hasNext()) {</span></span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">         602 :         result.val.push_back(it.next());</span></span>
 <span id="L329"><span class="lineNum">     329</span>              :     }</span>
 <span id="L330"><span class="lineNum">     330</span>              : </span>
-<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">         163 :     result.ret = make_ret(Err::NoError);</span></span>
-<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">         163 :     return result;</span></span>
-<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">         163 : }</span></span>
+<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">         167 :     result.ret = make_ret(Err::NoError);</span></span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">         167 :     return result;</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">         167 : }</span></span>
 <span id="L334"><span class="lineNum">     334</span>              : </span>
 <span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">          83 : Ret FileSystem::removeFile(const io::path_t&amp; path)</span></span>
 <span id="L336"><span class="lineNum">     336</span>              : {</span>
@@ -522,9 +522,9 @@
 <span id="L464"><span class="lineNum">     464</span> <span class="tlaUNC">           0 :     return QFileInfo(filePath.toQString()).absolutePath();</span></span>
 <span id="L465"><span class="lineNum">     465</span>              : }</span>
 <span id="L466"><span class="lineNum">     466</span>              : </span>
-<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC tlaBgGNC">        1370 : path_t FileSystem::absoluteFilePath(const path_t&amp; filePath) const</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC tlaBgGNC">        1531 : path_t FileSystem::absoluteFilePath(const path_t&amp; filePath) const</span></span>
 <span id="L468"><span class="lineNum">     468</span>              : {</span>
-<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">        1370 :     return QFileInfo(filePath.toQString()).absoluteFilePath();</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">        1531 :     return QFileInfo(filePath.toQString()).absoluteFilePath();</span></span>
 <span id="L470"><span class="lineNum">     470</span>              : }</span>
 <span id="L471"><span class="lineNum">     471</span>              : </span>
 <span id="L472"><span class="lineNum">     472</span> <span class="tlaUNC tlaBgUNC">           0 : io::path_t FileSystem::cleanPath(const io::path_t&amp; filePath) const</span></span>

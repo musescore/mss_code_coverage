@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -130,11 +130,11 @@
 <span id="L72"><span class="lineNum">      72</span>              : }</span>
 <span id="L73"><span class="lineNum">      73</span>              : </span>
 <span id="L74"><span class="lineNum">      74</span>              : //! NOTE: nullopt if there's no point at or before tick</span>
-<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">        1817 : inline std::optional&lt;muse::real_t&gt; evaluateCurveAt(const AutomationCurve&amp; curve, utick_t tick)</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">        1891 : inline std::optional&lt;muse::real_t&gt; evaluateCurveAt(const AutomationCurve&amp; curve, utick_t tick)</span></span>
 <span id="L76"><span class="lineNum">      76</span>              : {</span>
-<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">        1817 :     const AutomationCurve::const_iterator it = muse::findLessOrEqual(curve, tick);</span></span>
-<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">        1817 :     if (it == curve.cend()) {</span></span>
-<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">        1791 :         return std::nullopt;</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">        1891 :     const AutomationCurve::const_iterator it = muse::findLessOrEqual(curve, tick);</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">        1891 :     if (it == curve.cend()) {</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">        1865 :         return std::nullopt;</span></span>
 <span id="L80"><span class="lineNum">      80</span>              :     }</span>
 <span id="L81"><span class="lineNum">      81</span>              : </span>
 <span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">          26 :     const AutomationCurve::const_iterator next = std::next(it);</span></span>
@@ -180,27 +180,27 @@
 <span id="L122"><span class="lineNum">     122</span>              :     AutomationType type = AutomationType::Unknown;</span>
 <span id="L123"><span class="lineNum">     123</span>              :     Scope scope;</span>
 <span id="L124"><span class="lineNum">     124</span>              : </span>
-<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">          48 :     static AutomationCurveKey global(AutomationType type)</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">          50 :     static AutomationCurveKey global(AutomationType type)</span></span>
 <span id="L126"><span class="lineNum">     126</span>              :     {</span>
-<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">          48 :         AutomationCurveKey key;</span></span>
-<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">          48 :         key.type = type;</span></span>
-<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">          48 :         return key;</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">          50 :         AutomationCurveKey key;</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">          50 :         key.type = type;</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">          50 :         return key;</span></span>
 <span id="L130"><span class="lineNum">     130</span>              :     }</span>
 <span id="L131"><span class="lineNum">     131</span>              : </span>
-<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">          30 :     static AutomationCurveKey instrument(AutomationType type, const InstrumentTrackId&amp; trackId)</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">          32 :     static AutomationCurveKey instrument(AutomationType type, const InstrumentTrackId&amp; trackId)</span></span>
 <span id="L133"><span class="lineNum">     133</span>              :     {</span>
-<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">          30 :         AutomationCurveKey key;</span></span>
-<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">          30 :         key.type = type;</span></span>
-<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">          30 :         key.scope = Instrument { trackId };</span></span>
-<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">          30 :         return key;</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">          32 :         AutomationCurveKey key;</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">          32 :         key.type = type;</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">          32 :         key.scope = Instrument { trackId };</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">          32 :         return key;</span></span>
 <span id="L138"><span class="lineNum">     138</span> <span class="tlaUNC tlaBgUNC">           0 :     }</span></span>
 <span id="L139"><span class="lineNum">     139</span>              : </span>
 <span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC tlaBgGNC">          40 :     static AutomationCurveKey staff(AutomationType type, const muse::ID&amp; staffId, std::optional&lt;size_t&gt; voiceIdx = std::nullopt)</span></span>
 <span id="L141"><span class="lineNum">     141</span>              :     {</span>
-<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">        1121 :         AutomationCurveKey key;</span></span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">        1121 :         key.type = type;</span></span>
-<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">        1121 :         key.scope = StaffVoice { staffId, voiceIdx };</span></span>
-<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">        1121 :         return key;</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">        1138 :         AutomationCurveKey key;</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">        1138 :         key.type = type;</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">        1138 :         key.scope = StaffVoice { staffId, voiceIdx };</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">        1138 :         return key;</span></span>
 <span id="L146"><span class="lineNum">     146</span> <span class="tlaUNC tlaBgUNC">           0 :     }</span></span>
 <span id="L147"><span class="lineNum">     147</span>              : </span>
 <span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC tlaBgGNC">         532 :     bool isValid() const</span></span>
@@ -236,20 +236,20 @@
 <span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">         232 :         return staffVoice ? std::optional(staffVoice-&gt;staffId) : std::nullopt;</span></span>
 <span id="L179"><span class="lineNum">     179</span>              :     }</span>
 <span id="L180"><span class="lineNum">     180</span>              : </span>
-<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">         491 :     std::optional&lt;size_t&gt; voiceIdx() const</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">         496 :     std::optional&lt;size_t&gt; voiceIdx() const</span></span>
 <span id="L182"><span class="lineNum">     182</span>              :     {</span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">         491 :         const StaffVoice* staffVoice = std::get_if&lt;StaffVoice&gt;(&amp;scope);</span></span>
-<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">         491 :         return staffVoice ? staffVoice-&gt;voiceIdx : std::nullopt;</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">         496 :         const StaffVoice* staffVoice = std::get_if&lt;StaffVoice&gt;(&amp;scope);</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">         496 :         return staffVoice ? staffVoice-&gt;voiceIdx : std::nullopt;</span></span>
 <span id="L185"><span class="lineNum">     185</span>              :     }</span>
 <span id="L186"><span class="lineNum">     186</span>              : </span>
 <span id="L187"><span class="lineNum">     187</span>              :     //! NOTE: same staff, but the shared (voice-independent) curve</span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">         455 :     AutomationCurveKey withoutVoice() const</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">         472 :     AutomationCurveKey withoutVoice() const</span></span>
 <span id="L189"><span class="lineNum">     189</span>              :     {</span>
-<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">         455 :         AutomationCurveKey copy = *this;</span></span>
-<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">         455 :         if (StaffVoice* staffVoice = std::get_if&lt;StaffVoice&gt;(&amp;copy.scope)) {</span></span>
-<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">         455 :             staffVoice-&gt;voiceIdx = std::nullopt;</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">         472 :         AutomationCurveKey copy = *this;</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">         472 :         if (StaffVoice* staffVoice = std::get_if&lt;StaffVoice&gt;(&amp;copy.scope)) {</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">         472 :             staffVoice-&gt;voiceIdx = std::nullopt;</span></span>
 <span id="L193"><span class="lineNum">     193</span>              :         }</span>
-<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">         455 :         return copy;</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">         472 :         return copy;</span></span>
 <span id="L195"><span class="lineNum">     195</span>              :     }</span>
 <span id="L196"><span class="lineNum">     196</span>              : </span>
 <span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">          15 :     bool operator==(const AutomationCurveKey&amp; k) const</span></span>
@@ -257,9 +257,9 @@
 <span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">          15 :         return type == k.type &amp;&amp; scope == k.scope;</span></span>
 <span id="L200"><span class="lineNum">     200</span>              :     }</span>
 <span id="L201"><span class="lineNum">     201</span>              : </span>
-<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">        5878 :     bool operator&lt;(const AutomationCurveKey&amp; k) const</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">        5914 :     bool operator&lt;(const AutomationCurveKey&amp; k) const</span></span>
 <span id="L203"><span class="lineNum">     203</span>              :     {</span>
-<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">        5878 :         return std::tie(type, scope) &lt; std::tie(k.type, k.scope);</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">        5914 :         return std::tie(type, scope) &lt; std::tie(k.type, k.scope);</span></span>
 <span id="L205"><span class="lineNum">     205</span>              :     }</span>
 <span id="L206"><span class="lineNum">     206</span>              : };</span>
 <span id="L207"><span class="lineNum">     207</span>              : </span>
@@ -292,9 +292,9 @@
 <span id="L234"><span class="lineNum">     234</span>              :     utick_t tickFrom = -1;</span>
 <span id="L235"><span class="lineNum">     235</span>              :     utick_t tickTo = -1;</span>
 <span id="L236"><span class="lineNum">     236</span>              : </span>
-<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">         263 :     bool isEmpty() const</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">         277 :     bool isEmpty() const</span></span>
 <span id="L238"><span class="lineNum">     238</span>              :     {</span>
-<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">         263 :         return !isFullReset &amp;&amp; affectedKeys.empty();</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">         277 :         return !isFullReset &amp;&amp; affectedKeys.empty();</span></span>
 <span id="L240"><span class="lineNum">     240</span>              :     }</span>
 <span id="L241"><span class="lineNum">     241</span>              : </span>
 <span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">         107 :     void extend(utick_t from, utick_t to)</span></span>

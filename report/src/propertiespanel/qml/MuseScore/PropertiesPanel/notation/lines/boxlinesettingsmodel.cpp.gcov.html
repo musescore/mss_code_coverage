@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">114</td>
+            <td class="headerCovTableEntry">63</td>
             <td class="headerCovTableEntry">0</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -145,9 +145,9 @@
 <span id="L87"><span class="lineNum">      87</span>              : {</span>
 <span id="L88"><span class="lineNum">      88</span> <span class="tlaUNC">           0 :     m_position = buildPropertyItem(</span></span>
 <span id="L89"><span class="lineNum">      89</span> <span class="tlaUNC">           0 :         Pid::PLACEMENT,</span></span>
-<span id="L90"><span class="lineNum">      90</span> <span class="tlaUNC">           0 :         [this](const Pid, const QVariant&amp; newValue) { setPosition(static_cast&lt;Position&gt;(newValue.toInt())); },</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaUNC">           0 :         [this](const Pid, const QVariant&amp; newValue) { setPosition(m_position, static_cast&lt;Position&gt;(newValue.toInt())); },</span></span>
 <span id="L91"><span class="lineNum">      91</span>              :         nullptr,</span>
-<span id="L92"><span class="lineNum">      92</span> <span class="tlaUNC">           0 :         [this](const Pid) { resetPosition(); });</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaUNC">           0 :         [this](const Pid) { resetPosition(m_position); });</span></span>
 <span id="L93"><span class="lineNum">      93</span> <span class="tlaUNC">           0 :     m_height = buildPropertyItem(Pid::BOXLINE_HEIGHT);</span></span>
 <span id="L94"><span class="lineNum">      94</span> <span class="tlaUNC">           0 :     m_thickness = buildPropertyItem(Pid::LINE_WIDTH);</span></span>
 <span id="L95"><span class="lineNum">      95</span> <span class="tlaUNC">           0 :     m_lineStyle = buildPropertyItem(Pid::LINE_STYLE);</span></span>
@@ -159,7 +159,7 @@
 <span id="L101"><span class="lineNum">     101</span>              : {</span>
 <span id="L102"><span class="lineNum">     102</span>              :     static const PropertyIdSet propertyIdSet {</span>
 <span id="L103"><span class="lineNum">     103</span>              :         Pid::PLACEMENT,</span>
-<span id="L104"><span class="lineNum">     104</span>              :         Pid::BOXLINE_CENTER_ON_STAFF,</span>
+<span id="L104"><span class="lineNum">     104</span>              :         Pid::CENTER_ON_STAFF,</span>
 <span id="L105"><span class="lineNum">     105</span>              :         Pid::BOXLINE_HEIGHT,</span>
 <span id="L106"><span class="lineNum">     106</span>              :         Pid::LINE_WIDTH,</span>
 <span id="L107"><span class="lineNum">     107</span>              :         Pid::LINE_STYLE,</span>
@@ -177,8 +177,8 @@
 <span id="L119"><span class="lineNum">     119</span>              : </span>
 <span id="L120"><span class="lineNum">     120</span> <span class="tlaUNC">           0 : void BoxLineSettingsModel::loadProperties(const PropertyIdSet&amp; propertyIdSet)</span></span>
 <span id="L121"><span class="lineNum">     121</span>              : {</span>
-<span id="L122"><span class="lineNum">     122</span> <span class="tlaUNC">           0 :     if (muse::contains(propertyIdSet, Pid::PLACEMENT) || muse::contains(propertyIdSet, Pid::BOXLINE_CENTER_ON_STAFF)) {</span></span>
-<span id="L123"><span class="lineNum">     123</span> <span class="tlaUNC">           0 :         loadPosition();</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaUNC">           0 :     if (muse::contains(propertyIdSet, Pid::PLACEMENT) || muse::contains(propertyIdSet, Pid::CENTER_ON_STAFF)) {</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaUNC">           0 :         loadPositionPropertyItem(m_position);</span></span>
 <span id="L124"><span class="lineNum">     124</span>              :     }</span>
 <span id="L125"><span class="lineNum">     125</span>              : </span>
 <span id="L126"><span class="lineNum">     126</span> <span class="tlaUNC">           0 :     if (muse::contains(propertyIdSet, Pid::BOXLINE_HEIGHT)) {</span></span>
@@ -212,93 +212,6 @@
 <span id="L154"><span class="lineNum">     154</span> <span class="tlaUNC">           0 :     m_dashLineLength-&gt;setIsEnabled(isDashed);</span></span>
 <span id="L155"><span class="lineNum">     155</span> <span class="tlaUNC">           0 :     m_dashGapLength-&gt;setIsEnabled(isDashed);</span></span>
 <span id="L156"><span class="lineNum">     156</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L157"><span class="lineNum">     157</span>              : </span>
-<span id="L158"><span class="lineNum">     158</span> <span class="tlaUNC">           0 : void BoxLineSettingsModel::loadPosition()</span></span>
-<span id="L159"><span class="lineNum">     159</span>              : {</span>
-<span id="L160"><span class="lineNum">     160</span> <span class="tlaUNC">           0 :     QVariant value;</span></span>
-<span id="L161"><span class="lineNum">     161</span> <span class="tlaUNC">           0 :     bool isUndefined = false;</span></span>
-<span id="L162"><span class="lineNum">     162</span> <span class="tlaUNC">           0 :     bool isModified = false;</span></span>
-<span id="L163"><span class="lineNum">     163</span>              : </span>
-<span id="L164"><span class="lineNum">     164</span> <span class="tlaUNC">           0 :     for (const EngravingItem* item : m_elementList) {</span></span>
-<span id="L165"><span class="lineNum">     165</span> <span class="tlaUNC">           0 :         IF_ASSERT_FAILED(item) {</span></span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaUNC">           0 :             continue;</span></span>
-<span id="L167"><span class="lineNum">     167</span>              :         }</span>
-<span id="L168"><span class="lineNum">     168</span>              : </span>
-<span id="L169"><span class="lineNum">     169</span> <span class="tlaUNC">           0 :         Position position = Position::Center;</span></span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaUNC">           0 :         if (!item-&gt;getProperty(Pid::BOXLINE_CENTER_ON_STAFF).toBool()) {</span></span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaUNC">           0 :             const PlacementV placement = item-&gt;getProperty(Pid::PLACEMENT).value&lt;PlacementV&gt;();</span></span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaUNC">           0 :             position = placement == PlacementV::ABOVE ? Position::Above : Position::Below;</span></span>
-<span id="L173"><span class="lineNum">     173</span>              :         }</span>
-<span id="L174"><span class="lineNum">     174</span>              : </span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaUNC">           0 :         if (!value.isValid()) {</span></span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaUNC">           0 :             value = static_cast&lt;int&gt;(position);</span></span>
-<span id="L177"><span class="lineNum">     177</span> <span class="tlaUNC">           0 :         } else if (value.toInt() != static_cast&lt;int&gt;(position)) {</span></span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaUNC">           0 :             isUndefined = true;</span></span>
-<span id="L179"><span class="lineNum">     179</span>              :         }</span>
-<span id="L180"><span class="lineNum">     180</span>              : </span>
-<span id="L181"><span class="lineNum">     181</span> <span class="tlaUNC">           0 :         for (Pid pid : { Pid::PLACEMENT, Pid::BOXLINE_CENTER_ON_STAFF }) {</span></span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaUNC">           0 :             if (item-&gt;getProperty(pid) != item-&gt;propertyDefault(pid)) {</span></span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaUNC">           0 :                 isModified = true;</span></span>
-<span id="L184"><span class="lineNum">     184</span>              :             }</span>
-<span id="L185"><span class="lineNum">     185</span>              :         }</span>
-<span id="L186"><span class="lineNum">     186</span>              : </span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaUNC">           0 :         if (isUndefined &amp;&amp; isModified) {</span></span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaUNC">           0 :             break;</span></span>
-<span id="L189"><span class="lineNum">     189</span>              :         }</span>
-<span id="L190"><span class="lineNum">     190</span>              :     }</span>
-<span id="L191"><span class="lineNum">     191</span>              : </span>
-<span id="L192"><span class="lineNum">     192</span> <span class="tlaUNC">           0 :     m_position-&gt;setIsEnabled(value.isValid());</span></span>
-<span id="L193"><span class="lineNum">     193</span> <span class="tlaUNC">           0 :     m_position-&gt;updateCurrentValue(isUndefined ? QVariant() : value);</span></span>
-<span id="L194"><span class="lineNum">     194</span> <span class="tlaUNC">           0 :     m_position-&gt;setIsModified(isModified);</span></span>
-<span id="L195"><span class="lineNum">     195</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L196"><span class="lineNum">     196</span>              : </span>
-<span id="L197"><span class="lineNum">     197</span> <span class="tlaUNC">           0 : void BoxLineSettingsModel::setPosition(Position position)</span></span>
-<span id="L198"><span class="lineNum">     198</span>              : {</span>
-<span id="L199"><span class="lineNum">     199</span> <span class="tlaUNC">           0 :     if (m_elementList.empty()) {</span></span>
-<span id="L200"><span class="lineNum">     200</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L201"><span class="lineNum">     201</span>              :     }</span>
-<span id="L202"><span class="lineNum">     202</span>              : </span>
-<span id="L203"><span class="lineNum">     203</span> <span class="tlaUNC">           0 :     beginCommand(muse::TranslatableString(&quot;undoableAction&quot;, &quot;Edit %1&quot;).arg(propertyUserName(Pid::PLACEMENT)));</span></span>
-<span id="L204"><span class="lineNum">     204</span>              : </span>
-<span id="L205"><span class="lineNum">     205</span> <span class="tlaUNC">           0 :     const bool center = position == Position::Center;</span></span>
-<span id="L206"><span class="lineNum">     206</span> <span class="tlaUNC">           0 :     for (EngravingItem* item : m_elementList) {</span></span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaUNC">           0 :         IF_ASSERT_FAILED(item) {</span></span>
-<span id="L208"><span class="lineNum">     208</span> <span class="tlaUNC">           0 :             continue;</span></span>
-<span id="L209"><span class="lineNum">     209</span>              :         }</span>
-<span id="L210"><span class="lineNum">     210</span>              : </span>
-<span id="L211"><span class="lineNum">     211</span> <span class="tlaUNC">           0 :         item-&gt;undoChangeProperty(Pid::BOXLINE_CENTER_ON_STAFF, center);</span></span>
-<span id="L212"><span class="lineNum">     212</span> <span class="tlaUNC">           0 :         if (!center) {</span></span>
-<span id="L213"><span class="lineNum">     213</span> <span class="tlaUNC">           0 :             const PlacementV placement = position == Position::Above ? PlacementV::ABOVE : PlacementV::BELOW;</span></span>
-<span id="L214"><span class="lineNum">     214</span> <span class="tlaUNC">           0 :             item-&gt;undoChangeProperty(Pid::PLACEMENT, placement);</span></span>
-<span id="L215"><span class="lineNum">     215</span>              :         }</span>
-<span id="L216"><span class="lineNum">     216</span>              :     }</span>
-<span id="L217"><span class="lineNum">     217</span>              : </span>
-<span id="L218"><span class="lineNum">     218</span> <span class="tlaUNC">           0 :     updateNotation();</span></span>
-<span id="L219"><span class="lineNum">     219</span> <span class="tlaUNC">           0 :     endCommand();</span></span>
-<span id="L220"><span class="lineNum">     220</span> <span class="tlaUNC">           0 :     loadPosition();</span></span>
-<span id="L221"><span class="lineNum">     221</span>              : }</span>
-<span id="L222"><span class="lineNum">     222</span>              : </span>
-<span id="L223"><span class="lineNum">     223</span> <span class="tlaUNC">           0 : void BoxLineSettingsModel::resetPosition()</span></span>
-<span id="L224"><span class="lineNum">     224</span>              : {</span>
-<span id="L225"><span class="lineNum">     225</span> <span class="tlaUNC">           0 :     if (m_elementList.empty()) {</span></span>
-<span id="L226"><span class="lineNum">     226</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L227"><span class="lineNum">     227</span>              :     }</span>
-<span id="L228"><span class="lineNum">     228</span>              : </span>
-<span id="L229"><span class="lineNum">     229</span> <span class="tlaUNC">           0 :     beginCommand(muse::TranslatableString(&quot;undoableAction&quot;, &quot;Reset %1&quot;).arg(propertyUserName(Pid::PLACEMENT)));</span></span>
-<span id="L230"><span class="lineNum">     230</span>              : </span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaUNC">           0 :     for (EngravingItem* item : m_elementList) {</span></span>
-<span id="L232"><span class="lineNum">     232</span> <span class="tlaUNC">           0 :         IF_ASSERT_FAILED(item) {</span></span>
-<span id="L233"><span class="lineNum">     233</span> <span class="tlaUNC">           0 :             continue;</span></span>
-<span id="L234"><span class="lineNum">     234</span>              :         }</span>
-<span id="L235"><span class="lineNum">     235</span>              : </span>
-<span id="L236"><span class="lineNum">     236</span> <span class="tlaUNC">           0 :         item-&gt;undoResetProperty(Pid::BOXLINE_CENTER_ON_STAFF);</span></span>
-<span id="L237"><span class="lineNum">     237</span> <span class="tlaUNC">           0 :         item-&gt;undoResetProperty(Pid::PLACEMENT);</span></span>
-<span id="L238"><span class="lineNum">     238</span>              :     }</span>
-<span id="L239"><span class="lineNum">     239</span>              : </span>
-<span id="L240"><span class="lineNum">     240</span> <span class="tlaUNC">           0 :     updateNotation();</span></span>
-<span id="L241"><span class="lineNum">     241</span> <span class="tlaUNC">           0 :     endCommand();</span></span>
-<span id="L242"><span class="lineNum">     242</span> <span class="tlaUNC">           0 :     loadPosition();</span></span>
-<span id="L243"><span class="lineNum">     243</span>              : }</span>
         </pre>
               </td>
             </tr>

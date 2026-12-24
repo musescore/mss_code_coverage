@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -87,45 +87,40 @@
 <span id="L29"><span class="lineNum">      29</span>              : #include &quot;rcommand/icommanddispatcher.h&quot;</span>
 <span id="L30"><span class="lineNum">      30</span>              : #include &quot;musesounds/imusesamplercheckstatusservice.h&quot;</span>
 <span id="L31"><span class="lineNum">      31</span>              : #include &quot;musesounds/imusesoundsconfiguration.h&quot;</span>
-<span id="L32"><span class="lineNum">      32</span>              : #include &quot;global/iprocess.h&quot;</span>
-<span id="L33"><span class="lineNum">      33</span>              : #include &quot;global/iglobalconfiguration.h&quot;</span>
-<span id="L34"><span class="lineNum">      34</span>              : #include &quot;interactive/iinteractive.h&quot;</span>
-<span id="L35"><span class="lineNum">      35</span>              : #include &quot;interactive/iplatforminteractive.h&quot;</span>
-<span id="L36"><span class="lineNum">      36</span>              : #include &quot;multiwindows/imultiwindowsprovider.h&quot;</span>
-<span id="L37"><span class="lineNum">      37</span>              : #include &quot;update/iupdateconfiguration.h&quot;</span>
-<span id="L38"><span class="lineNum">      38</span>              : </span>
-<span id="L39"><span class="lineNum">      39</span>              : namespace mu::musesounds {</span>
-<span id="L40"><span class="lineNum">      40</span>              : class MuseSamplerCheckStatusScenario : public IMuseSamplerCheckStatusScenario, public muse::Contextable, public muse::async::Asyncable</span>
-<span id="L41"><span class="lineNum">      41</span>              : {</span>
-<span id="L42"><span class="lineNum">      42</span>              : public:</span>
-<span id="L43"><span class="lineNum">      43</span>              :     muse::GlobalInject&lt;muse::mi::IMultiWindowsProvider&gt; multiwindowsProvider;</span>
-<span id="L44"><span class="lineNum">      44</span>              :     muse::GlobalInject&lt;muse::IGlobalConfiguration&gt; globalConfiguration;</span>
-<span id="L45"><span class="lineNum">      45</span>              :     muse::GlobalInject&lt;muse::update::IUpdateConfiguration&gt; updateConfiguration;</span>
-<span id="L46"><span class="lineNum">      46</span>              :     muse::GlobalInject&lt;muse::IProcess&gt; process;</span>
-<span id="L47"><span class="lineNum">      47</span>              :     muse::GlobalInject&lt;IMuseSoundsConfiguration&gt; configuration;</span>
-<span id="L48"><span class="lineNum">      48</span>              :     muse::GlobalInject&lt;IMuseSamplerCheckStatusService&gt; service;</span>
-<span id="L49"><span class="lineNum">      49</span>              :     muse::GlobalInject&lt;muse::IPlatformInteractive&gt; platformInteractive;</span>
-<span id="L50"><span class="lineNum">      50</span>              :     muse::ContextInject&lt;muse::IInteractive&gt; interactive = { this };</span>
-<span id="L51"><span class="lineNum">      51</span>              :     muse::ContextInject&lt;muse::rcommand::ICommandDispatcher&gt; commandDispatcher = { this };</span>
+<span id="L32"><span class="lineNum">      32</span>              : #include &quot;musesounds/imusehublauncher.h&quot;</span>
+<span id="L33"><span class="lineNum">      33</span>              : #include &quot;interactive/iinteractive.h&quot;</span>
+<span id="L34"><span class="lineNum">      34</span>              : #include &quot;interactive/iplatforminteractive.h&quot;</span>
+<span id="L35"><span class="lineNum">      35</span>              : #include &quot;multiwindows/imultiwindowsprovider.h&quot;</span>
+<span id="L36"><span class="lineNum">      36</span>              : </span>
+<span id="L37"><span class="lineNum">      37</span>              : namespace mu::musesounds {</span>
+<span id="L38"><span class="lineNum">      38</span>              : class MuseSamplerCheckStatusScenario : public IMuseSamplerCheckStatusScenario, public muse::Contextable, public muse::async::Asyncable</span>
+<span id="L39"><span class="lineNum">      39</span>              : {</span>
+<span id="L40"><span class="lineNum">      40</span>              : public:</span>
+<span id="L41"><span class="lineNum">      41</span>              :     muse::GlobalInject&lt;muse::mi::IMultiWindowsProvider&gt; multiwindowsProvider;</span>
+<span id="L42"><span class="lineNum">      42</span>              :     muse::GlobalInject&lt;IMuseSoundsConfiguration&gt; configuration;</span>
+<span id="L43"><span class="lineNum">      43</span>              :     muse::GlobalInject&lt;IMuseSamplerCheckStatusService&gt; service;</span>
+<span id="L44"><span class="lineNum">      44</span>              :     muse::GlobalInject&lt;muse::IPlatformInteractive&gt; platformInteractive;</span>
+<span id="L45"><span class="lineNum">      45</span>              :     muse::GlobalInject&lt;IMuseHubLauncher&gt; museHubLauncher;</span>
+<span id="L46"><span class="lineNum">      46</span>              :     muse::ContextInject&lt;muse::IInteractive&gt; interactive = { this };</span>
+<span id="L47"><span class="lineNum">      47</span>              :     muse::ContextInject&lt;muse::rcommand::ICommandDispatcher&gt; commandDispatcher = { this };</span>
+<span id="L48"><span class="lineNum">      48</span>              : </span>
+<span id="L49"><span class="lineNum">      49</span>              : public:</span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC tlaBgGNC">          15 :     MuseSamplerCheckStatusScenario(const muse::modularity::ContextPtr&amp; iocCtx)</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          15 :         : muse::Contextable(iocCtx) {}</span></span>
 <span id="L52"><span class="lineNum">      52</span>              : </span>
-<span id="L53"><span class="lineNum">      53</span>              : public:</span>
-<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC tlaBgGNC">          14 :     MuseSamplerCheckStatusScenario(const muse::modularity::ContextPtr&amp; iocCtx)</span></span>
-<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">          14 :         : muse::Contextable(iocCtx) {}</span></span>
-<span id="L56"><span class="lineNum">      56</span>              : </span>
-<span id="L57"><span class="lineNum">      57</span>              :     bool alreadyChecked() const override;</span>
-<span id="L58"><span class="lineNum">      58</span>              :     void checkAndShowStatusIfNeed() override;</span>
-<span id="L59"><span class="lineNum">      59</span>              : </span>
-<span id="L60"><span class="lineNum">      60</span>              : private:</span>
-<span id="L61"><span class="lineNum">      61</span>              :     void showLoadingFailedNotification();</span>
-<span id="L62"><span class="lineNum">      62</span>              :     void showCriticalUpdateNotification();</span>
-<span id="L63"><span class="lineNum">      63</span>              :     void showNewVersionNotification();</span>
-<span id="L64"><span class="lineNum">      64</span>              : </span>
-<span id="L65"><span class="lineNum">      65</span>              :     void openMuseHub(bool quit);</span>
-<span id="L66"><span class="lineNum">      66</span>              :     void openMuseHubWebsite(bool quit);</span>
-<span id="L67"><span class="lineNum">      67</span>              : </span>
-<span id="L68"><span class="lineNum">      68</span>              :     bool m_alreadyChecked = false;</span>
-<span id="L69"><span class="lineNum">      69</span>              : };</span>
-<span id="L70"><span class="lineNum">      70</span>              : }</span>
+<span id="L53"><span class="lineNum">      53</span>              :     bool alreadyChecked() const override;</span>
+<span id="L54"><span class="lineNum">      54</span>              :     void checkAndShowStatusIfNeed() override;</span>
+<span id="L55"><span class="lineNum">      55</span>              : </span>
+<span id="L56"><span class="lineNum">      56</span>              : private:</span>
+<span id="L57"><span class="lineNum">      57</span>              :     void showLoadingFailedNotification();</span>
+<span id="L58"><span class="lineNum">      58</span>              :     void showCriticalUpdateNotification();</span>
+<span id="L59"><span class="lineNum">      59</span>              :     void showNewVersionNotification();</span>
+<span id="L60"><span class="lineNum">      60</span>              : </span>
+<span id="L61"><span class="lineNum">      61</span>              :     void openMuseHub(bool quit);</span>
+<span id="L62"><span class="lineNum">      62</span>              : </span>
+<span id="L63"><span class="lineNum">      63</span>              :     bool m_alreadyChecked = false;</span>
+<span id="L64"><span class="lineNum">      64</span>              : };</span>
+<span id="L65"><span class="lineNum">      65</span>              : }</span>
         </pre>
               </td>
             </tr>

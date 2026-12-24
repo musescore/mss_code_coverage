@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">418</td>
+            <td class="headerCovTableEntry">479</td>
             <td class="headerCovTableEntry">0</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -946,70 +946,174 @@
 <span id="L888"><span class="lineNum">     888</span> <span class="tlaUNC">           0 :     propertyItem-&gt;setIsModified(isModified);</span></span>
 <span id="L889"><span class="lineNum">     889</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L890"><span class="lineNum">     890</span>              : </span>
-<span id="L891"><span class="lineNum">     891</span> <span class="tlaUNC">           0 : bool PropertiesPanelAbstractModel::isNotationExisting() const</span></span>
+<span id="L891"><span class="lineNum">     891</span> <span class="tlaUNC">           0 : void PropertiesPanelAbstractModel::loadPositionPropertyItem(PropertyItem* propertyItem)</span></span>
 <span id="L892"><span class="lineNum">     892</span>              : {</span>
-<span id="L893"><span class="lineNum">     893</span> <span class="tlaUNC">           0 :     return context()-&gt;project() != nullptr;</span></span>
-<span id="L894"><span class="lineNum">     894</span>              : }</span>
-<span id="L895"><span class="lineNum">     895</span>              : </span>
-<span id="L896"><span class="lineNum">     896</span> <span class="tlaUNC">           0 : INotationStylePtr PropertiesPanelAbstractModel::style() const</span></span>
-<span id="L897"><span class="lineNum">     897</span>              : {</span>
-<span id="L898"><span class="lineNum">     898</span> <span class="tlaUNC">           0 :     return currentNotation() ? currentNotation()-&gt;style() : nullptr;</span></span>
-<span id="L899"><span class="lineNum">     899</span>              : }</span>
+<span id="L893"><span class="lineNum">     893</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(propertyItem) {</span></span>
+<span id="L894"><span class="lineNum">     894</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L895"><span class="lineNum">     895</span>              :     }</span>
+<span id="L896"><span class="lineNum">     896</span>              : </span>
+<span id="L897"><span class="lineNum">     897</span> <span class="tlaUNC">           0 :     QVariant value;</span></span>
+<span id="L898"><span class="lineNum">     898</span> <span class="tlaUNC">           0 :     bool isUndefined = false;</span></span>
+<span id="L899"><span class="lineNum">     899</span> <span class="tlaUNC">           0 :     bool isModified = false;</span></span>
 <span id="L900"><span class="lineNum">     900</span>              : </span>
-<span id="L901"><span class="lineNum">     901</span> <span class="tlaUNC">           0 : INotationUndoStackPtr PropertiesPanelAbstractModel::undoStack() const</span></span>
-<span id="L902"><span class="lineNum">     902</span>              : {</span>
-<span id="L903"><span class="lineNum">     903</span> <span class="tlaUNC">           0 :     return currentNotation() ? currentNotation()-&gt;undoStack() : nullptr;</span></span>
-<span id="L904"><span class="lineNum">     904</span>              : }</span>
+<span id="L901"><span class="lineNum">     901</span> <span class="tlaUNC">           0 :     for (const EngravingItem* item : m_elementList) {</span></span>
+<span id="L902"><span class="lineNum">     902</span> <span class="tlaUNC">           0 :         IF_ASSERT_FAILED(item) {</span></span>
+<span id="L903"><span class="lineNum">     903</span> <span class="tlaUNC">           0 :             continue;</span></span>
+<span id="L904"><span class="lineNum">     904</span>              :         }</span>
 <span id="L905"><span class="lineNum">     905</span>              : </span>
-<span id="L906"><span class="lineNum">     906</span> <span class="tlaUNC">           0 : void PropertiesPanelAbstractModel::beginCommand(const muse::TranslatableString&amp; actionName)</span></span>
-<span id="L907"><span class="lineNum">     907</span>              : {</span>
-<span id="L908"><span class="lineNum">     908</span> <span class="tlaUNC">           0 :     if (undoStack()) {</span></span>
-<span id="L909"><span class="lineNum">     909</span> <span class="tlaUNC">           0 :         undoStack()-&gt;prepareChanges(actionName);</span></span>
-<span id="L910"><span class="lineNum">     910</span>              :     }</span>
+<span id="L906"><span class="lineNum">     906</span> <span class="tlaUNC">           0 :         Position position = Position::POSITION_CENTER;</span></span>
+<span id="L907"><span class="lineNum">     907</span> <span class="tlaUNC">           0 :         if (!item-&gt;getProperty(Pid::CENTER_ON_STAFF).toBool()) {</span></span>
+<span id="L908"><span class="lineNum">     908</span> <span class="tlaUNC">           0 :             const PlacementV placement = item-&gt;getProperty(Pid::PLACEMENT).value&lt;PlacementV&gt;();</span></span>
+<span id="L909"><span class="lineNum">     909</span> <span class="tlaUNC">           0 :             position = placement == PlacementV::ABOVE ? Position::POSITION_ABOVE : Position::POSITION_BELOW;</span></span>
+<span id="L910"><span class="lineNum">     910</span>              :         }</span>
 <span id="L911"><span class="lineNum">     911</span>              : </span>
-<span id="L912"><span class="lineNum">     912</span>              :     //! NOTE prevents unnecessary updating of properties</span>
-<span id="L913"><span class="lineNum">     913</span>              :     //! after changing their values in the propertiespanel</span>
-<span id="L914"><span class="lineNum">     914</span> <span class="tlaUNC">           0 :     m_shouldUpdateOnScoreChange = false;</span></span>
-<span id="L915"><span class="lineNum">     915</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L916"><span class="lineNum">     916</span>              : </span>
-<span id="L917"><span class="lineNum">     917</span> <span class="tlaUNC">           0 : void PropertiesPanelAbstractModel::endCommand()</span></span>
-<span id="L918"><span class="lineNum">     918</span>              : {</span>
-<span id="L919"><span class="lineNum">     919</span> <span class="tlaUNC">           0 :     if (undoStack()) {</span></span>
-<span id="L920"><span class="lineNum">     920</span> <span class="tlaUNC">           0 :         undoStack()-&gt;commitChanges();</span></span>
-<span id="L921"><span class="lineNum">     921</span>              :     }</span>
-<span id="L922"><span class="lineNum">     922</span>              : </span>
-<span id="L923"><span class="lineNum">     923</span> <span class="tlaUNC">           0 :     m_shouldUpdateOnScoreChange = true;</span></span>
-<span id="L924"><span class="lineNum">     924</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L925"><span class="lineNum">     925</span>              : </span>
-<span id="L926"><span class="lineNum">     926</span> <span class="tlaUNC">           0 : INotationPtr PropertiesPanelAbstractModel::currentNotation() const</span></span>
-<span id="L927"><span class="lineNum">     927</span>              : {</span>
-<span id="L928"><span class="lineNum">     928</span> <span class="tlaUNC">           0 :     return context()-&gt;currentNotation();</span></span>
-<span id="L929"><span class="lineNum">     929</span>              : }</span>
-<span id="L930"><span class="lineNum">     930</span>              : </span>
-<span id="L931"><span class="lineNum">     931</span> <span class="tlaUNC">           0 : bool PropertiesPanelAbstractModel::isMasterNotation() const</span></span>
-<span id="L932"><span class="lineNum">     932</span>              : {</span>
-<span id="L933"><span class="lineNum">     933</span> <span class="tlaUNC">           0 :     INotationPtr notation = currentNotation();</span></span>
-<span id="L934"><span class="lineNum">     934</span> <span class="tlaUNC">           0 :     if (!notation) {</span></span>
-<span id="L935"><span class="lineNum">     935</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L936"><span class="lineNum">     936</span>              :     }</span>
-<span id="L937"><span class="lineNum">     937</span>              : </span>
-<span id="L938"><span class="lineNum">     938</span> <span class="tlaUNC">           0 :     return notation-&gt;isMaster();</span></span>
-<span id="L939"><span class="lineNum">     939</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L940"><span class="lineNum">     940</span>              : </span>
-<span id="L941"><span class="lineNum">     941</span> <span class="tlaUNC">           0 : INotationSelectionPtr PropertiesPanelAbstractModel::selection() const</span></span>
-<span id="L942"><span class="lineNum">     942</span>              : {</span>
-<span id="L943"><span class="lineNum">     943</span> <span class="tlaUNC">           0 :     INotationPtr notation = currentNotation();</span></span>
-<span id="L944"><span class="lineNum">     944</span> <span class="tlaUNC">           0 :     return notation ? notation-&gt;interaction()-&gt;selection() : nullptr;</span></span>
-<span id="L945"><span class="lineNum">     945</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L912"><span class="lineNum">     912</span> <span class="tlaUNC">           0 :         if (!value.isValid()) {</span></span>
+<span id="L913"><span class="lineNum">     913</span> <span class="tlaUNC">           0 :             value = static_cast&lt;int&gt;(position);</span></span>
+<span id="L914"><span class="lineNum">     914</span> <span class="tlaUNC">           0 :         } else if (value.toInt() != static_cast&lt;int&gt;(position)) {</span></span>
+<span id="L915"><span class="lineNum">     915</span> <span class="tlaUNC">           0 :             isUndefined = true;</span></span>
+<span id="L916"><span class="lineNum">     916</span>              :         }</span>
+<span id="L917"><span class="lineNum">     917</span>              : </span>
+<span id="L918"><span class="lineNum">     918</span> <span class="tlaUNC">           0 :         for (Pid pid : { Pid::PLACEMENT, Pid::CENTER_ON_STAFF }) {</span></span>
+<span id="L919"><span class="lineNum">     919</span> <span class="tlaUNC">           0 :             if (item-&gt;propertyFlags(pid) == PropertyFlags::UNSTYLED</span></span>
+<span id="L920"><span class="lineNum">     920</span> <span class="tlaUNC">           0 :                 || item-&gt;getProperty(pid) != item-&gt;propertyDefault(pid)) {</span></span>
+<span id="L921"><span class="lineNum">     921</span> <span class="tlaUNC">           0 :                 isModified = true;</span></span>
+<span id="L922"><span class="lineNum">     922</span>              :             }</span>
+<span id="L923"><span class="lineNum">     923</span>              :         }</span>
+<span id="L924"><span class="lineNum">     924</span>              : </span>
+<span id="L925"><span class="lineNum">     925</span> <span class="tlaUNC">           0 :         if (isUndefined &amp;&amp; isModified) {</span></span>
+<span id="L926"><span class="lineNum">     926</span> <span class="tlaUNC">           0 :             break;</span></span>
+<span id="L927"><span class="lineNum">     927</span>              :         }</span>
+<span id="L928"><span class="lineNum">     928</span>              :     }</span>
+<span id="L929"><span class="lineNum">     929</span>              : </span>
+<span id="L930"><span class="lineNum">     930</span>              :     // Above/Below can be saved to the placement style (if any); Center has no style value</span>
+<span id="L931"><span class="lineNum">     931</span> <span class="tlaUNC">           0 :     const bool isCenter = !isUndefined &amp;&amp; value.toInt() == static_cast&lt;int&gt;(Position::POSITION_CENTER);</span></span>
+<span id="L932"><span class="lineNum">     932</span> <span class="tlaUNC">           0 :     propertyItem-&gt;setStyleId(isCenter ? Sid::NOSTYLE : styleIdByPropertyId(Pid::PLACEMENT));</span></span>
+<span id="L933"><span class="lineNum">     933</span>              : </span>
+<span id="L934"><span class="lineNum">     934</span> <span class="tlaUNC">           0 :     propertyItem-&gt;setIsEnabled(value.isValid());</span></span>
+<span id="L935"><span class="lineNum">     935</span> <span class="tlaUNC">           0 :     propertyItem-&gt;updateCurrentValue(isUndefined ? QVariant() : value);</span></span>
+<span id="L936"><span class="lineNum">     936</span> <span class="tlaUNC">           0 :     propertyItem-&gt;setIsModified(isModified);</span></span>
+<span id="L937"><span class="lineNum">     937</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L938"><span class="lineNum">     938</span>              : </span>
+<span id="L939"><span class="lineNum">     939</span> <span class="tlaUNC">           0 : void PropertiesPanelAbstractModel::setPosition(PropertyItem* propertyItem, Position position)</span></span>
+<span id="L940"><span class="lineNum">     940</span>              : {</span>
+<span id="L941"><span class="lineNum">     941</span> <span class="tlaUNC">           0 :     if (m_elementList.empty()) {</span></span>
+<span id="L942"><span class="lineNum">     942</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L943"><span class="lineNum">     943</span>              :     }</span>
+<span id="L944"><span class="lineNum">     944</span>              : </span>
+<span id="L945"><span class="lineNum">     945</span> <span class="tlaUNC">           0 :     beginCommand(TranslatableString(&quot;undoableAction&quot;, &quot;Edit %1&quot;).arg(propertyUserName(Pid::PLACEMENT)));</span></span>
 <span id="L946"><span class="lineNum">     946</span>              : </span>
-<span id="L947"><span class="lineNum">     947</span> <span class="tlaUNC">           0 : void PropertiesPanelAbstractModel::updateNotation()</span></span>
-<span id="L948"><span class="lineNum">     948</span>              : {</span>
-<span id="L949"><span class="lineNum">     949</span> <span class="tlaUNC">           0 :     if (!currentNotation()) {</span></span>
-<span id="L950"><span class="lineNum">     950</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L951"><span class="lineNum">     951</span>              :     }</span>
+<span id="L947"><span class="lineNum">     947</span> <span class="tlaUNC">           0 :     const bool center = position == Position::POSITION_CENTER;</span></span>
+<span id="L948"><span class="lineNum">     948</span> <span class="tlaUNC">           0 :     for (EngravingItem* item : m_elementList) {</span></span>
+<span id="L949"><span class="lineNum">     949</span> <span class="tlaUNC">           0 :         IF_ASSERT_FAILED(item) {</span></span>
+<span id="L950"><span class="lineNum">     950</span> <span class="tlaUNC">           0 :             continue;</span></span>
+<span id="L951"><span class="lineNum">     951</span>              :         }</span>
 <span id="L952"><span class="lineNum">     952</span>              : </span>
-<span id="L953"><span class="lineNum">     953</span> <span class="tlaUNC">           0 :     currentNotation()-&gt;notationChanged().send(muse::RectF());</span></span>
-<span id="L954"><span class="lineNum">     954</span>              : }</span>
+<span id="L953"><span class="lineNum">     953</span> <span class="tlaUNC">           0 :         if (item-&gt;getProperty(Pid::CENTER_ON_STAFF).isValid()) {</span></span>
+<span id="L954"><span class="lineNum">     954</span> <span class="tlaUNC">           0 :             item-&gt;undoChangeProperty(Pid::CENTER_ON_STAFF, center);</span></span>
+<span id="L955"><span class="lineNum">     955</span>              :         }</span>
+<span id="L956"><span class="lineNum">     956</span> <span class="tlaUNC">           0 :         if (!center) {</span></span>
+<span id="L957"><span class="lineNum">     957</span> <span class="tlaUNC">           0 :             const PlacementV placement = position == Position::POSITION_ABOVE ? PlacementV::ABOVE : PlacementV::BELOW;</span></span>
+<span id="L958"><span class="lineNum">     958</span> <span class="tlaUNC">           0 :             PropertyFlags flags = item-&gt;propertyFlags(Pid::PLACEMENT);</span></span>
+<span id="L959"><span class="lineNum">     959</span> <span class="tlaUNC">           0 :             if (flags == PropertyFlags::STYLED) {</span></span>
+<span id="L960"><span class="lineNum">     960</span> <span class="tlaUNC">           0 :                 flags = PropertyFlags::UNSTYLED;</span></span>
+<span id="L961"><span class="lineNum">     961</span>              :             }</span>
+<span id="L962"><span class="lineNum">     962</span> <span class="tlaUNC">           0 :             item-&gt;undoChangeProperty(Pid::PLACEMENT, placement, flags);</span></span>
+<span id="L963"><span class="lineNum">     963</span>              :         }</span>
+<span id="L964"><span class="lineNum">     964</span>              :     }</span>
+<span id="L965"><span class="lineNum">     965</span>              : </span>
+<span id="L966"><span class="lineNum">     966</span> <span class="tlaUNC">           0 :     updateNotation();</span></span>
+<span id="L967"><span class="lineNum">     967</span> <span class="tlaUNC">           0 :     endCommand();</span></span>
+<span id="L968"><span class="lineNum">     968</span> <span class="tlaUNC">           0 :     loadPositionPropertyItem(propertyItem);</span></span>
+<span id="L969"><span class="lineNum">     969</span>              : }</span>
+<span id="L970"><span class="lineNum">     970</span>              : </span>
+<span id="L971"><span class="lineNum">     971</span> <span class="tlaUNC">           0 : void PropertiesPanelAbstractModel::resetPosition(PropertyItem* propertyItem)</span></span>
+<span id="L972"><span class="lineNum">     972</span>              : {</span>
+<span id="L973"><span class="lineNum">     973</span> <span class="tlaUNC">           0 :     if (m_elementList.empty()) {</span></span>
+<span id="L974"><span class="lineNum">     974</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L975"><span class="lineNum">     975</span>              :     }</span>
+<span id="L976"><span class="lineNum">     976</span>              : </span>
+<span id="L977"><span class="lineNum">     977</span> <span class="tlaUNC">           0 :     beginCommand(TranslatableString(&quot;undoableAction&quot;, &quot;Reset %1&quot;).arg(propertyUserName(Pid::PLACEMENT)));</span></span>
+<span id="L978"><span class="lineNum">     978</span>              : </span>
+<span id="L979"><span class="lineNum">     979</span> <span class="tlaUNC">           0 :     for (EngravingItem* item : m_elementList) {</span></span>
+<span id="L980"><span class="lineNum">     980</span> <span class="tlaUNC">           0 :         IF_ASSERT_FAILED(item) {</span></span>
+<span id="L981"><span class="lineNum">     981</span> <span class="tlaUNC">           0 :             continue;</span></span>
+<span id="L982"><span class="lineNum">     982</span>              :         }</span>
+<span id="L983"><span class="lineNum">     983</span>              : </span>
+<span id="L984"><span class="lineNum">     984</span> <span class="tlaUNC">           0 :         if (item-&gt;getProperty(Pid::CENTER_ON_STAFF).isValid()) {</span></span>
+<span id="L985"><span class="lineNum">     985</span> <span class="tlaUNC">           0 :             item-&gt;undoResetProperty(Pid::CENTER_ON_STAFF);</span></span>
+<span id="L986"><span class="lineNum">     986</span>              :         }</span>
+<span id="L987"><span class="lineNum">     987</span> <span class="tlaUNC">           0 :         item-&gt;undoResetProperty(Pid::PLACEMENT);</span></span>
+<span id="L988"><span class="lineNum">     988</span>              :     }</span>
+<span id="L989"><span class="lineNum">     989</span>              : </span>
+<span id="L990"><span class="lineNum">     990</span> <span class="tlaUNC">           0 :     updateNotation();</span></span>
+<span id="L991"><span class="lineNum">     991</span> <span class="tlaUNC">           0 :     endCommand();</span></span>
+<span id="L992"><span class="lineNum">     992</span> <span class="tlaUNC">           0 :     loadPositionPropertyItem(propertyItem);</span></span>
+<span id="L993"><span class="lineNum">     993</span>              : }</span>
+<span id="L994"><span class="lineNum">     994</span>              : </span>
+<span id="L995"><span class="lineNum">     995</span> <span class="tlaUNC">           0 : bool PropertiesPanelAbstractModel::isNotationExisting() const</span></span>
+<span id="L996"><span class="lineNum">     996</span>              : {</span>
+<span id="L997"><span class="lineNum">     997</span> <span class="tlaUNC">           0 :     return context()-&gt;project() != nullptr;</span></span>
+<span id="L998"><span class="lineNum">     998</span>              : }</span>
+<span id="L999"><span class="lineNum">     999</span>              : </span>
+<span id="L1000"><span class="lineNum">    1000</span> <span class="tlaUNC">           0 : INotationStylePtr PropertiesPanelAbstractModel::style() const</span></span>
+<span id="L1001"><span class="lineNum">    1001</span>              : {</span>
+<span id="L1002"><span class="lineNum">    1002</span> <span class="tlaUNC">           0 :     return currentNotation() ? currentNotation()-&gt;style() : nullptr;</span></span>
+<span id="L1003"><span class="lineNum">    1003</span>              : }</span>
+<span id="L1004"><span class="lineNum">    1004</span>              : </span>
+<span id="L1005"><span class="lineNum">    1005</span> <span class="tlaUNC">           0 : INotationUndoStackPtr PropertiesPanelAbstractModel::undoStack() const</span></span>
+<span id="L1006"><span class="lineNum">    1006</span>              : {</span>
+<span id="L1007"><span class="lineNum">    1007</span> <span class="tlaUNC">           0 :     return currentNotation() ? currentNotation()-&gt;undoStack() : nullptr;</span></span>
+<span id="L1008"><span class="lineNum">    1008</span>              : }</span>
+<span id="L1009"><span class="lineNum">    1009</span>              : </span>
+<span id="L1010"><span class="lineNum">    1010</span> <span class="tlaUNC">           0 : void PropertiesPanelAbstractModel::beginCommand(const muse::TranslatableString&amp; actionName)</span></span>
+<span id="L1011"><span class="lineNum">    1011</span>              : {</span>
+<span id="L1012"><span class="lineNum">    1012</span> <span class="tlaUNC">           0 :     if (undoStack()) {</span></span>
+<span id="L1013"><span class="lineNum">    1013</span> <span class="tlaUNC">           0 :         undoStack()-&gt;prepareChanges(actionName);</span></span>
+<span id="L1014"><span class="lineNum">    1014</span>              :     }</span>
+<span id="L1015"><span class="lineNum">    1015</span>              : </span>
+<span id="L1016"><span class="lineNum">    1016</span>              :     //! NOTE prevents unnecessary updating of properties</span>
+<span id="L1017"><span class="lineNum">    1017</span>              :     //! after changing their values in the propertiespanel</span>
+<span id="L1018"><span class="lineNum">    1018</span> <span class="tlaUNC">           0 :     m_shouldUpdateOnScoreChange = false;</span></span>
+<span id="L1019"><span class="lineNum">    1019</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1020"><span class="lineNum">    1020</span>              : </span>
+<span id="L1021"><span class="lineNum">    1021</span> <span class="tlaUNC">           0 : void PropertiesPanelAbstractModel::endCommand()</span></span>
+<span id="L1022"><span class="lineNum">    1022</span>              : {</span>
+<span id="L1023"><span class="lineNum">    1023</span> <span class="tlaUNC">           0 :     if (undoStack()) {</span></span>
+<span id="L1024"><span class="lineNum">    1024</span> <span class="tlaUNC">           0 :         undoStack()-&gt;commitChanges();</span></span>
+<span id="L1025"><span class="lineNum">    1025</span>              :     }</span>
+<span id="L1026"><span class="lineNum">    1026</span>              : </span>
+<span id="L1027"><span class="lineNum">    1027</span> <span class="tlaUNC">           0 :     m_shouldUpdateOnScoreChange = true;</span></span>
+<span id="L1028"><span class="lineNum">    1028</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1029"><span class="lineNum">    1029</span>              : </span>
+<span id="L1030"><span class="lineNum">    1030</span> <span class="tlaUNC">           0 : INotationPtr PropertiesPanelAbstractModel::currentNotation() const</span></span>
+<span id="L1031"><span class="lineNum">    1031</span>              : {</span>
+<span id="L1032"><span class="lineNum">    1032</span> <span class="tlaUNC">           0 :     return context()-&gt;currentNotation();</span></span>
+<span id="L1033"><span class="lineNum">    1033</span>              : }</span>
+<span id="L1034"><span class="lineNum">    1034</span>              : </span>
+<span id="L1035"><span class="lineNum">    1035</span> <span class="tlaUNC">           0 : bool PropertiesPanelAbstractModel::isMasterNotation() const</span></span>
+<span id="L1036"><span class="lineNum">    1036</span>              : {</span>
+<span id="L1037"><span class="lineNum">    1037</span> <span class="tlaUNC">           0 :     INotationPtr notation = currentNotation();</span></span>
+<span id="L1038"><span class="lineNum">    1038</span> <span class="tlaUNC">           0 :     if (!notation) {</span></span>
+<span id="L1039"><span class="lineNum">    1039</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L1040"><span class="lineNum">    1040</span>              :     }</span>
+<span id="L1041"><span class="lineNum">    1041</span>              : </span>
+<span id="L1042"><span class="lineNum">    1042</span> <span class="tlaUNC">           0 :     return notation-&gt;isMaster();</span></span>
+<span id="L1043"><span class="lineNum">    1043</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1044"><span class="lineNum">    1044</span>              : </span>
+<span id="L1045"><span class="lineNum">    1045</span> <span class="tlaUNC">           0 : INotationSelectionPtr PropertiesPanelAbstractModel::selection() const</span></span>
+<span id="L1046"><span class="lineNum">    1046</span>              : {</span>
+<span id="L1047"><span class="lineNum">    1047</span> <span class="tlaUNC">           0 :     INotationPtr notation = currentNotation();</span></span>
+<span id="L1048"><span class="lineNum">    1048</span> <span class="tlaUNC">           0 :     return notation ? notation-&gt;interaction()-&gt;selection() : nullptr;</span></span>
+<span id="L1049"><span class="lineNum">    1049</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1050"><span class="lineNum">    1050</span>              : </span>
+<span id="L1051"><span class="lineNum">    1051</span> <span class="tlaUNC">           0 : void PropertiesPanelAbstractModel::updateNotation()</span></span>
+<span id="L1052"><span class="lineNum">    1052</span>              : {</span>
+<span id="L1053"><span class="lineNum">    1053</span> <span class="tlaUNC">           0 :     if (!currentNotation()) {</span></span>
+<span id="L1054"><span class="lineNum">    1054</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1055"><span class="lineNum">    1055</span>              :     }</span>
+<span id="L1056"><span class="lineNum">    1056</span>              : </span>
+<span id="L1057"><span class="lineNum">    1057</span> <span class="tlaUNC">           0 :     currentNotation()-&gt;notationChanged().send(muse::RectF());</span></span>
+<span id="L1058"><span class="lineNum">    1058</span>              : }</span>
         </pre>
               </td>
             </tr>

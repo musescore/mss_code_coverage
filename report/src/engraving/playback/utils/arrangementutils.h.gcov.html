@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -89,22 +89,22 @@
 <span id="L31"><span class="lineNum">      31</span>              : #include &quot;../../types/constants.h&quot;</span>
 <span id="L32"><span class="lineNum">      32</span>              : </span>
 <span id="L33"><span class="lineNum">      33</span>              : namespace mu::engraving {</span>
-<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC tlaBgGNC">        4364 : inline muse::mpe::timestamp_t timestampFromTicks(const Score* score, const int tick)</span></span>
+<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC tlaBgGNC">        4592 : inline muse::mpe::timestamp_t timestampFromTicks(const Score* score, const int tick)</span></span>
 <span id="L35"><span class="lineNum">      35</span>              : {</span>
-<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">        4364 :     return score-&gt;tempoTimeline().utick2utime(tick) * 1000000;</span></span>
+<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">        4592 :     return score-&gt;tempoTimeline().utick2utime(tick) * 1000000;</span></span>
 <span id="L37"><span class="lineNum">      37</span>              : }</span>
 <span id="L38"><span class="lineNum">      38</span>              : </span>
-<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">         731 : inline int timestampToTick(const Score* score, const muse::mpe::timestamp_t timestamp)</span></span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">         735 : inline int timestampToTick(const Score* score, const muse::mpe::timestamp_t timestamp)</span></span>
 <span id="L40"><span class="lineNum">      40</span>              : {</span>
-<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         731 :     return score-&gt;tempoTimeline().utime2utick(timestamp / 1000000.0);</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         735 :     return score-&gt;tempoTimeline().utime2utick(timestamp / 1000000.0);</span></span>
 <span id="L42"><span class="lineNum">      42</span>              : }</span>
 <span id="L43"><span class="lineNum">      43</span>              : </span>
 <span id="L44"><span class="lineNum">      44</span>              : // Returns the pause at `tick` in microseconds, or 0</span>
-<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">        1623 : inline muse::mpe::duration_t pauseUs(const Score* score, const int tick, const int tickPositionOffset)</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">        1697 : inline muse::mpe::duration_t pauseUs(const Score* score, const int tick, const int tickPositionOffset)</span></span>
 <span id="L46"><span class="lineNum">      46</span>              : {</span>
-<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">        1623 :     const PausesMap&amp; pauses = score-&gt;tempoTimeline().pauses();</span></span>
-<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">        1623 :     const auto pauseIt = pauses.find(tick + tickPositionOffset);</span></span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">        1623 :     return pauseIt == pauses.end() ? 0 : pauseIt-&gt;second* 1000000;</span></span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">        1697 :     const PausesMap&amp; pauses = score-&gt;tempoTimeline().pauses();</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">        1697 :     const auto pauseIt = pauses.find(tick + tickPositionOffset);</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">        1697 :     return pauseIt == pauses.end() ? 0 : pauseIt-&gt;second* 1000000;</span></span>
 <span id="L50"><span class="lineNum">      50</span>              : }</span>
 <span id="L51"><span class="lineNum">      51</span>              : </span>
 <span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">          45 : inline muse::mpe::duration_t durationFromStartAndEndTick(const Score* score, const int startTick, const int endTick,</span></span>
@@ -123,25 +123,25 @@
 <span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">          45 :     return durationFromStartAndEndTick(score, startTick, startTick + durationTicks, tickPositionOffset);</span></span>
 <span id="L66"><span class="lineNum">      66</span>              : }</span>
 <span id="L67"><span class="lineNum">      67</span>              : </span>
-<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">        1578 : inline muse::mpe::TimestampAndDuration timestampAndDurationFromStartAndDurationTicks(const Score* score,</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">        1652 : inline muse::mpe::TimestampAndDuration timestampAndDurationFromStartAndDurationTicks(const Score* score,</span></span>
 <span id="L69"><span class="lineNum">      69</span>              :                                                                                      const int startTick, const int durationTicks,</span>
 <span id="L70"><span class="lineNum">      70</span>              :                                                                                      const int tickPositionOffset)</span>
 <span id="L71"><span class="lineNum">      71</span>              : {</span>
-<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">        1578 :     int startTickWithOffset = startTick + tickPositionOffset;</span></span>
-<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">        1578 :     muse::mpe::timestamp_t startTimestamp = timestampFromTicks(score, startTickWithOffset);</span></span>
-<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">        1578 :     muse::mpe::timestamp_t endTimestamp = timestampFromTicks(score, startTickWithOffset + durationTicks);</span></span>
-<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">        1578 :     muse::mpe::duration_t pause = pauseUs(score, startTick + durationTicks, tickPositionOffset);</span></span>
-<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">        1578 :     muse::mpe::duration_t duration = endTimestamp - startTimestamp - pause;</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">        1652 :     int startTickWithOffset = startTick + tickPositionOffset;</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">        1652 :     muse::mpe::timestamp_t startTimestamp = timestampFromTicks(score, startTickWithOffset);</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">        1652 :     muse::mpe::timestamp_t endTimestamp = timestampFromTicks(score, startTickWithOffset + durationTicks);</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">        1652 :     muse::mpe::duration_t pause = pauseUs(score, startTick + durationTicks, tickPositionOffset);</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">        1652 :     muse::mpe::duration_t duration = endTimestamp - startTimestamp - pause;</span></span>
 <span id="L77"><span class="lineNum">      77</span>              : </span>
-<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">        1578 :     return { startTimestamp, duration };</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">        1652 :     return { startTimestamp, duration };</span></span>
 <span id="L79"><span class="lineNum">      79</span>              : }</span>
 <span id="L80"><span class="lineNum">      80</span>              : </span>
-<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">         675 : inline muse::mpe::duration_t durationFromTempoAndTicks(const double beatsPerSecond, const int durationTicks,</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">         754 : inline muse::mpe::duration_t durationFromTempoAndTicks(const double beatsPerSecond, const int durationTicks,</span></span>
 <span id="L82"><span class="lineNum">      82</span>              :                                                        const int ticksPerBeat = Constants::DIVISION)</span>
 <span id="L83"><span class="lineNum">      83</span>              : {</span>
-<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">         675 :     const double beatsNumber = static_cast&lt;double&gt;(durationTicks) / static_cast&lt;double&gt;(ticksPerBeat);</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">         754 :     const double beatsNumber = static_cast&lt;double&gt;(durationTicks) / static_cast&lt;double&gt;(ticksPerBeat);</span></span>
 <span id="L85"><span class="lineNum">      85</span>              : </span>
-<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">         675 :     return (beatsNumber / beatsPerSecond) * 1000000;</span></span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">         754 :     return (beatsNumber / beatsPerSecond) * 1000000;</span></span>
 <span id="L87"><span class="lineNum">      87</span>              : }</span>
 <span id="L88"><span class="lineNum">      88</span>              : </span>
 <span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">           4 : inline int ticksFromTempoAndDuration(const double beatsPerSecond, const muse::mpe::duration_t duration,</span></span>

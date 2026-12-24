@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -94,13 +94,13 @@
 <span id="L36"><span class="lineNum">      36</span>              : </span>
 <span id="L37"><span class="lineNum">      37</span>              : static constexpr int MIN_TEMPO_RESAMPLE_STEPS = 8;</span>
 <span id="L38"><span class="lineNum">      38</span>              : </span>
-<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC tlaBgGNC">         392 : static TempoValues resampleTempoValues(const AutomationCurve&amp; tempoCurve)</span></span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC tlaBgGNC">         402 : static TempoValues resampleTempoValues(const AutomationCurve&amp; tempoCurve)</span></span>
 <span id="L40"><span class="lineNum">      40</span>              : {</span>
-<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         395 :     TRACEFUNC;</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         405 :     TRACEFUNC;</span></span>
 <span id="L42"><span class="lineNum">      42</span>              : </span>
 <span id="L43"><span class="lineNum">      43</span>              :     // No tempo markings at all - hold the default tempo</span>
-<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">         392 :     if (tempoCurve.empty()) {</span></span>
-<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">         783 :         return { { 0, Constants::DEFAULT_TEMPO.val } };</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">         402 :     if (tempoCurve.empty()) {</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">         813 :         return { { 0, Constants::DEFAULT_TEMPO.val } };</span></span>
 <span id="L46"><span class="lineNum">      46</span>              :     }</span>
 <span id="L47"><span class="lineNum">      47</span>              : </span>
 <span id="L48"><span class="lineNum">      48</span>              :     // Start with every authored point, denormalized back to bps,</span>
@@ -182,73 +182,73 @@
 <span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">          50 :     std::merge(authored.begin(), authored.end(), resampled.begin(), resampled.end(), std::back_inserter(merged),</span></span>
 <span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">        1519 :                [](const std::pair&lt;int, double&gt;&amp; a, const std::pair&lt;int, double&gt;&amp; b) { return a.first &lt; b.first; });</span></span>
 <span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">          50 :     return merged;</span></span>
-<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">         392 : }</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">         402 : }</span></span>
 <span id="L128"><span class="lineNum">     128</span>              : </span>
 <span id="L129"><span class="lineNum">     129</span>              : template&lt;typename T, typename Proj&gt;</span>
-<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">        8087 : static size_t findPointIndex(const std::vector&lt;TempoTimePoint&gt;&amp; points, T value, size_t&amp; hint, Proj proj)</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">        8488 : static size_t findPointIndex(const std::vector&lt;TempoTimePoint&gt;&amp; points, T value, size_t&amp; hint, Proj proj)</span></span>
 <span id="L131"><span class="lineNum">     131</span>              : {</span>
-<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">        8087 :     const bool hintValid = value &gt;= proj(points[hint])</span></span>
-<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">        8087 :                            &amp;&amp; (hint + 1 == points.size() || value &lt; proj(points[hint + 1]));</span></span>
-<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">        8087 :     if (!hintValid) {</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">        8488 :     const bool hintValid = value &gt;= proj(points[hint])</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">        8488 :                            &amp;&amp; (hint + 1 == points.size() || value &lt; proj(points[hint + 1]));</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">        8488 :     if (!hintValid) {</span></span>
 <span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">         288 :         const auto it = std::upper_bound(points.begin(), points.end(), value,</span></span>
 <span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">        1262 :                                          [proj](T v, const TempoTimePoint&amp; p) { return v &lt; proj(p); });</span></span>
 <span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">         576 :         hint = it == points.begin() ? 0 : size_t(std::prev(it) - points.begin());</span></span>
 <span id="L138"><span class="lineNum">     138</span>              :     }</span>
 <span id="L139"><span class="lineNum">     139</span>              : </span>
-<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">        8087 :     return hint;</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">        8488 :     return hint;</span></span>
 <span id="L141"><span class="lineNum">     141</span>              : }</span>
 <span id="L142"><span class="lineNum">     142</span>              : </span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">        7010 : static double timeAt(const TempoTimePoint&amp; from, int utick)</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">        7238 : static double timeAt(const TempoTimePoint&amp; from, int utick)</span></span>
 <span id="L144"><span class="lineNum">     144</span>              : {</span>
-<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">        7010 :     return from.time + double(utick - from.utick) / (Constants::DIVISION * from.bps);</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">        7238 :     return from.time + double(utick - from.utick) / (Constants::DIVISION * from.bps);</span></span>
 <span id="L146"><span class="lineNum">     146</span>              : }</span>
 <span id="L147"><span class="lineNum">     147</span>              : </span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">        7017 : static double scaledTime(double nominalTime, double pauseSum, double multiplier)</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">        7253 : static double scaledTime(double nominalTime, double pauseSum, double multiplier)</span></span>
 <span id="L149"><span class="lineNum">     149</span>              : {</span>
-<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">        7017 :     return (nominalTime - pauseSum) / multiplier + pauseSum;</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">        7253 :     return (nominalTime - pauseSum) / multiplier + pauseSum;</span></span>
 <span id="L151"><span class="lineNum">     151</span>              : }</span>
 <span id="L152"><span class="lineNum">     152</span>              : </span>
-<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">         392 : void TempoTimeline::rebuild(const AutomationCurve&amp; tempoCurve, const PausesMap&amp; pauses)</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">         402 : void TempoTimeline::rebuild(const AutomationCurve&amp; tempoCurve, const PausesMap&amp; pauses)</span></span>
 <span id="L154"><span class="lineNum">     154</span>              : {</span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">         392 :     rebuild(resampleTempoValues(tempoCurve), pauses);</span></span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">         392 : }</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">         402 :     rebuild(resampleTempoValues(tempoCurve), pauses);</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">         402 : }</span></span>
 <span id="L157"><span class="lineNum">     157</span>              : </span>
-<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">         394 : void TempoTimeline::rebuild(const TempoValues&amp; tempoValues, const PausesMap&amp; pauses)</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">         404 : void TempoTimeline::rebuild(const TempoValues&amp; tempoValues, const PausesMap&amp; pauses)</span></span>
 <span id="L159"><span class="lineNum">     159</span>              : {</span>
-<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">         397 :     TRACEFUNC;</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">         407 :     TRACEFUNC;</span></span>
 <span id="L161"><span class="lineNum">     161</span>              : </span>
-<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">         394 :     m_points.clear();</span></span>
-<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">         394 :     m_pauses = pauses;</span></span>
-<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">         394 :     m_utick2utimeHint = 0;</span></span>
-<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">         394 :     m_utime2utickHint = 0;</span></span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">         394 :     m_tempoHint = 0;</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">         404 :     m_points.clear();</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">         404 :     m_pauses = pauses;</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">         404 :     m_utick2utimeHint = 0;</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">         404 :     m_utime2utickHint = 0;</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">         404 :     m_tempoHint = 0;</span></span>
 <span id="L167"><span class="lineNum">     167</span>              : </span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">         394 :     m_points.reserve(tempoValues.size() + pauses.size());</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">         404 :     m_points.reserve(tempoValues.size() + pauses.size());</span></span>
 <span id="L169"><span class="lineNum">     169</span>              : </span>
 <span id="L170"><span class="lineNum">     170</span>              :     // The default tempo applies before the first value</span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">         394 :     const bool usesDefaultTempo = tempoValues.empty() || tempoValues.begin()-&gt;first &gt; 0;</span></span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">         394 :     double maxBps = usesDefaultTempo ? Constants::DEFAULT_TEMPO.val : Constants::MIN_TEMPO.val;</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">         404 :     const bool usesDefaultTempo = tempoValues.empty() || tempoValues.begin()-&gt;first &gt; 0;</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">         404 :     double maxBps = usesDefaultTempo ? Constants::DEFAULT_TEMPO.val : Constants::MIN_TEMPO.val;</span></span>
 <span id="L173"><span class="lineNum">     173</span>              : </span>
 <span id="L174"><span class="lineNum">     174</span>              :     // Merge-walk values (tick-&gt;bps) and pauses (tick-&gt;held seconds) by tick in one pass</span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">         394 :     auto vit = tempoValues.begin();</span></span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">         394 :     auto pit = pauses.begin();</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">         404 :     auto vit = tempoValues.begin();</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">         404 :     auto pit = pauses.begin();</span></span>
 <span id="L177"><span class="lineNum">     177</span>              : </span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">        2840 :     while (vit != tempoValues.end() || pit != pauses.end()) {</span></span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">        2052 :         const bool valueIsNext = pit == pauses.end() || (vit != tempoValues.end() &amp;&amp; vit-&gt;first &lt;= pit-&gt;first);</span></span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">        2052 :         const int utick = valueIsNext ? vit-&gt;first : pit-&gt;first;</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">        2870 :     while (vit != tempoValues.end() || pit != pauses.end()) {</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">        2062 :         const bool valueIsNext = pit == pauses.end() || (vit != tempoValues.end() &amp;&amp; vit-&gt;first &lt;= pit-&gt;first);</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">        2062 :         const int utick = valueIsNext ? vit-&gt;first : pit-&gt;first;</span></span>
 <span id="L181"><span class="lineNum">     181</span>              : </span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">        2052 :         if (valueIsNext) {</span></span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">        1979 :             const double time = m_points.empty() ? 0.0 : timeAt(m_points.back(), utick);</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">        2062 :         if (valueIsNext) {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">        1989 :             const double time = m_points.empty() ? 0.0 : timeAt(m_points.back(), utick);</span></span>
 <span id="L184"><span class="lineNum">     184</span>              :             // Clamp to the valid tempo range so a zero/negative bps can't make time math divide by zero</span>
-<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">        1979 :             const double bps = std::clamp(vit-&gt;second, Constants::MIN_TEMPO.val, Constants::MAX_TEMPO.val);</span></span>
-<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">        1979 :             const double pauseSum = m_points.empty() ? 0.0 : m_points.back().pauseSum;</span></span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">        1979 :             m_points.push_back({ utick, time, bps, 0.0, pauseSum });</span></span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">        1979 :             maxBps = std::max(maxBps, bps);</span></span>
-<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">        1979 :             ++vit;</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">        1989 :             const double bps = std::clamp(vit-&gt;second, Constants::MIN_TEMPO.val, Constants::MAX_TEMPO.val);</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">        1989 :             const double pauseSum = m_points.empty() ? 0.0 : m_points.back().pauseSum;</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">        1989 :             m_points.push_back({ utick, time, bps, 0.0, pauseSum });</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">        1989 :             maxBps = std::max(maxBps, bps);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">        1989 :             ++vit;</span></span>
 <span id="L190"><span class="lineNum">     190</span>              :         }</span>
 <span id="L191"><span class="lineNum">     191</span>              : </span>
 <span id="L192"><span class="lineNum">     192</span>              :         // A pause can land on the same tick as the value point just emitted above</span>
-<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">        2052 :         if (pit != pauses.end() &amp;&amp; pit-&gt;first == utick) {</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">        2062 :         if (pit != pauses.end() &amp;&amp; pit-&gt;first == utick) {</span></span>
 <span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">         118 :             if (m_points.empty()) {</span></span>
 <span id="L195"><span class="lineNum">     195</span>              :                 // No tempo value at or before this pause - anchor with the default tempo</span>
 <span id="L196"><span class="lineNum">     196</span> <span class="tlaUNC tlaBgUNC">           0 :                 m_points.push_back({ utick, 0.0, Constants::DEFAULT_TEMPO.val, 0.0, 0.0 });</span></span>
@@ -259,52 +259,52 @@
 <span id="L201"><span class="lineNum">     201</span>              :         }</span>
 <span id="L202"><span class="lineNum">     202</span>              :     }</span>
 <span id="L203"><span class="lineNum">     203</span>              : </span>
-<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">         394 :     m_maxTempo = maxBps;</span></span>
-<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">         394 : }</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">         404 :     m_maxTempo = maxBps;</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">         404 : }</span></span>
 <span id="L206"><span class="lineNum">     206</span>              : </span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">        5307 : double TempoTimeline::utick2utime(int utick) const</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">        5535 : double TempoTimeline::utick2utime(int utick) const</span></span>
 <span id="L208"><span class="lineNum">     208</span>              : {</span>
-<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">        5307 :     if (m_points.empty()) {</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">        5535 :     if (m_points.empty()) {</span></span>
 <span id="L210"><span class="lineNum">     210</span> <span class="tlaUNC tlaBgUNC">           0 :         return 0.;</span></span>
 <span id="L211"><span class="lineNum">     211</span>              :     }</span>
 <span id="L212"><span class="lineNum">     212</span>              : </span>
-<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC tlaBgGNC">       11611 :     const size_t idx = findPointIndex(m_points, utick, m_utick2utimeHint, [](const TempoTimePoint&amp; p) { return p.utick; });</span></span>
-<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">        5307 :     const TempoTimePoint&amp; from = m_points[idx];</span></span>
-<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">        5307 :     return scaledTime(timeAt(from, utick), from.pauseSum, m_tempoMultiplier.val);</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC tlaBgGNC">       12067 :     const size_t idx = findPointIndex(m_points, utick, m_utick2utimeHint, [](const TempoTimePoint&amp; p) { return p.utick; });</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">        5535 :     const TempoTimePoint&amp; from = m_points[idx];</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">        5535 :     return scaledTime(timeAt(from, utick), from.pauseSum, m_tempoMultiplier.val);</span></span>
 <span id="L216"><span class="lineNum">     216</span>              : }</span>
 <span id="L217"><span class="lineNum">     217</span>              : </span>
-<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">         770 : int TempoTimeline::utime2utick(double time) const</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">         774 : int TempoTimeline::utime2utick(double time) const</span></span>
 <span id="L219"><span class="lineNum">     219</span>              : {</span>
-<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">         770 :     const size_t n = m_points.size();</span></span>
-<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">         770 :     if (n == 0) {</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">         774 :     const size_t n = m_points.size();</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">         774 :     if (n == 0) {</span></span>
 <span id="L222"><span class="lineNum">     222</span> <span class="tlaUNC tlaBgUNC">           0 :         return 0;</span></span>
 <span id="L223"><span class="lineNum">     223</span>              :     }</span>
 <span id="L224"><span class="lineNum">     224</span>              : </span>
-<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC tlaBgGNC">         770 :     const double multiplier = m_tempoMultiplier.val;</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC tlaBgGNC">         774 :     const double multiplier = m_tempoMultiplier.val;</span></span>
 <span id="L226"><span class="lineNum">     226</span>              : </span>
-<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">         770 :     const size_t idx = findPointIndex(m_points, time, m_utime2utickHint,</span></span>
-<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">         934 :                                       [multiplier](const TempoTimePoint&amp; p) { return scaledTime(p.time, p.pauseSum, multiplier); });</span></span>
-<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">         770 :     const TempoTimePoint&amp; from = m_points[idx];</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">         774 :     const size_t idx = findPointIndex(m_points, time, m_utime2utickHint,</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">         938 :                                       [multiplier](const TempoTimePoint&amp; p) { return scaledTime(p.time, p.pauseSum, multiplier); });</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">         774 :     const TempoTimePoint&amp; from = m_points[idx];</span></span>
 <span id="L230"><span class="lineNum">     230</span>              : </span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">         770 :     if (idx + 1 &lt; n) {</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">         774 :     if (idx + 1 &lt; n) {</span></span>
 <span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">          59 :         const TempoTimePoint&amp; next = m_points[idx + 1];</span></span>
 <span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">          59 :         if (!muse::RealIsNull(next.pause) &amp;&amp; time &gt;= scaledTime(next.time, next.pauseSum, multiplier) - next.pause) {</span></span>
 <span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           4 :             return next.utick; // still inside next's pause window: hold there</span></span>
 <span id="L235"><span class="lineNum">     235</span>              :         }</span>
 <span id="L236"><span class="lineNum">     236</span>              :     }</span>
 <span id="L237"><span class="lineNum">     237</span>              : </span>
-<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">         766 :     const double elapsed = (time - scaledTime(from.time, from.pauseSum, multiplier)) * multiplier;</span></span>
-<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">         766 :     return from.utick + int(std::lround(elapsed * Constants::DIVISION * from.bps));</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">         770 :     const double elapsed = (time - scaledTime(from.time, from.pauseSum, multiplier)) * multiplier;</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">         770 :     return from.utick + int(std::lround(elapsed * Constants::DIVISION * from.bps));</span></span>
 <span id="L240"><span class="lineNum">     240</span>              : }</span>
 <span id="L241"><span class="lineNum">     241</span>              : </span>
-<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">        2010 : BeatsPerSecond TempoTimeline::tempo(int utick) const</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">        2179 : BeatsPerSecond TempoTimeline::tempo(int utick) const</span></span>
 <span id="L243"><span class="lineNum">     243</span>              : {</span>
-<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">        2010 :     if (m_points.empty()) {</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">        2179 :     if (m_points.empty()) {</span></span>
 <span id="L245"><span class="lineNum">     245</span> <span class="tlaUNC tlaBgUNC">           0 :         return Constants::DEFAULT_TEMPO;</span></span>
 <span id="L246"><span class="lineNum">     246</span>              :     }</span>
 <span id="L247"><span class="lineNum">     247</span>              : </span>
-<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC tlaBgGNC">        4591 :     const size_t idx = findPointIndex(m_points, utick, m_tempoHint, [](const TempoTimePoint&amp; p) { return p.utick; });</span></span>
-<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">        2010 :     return BeatsPerSecond(m_points[idx].bps);</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC tlaBgGNC">        4929 :     const size_t idx = findPointIndex(m_points, utick, m_tempoHint, [](const TempoTimePoint&amp; p) { return p.utick; });</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">        2179 :     return BeatsPerSecond(m_points[idx].bps);</span></span>
 <span id="L250"><span class="lineNum">     250</span>              : }</span>
 <span id="L251"><span class="lineNum">     251</span>              : </span>
 <span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">          57 : void TempoTimeline::setTempoMultiplier(const BeatsPerSecond&amp; bps)</span></span>

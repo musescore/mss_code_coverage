@@ -31,13 +31,13 @@
             <td class="headerValue">filtered_coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryLo">47.9&nbsp;%</td>
-            <td class="headerCovTableEntry">240</td>
+            <td class="headerCovTableEntryLo">47.5&nbsp;%</td>
+            <td class="headerCovTableEntry">242</td>
             <td class="headerCovTableEntry">115</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -312,9 +312,9 @@
 <span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">          19 :     return size;</span></span>
 <span id="L255"><span class="lineNum">     255</span>              : }</span>
 <span id="L256"><span class="lineNum">     256</span>              : </span>
-<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">        1218 : bool EngravingConfiguration::canLayoutIcons() const</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">        1222 : bool EngravingConfiguration::canLayoutIcons() const</span></span>
 <span id="L258"><span class="lineNum">     258</span>              : {</span>
-<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">        1218 :     return uiConfiguration() != nullptr;</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">        1222 :     return uiConfiguration() != nullptr;</span></span>
 <span id="L260"><span class="lineNum">     260</span>              : }</span>
 <span id="L261"><span class="lineNum">     261</span>              : </span>
 <span id="L262"><span class="lineNum">     262</span> <span class="tlaUNC tlaBgUNC">           0 : muse::String EngravingConfiguration::iconsFontFamily() const</span></span>
@@ -322,9 +322,9 @@
 <span id="L264"><span class="lineNum">     264</span> <span class="tlaUNC">           0 :     return uiConfiguration() ? String::fromStdString(uiConfiguration()-&gt;iconsFontFamily()) : String();</span></span>
 <span id="L265"><span class="lineNum">     265</span>              : }</span>
 <span id="L266"><span class="lineNum">     266</span>              : </span>
-<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC tlaBgGNC">      467705 : Color EngravingConfiguration::defaultColor() const</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC tlaBgGNC">      475298 : Color EngravingConfiguration::defaultColor() const</span></span>
 <span id="L268"><span class="lineNum">     268</span>              : {</span>
-<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">      467705 :     return Color::BLACK;</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">      475298 :     return Color::BLACK;</span></span>
 <span id="L270"><span class="lineNum">     270</span>              : }</span>
 <span id="L271"><span class="lineNum">     271</span>              : </span>
 <span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">          76 : Color EngravingConfiguration::displayedDefaultColor(bool inverted) const</span></span>
@@ -432,9 +432,9 @@
 <span id="L374"><span class="lineNum">     374</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(VOICE_COLORS[voiceIndex].key, Val(color.toQColor()));</span></span>
 <span id="L375"><span class="lineNum">     375</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L376"><span class="lineNum">     376</span>              : </span>
-<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC tlaBgGNC">           3 : muse::async::Channel&lt;voice_idx_t, Color&gt; EngravingConfiguration::selectionColorChanged() const</span></span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC tlaBgGNC">           7 : muse::async::Channel&lt;voice_idx_t, Color&gt; EngravingConfiguration::selectionColorChanged() const</span></span>
 <span id="L378"><span class="lineNum">     378</span>              : {</span>
-<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">           3 :     return m_voiceColorChanged;</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">           7 :     return m_voiceColorChanged;</span></span>
 <span id="L380"><span class="lineNum">     380</span>              : }</span>
 <span id="L381"><span class="lineNum">     381</span>              : </span>
 <span id="L382"><span class="lineNum">     382</span> <span class="tlaUNC tlaBgUNC">           0 : Color EngravingConfiguration::highlightSelectionColor(voice_idx_t voice) const</span></span>
@@ -442,144 +442,149 @@
 <span id="L384"><span class="lineNum">     384</span> <span class="tlaUNC">           0 :     return Color::fromQColor(selectionColor(voice).toQColor().lighter(135));</span></span>
 <span id="L385"><span class="lineNum">     385</span>              : }</span>
 <span id="L386"><span class="lineNum">     386</span>              : </span>
-<span id="L387"><span class="lineNum">     387</span> <span class="tlaUNC">           0 : bool EngravingConfiguration::dynamicsApplyToAllVoices() const</span></span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaUNC">           0 : Color EngravingConfiguration::highlightCriticalColor() const</span></span>
 <span id="L388"><span class="lineNum">     388</span>              : {</span>
-<span id="L389"><span class="lineNum">     389</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(DYNAMICS_APPLY_TO_ALL_VOICES).toBool();</span></span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaUNC">           0 :     return Color::fromQColor(criticalColor().toQColor().lighter(135));</span></span>
 <span id="L390"><span class="lineNum">     390</span>              : }</span>
 <span id="L391"><span class="lineNum">     391</span>              : </span>
-<span id="L392"><span class="lineNum">     392</span> <span class="tlaUNC">           0 : void EngravingConfiguration::setDynamicsApplyToAllVoices(bool v)</span></span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaUNC">           0 : bool EngravingConfiguration::dynamicsApplyToAllVoices() const</span></span>
 <span id="L393"><span class="lineNum">     393</span>              : {</span>
-<span id="L394"><span class="lineNum">     394</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(DYNAMICS_APPLY_TO_ALL_VOICES, Val(v));</span></span>
-<span id="L395"><span class="lineNum">     395</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(DYNAMICS_APPLY_TO_ALL_VOICES).toBool();</span></span>
+<span id="L395"><span class="lineNum">     395</span>              : }</span>
 <span id="L396"><span class="lineNum">     396</span>              : </span>
-<span id="L397"><span class="lineNum">     397</span> <span class="tlaUNC">           0 : muse::async::Channel&lt;bool&gt; EngravingConfiguration::dynamicsApplyToAllVoicesChanged() const</span></span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaUNC">           0 : void EngravingConfiguration::setDynamicsApplyToAllVoices(bool v)</span></span>
 <span id="L398"><span class="lineNum">     398</span>              : {</span>
-<span id="L399"><span class="lineNum">     399</span> <span class="tlaUNC">           0 :     return m_dynamicsApplyToAllVoicesChanged;</span></span>
-<span id="L400"><span class="lineNum">     400</span>              : }</span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(DYNAMICS_APPLY_TO_ALL_VOICES, Val(v));</span></span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L401"><span class="lineNum">     401</span>              : </span>
-<span id="L402"><span class="lineNum">     402</span> <span class="tlaUNC">           0 : bool EngravingConfiguration::autoUpdateFretboardDiagrams() const</span></span>
+<span id="L402"><span class="lineNum">     402</span> <span class="tlaUNC">           0 : muse::async::Channel&lt;bool&gt; EngravingConfiguration::dynamicsApplyToAllVoicesChanged() const</span></span>
 <span id="L403"><span class="lineNum">     403</span>              : {</span>
-<span id="L404"><span class="lineNum">     404</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(FRETBOARD_DIAGRAMS_AUTO_UPDATE).toBool();</span></span>
+<span id="L404"><span class="lineNum">     404</span> <span class="tlaUNC">           0 :     return m_dynamicsApplyToAllVoicesChanged;</span></span>
 <span id="L405"><span class="lineNum">     405</span>              : }</span>
 <span id="L406"><span class="lineNum">     406</span>              : </span>
-<span id="L407"><span class="lineNum">     407</span> <span class="tlaUNC">           0 : void EngravingConfiguration::setAutoUpdateFretboardDiagrams(bool v)</span></span>
+<span id="L407"><span class="lineNum">     407</span> <span class="tlaUNC">           0 : bool EngravingConfiguration::autoUpdateFretboardDiagrams() const</span></span>
 <span id="L408"><span class="lineNum">     408</span>              : {</span>
-<span id="L409"><span class="lineNum">     409</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(FRETBOARD_DIAGRAMS_AUTO_UPDATE, Val(v));</span></span>
-<span id="L410"><span class="lineNum">     410</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L409"><span class="lineNum">     409</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(FRETBOARD_DIAGRAMS_AUTO_UPDATE).toBool();</span></span>
+<span id="L410"><span class="lineNum">     410</span>              : }</span>
 <span id="L411"><span class="lineNum">     411</span>              : </span>
-<span id="L412"><span class="lineNum">     412</span> <span class="tlaUNC">           0 : muse::async::Channel&lt;bool&gt; EngravingConfiguration::autoUpdateFretboardDiagramsChanged() const</span></span>
+<span id="L412"><span class="lineNum">     412</span> <span class="tlaUNC">           0 : void EngravingConfiguration::setAutoUpdateFretboardDiagrams(bool v)</span></span>
 <span id="L413"><span class="lineNum">     413</span>              : {</span>
-<span id="L414"><span class="lineNum">     414</span> <span class="tlaUNC">           0 :     return m_fretboardDiagramsAutoUpdateChanged;</span></span>
-<span id="L415"><span class="lineNum">     415</span>              : }</span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(FRETBOARD_DIAGRAMS_AUTO_UPDATE, Val(v));</span></span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L416"><span class="lineNum">     416</span>              : </span>
-<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC tlaBgGNC">           2 : Color EngravingConfiguration::formattingColor() const</span></span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaUNC">           0 : muse::async::Channel&lt;bool&gt; EngravingConfiguration::autoUpdateFretboardDiagramsChanged() const</span></span>
 <span id="L418"><span class="lineNum">     418</span>              : {</span>
-<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">           2 :     return Color::fromQColor(settings()-&gt;value(FORMATTING_COLOR).toQColor());</span></span>
+<span id="L419"><span class="lineNum">     419</span> <span class="tlaUNC">           0 :     return m_fretboardDiagramsAutoUpdateChanged;</span></span>
 <span id="L420"><span class="lineNum">     420</span>              : }</span>
 <span id="L421"><span class="lineNum">     421</span>              : </span>
-<span id="L422"><span class="lineNum">     422</span> <span class="tlaGNC">           3 : muse::async::Channel&lt;Color&gt; EngravingConfiguration::formattingColorChanged() const</span></span>
+<span id="L422"><span class="lineNum">     422</span> <span class="tlaGNC tlaBgGNC">           2 : Color EngravingConfiguration::formattingColor() const</span></span>
 <span id="L423"><span class="lineNum">     423</span>              : {</span>
-<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">           3 :     return m_formattingColorChanged;</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">           2 :     return Color::fromQColor(settings()-&gt;value(FORMATTING_COLOR).toQColor());</span></span>
 <span id="L425"><span class="lineNum">     425</span>              : }</span>
 <span id="L426"><span class="lineNum">     426</span>              : </span>
-<span id="L427"><span class="lineNum">     427</span> <span class="tlaUNC tlaBgUNC">           0 : Color EngravingConfiguration::frameColor() const</span></span>
+<span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">           7 : muse::async::Channel&lt;Color&gt; EngravingConfiguration::formattingColorChanged() const</span></span>
 <span id="L428"><span class="lineNum">     428</span>              : {</span>
-<span id="L429"><span class="lineNum">     429</span> <span class="tlaUNC">           0 :     return Color::fromQColor(settings()-&gt;value(FRAME_COLOR).toQColor());</span></span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">           7 :     return m_formattingColorChanged;</span></span>
 <span id="L430"><span class="lineNum">     430</span>              : }</span>
 <span id="L431"><span class="lineNum">     431</span>              : </span>
-<span id="L432"><span class="lineNum">     432</span> <span class="tlaUNC">           0 : muse::async::Channel&lt;Color&gt; EngravingConfiguration::frameColorChanged() const</span></span>
+<span id="L432"><span class="lineNum">     432</span> <span class="tlaUNC tlaBgUNC">           0 : Color EngravingConfiguration::frameColor() const</span></span>
 <span id="L433"><span class="lineNum">     433</span>              : {</span>
-<span id="L434"><span class="lineNum">     434</span> <span class="tlaUNC">           0 :     return m_frameColorChanged;</span></span>
+<span id="L434"><span class="lineNum">     434</span> <span class="tlaUNC">           0 :     return Color::fromQColor(settings()-&gt;value(FRAME_COLOR).toQColor());</span></span>
 <span id="L435"><span class="lineNum">     435</span>              : }</span>
 <span id="L436"><span class="lineNum">     436</span>              : </span>
-<span id="L437"><span class="lineNum">     437</span> <span class="tlaGNC tlaBgGNC">           2 : Color EngravingConfiguration::scoreGreyColor() const</span></span>
+<span id="L437"><span class="lineNum">     437</span> <span class="tlaUNC">           0 : muse::async::Channel&lt;Color&gt; EngravingConfiguration::frameColorChanged() const</span></span>
 <span id="L438"><span class="lineNum">     438</span>              : {</span>
-<span id="L439"><span class="lineNum">     439</span> <span class="tlaGNC">           2 :     return Color::fromQColor(settings()-&gt;value(SCORE_GREY_COLOR).toQColor());</span></span>
+<span id="L439"><span class="lineNum">     439</span> <span class="tlaUNC">           0 :     return m_frameColorChanged;</span></span>
 <span id="L440"><span class="lineNum">     440</span>              : }</span>
 <span id="L441"><span class="lineNum">     441</span>              : </span>
-<span id="L442"><span class="lineNum">     442</span> <span class="tlaUNC tlaBgUNC">           0 : Color EngravingConfiguration::invisibleColor() const</span></span>
+<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC tlaBgGNC">           2 : Color EngravingConfiguration::scoreGreyColor() const</span></span>
 <span id="L443"><span class="lineNum">     443</span>              : {</span>
-<span id="L444"><span class="lineNum">     444</span> <span class="tlaUNC">           0 :     return Color::fromQColor(settings()-&gt;value(INVISIBLE_COLOR).toQColor());</span></span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">           2 :     return Color::fromQColor(settings()-&gt;value(SCORE_GREY_COLOR).toQColor());</span></span>
 <span id="L445"><span class="lineNum">     445</span>              : }</span>
 <span id="L446"><span class="lineNum">     446</span>              : </span>
-<span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC tlaBgGNC">           3 : muse::async::Channel&lt;Color&gt; EngravingConfiguration::invisibleColorChanged() const</span></span>
+<span id="L447"><span class="lineNum">     447</span> <span class="tlaUNC tlaBgUNC">           0 : Color EngravingConfiguration::invisibleColor() const</span></span>
 <span id="L448"><span class="lineNum">     448</span>              : {</span>
-<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">           3 :     return m_invisibleColorChanged;</span></span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaUNC">           0 :     return Color::fromQColor(settings()-&gt;value(INVISIBLE_COLOR).toQColor());</span></span>
 <span id="L450"><span class="lineNum">     450</span>              : }</span>
 <span id="L451"><span class="lineNum">     451</span>              : </span>
-<span id="L452"><span class="lineNum">     452</span> <span class="tlaUNC tlaBgUNC">           0 : Color EngravingConfiguration::unlinkedColor() const</span></span>
+<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC tlaBgGNC">           7 : muse::async::Channel&lt;Color&gt; EngravingConfiguration::invisibleColorChanged() const</span></span>
 <span id="L453"><span class="lineNum">     453</span>              : {</span>
-<span id="L454"><span class="lineNum">     454</span> <span class="tlaUNC">           0 :     return Color::fromQColor(settings()-&gt;value(UNLINKED_COLOR).toQColor());</span></span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">           7 :     return m_invisibleColorChanged;</span></span>
 <span id="L455"><span class="lineNum">     455</span>              : }</span>
 <span id="L456"><span class="lineNum">     456</span>              : </span>
-<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC tlaBgGNC">           3 : muse::async::Channel&lt;Color&gt; EngravingConfiguration::unlinkedColorChanged() const</span></span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaUNC tlaBgUNC">           0 : Color EngravingConfiguration::unlinkedColor() const</span></span>
 <span id="L458"><span class="lineNum">     458</span>              : {</span>
-<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">           3 :     return m_unlinkedColorChanged;</span></span>
+<span id="L459"><span class="lineNum">     459</span> <span class="tlaUNC">           0 :     return Color::fromQColor(settings()-&gt;value(UNLINKED_COLOR).toQColor());</span></span>
 <span id="L460"><span class="lineNum">     460</span>              : }</span>
 <span id="L461"><span class="lineNum">     461</span>              : </span>
-<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">     1473790 : const IEngravingConfiguration::DebuggingOptions&amp; EngravingConfiguration::debuggingOptions() const</span></span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC tlaBgGNC">           7 : muse::async::Channel&lt;Color&gt; EngravingConfiguration::unlinkedColorChanged() const</span></span>
 <span id="L463"><span class="lineNum">     463</span>              : {</span>
-<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">     1473790 :     return m_debuggingOptions.val;</span></span>
+<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">           7 :     return m_unlinkedColorChanged;</span></span>
 <span id="L465"><span class="lineNum">     465</span>              : }</span>
 <span id="L466"><span class="lineNum">     466</span>              : </span>
-<span id="L467"><span class="lineNum">     467</span> <span class="tlaUNC tlaBgUNC">           0 : void EngravingConfiguration::setDebuggingOptions(const DebuggingOptions&amp; options)</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">     1582800 : const IEngravingConfiguration::DebuggingOptions&amp; EngravingConfiguration::debuggingOptions() const</span></span>
 <span id="L468"><span class="lineNum">     468</span>              : {</span>
-<span id="L469"><span class="lineNum">     469</span> <span class="tlaUNC">           0 :     m_debuggingOptions.set(options);</span></span>
-<span id="L470"><span class="lineNum">     470</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">     1582800 :     return m_debuggingOptions.val;</span></span>
+<span id="L470"><span class="lineNum">     470</span>              : }</span>
 <span id="L471"><span class="lineNum">     471</span>              : </span>
-<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC tlaBgGNC">           3 : muse::async::Notification EngravingConfiguration::debuggingOptionsChanged() const</span></span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaUNC tlaBgUNC">           0 : void EngravingConfiguration::setDebuggingOptions(const DebuggingOptions&amp; options)</span></span>
 <span id="L473"><span class="lineNum">     473</span>              : {</span>
-<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">           3 :     return m_debuggingOptions.notification;</span></span>
-<span id="L475"><span class="lineNum">     475</span>              : }</span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaUNC">           0 :     m_debuggingOptions.set(options);</span></span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L476"><span class="lineNum">     476</span>              : </span>
-<span id="L477"><span class="lineNum">     477</span> <span class="tlaUNC tlaBgUNC">           0 : bool EngravingConfiguration::allowReadingImagesFromOutsideMscz() const</span></span>
+<span id="L477"><span class="lineNum">     477</span> <span class="tlaGNC tlaBgGNC">           7 : muse::async::Notification EngravingConfiguration::debuggingOptionsChanged() const</span></span>
 <span id="L478"><span class="lineNum">     478</span>              : {</span>
-<span id="L479"><span class="lineNum">     479</span> <span class="tlaUNC">           0 :     return false;</span></span>
+<span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">           7 :     return m_debuggingOptions.notification;</span></span>
 <span id="L480"><span class="lineNum">     480</span>              : }</span>
 <span id="L481"><span class="lineNum">     481</span>              : </span>
-<span id="L482"><span class="lineNum">     482</span> <span class="tlaGNC tlaBgGNC">        9602 : bool EngravingConfiguration::guitarProImportExperimental() const</span></span>
+<span id="L482"><span class="lineNum">     482</span> <span class="tlaUNC tlaBgUNC">           0 : bool EngravingConfiguration::allowReadingImagesFromOutsideMscz() const</span></span>
 <span id="L483"><span class="lineNum">     483</span>              : {</span>
-<span id="L484"><span class="lineNum">     484</span> <span class="tlaGNC">        9602 :     return guitarProConfiguration() ? guitarProConfiguration()-&gt;experimental() : false;</span></span>
+<span id="L484"><span class="lineNum">     484</span> <span class="tlaUNC">           0 :     return false;</span></span>
 <span id="L485"><span class="lineNum">     485</span>              : }</span>
 <span id="L486"><span class="lineNum">     486</span>              : </span>
-<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC">        4731 : bool EngravingConfiguration::negativeFretsAllowed() const</span></span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC tlaBgGNC">        9616 : bool EngravingConfiguration::guitarProImportExperimental() const</span></span>
 <span id="L488"><span class="lineNum">     488</span>              : {</span>
-<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">        4731 :     return guitarProImportExperimental();</span></span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">        9616 :     return guitarProConfiguration() ? guitarProConfiguration()-&gt;experimental() : false;</span></span>
 <span id="L490"><span class="lineNum">     490</span>              : }</span>
 <span id="L491"><span class="lineNum">     491</span>              : </span>
-<span id="L492"><span class="lineNum">     492</span> <span class="tlaGNC">         221 : void EngravingConfiguration::setGuitarProMultivoiceEnabled(bool multiVoice)</span></span>
+<span id="L492"><span class="lineNum">     492</span> <span class="tlaGNC">        4731 : bool EngravingConfiguration::negativeFretsAllowed() const</span></span>
 <span id="L493"><span class="lineNum">     493</span>              : {</span>
-<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">         221 :     m_multiVoice = multiVoice;</span></span>
-<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">         221 : }</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">        4731 :     return guitarProImportExperimental();</span></span>
+<span id="L495"><span class="lineNum">     495</span>              : }</span>
 <span id="L496"><span class="lineNum">     496</span>              : </span>
-<span id="L497"><span class="lineNum">     497</span> <span class="tlaUNC tlaBgUNC">           0 : bool EngravingConfiguration::guitarProMultivoiceEnabled() const</span></span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">         221 : void EngravingConfiguration::setGuitarProMultivoiceEnabled(bool multiVoice)</span></span>
 <span id="L498"><span class="lineNum">     498</span>              : {</span>
-<span id="L499"><span class="lineNum">     499</span> <span class="tlaUNC">           0 :     return m_multiVoice;</span></span>
-<span id="L500"><span class="lineNum">     500</span>              : }</span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         221 :     m_multiVoice = multiVoice;</span></span>
+<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">         221 : }</span></span>
 <span id="L501"><span class="lineNum">     501</span>              : </span>
-<span id="L502"><span class="lineNum">     502</span> <span class="tlaUNC">           0 : bool EngravingConfiguration::minDistanceForPartialSkylineCalculated() const</span></span>
+<span id="L502"><span class="lineNum">     502</span> <span class="tlaUNC tlaBgUNC">           0 : bool EngravingConfiguration::guitarProMultivoiceEnabled() const</span></span>
 <span id="L503"><span class="lineNum">     503</span>              : {</span>
-<span id="L504"><span class="lineNum">     504</span> <span class="tlaUNC">           0 :     return guitarProImportExperimental();</span></span>
+<span id="L504"><span class="lineNum">     504</span> <span class="tlaUNC">           0 :     return m_multiVoice;</span></span>
 <span id="L505"><span class="lineNum">     505</span>              : }</span>
 <span id="L506"><span class="lineNum">     506</span>              : </span>
-<span id="L507"><span class="lineNum">     507</span> <span class="tlaGNC tlaBgGNC">         488 : bool EngravingConfiguration::specificSlursLayoutWorkaround() const</span></span>
+<span id="L507"><span class="lineNum">     507</span> <span class="tlaUNC">           0 : bool EngravingConfiguration::minDistanceForPartialSkylineCalculated() const</span></span>
 <span id="L508"><span class="lineNum">     508</span>              : {</span>
-<span id="L509"><span class="lineNum">     509</span> <span class="tlaGNC">         488 :     return guitarProImportExperimental();</span></span>
+<span id="L509"><span class="lineNum">     509</span> <span class="tlaUNC">           0 :     return guitarProImportExperimental();</span></span>
 <span id="L510"><span class="lineNum">     510</span>              : }</span>
 <span id="L511"><span class="lineNum">     511</span>              : </span>
-<span id="L512"><span class="lineNum">     512</span> <span class="tlaGNC">        1160 : bool EngravingConfiguration::preferSameStringForTranspose() const</span></span>
+<span id="L512"><span class="lineNum">     512</span> <span class="tlaGNC tlaBgGNC">         502 : bool EngravingConfiguration::specificSlursLayoutWorkaround() const</span></span>
 <span id="L513"><span class="lineNum">     513</span>              : {</span>
-<span id="L514"><span class="lineNum">     514</span> <span class="tlaGNC">        1160 :     return false;</span></span>
+<span id="L514"><span class="lineNum">     514</span> <span class="tlaGNC">         502 :     return guitarProImportExperimental();</span></span>
 <span id="L515"><span class="lineNum">     515</span>              : }</span>
 <span id="L516"><span class="lineNum">     516</span>              : </span>
-<span id="L517"><span class="lineNum">     517</span> <span class="tlaUNC tlaBgUNC">           0 : void EngravingConfiguration::setPreferSameStringForTranspose(bool /*preferSameString*/)</span></span>
+<span id="L517"><span class="lineNum">     517</span> <span class="tlaGNC">        1160 : bool EngravingConfiguration::preferSameStringForTranspose() const</span></span>
 <span id="L518"><span class="lineNum">     518</span>              : {</span>
-<span id="L519"><span class="lineNum">     519</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L520"><span class="lineNum">     520</span>              : </span>
-<span id="L521"><span class="lineNum">     521</span> <span class="tlaGNC tlaBgGNC">        2147 : bool EngravingConfiguration::keepDeadNotesUnchangedOnTranspose() const</span></span>
-<span id="L522"><span class="lineNum">     522</span>              : {</span>
-<span id="L523"><span class="lineNum">     523</span> <span class="tlaGNC">        2147 :     return false;</span></span>
-<span id="L524"><span class="lineNum">     524</span>              : }</span>
+<span id="L519"><span class="lineNum">     519</span> <span class="tlaGNC">        1160 :     return false;</span></span>
+<span id="L520"><span class="lineNum">     520</span>              : }</span>
+<span id="L521"><span class="lineNum">     521</span>              : </span>
+<span id="L522"><span class="lineNum">     522</span> <span class="tlaUNC tlaBgUNC">           0 : void EngravingConfiguration::setPreferSameStringForTranspose(bool /*preferSameString*/)</span></span>
+<span id="L523"><span class="lineNum">     523</span>              : {</span>
+<span id="L524"><span class="lineNum">     524</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L525"><span class="lineNum">     525</span>              : </span>
+<span id="L526"><span class="lineNum">     526</span> <span class="tlaGNC tlaBgGNC">        2147 : bool EngravingConfiguration::keepDeadNotesUnchangedOnTranspose() const</span></span>
+<span id="L527"><span class="lineNum">     527</span>              : {</span>
+<span id="L528"><span class="lineNum">     528</span> <span class="tlaGNC">        2147 :     return false;</span></span>
+<span id="L529"><span class="lineNum">     529</span>              : }</span>
         </pre>
               </td>
             </tr>

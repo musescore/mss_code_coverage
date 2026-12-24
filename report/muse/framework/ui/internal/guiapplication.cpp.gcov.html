@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">104</td>
+            <td class="headerCovTableEntry">107</td>
             <td class="headerCovTableEntry">0</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -190,103 +190,106 @@
 <span id="L132"><span class="lineNum">     132</span> <span class="tlaUNC">           0 :                     contextDelayedInit(ctxId);</span></span>
 <span id="L133"><span class="lineNum">     133</span> <span class="tlaUNC">           0 :                 });</span></span>
 <span id="L134"><span class="lineNum">     134</span> <span class="tlaUNC">           0 :             }, Qt::QueuedConnection);</span></span>
-<span id="L135"><span class="lineNum">     135</span>              :         }</span>
-<span id="L136"><span class="lineNum">     136</span> <span class="tlaUNC">           0 :     }, Qt::QueuedConnection);</span></span>
-<span id="L137"><span class="lineNum">     137</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L138"><span class="lineNum">     138</span>              : </span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaUNC">           0 : void GuiApplication::contextDelayedInit(const muse::modularity::ContextPtr&amp; ctxId)</span></span>
-<span id="L140"><span class="lineNum">     140</span>              : {</span>
-<span id="L141"><span class="lineNum">     141</span>              :     //! NOTE: The context may have been destroyed (its window closed) in the meantime</span>
-<span id="L142"><span class="lineNum">     142</span> <span class="tlaUNC">           0 :     auto it = std::find_if(m_contexts.begin(), m_contexts.end(), [&amp;ctxId](const ContextData&amp; c) {</span></span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaUNC">           0 :         return c.ctxId-&gt;id == ctxId-&gt;id;</span></span>
-<span id="L144"><span class="lineNum">     144</span>              :     });</span>
-<span id="L145"><span class="lineNum">     145</span>              : </span>
-<span id="L146"><span class="lineNum">     146</span> <span class="tlaUNC">           0 :     if (it == m_contexts.end()) {</span></span>
-<span id="L147"><span class="lineNum">     147</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L148"><span class="lineNum">     148</span>              :     }</span>
-<span id="L149"><span class="lineNum">     149</span>              : </span>
-<span id="L150"><span class="lineNum">     150</span> <span class="tlaUNC">           0 :     for (modularity::IContextSetup* s : it-&gt;setups) {</span></span>
-<span id="L151"><span class="lineNum">     151</span> <span class="tlaUNC">           0 :         s-&gt;onDelayedInit();</span></span>
-<span id="L152"><span class="lineNum">     152</span>              :     }</span>
-<span id="L153"><span class="lineNum">     153</span>              : }</span>
-<span id="L154"><span class="lineNum">     154</span>              : </span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaUNC">           0 : bool GuiApplication::loadMainWindow(const muse::modularity::ContextPtr&amp; ctxId)</span></span>
-<span id="L156"><span class="lineNum">     156</span>              : {</span>
-<span id="L157"><span class="lineNum">     157</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
-<span id="L158"><span class="lineNum">     158</span>              : </span>
-<span id="L159"><span class="lineNum">     159</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(ctxId) {</span></span>
-<span id="L160"><span class="lineNum">     160</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L161"><span class="lineNum">     161</span>              :     }</span>
-<span id="L162"><span class="lineNum">     162</span>              : </span>
-<span id="L163"><span class="lineNum">     163</span>              : #if defined(MUSE_CONFIGURATION_IS_WEB)</span>
-<span id="L164"><span class="lineNum">     164</span>              :     QString platform = &quot;web&quot;;</span>
-<span id="L165"><span class="lineNum">     165</span>              : #elif defined(Q_OS_MAC)</span>
-<span id="L166"><span class="lineNum">     166</span>              :     QString platform = &quot;mac&quot;;</span>
-<span id="L167"><span class="lineNum">     167</span>              : #elif defined(Q_OS_WIN)</span>
-<span id="L168"><span class="lineNum">     168</span>              :     QString platform = &quot;win&quot;;</span>
-<span id="L169"><span class="lineNum">     169</span>              : #else</span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaUNC">           0 :     QString platform = &quot;linux&quot;;</span></span>
-<span id="L171"><span class="lineNum">     171</span>              : #endif</span>
-<span id="L172"><span class="lineNum">     172</span>              : </span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaUNC">           0 :     auto uiengine = muse::modularity::ioc(ctxId)-&gt;resolve&lt;muse::ui::IUiEngine&gt;(&quot;app&quot;);</span></span>
-<span id="L174"><span class="lineNum">     174</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(uiengine) {</span></span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L176"><span class="lineNum">     176</span>              :     }</span>
-<span id="L177"><span class="lineNum">     177</span>              : </span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaUNC">           0 :     QQmlApplicationEngine* engine = uiengine-&gt;qmlAppEngine();</span></span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(engine) {</span></span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L181"><span class="lineNum">     181</span>              :     }</span>
-<span id="L182"><span class="lineNum">     182</span>              : </span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaUNC">           0 :     QString path = mainWindowQmlPath(platform);</span></span>
-<span id="L184"><span class="lineNum">     184</span> <span class="tlaUNC">           0 :     QQmlComponent component = QQmlComponent(engine, path);</span></span>
-<span id="L185"><span class="lineNum">     185</span> <span class="tlaUNC">           0 :     if (!component.isReady()) {</span></span>
-<span id="L186"><span class="lineNum">     186</span> <span class="tlaUNC">           0 :         LOGE() &lt;&lt; &quot;Failed to load main qml file, err: &quot; &lt;&lt; component.errorString();</span></span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L188"><span class="lineNum">     188</span>              :     }</span>
-<span id="L189"><span class="lineNum">     189</span>              : </span>
-<span id="L190"><span class="lineNum">     190</span> <span class="tlaUNC">           0 :     QQmlContext* qmlCtx = new QQmlContext(engine);</span></span>
-<span id="L191"><span class="lineNum">     191</span> <span class="tlaUNC">           0 :     qmlCtx-&gt;setObjectName(QString(&quot;QQmlContext: %1&quot;).arg(ctxId-&gt;id));</span></span>
-<span id="L192"><span class="lineNum">     192</span> <span class="tlaUNC">           0 :     QmlIoCContext* iocCtx = new QmlIoCContext(qmlCtx);</span></span>
-<span id="L193"><span class="lineNum">     193</span> <span class="tlaUNC">           0 :     iocCtx-&gt;ctx = ctxId;</span></span>
-<span id="L194"><span class="lineNum">     194</span> <span class="tlaUNC">           0 :     qmlCtx-&gt;setContextProperty(&quot;ioc_context&quot;, QVariant::fromValue(iocCtx));</span></span>
-<span id="L195"><span class="lineNum">     195</span>              : </span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaUNC">           0 :     QObject* obj = component.create(qmlCtx);</span></span>
-<span id="L197"><span class="lineNum">     197</span> <span class="tlaUNC">           0 :     if (!obj) {</span></span>
-<span id="L198"><span class="lineNum">     198</span> <span class="tlaUNC">           0 :         LOGE() &lt;&lt; &quot;failed Qml load\n&quot;;</span></span>
-<span id="L199"><span class="lineNum">     199</span> <span class="tlaUNC">           0 :         QCoreApplication::exit(-1);</span></span>
-<span id="L200"><span class="lineNum">     200</span> <span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L201"><span class="lineNum">     201</span>              :     }</span>
-<span id="L202"><span class="lineNum">     202</span>              : </span>
-<span id="L203"><span class="lineNum">     203</span>              :     // The main window must be shown at this point so KDDockWidgets can read its size correctly</span>
-<span id="L204"><span class="lineNum">     204</span>              :     // and scale all sizes properly. https://github.com/musescore/MuseScore/issues/21148</span>
+<span id="L135"><span class="lineNum">     135</span>              :         } else {</span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaUNC">           0 :             closeSplash();</span></span>
+<span id="L137"><span class="lineNum">     137</span>              :         }</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaUNC">           0 :     }, Qt::QueuedConnection);</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L140"><span class="lineNum">     140</span>              : </span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaUNC">           0 : void GuiApplication::contextDelayedInit(const muse::modularity::ContextPtr&amp; ctxId)</span></span>
+<span id="L142"><span class="lineNum">     142</span>              : {</span>
+<span id="L143"><span class="lineNum">     143</span>              :     //! NOTE: The context may have been destroyed (its window closed) in the meantime</span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaUNC">           0 :     auto it = std::find_if(m_contexts.begin(), m_contexts.end(), [&amp;ctxId](const ContextData&amp; c) {</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaUNC">           0 :         return c.ctxId-&gt;id == ctxId-&gt;id;</span></span>
+<span id="L146"><span class="lineNum">     146</span>              :     });</span>
+<span id="L147"><span class="lineNum">     147</span>              : </span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaUNC">           0 :     if (it == m_contexts.end()) {</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L150"><span class="lineNum">     150</span>              :     }</span>
+<span id="L151"><span class="lineNum">     151</span>              : </span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaUNC">           0 :     for (modularity::IContextSetup* s : it-&gt;setups) {</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaUNC">           0 :         s-&gt;onDelayedInit();</span></span>
+<span id="L154"><span class="lineNum">     154</span>              :     }</span>
+<span id="L155"><span class="lineNum">     155</span>              : }</span>
+<span id="L156"><span class="lineNum">     156</span>              : </span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaUNC">           0 : bool GuiApplication::loadMainWindow(const muse::modularity::ContextPtr&amp; ctxId)</span></span>
+<span id="L158"><span class="lineNum">     158</span>              : {</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaUNC">           0 :     TRACEFUNC;</span></span>
+<span id="L160"><span class="lineNum">     160</span>              : </span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(ctxId) {</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L163"><span class="lineNum">     163</span>              :     }</span>
+<span id="L164"><span class="lineNum">     164</span>              : </span>
+<span id="L165"><span class="lineNum">     165</span>              : #if defined(MUSE_CONFIGURATION_IS_WEB)</span>
+<span id="L166"><span class="lineNum">     166</span>              :     QString platform = &quot;web&quot;;</span>
+<span id="L167"><span class="lineNum">     167</span>              : #elif defined(Q_OS_MAC)</span>
+<span id="L168"><span class="lineNum">     168</span>              :     QString platform = &quot;mac&quot;;</span>
+<span id="L169"><span class="lineNum">     169</span>              : #elif defined(Q_OS_WIN)</span>
+<span id="L170"><span class="lineNum">     170</span>              :     QString platform = &quot;win&quot;;</span>
+<span id="L171"><span class="lineNum">     171</span>              : #else</span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaUNC">           0 :     QString platform = &quot;linux&quot;;</span></span>
+<span id="L173"><span class="lineNum">     173</span>              : #endif</span>
+<span id="L174"><span class="lineNum">     174</span>              : </span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaUNC">           0 :     auto uiengine = muse::modularity::ioc(ctxId)-&gt;resolve&lt;muse::ui::IUiEngine&gt;(&quot;app&quot;);</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(uiengine) {</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L178"><span class="lineNum">     178</span>              :     }</span>
+<span id="L179"><span class="lineNum">     179</span>              : </span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaUNC">           0 :     QQmlApplicationEngine* engine = uiengine-&gt;qmlAppEngine();</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(engine) {</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L183"><span class="lineNum">     183</span>              :     }</span>
+<span id="L184"><span class="lineNum">     184</span>              : </span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaUNC">           0 :     QString path = mainWindowQmlPath(platform);</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaUNC">           0 :     QQmlComponent component = QQmlComponent(engine, path);</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaUNC">           0 :     if (!component.isReady()) {</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaUNC">           0 :         LOGE() &lt;&lt; &quot;Failed to load main qml file, err: &quot; &lt;&lt; component.errorString();</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L190"><span class="lineNum">     190</span>              :     }</span>
+<span id="L191"><span class="lineNum">     191</span>              : </span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaUNC">           0 :     QQmlContext* qmlCtx = new QQmlContext(engine);</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaUNC">           0 :     qmlCtx-&gt;setObjectName(QString(&quot;QQmlContext: %1&quot;).arg(ctxId-&gt;id));</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaUNC">           0 :     QmlIoCContext* iocCtx = new QmlIoCContext(qmlCtx);</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaUNC">           0 :     iocCtx-&gt;ctx = ctxId;</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaUNC">           0 :     qmlCtx-&gt;setContextProperty(&quot;ioc_context&quot;, QVariant::fromValue(iocCtx));</span></span>
+<span id="L197"><span class="lineNum">     197</span>              : </span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaUNC">           0 :     QObject* obj = component.create(qmlCtx);</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaUNC">           0 :     if (!obj) {</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaUNC">           0 :         LOGE() &lt;&lt; &quot;failed Qml load\n&quot;;</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaUNC">           0 :         QCoreApplication::exit(-1);</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L203"><span class="lineNum">     203</span>              :     }</span>
+<span id="L204"><span class="lineNum">     204</span>              : </span>
 <span id="L205"><span class="lineNum">     205</span> <span class="tlaUNC">           0 :     QQuickWindow* window = dynamic_cast&lt;QQuickWindow*&gt;(obj);</span></span>
-<span id="L206"><span class="lineNum">     206</span> <span class="tlaUNC">           0 :     window-&gt;setVisible(true);</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaUNC">           0 :     m_windows[ctxId-&gt;id] = window;</span></span>
 <span id="L207"><span class="lineNum">     207</span>              : </span>
-<span id="L208"><span class="lineNum">     208</span> <span class="tlaUNC">           0 :     m_windows[ctxId-&gt;id] = window;</span></span>
-<span id="L209"><span class="lineNum">     209</span>              : </span>
-<span id="L210"><span class="lineNum">     210</span> <span class="tlaUNC">           0 :     return true;</span></span>
-<span id="L211"><span class="lineNum">     211</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L212"><span class="lineNum">     212</span>              : </span>
-<span id="L213"><span class="lineNum">     213</span> <span class="tlaUNC">           0 : void GuiApplication::doDestroyContext(const ContextData&amp; data)</span></span>
-<span id="L214"><span class="lineNum">     214</span>              : {</span>
-<span id="L215"><span class="lineNum">     215</span> <span class="tlaUNC">           0 :     auto wit = m_windows.find(data.ctxId-&gt;id);</span></span>
-<span id="L216"><span class="lineNum">     216</span> <span class="tlaUNC">           0 :     if (wit != m_windows.end()) {</span></span>
-<span id="L217"><span class="lineNum">     217</span> <span class="tlaUNC">           0 :         QQuickWindow* window = wit-&gt;second;</span></span>
-<span id="L218"><span class="lineNum">     218</span> <span class="tlaUNC">           0 :         window-&gt;setVisible(false);</span></span>
-<span id="L219"><span class="lineNum">     219</span> <span class="tlaUNC">           0 :         m_windows.erase(wit);</span></span>
-<span id="L220"><span class="lineNum">     220</span> <span class="tlaUNC">           0 :         delete window;</span></span>
-<span id="L221"><span class="lineNum">     221</span>              : </span>
-<span id="L222"><span class="lineNum">     222</span>              :         // Force the deletion of deleteLater()'ed QML elements now</span>
-<span id="L223"><span class="lineNum">     223</span>              :         // Otherwise, their destructors may use context's services that will be removed next</span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaUNC">           0 :         QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);</span></span>
-<span id="L225"><span class="lineNum">     225</span>              :     }</span>
-<span id="L226"><span class="lineNum">     226</span>              : </span>
-<span id="L227"><span class="lineNum">     227</span>              :     // Engine quit</span>
-<span id="L228"><span class="lineNum">     228</span> <span class="tlaUNC">           0 :     muse::modularity::ioc(data.ctxId)-&gt;resolve&lt;muse::ui::IUiEngine&gt;(&quot;app&quot;)-&gt;quit();</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaUNC">           0 :     return true;</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L210"><span class="lineNum">     210</span>              : </span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaUNC">           0 : void GuiApplication::doDestroyContext(const ContextData&amp; data)</span></span>
+<span id="L212"><span class="lineNum">     212</span>              : {</span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaUNC">           0 :     auto wit = m_windows.find(data.ctxId-&gt;id);</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaUNC">           0 :     if (wit != m_windows.end()) {</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaUNC">           0 :         QQuickWindow* window = wit-&gt;second;</span></span>
+<span id="L216"><span class="lineNum">     216</span>              : </span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaUNC">           0 :         for (QWindow* child : window-&gt;findChildren&lt;QWindow*&gt;()) {</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaUNC">           0 :             child-&gt;setVisible(false);</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaUNC">           0 :         }</span></span>
+<span id="L220"><span class="lineNum">     220</span>              : </span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaUNC">           0 :         window-&gt;setVisible(false);</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaUNC">           0 :         m_windows.erase(wit);</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaUNC">           0 :         delete window;</span></span>
+<span id="L224"><span class="lineNum">     224</span>              : </span>
+<span id="L225"><span class="lineNum">     225</span>              :         // Force the deletion of deleteLater()'ed QML elements now</span>
+<span id="L226"><span class="lineNum">     226</span>              :         // Otherwise, their destructors may use context's services that will be removed next</span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaUNC">           0 :         QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);</span></span>
+<span id="L228"><span class="lineNum">     228</span>              :     }</span>
 <span id="L229"><span class="lineNum">     229</span>              : </span>
-<span id="L230"><span class="lineNum">     230</span> <span class="tlaUNC">           0 :     BaseApplication::doDestroyContext(data);</span></span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L230"><span class="lineNum">     230</span>              :     // Engine quit</span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaUNC">           0 :     muse::modularity::ioc(data.ctxId)-&gt;resolve&lt;muse::ui::IUiEngine&gt;(&quot;app&quot;)-&gt;quit();</span></span>
+<span id="L232"><span class="lineNum">     232</span>              : </span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaUNC">           0 :     BaseApplication::doDestroyContext(data);</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaUNC">           0 : }</span></span>
         </pre>
               </td>
             </tr>

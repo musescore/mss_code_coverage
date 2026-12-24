@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">387</td>
+            <td class="headerCovTableEntry">394</td>
             <td class="headerCovTableEntry">0</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -725,132 +725,152 @@
 <span id="L667"><span class="lineNum">     667</span> <span class="tlaUNC">           0 :     return QUrl(&quot;https://musescore.org/forum&quot;);</span></span>
 <span id="L668"><span class="lineNum">     668</span>              : }</span>
 <span id="L669"><span class="lineNum">     669</span>              : </span>
-<span id="L670"><span class="lineNum">     670</span> <span class="tlaUNC">           0 : QUrl ProjectConfiguration::dotComBugReportUrl() const</span></span>
+<span id="L670"><span class="lineNum">     670</span> <span class="tlaUNC">           0 : QUrl ProjectConfiguration::dotComUrl(const QString&amp; utmContent) const</span></span>
 <span id="L671"><span class="lineNum">     671</span>              : {</span>
-<span id="L672"><span class="lineNum">     672</span>              :     // The general .com bug report page</span>
-<span id="L673"><span class="lineNum">     673</span> <span class="tlaUNC">           0 :     return QUrl(&quot;https://musescore.com/groups/bug-reports&quot;);</span></span>
-<span id="L674"><span class="lineNum">     674</span>              : }</span>
-<span id="L675"><span class="lineNum">     675</span>              : </span>
-<span id="L676"><span class="lineNum">     676</span> <span class="tlaUNC">           0 : QUrl ProjectConfiguration::scoreUploadingGuidelinesUrl() const</span></span>
-<span id="L677"><span class="lineNum">     677</span>              : {</span>
-<span id="L678"><span class="lineNum">     678</span> <span class="tlaUNC">           0 :     return QUrl(&quot;https://musescore.com/score-uploading-guidelines&quot;);</span></span>
-<span id="L679"><span class="lineNum">     679</span>              : }</span>
-<span id="L680"><span class="lineNum">     680</span>              : </span>
-<span id="L681"><span class="lineNum">     681</span> <span class="tlaUNC">           0 : QUrl ProjectConfiguration::termsOfUseUrl() const</span></span>
-<span id="L682"><span class="lineNum">     682</span>              : {</span>
-<span id="L683"><span class="lineNum">     683</span>              :     return QUrl(&quot;https://musescore.com/redirect/af?mu_target=https%3A%2F%2Fmusescore.com%2Flegal%2Fterms&quot;</span>
-<span id="L684"><span class="lineNum">     684</span>              :                 &quot;%3Futm_medium%3DReferral%26utm_source%3Dmss%26utm_campaign%3DMU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink&quot;</span>
-<span id="L685"><span class="lineNum">     685</span>              :                 &quot;%26utm_content%3Dconvert_to_score&quot;</span>
-<span id="L686"><span class="lineNum">     686</span> <span class="tlaUNC">           0 :                 &quot;&amp;utm_medium=Referral&amp;utm_source=mss&amp;utm_campaign=MU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink&amp;utm_content=convert_to_score&quot;);</span></span>
-<span id="L687"><span class="lineNum">     687</span>              : }</span>
-<span id="L688"><span class="lineNum">     688</span>              : </span>
-<span id="L689"><span class="lineNum">     689</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::openDetailedProjectUploadedDialog() const</span></span>
-<span id="L690"><span class="lineNum">     690</span>              : {</span>
-<span id="L691"><span class="lineNum">     691</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(OPEN_DETAILED_PROJECT_UPLOADED_DIALOG).toBool();</span></span>
-<span id="L692"><span class="lineNum">     692</span>              : }</span>
-<span id="L693"><span class="lineNum">     693</span>              : </span>
-<span id="L694"><span class="lineNum">     694</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setOpenDetailedProjectUploadedDialog(bool show)</span></span>
-<span id="L695"><span class="lineNum">     695</span>              : {</span>
-<span id="L696"><span class="lineNum">     696</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(OPEN_DETAILED_PROJECT_UPLOADED_DIALOG, Val(show));</span></span>
-<span id="L697"><span class="lineNum">     697</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L698"><span class="lineNum">     698</span>              : </span>
-<span id="L699"><span class="lineNum">     699</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::hasAskedAudioGenerationSettings() const</span></span>
-<span id="L700"><span class="lineNum">     700</span>              : {</span>
-<span id="L701"><span class="lineNum">     701</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(HAS_ASKED_AUDIO_GENERATION_SETTINGS).toBool();</span></span>
+<span id="L672"><span class="lineNum">     672</span> <span class="tlaUNC">           0 :     return QUrl(QStringLiteral(&quot;https://musescore.com/redirect/af?mu_target=https%3A%2F%2Fmusescore.com%2F&quot;</span></span>
+<span id="L673"><span class="lineNum">     673</span>              :                                &quot;%3Futm_medium%3DReferral%26utm_source%3Dmss%26utm_campaign%3DMU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink&quot;</span>
+<span id="L674"><span class="lineNum">     674</span> <span class="tlaUNC">           0 :                                &quot;%26utm_content%3D&quot;) + utmContent</span></span>
+<span id="L675"><span class="lineNum">     675</span> <span class="tlaUNC">           0 :                 + QStringLiteral(&quot;&amp;utm_medium=Referral&amp;utm_source=mss&amp;utm_campaign=MU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink&amp;utm_content=&quot;)</span></span>
+<span id="L676"><span class="lineNum">     676</span> <span class="tlaUNC">           0 :                 + utmContent);</span></span>
+<span id="L677"><span class="lineNum">     677</span>              : }</span>
+<span id="L678"><span class="lineNum">     678</span>              : </span>
+<span id="L679"><span class="lineNum">     679</span> <span class="tlaUNC">           0 : QUrl ProjectConfiguration::dotComBugReportUrl() const</span></span>
+<span id="L680"><span class="lineNum">     680</span>              : {</span>
+<span id="L681"><span class="lineNum">     681</span>              :     // The general .com bug report page</span>
+<span id="L682"><span class="lineNum">     682</span>              :     return QUrl(&quot;https://musescore.com/redirect/af?mu_target=https%3A%2F%2Fmusescore.com%2Fgroups%2Fbug-reports&quot;</span>
+<span id="L683"><span class="lineNum">     683</span>              :                 &quot;%3Futm_medium%3DReferral%26utm_source%3Dmss%26utm_campaign%3DMU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink&quot;</span>
+<span id="L684"><span class="lineNum">     684</span>              :                 &quot;%26utm_content%3Derror_dialog&quot;</span>
+<span id="L685"><span class="lineNum">     685</span> <span class="tlaUNC">           0 :                 &quot;&amp;utm_medium=Referral&amp;utm_source=mss&amp;utm_campaign=MU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink&amp;utm_content=error_dialog&quot;);</span></span>
+<span id="L686"><span class="lineNum">     686</span>              : }</span>
+<span id="L687"><span class="lineNum">     687</span>              : </span>
+<span id="L688"><span class="lineNum">     688</span> <span class="tlaUNC">           0 : QUrl ProjectConfiguration::scoreUploadingGuidelinesUrl() const</span></span>
+<span id="L689"><span class="lineNum">     689</span>              : {</span>
+<span id="L690"><span class="lineNum">     690</span>              :     return QUrl(&quot;https://musescore.com/redirect/af?mu_target=https%3A%2F%2Fmusescore.com%2Fscore-uploading-guidelines&quot;</span>
+<span id="L691"><span class="lineNum">     691</span>              :                 &quot;%3Futm_medium%3DReferral%26utm_source%3Dmss%26utm_campaign%3DMU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink&quot;</span>
+<span id="L692"><span class="lineNum">     692</span>              :                 &quot;%26utm_content%3Dconvert_to_score&quot;</span>
+<span id="L693"><span class="lineNum">     693</span> <span class="tlaUNC">           0 :                 &quot;&amp;utm_medium=Referral&amp;utm_source=mss&amp;utm_campaign=MU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink&amp;utm_content=convert_to_score&quot;);</span></span>
+<span id="L694"><span class="lineNum">     694</span>              : }</span>
+<span id="L695"><span class="lineNum">     695</span>              : </span>
+<span id="L696"><span class="lineNum">     696</span> <span class="tlaUNC">           0 : QUrl ProjectConfiguration::termsOfUseUrl() const</span></span>
+<span id="L697"><span class="lineNum">     697</span>              : {</span>
+<span id="L698"><span class="lineNum">     698</span>              :     return QUrl(&quot;https://musescore.com/redirect/af?mu_target=https%3A%2F%2Fmusescore.com%2Flegal%2Fterms&quot;</span>
+<span id="L699"><span class="lineNum">     699</span>              :                 &quot;%3Futm_medium%3DReferral%26utm_source%3Dmss%26utm_campaign%3DMU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink&quot;</span>
+<span id="L700"><span class="lineNum">     700</span>              :                 &quot;%26utm_content%3Dconvert_to_score&quot;</span>
+<span id="L701"><span class="lineNum">     701</span> <span class="tlaUNC">           0 :                 &quot;&amp;utm_medium=Referral&amp;utm_source=mss&amp;utm_campaign=MU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink&amp;utm_content=convert_to_score&quot;);</span></span>
 <span id="L702"><span class="lineNum">     702</span>              : }</span>
 <span id="L703"><span class="lineNum">     703</span>              : </span>
-<span id="L704"><span class="lineNum">     704</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setHasAskedAudioGenerationSettings(bool has)</span></span>
+<span id="L704"><span class="lineNum">     704</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::openDetailedProjectUploadedDialog() const</span></span>
 <span id="L705"><span class="lineNum">     705</span>              : {</span>
-<span id="L706"><span class="lineNum">     706</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(HAS_ASKED_AUDIO_GENERATION_SETTINGS, Val(has));</span></span>
-<span id="L707"><span class="lineNum">     707</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L706"><span class="lineNum">     706</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(OPEN_DETAILED_PROJECT_UPLOADED_DIALOG).toBool();</span></span>
+<span id="L707"><span class="lineNum">     707</span>              : }</span>
 <span id="L708"><span class="lineNum">     708</span>              : </span>
-<span id="L709"><span class="lineNum">     709</span> <span class="tlaUNC">           0 : GenerateAudioTimePeriodType ProjectConfiguration::generateAudioTimePeriodType() const</span></span>
+<span id="L709"><span class="lineNum">     709</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setOpenDetailedProjectUploadedDialog(bool show)</span></span>
 <span id="L710"><span class="lineNum">     710</span>              : {</span>
-<span id="L711"><span class="lineNum">     711</span> <span class="tlaUNC">           0 :     return static_cast&lt;GenerateAudioTimePeriodType&gt;(settings()-&gt;value(GENERATE_AUDIO_TIME_PERIOD_TYPE_KEY).toInt());</span></span>
-<span id="L712"><span class="lineNum">     712</span>              : }</span>
+<span id="L711"><span class="lineNum">     711</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(OPEN_DETAILED_PROJECT_UPLOADED_DIALOG, Val(show));</span></span>
+<span id="L712"><span class="lineNum">     712</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L713"><span class="lineNum">     713</span>              : </span>
-<span id="L714"><span class="lineNum">     714</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setGenerateAudioTimePeriodType(GenerateAudioTimePeriodType type)</span></span>
+<span id="L714"><span class="lineNum">     714</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::hasAskedAudioGenerationSettings() const</span></span>
 <span id="L715"><span class="lineNum">     715</span>              : {</span>
-<span id="L716"><span class="lineNum">     716</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(GENERATE_AUDIO_TIME_PERIOD_TYPE_KEY, Val(static_cast&lt;int&gt;(type)));</span></span>
-<span id="L717"><span class="lineNum">     717</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L716"><span class="lineNum">     716</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(HAS_ASKED_AUDIO_GENERATION_SETTINGS).toBool();</span></span>
+<span id="L717"><span class="lineNum">     717</span>              : }</span>
 <span id="L718"><span class="lineNum">     718</span>              : </span>
-<span id="L719"><span class="lineNum">     719</span> <span class="tlaUNC">           0 : muse::async::Channel&lt;int&gt; ProjectConfiguration::generateAudioTimePeriodTypeChanged() const</span></span>
+<span id="L719"><span class="lineNum">     719</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setHasAskedAudioGenerationSettings(bool has)</span></span>
 <span id="L720"><span class="lineNum">     720</span>              : {</span>
-<span id="L721"><span class="lineNum">     721</span> <span class="tlaUNC">           0 :     return m_generateAudioTimePeriodTypeChanged;</span></span>
-<span id="L722"><span class="lineNum">     722</span>              : }</span>
+<span id="L721"><span class="lineNum">     721</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(HAS_ASKED_AUDIO_GENERATION_SETTINGS, Val(has));</span></span>
+<span id="L722"><span class="lineNum">     722</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L723"><span class="lineNum">     723</span>              : </span>
-<span id="L724"><span class="lineNum">     724</span> <span class="tlaUNC">           0 : int ProjectConfiguration::numberOfSavesToGenerateAudio() const</span></span>
+<span id="L724"><span class="lineNum">     724</span> <span class="tlaUNC">           0 : GenerateAudioTimePeriodType ProjectConfiguration::generateAudioTimePeriodType() const</span></span>
 <span id="L725"><span class="lineNum">     725</span>              : {</span>
-<span id="L726"><span class="lineNum">     726</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(NUMBER_OF_SAVES_TO_GENERATE_AUDIO_KEY).toInt();</span></span>
+<span id="L726"><span class="lineNum">     726</span> <span class="tlaUNC">           0 :     return static_cast&lt;GenerateAudioTimePeriodType&gt;(settings()-&gt;value(GENERATE_AUDIO_TIME_PERIOD_TYPE_KEY).toInt());</span></span>
 <span id="L727"><span class="lineNum">     727</span>              : }</span>
 <span id="L728"><span class="lineNum">     728</span>              : </span>
-<span id="L729"><span class="lineNum">     729</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setNumberOfSavesToGenerateAudio(int number)</span></span>
+<span id="L729"><span class="lineNum">     729</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setGenerateAudioTimePeriodType(GenerateAudioTimePeriodType type)</span></span>
 <span id="L730"><span class="lineNum">     730</span>              : {</span>
-<span id="L731"><span class="lineNum">     731</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(NUMBER_OF_SAVES_TO_GENERATE_AUDIO_KEY, Val(number));</span></span>
+<span id="L731"><span class="lineNum">     731</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(GENERATE_AUDIO_TIME_PERIOD_TYPE_KEY, Val(static_cast&lt;int&gt;(type)));</span></span>
 <span id="L732"><span class="lineNum">     732</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L733"><span class="lineNum">     733</span>              : </span>
-<span id="L734"><span class="lineNum">     734</span> <span class="tlaUNC">           0 : muse::async::Channel&lt;int&gt; ProjectConfiguration::numberOfSavesToGenerateAudioChanged() const</span></span>
+<span id="L734"><span class="lineNum">     734</span> <span class="tlaUNC">           0 : muse::async::Channel&lt;int&gt; ProjectConfiguration::generateAudioTimePeriodTypeChanged() const</span></span>
 <span id="L735"><span class="lineNum">     735</span>              : {</span>
-<span id="L736"><span class="lineNum">     736</span> <span class="tlaUNC">           0 :     return m_numberOfSavesToGenerateAudioChanged;</span></span>
+<span id="L736"><span class="lineNum">     736</span> <span class="tlaUNC">           0 :     return m_generateAudioTimePeriodTypeChanged;</span></span>
 <span id="L737"><span class="lineNum">     737</span>              : }</span>
 <span id="L738"><span class="lineNum">     738</span>              : </span>
-<span id="L739"><span class="lineNum">     739</span> <span class="tlaUNC">           0 : muse::io::path_t ProjectConfiguration::temporaryMp3FilePathTemplate() const</span></span>
+<span id="L739"><span class="lineNum">     739</span> <span class="tlaUNC">           0 : int ProjectConfiguration::numberOfSavesToGenerateAudio() const</span></span>
 <span id="L740"><span class="lineNum">     740</span>              : {</span>
-<span id="L741"><span class="lineNum">     741</span> <span class="tlaUNC">           0 :     return globalConfiguration()-&gt;userAppDataPath() + &quot;/audioFile_XXXXXX.mp3&quot;;</span></span>
+<span id="L741"><span class="lineNum">     741</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(NUMBER_OF_SAVES_TO_GENERATE_AUDIO_KEY).toInt();</span></span>
 <span id="L742"><span class="lineNum">     742</span>              : }</span>
 <span id="L743"><span class="lineNum">     743</span>              : </span>
-<span id="L744"><span class="lineNum">     744</span> <span class="tlaUNC">           0 : muse::io::path_t ProjectConfiguration::projectBackupPath(const muse::io::path_t&amp; projectPath) const</span></span>
+<span id="L744"><span class="lineNum">     744</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setNumberOfSavesToGenerateAudio(int number)</span></span>
 <span id="L745"><span class="lineNum">     745</span>              : {</span>
-<span id="L746"><span class="lineNum">     746</span> <span class="tlaUNC">           0 :     muse::io::path_t projectDir = io::absoluteDirpath(projectPath);</span></span>
-<span id="L747"><span class="lineNum">     747</span> <span class="tlaUNC">           0 :     muse::io::path_t projectName = io::filename(projectPath);</span></span>
+<span id="L746"><span class="lineNum">     746</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(NUMBER_OF_SAVES_TO_GENERATE_AUDIO_KEY, Val(number));</span></span>
+<span id="L747"><span class="lineNum">     747</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L748"><span class="lineNum">     748</span>              : </span>
-<span id="L749"><span class="lineNum">     749</span> <span class="tlaUNC">           0 :     return projectDir + &quot;/.mscbackup/.&quot; + projectName + &quot;~&quot;;</span></span>
-<span id="L750"><span class="lineNum">     750</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L751"><span class="lineNum">     751</span>              : </span>
-<span id="L752"><span class="lineNum">     752</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::showCloudIsNotAvailableWarning() const</span></span>
-<span id="L753"><span class="lineNum">     753</span>              : {</span>
-<span id="L754"><span class="lineNum">     754</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(SHOW_CLOUD_IS_NOT_AVAILABLE_WARNING).toBool();</span></span>
-<span id="L755"><span class="lineNum">     755</span>              : }</span>
-<span id="L756"><span class="lineNum">     756</span>              : </span>
-<span id="L757"><span class="lineNum">     757</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setShowCloudIsNotAvailableWarning(bool show)</span></span>
-<span id="L758"><span class="lineNum">     758</span>              : {</span>
-<span id="L759"><span class="lineNum">     759</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(SHOW_CLOUD_IS_NOT_AVAILABLE_WARNING, Val(show));</span></span>
-<span id="L760"><span class="lineNum">     760</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L761"><span class="lineNum">     761</span>              : </span>
-<span id="L762"><span class="lineNum">     762</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::createBackupBeforeSaving() const</span></span>
-<span id="L763"><span class="lineNum">     763</span>              : {</span>
-<span id="L764"><span class="lineNum">     764</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(CREATE_BACKUP_BEFORE_SAVING).toBool();</span></span>
-<span id="L765"><span class="lineNum">     765</span>              : }</span>
-<span id="L766"><span class="lineNum">     766</span>              : </span>
-<span id="L767"><span class="lineNum">     767</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setCreateBackupBeforeSaving(bool create)</span></span>
-<span id="L768"><span class="lineNum">     768</span>              : {</span>
-<span id="L769"><span class="lineNum">     769</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(CREATE_BACKUP_BEFORE_SAVING, Val(create));</span></span>
+<span id="L749"><span class="lineNum">     749</span> <span class="tlaUNC">           0 : muse::async::Channel&lt;int&gt; ProjectConfiguration::numberOfSavesToGenerateAudioChanged() const</span></span>
+<span id="L750"><span class="lineNum">     750</span>              : {</span>
+<span id="L751"><span class="lineNum">     751</span> <span class="tlaUNC">           0 :     return m_numberOfSavesToGenerateAudioChanged;</span></span>
+<span id="L752"><span class="lineNum">     752</span>              : }</span>
+<span id="L753"><span class="lineNum">     753</span>              : </span>
+<span id="L754"><span class="lineNum">     754</span> <span class="tlaUNC">           0 : muse::io::path_t ProjectConfiguration::temporaryMp3FilePathTemplate() const</span></span>
+<span id="L755"><span class="lineNum">     755</span>              : {</span>
+<span id="L756"><span class="lineNum">     756</span> <span class="tlaUNC">           0 :     return globalConfiguration()-&gt;userAppDataPath() + &quot;/audioFile_XXXXXX.mp3&quot;;</span></span>
+<span id="L757"><span class="lineNum">     757</span>              : }</span>
+<span id="L758"><span class="lineNum">     758</span>              : </span>
+<span id="L759"><span class="lineNum">     759</span> <span class="tlaUNC">           0 : muse::io::path_t ProjectConfiguration::temporaryDownloadedFilePathTemplate(const std::string&amp; suffix) const</span></span>
+<span id="L760"><span class="lineNum">     760</span>              : {</span>
+<span id="L761"><span class="lineNum">     761</span> <span class="tlaUNC">           0 :     return globalConfiguration()-&gt;userAppDataPath() + &quot;/downloadedFile_XXXXXX.&quot; + suffix.c_str();</span></span>
+<span id="L762"><span class="lineNum">     762</span>              : }</span>
+<span id="L763"><span class="lineNum">     763</span>              : </span>
+<span id="L764"><span class="lineNum">     764</span> <span class="tlaUNC">           0 : muse::io::path_t ProjectConfiguration::projectBackupPath(const muse::io::path_t&amp; projectPath) const</span></span>
+<span id="L765"><span class="lineNum">     765</span>              : {</span>
+<span id="L766"><span class="lineNum">     766</span> <span class="tlaUNC">           0 :     muse::io::path_t projectDir = io::absoluteDirpath(projectPath);</span></span>
+<span id="L767"><span class="lineNum">     767</span> <span class="tlaUNC">           0 :     muse::io::path_t projectName = io::filename(projectPath);</span></span>
+<span id="L768"><span class="lineNum">     768</span>              : </span>
+<span id="L769"><span class="lineNum">     769</span> <span class="tlaUNC">           0 :     return projectDir + &quot;/.mscbackup/.&quot; + projectName + &quot;~&quot;;</span></span>
 <span id="L770"><span class="lineNum">     770</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L771"><span class="lineNum">     771</span>              : </span>
-<span id="L772"><span class="lineNum">     772</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::disableVersionChecking() const</span></span>
+<span id="L772"><span class="lineNum">     772</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::showCloudIsNotAvailableWarning() const</span></span>
 <span id="L773"><span class="lineNum">     773</span>              : {</span>
-<span id="L774"><span class="lineNum">     774</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(DISABLE_VERSION_CHECKING).toBool();</span></span>
+<span id="L774"><span class="lineNum">     774</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(SHOW_CLOUD_IS_NOT_AVAILABLE_WARNING).toBool();</span></span>
 <span id="L775"><span class="lineNum">     775</span>              : }</span>
 <span id="L776"><span class="lineNum">     776</span>              : </span>
-<span id="L777"><span class="lineNum">     777</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setDisableVersionChecking(bool disable)</span></span>
+<span id="L777"><span class="lineNum">     777</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setShowCloudIsNotAvailableWarning(bool show)</span></span>
 <span id="L778"><span class="lineNum">     778</span>              : {</span>
-<span id="L779"><span class="lineNum">     779</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(DISABLE_VERSION_CHECKING, Val(disable));</span></span>
+<span id="L779"><span class="lineNum">     779</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(SHOW_CLOUD_IS_NOT_AVAILABLE_WARNING, Val(show));</span></span>
 <span id="L780"><span class="lineNum">     780</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L781"><span class="lineNum">     781</span>              : </span>
-<span id="L782"><span class="lineNum">     782</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::showConvertFileProcessingDialog() const</span></span>
+<span id="L782"><span class="lineNum">     782</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::createBackupBeforeSaving() const</span></span>
 <span id="L783"><span class="lineNum">     783</span>              : {</span>
-<span id="L784"><span class="lineNum">     784</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(SHOW_CONVERT_FILE_PROCESSING_DIALOG).toBool();</span></span>
+<span id="L784"><span class="lineNum">     784</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(CREATE_BACKUP_BEFORE_SAVING).toBool();</span></span>
 <span id="L785"><span class="lineNum">     785</span>              : }</span>
 <span id="L786"><span class="lineNum">     786</span>              : </span>
-<span id="L787"><span class="lineNum">     787</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setShowConvertFileProcessingDialog(bool show)</span></span>
+<span id="L787"><span class="lineNum">     787</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setCreateBackupBeforeSaving(bool create)</span></span>
 <span id="L788"><span class="lineNum">     788</span>              : {</span>
-<span id="L789"><span class="lineNum">     789</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(SHOW_CONVERT_FILE_PROCESSING_DIALOG, Val(show));</span></span>
+<span id="L789"><span class="lineNum">     789</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(CREATE_BACKUP_BEFORE_SAVING, Val(create));</span></span>
 <span id="L790"><span class="lineNum">     790</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L791"><span class="lineNum">     791</span>              : </span>
-<span id="L792"><span class="lineNum">     792</span> <span class="tlaUNC">           0 : muse::io::path_t ProjectConfiguration::watchedConvertsJsonPath() const</span></span>
+<span id="L792"><span class="lineNum">     792</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::disableVersionChecking() const</span></span>
 <span id="L793"><span class="lineNum">     793</span>              : {</span>
-<span id="L794"><span class="lineNum">     794</span> <span class="tlaUNC">           0 :     return globalConfiguration()-&gt;userAppDataPath().appendingComponent(&quot;watched_converts.json&quot;);</span></span>
+<span id="L794"><span class="lineNum">     794</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(DISABLE_VERSION_CHECKING).toBool();</span></span>
 <span id="L795"><span class="lineNum">     795</span>              : }</span>
+<span id="L796"><span class="lineNum">     796</span>              : </span>
+<span id="L797"><span class="lineNum">     797</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setDisableVersionChecking(bool disable)</span></span>
+<span id="L798"><span class="lineNum">     798</span>              : {</span>
+<span id="L799"><span class="lineNum">     799</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(DISABLE_VERSION_CHECKING, Val(disable));</span></span>
+<span id="L800"><span class="lineNum">     800</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L801"><span class="lineNum">     801</span>              : </span>
+<span id="L802"><span class="lineNum">     802</span> <span class="tlaUNC">           0 : bool ProjectConfiguration::showConvertFileProcessingDialog() const</span></span>
+<span id="L803"><span class="lineNum">     803</span>              : {</span>
+<span id="L804"><span class="lineNum">     804</span> <span class="tlaUNC">           0 :     return settings()-&gt;value(SHOW_CONVERT_FILE_PROCESSING_DIALOG).toBool();</span></span>
+<span id="L805"><span class="lineNum">     805</span>              : }</span>
+<span id="L806"><span class="lineNum">     806</span>              : </span>
+<span id="L807"><span class="lineNum">     807</span> <span class="tlaUNC">           0 : void ProjectConfiguration::setShowConvertFileProcessingDialog(bool show)</span></span>
+<span id="L808"><span class="lineNum">     808</span>              : {</span>
+<span id="L809"><span class="lineNum">     809</span> <span class="tlaUNC">           0 :     settings()-&gt;setSharedValue(SHOW_CONVERT_FILE_PROCESSING_DIALOG, Val(show));</span></span>
+<span id="L810"><span class="lineNum">     810</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L811"><span class="lineNum">     811</span>              : </span>
+<span id="L812"><span class="lineNum">     812</span> <span class="tlaUNC">           0 : muse::io::path_t ProjectConfiguration::watchedConvertsJsonPath() const</span></span>
+<span id="L813"><span class="lineNum">     813</span>              : {</span>
+<span id="L814"><span class="lineNum">     814</span> <span class="tlaUNC">           0 :     return globalConfiguration()-&gt;userAppDataPath().appendingComponent(&quot;watched_converts.json&quot;);</span></span>
+<span id="L815"><span class="lineNum">     815</span>              : }</span>
         </pre>
               </td>
             </tr>

@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-10 04:02:13</td>
+            <td class="headerValue">2026-12-24 04:21:42</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -101,46 +101,46 @@
 <span id="L43"><span class="lineNum">      43</span>              : static int slideTicks(const Chord* chord);</span>
 <span id="L44"><span class="lineNum">      44</span>              : static int graceBendTicks(const Chord* chord);</span>
 <span id="L45"><span class="lineNum">      45</span>              : </span>
-<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC tlaBgGNC">          79 : void CompatMidiRender::renderScore(Score* score, EventsHolder&amp; events, const CompatMidiRendererInternal::Context&amp; ctx, bool expandRepeats)</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC tlaBgGNC">          81 : void CompatMidiRender::renderScore(Score* score, EventsHolder&amp; events, const CompatMidiRendererInternal::Context&amp; ctx, bool expandRepeats)</span></span>
 <span id="L47"><span class="lineNum">      47</span>              : {</span>
-<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">          79 :     score-&gt;masterScore()-&gt;setExpandRepeats(expandRepeats);</span></span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">          79 :     CompatMidiRendererInternal internal{ score };</span></span>
-<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">          79 :     internal.renderScore(events, ctx, expandRepeats);</span></span>
-<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          79 : }</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">          81 :     score-&gt;masterScore()-&gt;setExpandRepeats(expandRepeats);</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">          81 :     CompatMidiRendererInternal internal{ score };</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">          81 :     internal.renderScore(events, ctx, expandRepeats);</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          81 : }</span></span>
 <span id="L52"><span class="lineNum">      52</span>              : </span>
-<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">          12 : int CompatMidiRender::getControllerForSnd(Score* score, int globalSndController)</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">          14 : int CompatMidiRender::getControllerForSnd(Score* score, int globalSndController)</span></span>
 <span id="L54"><span class="lineNum">      54</span>              : {</span>
-<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">          12 :     const int DEFAULT_CC = CTRL_BREATH;</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">          14 :     const int DEFAULT_CC = CTRL_BREATH;</span></span>
 <span id="L56"><span class="lineNum">      56</span>              : </span>
-<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          12 :     SynthesizerState s = score-&gt;synthesizerState();</span></span>
-<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">          12 :     int method = s.method();</span></span>
-<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">          12 :     int controller = s.ccToUse();</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          14 :     SynthesizerState s = score-&gt;synthesizerState();</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">          14 :     int method = s.method();</span></span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">          14 :     int controller = s.ccToUse();</span></span>
 <span id="L60"><span class="lineNum">      60</span>              : </span>
-<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">          12 :     if (method == -1) {</span></span>
-<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">          12 :         controller = (globalSndController == -1) ? DEFAULT_CC : globalSndController;</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">          14 :     if (method == -1) {</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">          14 :         controller = (globalSndController == -1) ? DEFAULT_CC : globalSndController;</span></span>
 <span id="L63"><span class="lineNum">      63</span>              :     }</span>
 <span id="L64"><span class="lineNum">      64</span>              : </span>
-<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">          12 :     return controller;</span></span>
-<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">          12 : }</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">          14 :     return controller;</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">          14 : }</span></span>
 <span id="L67"><span class="lineNum">      67</span>              : </span>
-<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">          79 : void CompatMidiRender::createPlayEvents(const Score* score, Measure const* start, Measure const* const end,</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">          81 : void CompatMidiRender::createPlayEvents(const Score* score, Measure const* start, Measure const* const end,</span></span>
 <span id="L69"><span class="lineNum">      69</span>              :                                         const CompatMidiRendererInternal::Context&amp; context)</span>
 <span id="L70"><span class="lineNum">      70</span>              : {</span>
-<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">          79 :     if (!start) {</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">          81 :     if (!start) {</span></span>
 <span id="L72"><span class="lineNum">      72</span> <span class="tlaUNC tlaBgUNC">           0 :         start = score-&gt;firstMeasure();</span></span>
 <span id="L73"><span class="lineNum">      73</span>              :     }</span>
 <span id="L74"><span class="lineNum">      74</span>              : </span>
-<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC tlaBgGNC">          79 :     track_idx_t etrack = score-&gt;nstaves() * VOICES;</span></span>
-<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">        1119 :     for (track_idx_t track = 0; track &lt; etrack; ++track) {</span></span>
-<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">        1040 :         bool rangeEnded = false;</span></span>
-<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">        1040 :         Chord* prevChord = nullptr;</span></span>
-<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">        2424 :         for (Measure const* m = start; m; m = m-&gt;nextMeasure()) {</span></span>
-<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">        1384 :             constexpr SegmentType st = SegmentType::ChordRest;</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC tlaBgGNC">          81 :     track_idx_t etrack = score-&gt;nstaves() * VOICES;</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">        1133 :     for (track_idx_t track = 0; track &lt; etrack; ++track) {</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">        1052 :         bool rangeEnded = false;</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">        1052 :         Chord* prevChord = nullptr;</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">        2696 :         for (Measure const* m = start; m; m = m-&gt;nextMeasure()) {</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">        1644 :             constexpr SegmentType st = SegmentType::ChordRest;</span></span>
 <span id="L81"><span class="lineNum">      81</span>              : </span>
-<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">        1384 :             if (m == end) {</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">        1644 :             if (m == end) {</span></span>
 <span id="L83"><span class="lineNum">      83</span> <span class="tlaUNC tlaBgUNC">           0 :                 rangeEnded = true;</span></span>
 <span id="L84"><span class="lineNum">      84</span>              :             }</span>
-<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC tlaBgGNC">        1384 :             if (rangeEnded) {</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC tlaBgGNC">        1644 :             if (rangeEnded) {</span></span>
 <span id="L86"><span class="lineNum">      86</span>              :                 // The range has ended, but we should collect events</span>
 <span id="L87"><span class="lineNum">      87</span>              :                 // for tied notes. So we'll check if this is the case.</span>
 <span id="L88"><span class="lineNum">      88</span> <span class="tlaUNC tlaBgUNC">           0 :                 const Segment* seg = m-&gt;first(st);</span></span>
@@ -160,53 +160,53 @@
 <span id="L102"><span class="lineNum">     102</span>              :             }</span>
 <span id="L103"><span class="lineNum">     103</span>              : </span>
 <span id="L104"><span class="lineNum">     104</span>              :             // skip linked staves, except primary</span>
-<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC tlaBgGNC">        1384 :             if (!m-&gt;score()-&gt;staff(track / VOICES)-&gt;isPrimaryStaff()) {</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC tlaBgGNC">        1644 :             if (!m-&gt;score()-&gt;staff(track / VOICES)-&gt;isPrimaryStaff()) {</span></span>
 <span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">         164 :                 continue;</span></span>
 <span id="L107"><span class="lineNum">     107</span>              :             }</span>
-<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">        3852 :             for (Segment* seg = m-&gt;first(st); seg; seg = seg-&gt;next(st)) {</span></span>
-<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">        2632 :                 EngravingItem* item = seg-&gt;element(track);</span></span>
-<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">        2632 :                 if (!item) {</span></span>
-<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">        2303 :                     continue;</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">        4392 :             for (Segment* seg = m-&gt;first(st); seg; seg = seg-&gt;next(st)) {</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">        2912 :                 EngravingItem* item = seg-&gt;element(track);</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">        2912 :                 if (!item) {</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">        2571 :                     continue;</span></span>
 <span id="L112"><span class="lineNum">     112</span>              :                 }</span>
 <span id="L113"><span class="lineNum">     113</span>              : </span>
-<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">         636 :                 if (!item-&gt;isChord()) {</span></span>
-<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">         307 :                     prevChord = nullptr;</span></span>
-<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">         307 :                     continue;</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">         712 :                 if (!item-&gt;isChord()) {</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">         371 :                     prevChord = nullptr;</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">         371 :                     continue;</span></span>
 <span id="L117"><span class="lineNum">     117</span>              :                 }</span>
 <span id="L118"><span class="lineNum">     118</span>              : </span>
-<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">         329 :                 Chord* chord = toChord(item);</span></span>
-<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">         329 :                 Chord* nextChord = nullptr;</span></span>
-<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">         329 :                 ChordRestNavigateOptions options;</span></span>
-<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">         329 :                 options.skipGrace = true;</span></span>
-<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">         329 :                 if (ChordRest* chr = Navigation::nextChordRest(chord, options); chr &amp;&amp; chr-&gt;isChord()) {</span></span>
-<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">         219 :                     nextChord = toChord(chr);</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">         341 :                 Chord* chord = toChord(item);</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">         341 :                 Chord* nextChord = nullptr;</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">         341 :                 ChordRestNavigateOptions options;</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">         341 :                 options.skipGrace = true;</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">         341 :                 if (ChordRest* chr = Navigation::nextChordRest(chord, options); chr &amp;&amp; chr-&gt;isChord()) {</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">         226 :                     nextChord = toChord(chr);</span></span>
 <span id="L125"><span class="lineNum">     125</span>              :                 }</span>
 <span id="L126"><span class="lineNum">     126</span>              : </span>
-<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">         329 :                 if (!nextChord) {</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">         341 :                 if (!nextChord) {</span></span>
 <span id="L128"><span class="lineNum">     128</span>              :                     // check if next chord is in next measure</span>
-<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">         110 :                     Measure* nextMeasure = m-&gt;nextMeasure();</span></span>
-<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">         110 :                     if (nextMeasure) {</span></span>
-<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          16 :                         nextChord = CompatMidiRender::getChordFromSegment(nextMeasure-&gt;first(st), track);</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">         115 :                     Measure* nextMeasure = m-&gt;nextMeasure();</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">         115 :                     if (nextMeasure) {</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          17 :                         nextChord = CompatMidiRender::getChordFromSegment(nextMeasure-&gt;first(st), track);</span></span>
 <span id="L132"><span class="lineNum">     132</span>              :                     }</span>
 <span id="L133"><span class="lineNum">     133</span>              :                 }</span>
 <span id="L134"><span class="lineNum">     134</span>              : </span>
-<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">         329 :                 CompatMidiRender::createPlayEvents(score, context, chord, prevChord, nextChord);</span></span>
-<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">         329 :                 prevChord = chord;</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">         341 :                 CompatMidiRender::createPlayEvents(score, context, chord, prevChord, nextChord);</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">         341 :                 prevChord = chord;</span></span>
 <span id="L137"><span class="lineNum">     137</span>              :             }</span>
 <span id="L138"><span class="lineNum">     138</span>              :         }</span>
 <span id="L139"><span class="lineNum">     139</span>              :     }</span>
-<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">          79 : }</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">          81 : }</span></span>
 <span id="L141"><span class="lineNum">     141</span>              : </span>
-<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">         329 : void CompatMidiRender::createPlayEvents(const Score* score, const CompatMidiRendererInternal::Context&amp; context, Chord* chord,</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">         341 : void CompatMidiRender::createPlayEvents(const Score* score, const CompatMidiRendererInternal::Context&amp; context, Chord* chord,</span></span>
 <span id="L143"><span class="lineNum">     143</span>              :                                         Chord* prevChord, Chord* nextChord)</span>
 <span id="L144"><span class="lineNum">     144</span>              : {</span>
-<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">         329 :     int gateTime = 100;</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">         341 :     int gateTime = 100;</span></span>
 <span id="L146"><span class="lineNum">     146</span>              : </span>
-<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">         329 :     Fraction tick = chord-&gt;tick();</span></span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">         329 :     Slur* slur = 0;</span></span>
-<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">         571 :     for (auto sp : score-&gt;spannerMap().map()) {</span></span>
-<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">         252 :         if (!sp.second-&gt;isSlur() || sp.second-&gt;staffIdx() != chord-&gt;staffIdx()) {</span></span>
-<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">         227 :             continue;</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">         341 :     Fraction tick = chord-&gt;tick();</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">         341 :     Slur* slur = 0;</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">         591 :     for (auto sp : score-&gt;spannerMap().map()) {</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">         260 :         if (!sp.second-&gt;isSlur() || sp.second-&gt;staffIdx() != chord-&gt;staffIdx()) {</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">         235 :             continue;</span></span>
 <span id="L152"><span class="lineNum">     152</span>              :         }</span>
 <span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">          25 :         Slur* s = toSlur(sp.second);</span></span>
 <span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          25 :         if (tick &gt;= s-&gt;tick() &amp;&amp; tick &lt; s-&gt;tick2()) {</span></span>
@@ -215,31 +215,31 @@
 <span id="L157"><span class="lineNum">     157</span>              :         }</span>
 <span id="L158"><span class="lineNum">     158</span>              :     }</span>
 <span id="L159"><span class="lineNum">     159</span>              :     // gateTime is 100% for slurred notes</span>
-<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">         329 :     if (!slur) {</span></span>
-<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">         319 :         Instrument* instr = chord-&gt;part()-&gt;instrument(tick);</span></span>
-<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">         319 :         instr-&gt;updateGateTime(&amp;gateTime, String());</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">         341 :     if (!slur) {</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">         331 :         Instrument* instr = chord-&gt;part()-&gt;instrument(tick);</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">         331 :         instr-&gt;updateGateTime(&amp;gateTime, String());</span></span>
 <span id="L163"><span class="lineNum">     163</span>              :     }</span>
 <span id="L164"><span class="lineNum">     164</span>              : </span>
-<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">         329 :     int ontime    = 0;</span></span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">         329 :     int trailtime = 0;</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">         341 :     int ontime    = 0;</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">         341 :     int trailtime = 0;</span></span>
 <span id="L167"><span class="lineNum">     167</span>              : </span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">         329 :     CompatMidiRender::createGraceNotesPlayEvents(score, tick, chord, ontime, trailtime);       // ontime and trailtime are modified by this call depending on grace notes before and after</span></span>
-<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">         329 :     trailtime = CompatMidiRender::adjustTrailtime(trailtime, chord, nextChord);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">         341 :     CompatMidiRender::createGraceNotesPlayEvents(score, tick, chord, ontime, trailtime);       // ontime and trailtime are modified by this call depending on grace notes before and after</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">         341 :     trailtime = CompatMidiRender::adjustTrailtime(trailtime, chord, nextChord);</span></span>
 <span id="L170"><span class="lineNum">     170</span>              : </span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">         329 :     SwingParameters st = chord-&gt;staff()-&gt;swing(tick);</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">         341 :     SwingParameters st = chord-&gt;staff()-&gt;swing(tick);</span></span>
 <span id="L172"><span class="lineNum">     172</span>              :     // Check if swing needs to be applied</span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">         329 :     if (st.swingUnit &amp;&amp; !chord-&gt;tuplet()) {</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">         341 :     if (st.swingUnit &amp;&amp; !chord-&gt;tuplet()) {</span></span>
 <span id="L174"><span class="lineNum">     174</span> <span class="tlaUNC tlaBgUNC">           0 :         Swing::swingAdjustParams(chord, st, ontime, gateTime);</span></span>
 <span id="L175"><span class="lineNum">     175</span>              :     }</span>
 <span id="L176"><span class="lineNum">     176</span>              :     //</span>
 <span id="L177"><span class="lineNum">     177</span>              :     //    render normal (and articulated) chords</span>
 <span id="L178"><span class="lineNum">     178</span>              :     //</span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC tlaBgGNC">         329 :     std::vector&lt;NoteEventList&gt; el = CompatMidiRender::renderChord(context, chord, prevChord, gateTime, ontime, trailtime);</span></span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">         329 :     if (chord-&gt;playEventType() == PlayEventType::Auto) {</span></span>
-<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">         329 :         chord-&gt;setNoteEventLists(el);</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC tlaBgGNC">         341 :     std::vector&lt;NoteEventList&gt; el = CompatMidiRender::renderChord(context, chord, prevChord, gateTime, ontime, trailtime);</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">         341 :     if (chord-&gt;playEventType() == PlayEventType::Auto) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">         341 :         chord-&gt;setNoteEventLists(el);</span></span>
 <span id="L182"><span class="lineNum">     182</span>              :     }</span>
 <span id="L183"><span class="lineNum">     183</span>              :     // don't change event list if type is PlayEventType::User</span>
-<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">         329 : }</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">         341 : }</span></span>
 <span id="L185"><span class="lineNum">     185</span>              : </span>
 <span id="L186"><span class="lineNum">     186</span>              : //---------------------------------------------------------</span>
 <span id="L187"><span class="lineNum">     187</span>              : //   renderChord</span>
@@ -248,80 +248,80 @@
 <span id="L190"><span class="lineNum">     190</span>              : //    trailtime signifies how much gap to leave after the note to allow for graceNotesAfter to be rendered</span>
 <span id="L191"><span class="lineNum">     191</span>              : //---------------------------------------------------------</span>
 <span id="L192"><span class="lineNum">     192</span>              : </span>
-<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">         329 : std::vector&lt;NoteEventList&gt; CompatMidiRender::renderChord(const CompatMidiRendererInternal::Context&amp; context, Chord* chord, Chord* prevChord,</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">         341 : std::vector&lt;NoteEventList&gt; CompatMidiRender::renderChord(const CompatMidiRendererInternal::Context&amp; context, Chord* chord, Chord* prevChord,</span></span>
 <span id="L194"><span class="lineNum">     194</span>              :                                                          int gateTime, int ontime, int trailtime)</span>
 <span id="L195"><span class="lineNum">     195</span>              : {</span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">         329 :     const std::vector&lt;mu::engraving::Note*&gt;&amp; notes = chord-&gt;notes();</span></span>
-<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">         329 :     if (notes.empty()) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">         341 :     const std::vector&lt;mu::engraving::Note*&gt;&amp; notes = chord-&gt;notes();</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">         341 :     if (notes.empty()) {</span></span>
 <span id="L198"><span class="lineNum">     198</span> <span class="tlaUNC tlaBgUNC">           0 :         return std::vector&lt;NoteEventList&gt;();</span></span>
 <span id="L199"><span class="lineNum">     199</span>              :     }</span>
 <span id="L200"><span class="lineNum">     200</span>              : </span>
-<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC tlaBgGNC">         329 :     std::vector&lt;NoteEventList&gt; ell(notes.size(), NoteEventList());</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC tlaBgGNC">         341 :     std::vector&lt;NoteEventList&gt; ell(notes.size(), NoteEventList());</span></span>
 <span id="L202"><span class="lineNum">     202</span>              : </span>
-<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">         329 :     bool arpeggio = false;</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">         341 :     bool arpeggio = false;</span></span>
 <span id="L204"><span class="lineNum">     204</span>              : </span>
 <span id="L205"><span class="lineNum">     205</span>              :     /// when note has glissando or slide from note, tremolo should be shortened</span>
-<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">         329 :     int baseLength = NoteEvent::NOTE_LENGTH - ontime - trailtime;</span></span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">         329 :     double tremoloLength = (double)baseLength / NoteEvent::NOTE_LENGTH;</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">         341 :     int baseLength = NoteEvent::NOTE_LENGTH - ontime - trailtime;</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">         341 :     double tremoloLength = (double)baseLength / NoteEvent::NOTE_LENGTH;</span></span>
 <span id="L208"><span class="lineNum">     208</span>              : </span>
-<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">         329 :     bool glissandoStart = std::any_of(notes.begin(), notes.end(), [] (mu::engraving::Note* note) {</span></span>
-<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">         351 :         return CompatMidiRender::noteIsGlissandoStart(note);</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">         341 :     bool glissandoStart = std::any_of(notes.begin(), notes.end(), [] (mu::engraving::Note* note) {</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">         363 :         return CompatMidiRender::noteIsGlissandoStart(note);</span></span>
 <span id="L211"><span class="lineNum">     211</span>              :     });</span>
 <span id="L212"><span class="lineNum">     212</span>              : </span>
-<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">         329 :     if (glissandoStart) {</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">         341 :     if (glissandoStart) {</span></span>
 <span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">           5 :         tremoloLength = 0.5 * baseLength / NoteEvent::NOTE_LENGTH;</span></span>
 <span id="L215"><span class="lineNum">     215</span>              :     } else {</span>
-<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">         324 :         bool hasSlideOut = std::any_of(notes.begin(), notes.end(), [] (mu::engraving::Note* note) {</span></span>
-<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">         346 :             return note-&gt;hasSlideFromNote();</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">         336 :         bool hasSlideOut = std::any_of(notes.begin(), notes.end(), [] (mu::engraving::Note* note) {</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">         358 :             return note-&gt;hasSlideFromNote();</span></span>
 <span id="L218"><span class="lineNum">     218</span>              :         });</span>
 <span id="L219"><span class="lineNum">     219</span>              : </span>
-<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">         324 :         if (hasSlideOut) {</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">         336 :         if (hasSlideOut) {</span></span>
 <span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">           9 :             tremoloLength = (baseLength - CompatMidiRender::slideLengthChordDependent(chord)) / (double)NoteEvent::NOTE_LENGTH;</span></span>
 <span id="L222"><span class="lineNum">     222</span>              :         }</span>
 <span id="L223"><span class="lineNum">     223</span>              :     }</span>
 <span id="L224"><span class="lineNum">     224</span>              : </span>
-<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">         329 :     bool tremolo = false;</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">         341 :     bool tremolo = false;</span></span>
 <span id="L226"><span class="lineNum">     226</span>              : </span>
-<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">         329 :     if (chord-&gt;arpeggio() &amp;&amp; chord-&gt;arpeggio()-&gt;playArpeggio()) {</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">         341 :     if (chord-&gt;arpeggio() &amp;&amp; chord-&gt;arpeggio()-&gt;playArpeggio()) {</span></span>
 <span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           5 :         CompatMidiRender::renderArpeggio(chord, ell, ontime);</span></span>
 <span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           5 :         arpeggio = true;</span></span>
 <span id="L230"><span class="lineNum">     230</span>              :     } else {</span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">         324 :         if (chord-&gt;tremoloType() != TremoloType::INVALID_TREMOLO) {</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">         336 :         if (chord-&gt;tremoloType() != TremoloType::INVALID_TREMOLO) {</span></span>
 <span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">           4 :             CompatMidiRender::renderTremolo(chord, ell, ontime, tremoloLength);</span></span>
 <span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           4 :             tremolo = true;</span></span>
 <span id="L234"><span class="lineNum">     234</span>              :         }</span>
 <span id="L235"><span class="lineNum">     235</span>              : </span>
-<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">         324 :         CompatMidiRender::renderChordArticulation(context, chord, ell, gateTime, (double)ontime / NoteEvent::NOTE_LENGTH, tremolo);</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">         336 :         CompatMidiRender::renderChordArticulation(context, chord, ell, gateTime, (double)ontime / NoteEvent::NOTE_LENGTH, tremolo);</span></span>
 <span id="L237"><span class="lineNum">     237</span>              :     }</span>
 <span id="L238"><span class="lineNum">     238</span>              : </span>
 <span id="L239"><span class="lineNum">     239</span>              :     // Check each note and apply gateTime</span>
-<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">         680 :     for (size_t i : getNotesIndexesToRender(chord)) {</span></span>
-<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">         351 :         mu::engraving::Note* note = chord-&gt;notes()[i];</span></span>
-<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">         351 :         NoteEventList* el = &amp;ell[i];</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">         704 :     for (size_t i : getNotesIndexesToRender(chord)) {</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">         363 :         mu::engraving::Note* note = chord-&gt;notes()[i];</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">         363 :         NoteEventList* el = &amp;ell[i];</span></span>
 <span id="L243"><span class="lineNum">     243</span>              : </span>
-<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">         351 :         CompatMidiRender::createSlideOutNotePlayEvents(note, el, ontime, tremolo);</span></span>
-<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">         351 :         if (arpeggio) {</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">         363 :         CompatMidiRender::createSlideOutNotePlayEvents(note, el, ontime, tremolo);</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">         363 :         if (arpeggio) {</span></span>
 <span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">          15 :             continue;           // don't add extra events and apply gateTime to arpeggio</span></span>
 <span id="L247"><span class="lineNum">     247</span>              :         }</span>
 <span id="L248"><span class="lineNum">     248</span>              :         // If we are here then we still need to render the note.</span>
 <span id="L249"><span class="lineNum">     249</span>              :         // Render its body if necessary and apply gateTime.</span>
-<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">         336 :         if (el-&gt;empty() &amp;&amp; chord-&gt;tremoloChordType() != TremoloChordType::TremoloSecondChord) {</span></span>
-<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">         320 :             el-&gt;push_back(NoteEvent(0, ontime, 1000 - trailtime,</span></span>
-<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">         320 :                                     !note-&gt;ghost() ? NoteEvent::DEFAULT_VELOCITY_MULTIPLIER : NoteEvent::GHOST_VELOCITY_MULTIPLIER));</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">         348 :         if (el-&gt;empty() &amp;&amp; chord-&gt;tremoloChordType() != TremoloChordType::TremoloSecondChord) {</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">         332 :             el-&gt;push_back(NoteEvent(0, ontime, 1000 - trailtime,</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">         332 :                                     !note-&gt;ghost() ? NoteEvent::DEFAULT_VELOCITY_MULTIPLIER : NoteEvent::GHOST_VELOCITY_MULTIPLIER));</span></span>
 <span id="L253"><span class="lineNum">     253</span>              : </span>
-<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">         320 :             Glissando* gl = CompatMidiRender::backGlissando(note);</span></span>
-<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">         320 :             if (gl &amp;&amp; CompatMidiRender::isGlissandoValid(gl) &amp;&amp; !gl-&gt;glissandoShift()) {</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">         332 :             Glissando* gl = CompatMidiRender::backGlissando(note);</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">         332 :             if (gl &amp;&amp; CompatMidiRender::isGlissandoValid(gl) &amp;&amp; !gl-&gt;glissandoShift()) {</span></span>
 <span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">           3 :                 el-&gt;back().setSlide(true);</span></span>
 <span id="L257"><span class="lineNum">     257</span>              :             }</span>
 <span id="L258"><span class="lineNum">     258</span>              :         }</span>
 <span id="L259"><span class="lineNum">     259</span>              : </span>
-<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">         336 :         CompatMidiRender::createSlideInNotePlayEvents(note, prevChord, el);</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">         348 :         CompatMidiRender::createSlideInNotePlayEvents(note, prevChord, el);</span></span>
 <span id="L261"><span class="lineNum">     261</span>              : </span>
-<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">         776 :         for (NoteEvent&amp; e : *el) {</span></span>
-<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">         440 :             e.setLen(e.len() * gateTime / 100);</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">         800 :         for (NoteEvent&amp; e : *el) {</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">         452 :             e.setLen(e.len() * gateTime / 100);</span></span>
 <span id="L264"><span class="lineNum">     264</span>              :         }</span>
 <span id="L265"><span class="lineNum">     265</span>              : </span>
-<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">         336 :         std::sort(el-&gt;begin(), el-&gt;end(), [](const NoteEvent&amp; left, const NoteEvent&amp; right) {</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">         348 :         std::sort(el-&gt;begin(), el-&gt;end(), [](const NoteEvent&amp; left, const NoteEvent&amp; right) {</span></span>
 <span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">         227 :             int l1 = left.ontime();</span></span>
 <span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">         227 :             int l2 = -left.offset();</span></span>
 <span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">         227 :             int r1 = right.ontime();</span></span>
@@ -329,10 +329,10 @@
 <span id="L271"><span class="lineNum">     271</span>              : </span>
 <span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">         227 :             return std::tie(l1, l2) &lt; std::tie(r1, r2);</span></span>
 <span id="L273"><span class="lineNum">     273</span>              :         });</span>
-<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">         329 :     }</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">         341 :     }</span></span>
 <span id="L275"><span class="lineNum">     275</span>              : </span>
-<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">         329 :     return ell;</span></span>
-<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">         329 : }</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">         341 :     return ell;</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">         341 : }</span></span>
 <span id="L278"><span class="lineNum">     278</span>              : </span>
 <span id="L279"><span class="lineNum">     279</span>              : //---------------------------------------------------------</span>
 <span id="L280"><span class="lineNum">     280</span>              : //   renderArpeggio</span>
@@ -522,24 +522,24 @@
 <span id="L464"><span class="lineNum">     464</span>              : //   renderChordArticulation</span>
 <span id="L465"><span class="lineNum">     465</span>              : //---------------------------------------------------------</span>
 <span id="L466"><span class="lineNum">     466</span>              : </span>
-<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         324 : void CompatMidiRender::renderChordArticulation(const CompatMidiRendererInternal::Context&amp; context, Chord* chord,</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         336 : void CompatMidiRender::renderChordArticulation(const CompatMidiRendererInternal::Context&amp; context, Chord* chord,</span></span>
 <span id="L468"><span class="lineNum">     468</span>              :                                                std::vector&lt;NoteEventList&gt;&amp; ell, int&amp; gateTime, double graceOnBeatProportion,</span>
 <span id="L469"><span class="lineNum">     469</span>              :                                                bool tremoloBefore /* = false */)</span>
 <span id="L470"><span class="lineNum">     470</span>              : {</span>
-<span id="L471"><span class="lineNum">     471</span> <span class="tlaGNC">         324 :     Segment* seg = chord-&gt;segment();</span></span>
-<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">         324 :     Instrument* instr = chord-&gt;part()-&gt;instrument(seg-&gt;tick());</span></span>
+<span id="L471"><span class="lineNum">     471</span> <span class="tlaGNC">         336 :     Segment* seg = chord-&gt;segment();</span></span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">         336 :     Instrument* instr = chord-&gt;part()-&gt;instrument(seg-&gt;tick());</span></span>
 <span id="L473"><span class="lineNum">     473</span>              : </span>
-<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">         660 :     for (unsigned k = 0; k &lt; chord-&gt;notes().size(); ++k) {</span></span>
-<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">         336 :         NoteEventList* events = &amp;ell[k];</span></span>
-<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">         336 :         Note* note = chord-&gt;notes()[k];</span></span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">         684 :     for (unsigned k = 0; k &lt; chord-&gt;notes().size(); ++k) {</span></span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">         348 :         NoteEventList* events = &amp;ell[k];</span></span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">         348 :         Note* note = chord-&gt;notes()[k];</span></span>
 <span id="L477"><span class="lineNum">     477</span>              :         Trill* trill;</span>
 <span id="L478"><span class="lineNum">     478</span>              : </span>
-<span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">         336 :         if (noteIsGlissandoStart(note)) {</span></span>
+<span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">         348 :         if (noteIsGlissandoStart(note)) {</span></span>
 <span id="L480"><span class="lineNum">     480</span> <span class="tlaGNC">           5 :             CompatMidiRender::renderGlissando(events, note, graceOnBeatProportion, tremoloBefore);</span></span>
-<span id="L481"><span class="lineNum">     481</span> <span class="tlaGNC">         331 :         } else if (chord-&gt;staff()-&gt;isPitchedStaff(chord-&gt;tick()) &amp;&amp; (trill = findFirstTrill(chord)) != nullptr) {</span></span>
+<span id="L481"><span class="lineNum">     481</span> <span class="tlaGNC">         343 :         } else if (chord-&gt;staff()-&gt;isPitchedStaff(chord-&gt;tick()) &amp;&amp; (trill = findFirstTrill(chord)) != nullptr) {</span></span>
 <span id="L482"><span class="lineNum">     482</span> <span class="tlaGNC">           1 :             CompatMidiRender::renderNoteArticulation(events, note, false, trill-&gt;trillType(), trill-&gt;ornamentStyle());</span></span>
 <span id="L483"><span class="lineNum">     483</span>              :         } else {</span>
-<span id="L484"><span class="lineNum">     484</span> <span class="tlaGNC">         331 :             for (Articulation* a : chord-&gt;articulations()) {</span></span>
+<span id="L484"><span class="lineNum">     484</span> <span class="tlaGNC">         343 :             for (Articulation* a : chord-&gt;articulations()) {</span></span>
 <span id="L485"><span class="lineNum">     485</span> <span class="tlaGNC">           1 :                 if (!a-&gt;playArticulation()) {</span></span>
 <span id="L486"><span class="lineNum">     486</span> <span class="tlaUNC tlaBgUNC">           0 :                     continue;</span></span>
 <span id="L487"><span class="lineNum">     487</span>              :                 }</span>
@@ -549,7 +549,7 @@
 <span id="L491"><span class="lineNum">     491</span>              :             }</span>
 <span id="L492"><span class="lineNum">     492</span>              :         }</span>
 <span id="L493"><span class="lineNum">     493</span>              :     }</span>
-<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">         324 : }</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">         336 : }</span></span>
 <span id="L495"><span class="lineNum">     495</span>              : </span>
 <span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">           1 : void CompatMidiRender::updateGateTime(const Instrument* instrument, int&amp; gateTime, const String&amp; articulationName,</span></span>
 <span id="L497"><span class="lineNum">     497</span>              :                                       const CompatMidiRendererInternal::Context&amp; context)</span>
@@ -585,14 +585,14 @@
 <span id="L527"><span class="lineNum">     527</span>              : // to effect the on/off time of the main note</span>
 <span id="L528"><span class="lineNum">     528</span>              : //---------------------------------------------------------</span>
 <span id="L529"><span class="lineNum">     529</span>              : </span>
-<span id="L530"><span class="lineNum">     530</span> <span class="tlaGNC tlaBgGNC">         329 : void CompatMidiRender::createGraceNotesPlayEvents(const Score* score, const Fraction&amp; tick, Chord* chord, int&amp; ontime, int&amp; trailtime)</span></span>
+<span id="L530"><span class="lineNum">     530</span> <span class="tlaGNC tlaBgGNC">         341 : void CompatMidiRender::createGraceNotesPlayEvents(const Score* score, const Fraction&amp; tick, Chord* chord, int&amp; ontime, int&amp; trailtime)</span></span>
 <span id="L531"><span class="lineNum">     531</span>              : {</span>
-<span id="L532"><span class="lineNum">     532</span> <span class="tlaGNC">         329 :     std::vector&lt;Chord*&gt; gnb = chord-&gt;graceNotesBefore(true);</span></span>
-<span id="L533"><span class="lineNum">     533</span> <span class="tlaGNC">         329 :     std::vector&lt;Chord*&gt; gna = chord-&gt;graceNotesAfter(true);</span></span>
-<span id="L534"><span class="lineNum">     534</span> <span class="tlaGNC">         329 :     int nb = int(gnb.size());</span></span>
-<span id="L535"><span class="lineNum">     535</span> <span class="tlaGNC">         329 :     int na = int(gna.size());</span></span>
-<span id="L536"><span class="lineNum">     536</span> <span class="tlaGNC">         329 :     if (0 == nb + na) {</span></span>
-<span id="L537"><span class="lineNum">     537</span> <span class="tlaGNC">         304 :         return;         // return immediately if no grace notes to deal with</span></span>
+<span id="L532"><span class="lineNum">     532</span> <span class="tlaGNC">         341 :     std::vector&lt;Chord*&gt; gnb = chord-&gt;graceNotesBefore(true);</span></span>
+<span id="L533"><span class="lineNum">     533</span> <span class="tlaGNC">         341 :     std::vector&lt;Chord*&gt; gna = chord-&gt;graceNotesAfter(true);</span></span>
+<span id="L534"><span class="lineNum">     534</span> <span class="tlaGNC">         341 :     int nb = int(gnb.size());</span></span>
+<span id="L535"><span class="lineNum">     535</span> <span class="tlaGNC">         341 :     int na = int(gna.size());</span></span>
+<span id="L536"><span class="lineNum">     536</span> <span class="tlaGNC">         341 :     if (0 == nb + na) {</span></span>
+<span id="L537"><span class="lineNum">     537</span> <span class="tlaGNC">         316 :         return;         // return immediately if no grace notes to deal with</span></span>
 <span id="L538"><span class="lineNum">     538</span>              :     }</span>
 <span id="L539"><span class="lineNum">     539</span>              :     // return immediately if the chord has a trill or articulation which effectively plays the graces notes.</span>
 <span id="L540"><span class="lineNum">     540</span> <span class="tlaGNC">          25 :     if (CompatMidiRendererInternal::graceNotesMerged(chord)) {</span></span>
@@ -699,7 +699,7 @@
 <span id="L641"><span class="lineNum">     641</span> <span class="tlaGNC">           1 :             on += graceDuration1;</span></span>
 <span id="L642"><span class="lineNum">     642</span> <span class="tlaGNC">           1 :         }</span></span>
 <span id="L643"><span class="lineNum">     643</span>              :     }</span>
-<span id="L644"><span class="lineNum">     644</span> <span class="tlaGNC">         633 : }</span></span>
+<span id="L644"><span class="lineNum">     644</span> <span class="tlaGNC">         657 : }</span></span>
 <span id="L645"><span class="lineNum">     645</span>              : </span>
 <span id="L646"><span class="lineNum">     646</span>              : //---------------------------------------------------------</span>
 <span id="L647"><span class="lineNum">     647</span>              : //   renderGlissando</span>
@@ -985,10 +985,10 @@
 <span id="L927"><span class="lineNum">     927</span>              :     }</span>
 <span id="L928"><span class="lineNum">     928</span> <span class="tlaGNC">           1 : }</span></span>
 <span id="L929"><span class="lineNum">     929</span>              : </span>
-<span id="L930"><span class="lineNum">     930</span> <span class="tlaGNC">         336 : void CompatMidiRender::createSlideInNotePlayEvents(Note* note, Chord* prevChord, NoteEventList* el)</span></span>
+<span id="L930"><span class="lineNum">     930</span> <span class="tlaGNC">         348 : void CompatMidiRender::createSlideInNotePlayEvents(Note* note, Chord* prevChord, NoteEventList* el)</span></span>
 <span id="L931"><span class="lineNum">     931</span>              : {</span>
-<span id="L932"><span class="lineNum">     932</span> <span class="tlaGNC">         336 :     if (!note-&gt;hasSlideToNote()) {</span></span>
-<span id="L933"><span class="lineNum">     933</span> <span class="tlaGNC">         318 :         return;</span></span>
+<span id="L932"><span class="lineNum">     932</span> <span class="tlaGNC">         348 :     if (!note-&gt;hasSlideToNote()) {</span></span>
+<span id="L933"><span class="lineNum">     933</span> <span class="tlaGNC">         330 :         return;</span></span>
 <span id="L934"><span class="lineNum">     934</span>              :     }</span>
 <span id="L935"><span class="lineNum">     935</span>              : </span>
 <span id="L936"><span class="lineNum">     936</span> <span class="tlaGNC">          18 :     int slideNotes = 0;</span></span>
@@ -1026,10 +1026,10 @@
 <span id="L968"><span class="lineNum">     968</span>              :     }</span>
 <span id="L969"><span class="lineNum">     969</span>              : }</span>
 <span id="L970"><span class="lineNum">     970</span>              : </span>
-<span id="L971"><span class="lineNum">     971</span> <span class="tlaGNC">         351 : void CompatMidiRender::createSlideOutNotePlayEvents(Note* note, NoteEventList* el, int onTime, bool hasTremolo)</span></span>
+<span id="L971"><span class="lineNum">     971</span> <span class="tlaGNC">         363 : void CompatMidiRender::createSlideOutNotePlayEvents(Note* note, NoteEventList* el, int onTime, bool hasTremolo)</span></span>
 <span id="L972"><span class="lineNum">     972</span>              : {</span>
-<span id="L973"><span class="lineNum">     973</span> <span class="tlaGNC">         351 :     if (!note-&gt;hasSlideFromNote()) {</span></span>
-<span id="L974"><span class="lineNum">     974</span> <span class="tlaGNC">         342 :         return;</span></span>
+<span id="L973"><span class="lineNum">     973</span> <span class="tlaGNC">         363 :     if (!note-&gt;hasSlideFromNote()) {</span></span>
+<span id="L974"><span class="lineNum">     974</span> <span class="tlaGNC">         354 :         return;</span></span>
 <span id="L975"><span class="lineNum">     975</span>              :     }</span>
 <span id="L976"><span class="lineNum">     976</span>              : </span>
 <span id="L977"><span class="lineNum">     977</span> <span class="tlaGNC">           9 :     const int slideNotes = NoteEvent::SLIDE_AMOUNT;</span></span>
@@ -1053,16 +1053,16 @@
 <span id="L995"><span class="lineNum">     995</span>              :     }</span>
 <span id="L996"><span class="lineNum">     996</span>              : }</span>
 <span id="L997"><span class="lineNum">     997</span>              : </span>
-<span id="L998"><span class="lineNum">     998</span> <span class="tlaGNC">          16 : Chord* CompatMidiRender::getChordFromSegment(Segment* segment, track_idx_t track)</span></span>
+<span id="L998"><span class="lineNum">     998</span> <span class="tlaGNC">          17 : Chord* CompatMidiRender::getChordFromSegment(Segment* segment, track_idx_t track)</span></span>
 <span id="L999"><span class="lineNum">     999</span>              : {</span>
-<span id="L1000"><span class="lineNum">    1000</span> <span class="tlaGNC">          16 :     if (segment) {</span></span>
-<span id="L1001"><span class="lineNum">    1001</span> <span class="tlaGNC">          16 :         EngravingItem* item = segment-&gt;element(track);</span></span>
-<span id="L1002"><span class="lineNum">    1002</span> <span class="tlaGNC">          16 :         if (item &amp;&amp; item-&gt;isChord()) {</span></span>
+<span id="L1000"><span class="lineNum">    1000</span> <span class="tlaGNC">          17 :     if (segment) {</span></span>
+<span id="L1001"><span class="lineNum">    1001</span> <span class="tlaGNC">          17 :         EngravingItem* item = segment-&gt;element(track);</span></span>
+<span id="L1002"><span class="lineNum">    1002</span> <span class="tlaGNC">          17 :         if (item &amp;&amp; item-&gt;isChord()) {</span></span>
 <span id="L1003"><span class="lineNum">    1003</span> <span class="tlaGNC">           6 :             return toChord(item);</span></span>
 <span id="L1004"><span class="lineNum">    1004</span>              :         }</span>
 <span id="L1005"><span class="lineNum">    1005</span>              :     }</span>
 <span id="L1006"><span class="lineNum">    1006</span>              : </span>
-<span id="L1007"><span class="lineNum">    1007</span> <span class="tlaGNC">          10 :     return nullptr;</span></span>
+<span id="L1007"><span class="lineNum">    1007</span> <span class="tlaGNC">          11 :     return nullptr;</span></span>
 <span id="L1008"><span class="lineNum">    1008</span>              : }</span>
 <span id="L1009"><span class="lineNum">    1009</span>              : </span>
 <span id="L1010"><span class="lineNum">    1010</span>              : //---------------------------------------------------------</span>
@@ -1071,12 +1071,12 @@
 <span id="L1013"><span class="lineNum">    1013</span>              : //  which overlaps this chord and is of type ElementType::TRILL</span>
 <span id="L1014"><span class="lineNum">    1014</span>              : //---------------------------------------------------------</span>
 <span id="L1015"><span class="lineNum">    1015</span>              : </span>
-<span id="L1016"><span class="lineNum">    1016</span> <span class="tlaGNC">         356 : Trill* CompatMidiRender::findFirstTrill(Chord* chord)</span></span>
+<span id="L1016"><span class="lineNum">    1016</span> <span class="tlaGNC">         368 : Trill* CompatMidiRender::findFirstTrill(Chord* chord)</span></span>
 <span id="L1017"><span class="lineNum">    1017</span>              : {</span>
-<span id="L1018"><span class="lineNum">    1018</span> <span class="tlaGNC">         356 :     auto spanners = chord-&gt;score()-&gt;spannerMap().findOverlapping(1 + chord-&gt;tick().ticks(), chord-&gt;endTick().ticks() - 1);</span></span>
-<span id="L1019"><span class="lineNum">    1019</span> <span class="tlaGNC">         507 :     for (auto i : spanners) {</span></span>
-<span id="L1020"><span class="lineNum">    1020</span> <span class="tlaGNC">         152 :         if (!i.value-&gt;isTrill()) {</span></span>
-<span id="L1021"><span class="lineNum">    1021</span> <span class="tlaGNC">         151 :             continue;</span></span>
+<span id="L1018"><span class="lineNum">    1018</span> <span class="tlaGNC">         368 :     auto spanners = chord-&gt;score()-&gt;spannerMap().findOverlapping(1 + chord-&gt;tick().ticks(), chord-&gt;endTick().ticks() - 1);</span></span>
+<span id="L1019"><span class="lineNum">    1019</span> <span class="tlaGNC">         520 :     for (auto i : spanners) {</span></span>
+<span id="L1020"><span class="lineNum">    1020</span> <span class="tlaGNC">         153 :         if (!i.value-&gt;isTrill()) {</span></span>
+<span id="L1021"><span class="lineNum">    1021</span> <span class="tlaGNC">         152 :             continue;</span></span>
 <span id="L1022"><span class="lineNum">    1022</span>              :         }</span>
 <span id="L1023"><span class="lineNum">    1023</span> <span class="tlaGNC">           1 :         if (i.value-&gt;track() != chord-&gt;track()) {</span></span>
 <span id="L1024"><span class="lineNum">    1024</span> <span class="tlaUNC tlaBgUNC">           0 :             continue;</span></span>
@@ -1087,69 +1087,69 @@
 <span id="L1029"><span class="lineNum">    1029</span>              :         }</span>
 <span id="L1030"><span class="lineNum">    1030</span> <span class="tlaGNC tlaBgGNC">           1 :         return trill;</span></span>
 <span id="L1031"><span class="lineNum">    1031</span>              :     }</span>
-<span id="L1032"><span class="lineNum">    1032</span> <span class="tlaGNC">         355 :     return nullptr;</span></span>
-<span id="L1033"><span class="lineNum">    1033</span> <span class="tlaGNC">         356 : }</span></span>
+<span id="L1032"><span class="lineNum">    1032</span> <span class="tlaGNC">         367 :     return nullptr;</span></span>
+<span id="L1033"><span class="lineNum">    1033</span> <span class="tlaGNC">         368 : }</span></span>
 <span id="L1034"><span class="lineNum">    1034</span>              : </span>
-<span id="L1035"><span class="lineNum">    1035</span> <span class="tlaGNC">         329 : int CompatMidiRender::adjustTrailtime(int trailtime, Chord* currentChord, Chord* nextChord)</span></span>
+<span id="L1035"><span class="lineNum">    1035</span> <span class="tlaGNC">         341 : int CompatMidiRender::adjustTrailtime(int trailtime, Chord* currentChord, Chord* nextChord)</span></span>
 <span id="L1036"><span class="lineNum">    1036</span>              : {</span>
-<span id="L1037"><span class="lineNum">    1037</span> <span class="tlaGNC">         329 :     if (!nextChord) {</span></span>
-<span id="L1038"><span class="lineNum">    1038</span> <span class="tlaGNC">         104 :         return trailtime;</span></span>
+<span id="L1037"><span class="lineNum">    1037</span> <span class="tlaGNC">         341 :     if (!nextChord) {</span></span>
+<span id="L1038"><span class="lineNum">    1038</span> <span class="tlaGNC">         109 :         return trailtime;</span></span>
 <span id="L1039"><span class="lineNum">    1039</span>              :     }</span>
 <span id="L1040"><span class="lineNum">    1040</span>              : </span>
-<span id="L1041"><span class="lineNum">    1041</span> <span class="tlaGNC">         225 :     const std::vector&lt;Chord*&gt;&amp; graceBeforeChords = nextChord-&gt;graceNotesBefore();</span></span>
-<span id="L1042"><span class="lineNum">    1042</span> <span class="tlaGNC">         225 :     std::vector&lt;Chord*&gt; graceNotesBeforeBar;</span></span>
+<span id="L1041"><span class="lineNum">    1041</span> <span class="tlaGNC">         232 :     const std::vector&lt;Chord*&gt;&amp; graceBeforeChords = nextChord-&gt;graceNotesBefore();</span></span>
+<span id="L1042"><span class="lineNum">    1042</span> <span class="tlaGNC">         232 :     std::vector&lt;Chord*&gt; graceNotesBeforeBar;</span></span>
 <span id="L1043"><span class="lineNum">    1043</span>              : </span>
-<span id="L1044"><span class="lineNum">    1044</span> <span class="tlaGNC">         225 :     bool hasGraceBend = std::any_of(graceBeforeChords.begin(), graceBeforeChords.end(), [](Chord* ch) {</span></span>
+<span id="L1044"><span class="lineNum">    1044</span> <span class="tlaGNC">         232 :     bool hasGraceBend = std::any_of(graceBeforeChords.begin(), graceBeforeChords.end(), [](Chord* ch) {</span></span>
 <span id="L1045"><span class="lineNum">    1045</span> <span class="tlaGNC">           9 :         return std::any_of(ch-&gt;notes().begin(), ch-&gt;notes().end(), [](Note* n) {</span></span>
 <span id="L1046"><span class="lineNum">    1046</span> <span class="tlaGNC">           9 :             return n-&gt;isGraceBendStart();</span></span>
 <span id="L1047"><span class="lineNum">    1047</span> <span class="tlaGNC">           9 :         });</span></span>
 <span id="L1048"><span class="lineNum">    1048</span>              :     });</span>
 <span id="L1049"><span class="lineNum">    1049</span>              : </span>
-<span id="L1050"><span class="lineNum">    1050</span> <span class="tlaGNC">         225 :     if (!hasGraceBend) {</span></span>
-<span id="L1051"><span class="lineNum">    1051</span> <span class="tlaGNC">         224 :         std::copy_if(graceBeforeChords.begin(), graceBeforeChords.end(), std::back_inserter(graceNotesBeforeBar), [](Chord* ch) {</span></span>
+<span id="L1050"><span class="lineNum">    1050</span> <span class="tlaGNC">         232 :     if (!hasGraceBend) {</span></span>
+<span id="L1051"><span class="lineNum">    1051</span> <span class="tlaGNC">         231 :         std::copy_if(graceBeforeChords.begin(), graceBeforeChords.end(), std::back_inserter(graceNotesBeforeBar), [](Chord* ch) {</span></span>
 <span id="L1052"><span class="lineNum">    1052</span> <span class="tlaGNC">           8 :             return ch-&gt;noteType() == NoteType::ACCIACCATURA;</span></span>
 <span id="L1053"><span class="lineNum">    1053</span>              :         });</span>
 <span id="L1054"><span class="lineNum">    1054</span>              :     }</span>
 <span id="L1055"><span class="lineNum">    1055</span>              : </span>
-<span id="L1056"><span class="lineNum">    1056</span> <span class="tlaGNC">         225 :     const int currentTicks = currentChord-&gt;ticks().ticks();</span></span>
-<span id="L1057"><span class="lineNum">    1057</span> <span class="tlaGNC">         225 :     IF_ASSERT_FAILED(currentTicks &gt; 0) {</span></span>
+<span id="L1056"><span class="lineNum">    1056</span> <span class="tlaGNC">         232 :     const int currentTicks = currentChord-&gt;ticks().ticks();</span></span>
+<span id="L1057"><span class="lineNum">    1057</span> <span class="tlaGNC">         232 :     IF_ASSERT_FAILED(currentTicks &gt; 0) {</span></span>
 <span id="L1058"><span class="lineNum">    1058</span> <span class="tlaUNC tlaBgUNC">           0 :         return trailtime;</span></span>
 <span id="L1059"><span class="lineNum">    1059</span>              :     }</span>
 <span id="L1060"><span class="lineNum">    1060</span>              : </span>
-<span id="L1061"><span class="lineNum">    1061</span> <span class="tlaGNC tlaBgGNC">         225 :     int reducedTicks = 0;</span></span>
+<span id="L1061"><span class="lineNum">    1061</span> <span class="tlaGNC tlaBgGNC">         232 :     int reducedTicks = 0;</span></span>
 <span id="L1062"><span class="lineNum">    1062</span>              : </span>
-<span id="L1063"><span class="lineNum">    1063</span> <span class="tlaGNC">         225 :     const auto&amp; notes = nextChord-&gt;notes();</span></span>
-<span id="L1064"><span class="lineNum">    1064</span> <span class="tlaGNC">         225 :     if (hasGraceBend) {</span></span>
+<span id="L1063"><span class="lineNum">    1063</span> <span class="tlaGNC">         232 :     const auto&amp; notes = nextChord-&gt;notes();</span></span>
+<span id="L1064"><span class="lineNum">    1064</span> <span class="tlaGNC">         232 :     if (hasGraceBend) {</span></span>
 <span id="L1065"><span class="lineNum">    1065</span> <span class="tlaGNC">           1 :         reducedTicks = graceBendTicks(currentChord);</span></span>
-<span id="L1066"><span class="lineNum">    1066</span> <span class="tlaGNC">         224 :     } else if (!graceNotesBeforeBar.empty()) {</span></span>
+<span id="L1066"><span class="lineNum">    1066</span> <span class="tlaGNC">         231 :     } else if (!graceNotesBeforeBar.empty()) {</span></span>
 <span id="L1067"><span class="lineNum">    1067</span> <span class="tlaGNC">           3 :         reducedTicks = std::min(graceNotesBeforeBar[0]-&gt;ticks().ticks(), currentTicks / 2);</span></span>
 <span id="L1068"><span class="lineNum">    1068</span>              :     } else {</span>
-<span id="L1069"><span class="lineNum">    1069</span> <span class="tlaGNC">         221 :         bool anySlidesIn = std::any_of(notes.begin(), notes.end(), [](const Note* note) {</span></span>
-<span id="L1070"><span class="lineNum">    1070</span> <span class="tlaGNC">         239 :             return note-&gt;slideToType() == Note::SlideType::DownToNote</span></span>
-<span id="L1071"><span class="lineNum">    1071</span> <span class="tlaGNC">         239 :                    || (note-&gt;slideToType() == Note::SlideType::UpToNote &amp;&amp; note-&gt;fret() &gt; 1);</span></span>
+<span id="L1069"><span class="lineNum">    1069</span> <span class="tlaGNC">         228 :         bool anySlidesIn = std::any_of(notes.begin(), notes.end(), [](const Note* note) {</span></span>
+<span id="L1070"><span class="lineNum">    1070</span> <span class="tlaGNC">         246 :             return note-&gt;slideToType() == Note::SlideType::DownToNote</span></span>
+<span id="L1071"><span class="lineNum">    1071</span> <span class="tlaGNC">         246 :                    || (note-&gt;slideToType() == Note::SlideType::UpToNote &amp;&amp; note-&gt;fret() &gt; 1);</span></span>
 <span id="L1072"><span class="lineNum">    1072</span>              :         });</span>
 <span id="L1073"><span class="lineNum">    1073</span>              : </span>
-<span id="L1074"><span class="lineNum">    1074</span> <span class="tlaGNC">         221 :         if (anySlidesIn) {</span></span>
+<span id="L1074"><span class="lineNum">    1074</span> <span class="tlaGNC">         228 :         if (anySlidesIn) {</span></span>
 <span id="L1075"><span class="lineNum">    1075</span> <span class="tlaGNC">          10 :             reducedTicks = slideTicks(currentChord);</span></span>
 <span id="L1076"><span class="lineNum">    1076</span>              :         }</span>
 <span id="L1077"><span class="lineNum">    1077</span>              :     }</span>
 <span id="L1078"><span class="lineNum">    1078</span>              : </span>
-<span id="L1079"><span class="lineNum">    1079</span> <span class="tlaGNC">         225 :     trailtime += reducedTicks / (double)currentTicks * NoteEvent::NOTE_LENGTH;</span></span>
-<span id="L1080"><span class="lineNum">    1080</span> <span class="tlaGNC">         225 :     return trailtime;</span></span>
-<span id="L1081"><span class="lineNum">    1081</span> <span class="tlaGNC">         225 : }</span></span>
+<span id="L1079"><span class="lineNum">    1079</span> <span class="tlaGNC">         232 :     trailtime += reducedTicks / (double)currentTicks * NoteEvent::NOTE_LENGTH;</span></span>
+<span id="L1080"><span class="lineNum">    1080</span> <span class="tlaGNC">         232 :     return trailtime;</span></span>
+<span id="L1081"><span class="lineNum">    1081</span> <span class="tlaGNC">         232 : }</span></span>
 <span id="L1082"><span class="lineNum">    1082</span>              : </span>
 <span id="L1083"><span class="lineNum">    1083</span>              : //---------------------------------------------------------</span>
 <span id="L1084"><span class="lineNum">    1084</span>              : //   noteIsGlissandoStart</span>
 <span id="L1085"><span class="lineNum">    1085</span>              : //---------------------------------------------------------</span>
 <span id="L1086"><span class="lineNum">    1086</span>              : </span>
-<span id="L1087"><span class="lineNum">    1087</span> <span class="tlaGNC">         693 : bool CompatMidiRender::noteIsGlissandoStart(mu::engraving::Note* note)</span></span>
+<span id="L1087"><span class="lineNum">    1087</span> <span class="tlaGNC">         717 : bool CompatMidiRender::noteIsGlissandoStart(mu::engraving::Note* note)</span></span>
 <span id="L1088"><span class="lineNum">    1088</span>              : {</span>
-<span id="L1089"><span class="lineNum">    1089</span> <span class="tlaGNC">         769 :     for (Spanner* spanner : note-&gt;spannerFor()) {</span></span>
+<span id="L1089"><span class="lineNum">    1089</span> <span class="tlaGNC">         793 :     for (Spanner* spanner : note-&gt;spannerFor()) {</span></span>
 <span id="L1090"><span class="lineNum">    1090</span> <span class="tlaGNC">          91 :         if (spanner-&gt;isGlissando() &amp;&amp; spanner-&gt;endElement() &amp;&amp; spanner-&gt;endElement()-&gt;isNote()) {</span></span>
 <span id="L1091"><span class="lineNum">    1091</span> <span class="tlaGNC">          15 :             return true;</span></span>
 <span id="L1092"><span class="lineNum">    1092</span>              :         }</span>
 <span id="L1093"><span class="lineNum">    1093</span>              :     }</span>
-<span id="L1094"><span class="lineNum">    1094</span> <span class="tlaGNC">         678 :     return false;</span></span>
+<span id="L1094"><span class="lineNum">    1094</span> <span class="tlaGNC">         702 :     return false;</span></span>
 <span id="L1095"><span class="lineNum">    1095</span>              : }</span>
 <span id="L1096"><span class="lineNum">    1096</span>              : </span>
 <span id="L1097"><span class="lineNum">    1097</span> <span class="tlaGNC">          28 : int CompatMidiRender::slideLengthChordDependent(Chord* chord)</span></span>
@@ -1162,22 +1162,22 @@
 <span id="L1104"><span class="lineNum">    1104</span> <span class="tlaGNC">          22 :     return (double)NoteEvent::NOTE_LENGTH * SLIDE_DURATION / currentTicks;</span></span>
 <span id="L1105"><span class="lineNum">    1105</span>              : }</span>
 <span id="L1106"><span class="lineNum">    1106</span>              : </span>
-<span id="L1107"><span class="lineNum">    1107</span> <span class="tlaGNC">         329 : std::set&lt;size_t&gt; CompatMidiRender::getNotesIndexesToRender(Chord* chord)</span></span>
+<span id="L1107"><span class="lineNum">    1107</span> <span class="tlaGNC">         341 : std::set&lt;size_t&gt; CompatMidiRender::getNotesIndexesToRender(Chord* chord)</span></span>
 <span id="L1108"><span class="lineNum">    1108</span>              : {</span>
-<span id="L1109"><span class="lineNum">    1109</span> <span class="tlaGNC">         329 :     std::set&lt;size_t&gt; notesIndexesToRender;</span></span>
+<span id="L1109"><span class="lineNum">    1109</span> <span class="tlaGNC">         341 :     std::set&lt;size_t&gt; notesIndexesToRender;</span></span>
 <span id="L1110"><span class="lineNum">    1110</span>              : </span>
-<span id="L1111"><span class="lineNum">    1111</span> <span class="tlaGNC">         329 :     auto&amp; notes = chord-&gt;notes();</span></span>
+<span id="L1111"><span class="lineNum">    1111</span> <span class="tlaGNC">         341 :     auto&amp; notes = chord-&gt;notes();</span></span>
 <span id="L1112"><span class="lineNum">    1112</span>              :     /// not adding sounds for the same pitches in chord (for example, on different strings)</span>
-<span id="L1113"><span class="lineNum">    1113</span> <span class="tlaGNC">         329 :     std::map&lt;int, int&gt; longestPlayTicksForPitch;</span></span>
+<span id="L1113"><span class="lineNum">    1113</span> <span class="tlaGNC">         341 :     std::map&lt;int, int&gt; longestPlayTicksForPitch;</span></span>
 <span id="L1114"><span class="lineNum">    1114</span>              : </span>
-<span id="L1115"><span class="lineNum">    1115</span> <span class="tlaGNC">         680 :     for (Note* note : notes) {</span></span>
-<span id="L1116"><span class="lineNum">    1116</span> <span class="tlaGNC">         351 :         int pitch = note-&gt;pitch();</span></span>
-<span id="L1117"><span class="lineNum">    1117</span> <span class="tlaGNC">         351 :         auto&amp; pitchLength = longestPlayTicksForPitch[pitch];</span></span>
-<span id="L1118"><span class="lineNum">    1118</span> <span class="tlaGNC">         351 :         pitchLength = std::max(pitchLength, note-&gt;playTicks());</span></span>
+<span id="L1115"><span class="lineNum">    1115</span> <span class="tlaGNC">         704 :     for (Note* note : notes) {</span></span>
+<span id="L1116"><span class="lineNum">    1116</span> <span class="tlaGNC">         363 :         int pitch = note-&gt;pitch();</span></span>
+<span id="L1117"><span class="lineNum">    1117</span> <span class="tlaGNC">         363 :         auto&amp; pitchLength = longestPlayTicksForPitch[pitch];</span></span>
+<span id="L1118"><span class="lineNum">    1118</span> <span class="tlaGNC">         363 :         pitchLength = std::max(pitchLength, note-&gt;playTicks());</span></span>
 <span id="L1119"><span class="lineNum">    1119</span>              :     }</span>
 <span id="L1120"><span class="lineNum">    1120</span>              : </span>
-<span id="L1121"><span class="lineNum">    1121</span> <span class="tlaGNC">         351 :     auto noteShouldBeRendered = [](Note* n) {</span></span>
-<span id="L1122"><span class="lineNum">    1122</span> <span class="tlaGNC">         379 :         while (n-&gt;tieBackNonPartial() &amp;&amp; n != n-&gt;tieBack()-&gt;startNote()) {</span></span>
+<span id="L1121"><span class="lineNum">    1121</span> <span class="tlaGNC">         363 :     auto noteShouldBeRendered = [](Note* n) {</span></span>
+<span id="L1122"><span class="lineNum">    1122</span> <span class="tlaGNC">         391 :         while (n-&gt;tieBackNonPartial() &amp;&amp; n != n-&gt;tieBack()-&gt;startNote()) {</span></span>
 <span id="L1123"><span class="lineNum">    1123</span> <span class="tlaGNC">          28 :             n = n-&gt;tieBack()-&gt;startNote();</span></span>
 <span id="L1124"><span class="lineNum">    1124</span> <span class="tlaGNC">          28 :             if (findFirstTrill(n-&gt;chord())) {</span></span>
 <span id="L1125"><span class="lineNum">    1125</span>              :                 // The previous tied note probably has events for this note too.</span>
@@ -1192,31 +1192,31 @@
 <span id="L1134"><span class="lineNum">    1134</span>              :             }</span>
 <span id="L1135"><span class="lineNum">    1135</span>              :         }</span>
 <span id="L1136"><span class="lineNum">    1136</span>              : </span>
-<span id="L1137"><span class="lineNum">    1137</span> <span class="tlaGNC tlaBgGNC">         351 :         return true;</span></span>
+<span id="L1137"><span class="lineNum">    1137</span> <span class="tlaGNC tlaBgGNC">         363 :         return true;</span></span>
 <span id="L1138"><span class="lineNum">    1138</span>              :     };</span>
 <span id="L1139"><span class="lineNum">    1139</span>              : </span>
-<span id="L1140"><span class="lineNum">    1140</span> <span class="tlaGNC">         680 :     for (size_t i = 0; i &lt; notes.size(); i++) {</span></span>
-<span id="L1141"><span class="lineNum">    1141</span> <span class="tlaGNC">         351 :         Note* n = notes[i];</span></span>
-<span id="L1142"><span class="lineNum">    1142</span> <span class="tlaGNC">         351 :         if (noteShouldBeRendered(n) &amp;&amp; longestPlayTicksForPitch[n-&gt;pitch()] == n-&gt;playTicks()) {</span></span>
-<span id="L1143"><span class="lineNum">    1143</span> <span class="tlaGNC">         351 :             notesIndexesToRender.insert(i);</span></span>
+<span id="L1140"><span class="lineNum">    1140</span> <span class="tlaGNC">         704 :     for (size_t i = 0; i &lt; notes.size(); i++) {</span></span>
+<span id="L1141"><span class="lineNum">    1141</span> <span class="tlaGNC">         363 :         Note* n = notes[i];</span></span>
+<span id="L1142"><span class="lineNum">    1142</span> <span class="tlaGNC">         363 :         if (noteShouldBeRendered(n) &amp;&amp; longestPlayTicksForPitch[n-&gt;pitch()] == n-&gt;playTicks()) {</span></span>
+<span id="L1143"><span class="lineNum">    1143</span> <span class="tlaGNC">         363 :             notesIndexesToRender.insert(i);</span></span>
 <span id="L1144"><span class="lineNum">    1144</span>              :         }</span>
 <span id="L1145"><span class="lineNum">    1145</span>              :     }</span>
 <span id="L1146"><span class="lineNum">    1146</span>              : </span>
-<span id="L1147"><span class="lineNum">    1147</span> <span class="tlaGNC">         329 :     return notesIndexesToRender;</span></span>
-<span id="L1148"><span class="lineNum">    1148</span> <span class="tlaGNC">         329 : }</span></span>
+<span id="L1147"><span class="lineNum">    1147</span> <span class="tlaGNC">         341 :     return notesIndexesToRender;</span></span>
+<span id="L1148"><span class="lineNum">    1148</span> <span class="tlaGNC">         341 : }</span></span>
 <span id="L1149"><span class="lineNum">    1149</span>              : </span>
 <span id="L1150"><span class="lineNum">    1150</span>              : //---------------------------------------------------------</span>
 <span id="L1151"><span class="lineNum">    1151</span>              : //   backGlissando</span>
 <span id="L1152"><span class="lineNum">    1152</span>              : //---------------------------------------------------------</span>
 <span id="L1153"><span class="lineNum">    1153</span>              : </span>
-<span id="L1154"><span class="lineNum">    1154</span> <span class="tlaGNC">         324 : Glissando* CompatMidiRender::backGlissando(Note* note)</span></span>
+<span id="L1154"><span class="lineNum">    1154</span> <span class="tlaGNC">         336 : Glissando* CompatMidiRender::backGlissando(Note* note)</span></span>
 <span id="L1155"><span class="lineNum">    1155</span>              : {</span>
-<span id="L1156"><span class="lineNum">    1156</span> <span class="tlaGNC">         358 :     for (Spanner* spanner : note-&gt;spannerBack()) {</span></span>
+<span id="L1156"><span class="lineNum">    1156</span> <span class="tlaGNC">         370 :     for (Spanner* spanner : note-&gt;spannerBack()) {</span></span>
 <span id="L1157"><span class="lineNum">    1157</span> <span class="tlaGNC">          39 :         if (spanner-&gt;isGlissando() &amp;&amp; spanner-&gt;startElement() &amp;&amp; spanner-&gt;startElement()-&gt;isNote()) {</span></span>
 <span id="L1158"><span class="lineNum">    1158</span> <span class="tlaGNC">           5 :             return toGlissando(spanner);</span></span>
 <span id="L1159"><span class="lineNum">    1159</span>              :         }</span>
 <span id="L1160"><span class="lineNum">    1160</span>              :     }</span>
-<span id="L1161"><span class="lineNum">    1161</span> <span class="tlaGNC">         319 :     return nullptr;</span></span>
+<span id="L1161"><span class="lineNum">    1161</span> <span class="tlaGNC">         331 :     return nullptr;</span></span>
 <span id="L1162"><span class="lineNum">    1162</span>              : }</span>
 <span id="L1163"><span class="lineNum">    1163</span>              : </span>
 <span id="L1164"><span class="lineNum">    1164</span>              : //---------------------------------------------------------</span>
@@ -1281,9 +1281,9 @@
 <span id="L1223"><span class="lineNum">    1223</span> <span class="tlaGNC tlaBgGNC">           1 :     return GRACE_BEND_DURATION;</span></span>
 <span id="L1224"><span class="lineNum">    1224</span>              : }</span>
 <span id="L1225"><span class="lineNum">    1225</span>              : </span>
-<span id="L1226"><span class="lineNum">    1226</span> <span class="tlaGNC">         543 : int CompatMidiRender::tick(const CompatMidiRendererInternal::Context&amp; ctx, int tick)</span></span>
+<span id="L1226"><span class="lineNum">    1226</span> <span class="tlaGNC">         577 : int CompatMidiRender::tick(const CompatMidiRendererInternal::Context&amp; ctx, int tick)</span></span>
 <span id="L1227"><span class="lineNum">    1227</span>              : {</span>
-<span id="L1228"><span class="lineNum">    1228</span> <span class="tlaGNC">         543 :     return ctx.applyCaesuras ? ctx.pauseMap-&gt;tickWithPauses(tick) : tick;</span></span>
+<span id="L1228"><span class="lineNum">    1228</span> <span class="tlaGNC">         577 :     return ctx.applyCaesuras ? ctx.pauseMap-&gt;tickWithPauses(tick) : tick;</span></span>
 <span id="L1229"><span class="lineNum">    1229</span>              : }</span>
 <span id="L1230"><span class="lineNum">    1230</span>              : }</span>
         </pre>
