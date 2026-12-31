@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryLo">6.4&nbsp;%</td>
-            <td class="headerCovTableEntry">595</td>
+            <td class="headerCovTableEntry">597</td>
             <td class="headerCovTableEntry">38</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -2120,18 +2120,18 @@
 <span id="L2062"><span class="lineNum">    2062</span>              : </span>
 <span id="L2063"><span class="lineNum">    2063</span>              :     /// \brief Measure number, counting from 1.</span>
 <span id="L2064"><span class="lineNum">    2064</span>              :     /// Number of this measure in the score counting from 1, i.e.</span>
-<span id="L2065"><span class="lineNum">    2065</span>              :     /// for the first measure its \p measureNumber value will be equal to 1.</span>
+<span id="L2065"><span class="lineNum">    2065</span>              :     /// for the first measure its \p number value will be equal to 1.</span>
 <span id="L2066"><span class="lineNum">    2066</span>              :     /// User-visible measure number can be calculated as</span>
 <span id="L2067"><span class="lineNum">    2067</span>              :     /// \code</span>
-<span id="L2068"><span class="lineNum">    2068</span>              :     /// measure.measureNumber + measure.measureNumberOffset</span>
+<span id="L2068"><span class="lineNum">    2068</span>              :     /// measure.number + measure.measureNumberOffset</span>
 <span id="L2069"><span class="lineNum">    2069</span>              :     /// \endcode</span>
 <span id="L2070"><span class="lineNum">    2070</span>              :     /// where \p measure is the relevant \ref Measure object.</span>
 <span id="L2071"><span class="lineNum">    2071</span>              :     /// \since MuseScore 4.8</span>
 <span id="L2072"><span class="lineNum">    2072</span>              :     /// \see Measure::measureNumberOffset</span>
-<span id="L2073"><span class="lineNum">    2073</span>              :     Q_PROPERTY(int measureNumber READ measureNumber)</span>
-<span id="L2074"><span class="lineNum">    2074</span>              :     /// \brief Compatibility alias for \ref measureNumber. Do not use in new code.</span>
+<span id="L2073"><span class="lineNum">    2073</span>              :     Q_PROPERTY(int number READ number)</span>
+<span id="L2074"><span class="lineNum">    2074</span>              :     /// \brief Compatibility alias for \ref number. Do not use in new code.</span>
 <span id="L2075"><span class="lineNum">    2075</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2076"><span class="lineNum">    2076</span>              :     Q_PROPERTY(int no READ measureNumber)</span>
+<span id="L2076"><span class="lineNum">    2076</span>              :     Q_PROPERTY(int no READ number)</span>
 <span id="L2077"><span class="lineNum">    2077</span>              : </span>
 <span id="L2078"><span class="lineNum">    2078</span>              :     /// \brief The measure number offset of this measure.</span>
 <span id="L2079"><span class="lineNum">    2079</span>              :     /// \since MuseScore 4.8</span>
@@ -2185,7 +2185,7 @@
 <span id="L2127"><span class="lineNum">    2127</span> <span class="tlaUNC">           0 :     mu::engraving::Measure* measure() { return toMeasure(e); }</span></span>
 <span id="L2128"><span class="lineNum">    2128</span> <span class="tlaUNC">           0 :     const mu::engraving::Measure* measure() const { return toMeasure(e); }</span></span>
 <span id="L2129"><span class="lineNum">    2129</span>              : </span>
-<span id="L2130"><span class="lineNum">    2130</span> <span class="tlaUNC">           0 :     int measureNumber() { return measure()-&gt;measureNumber(); }</span></span>
+<span id="L2130"><span class="lineNum">    2130</span> <span class="tlaUNC">           0 :     int number() { return measure()-&gt;measureNumber(); }</span></span>
 <span id="L2131"><span class="lineNum">    2131</span>              : </span>
 <span id="L2132"><span class="lineNum">    2132</span> <span class="tlaUNC">           0 :     bool showsMeasureNumberInAutoMode() { return measure()-&gt;showMeasureNumberInAutoMode(); }</span></span>
 <span id="L2133"><span class="lineNum">    2133</span>              : </span>
@@ -2459,455 +2459,463 @@
 <span id="L2401"><span class="lineNum">    2401</span>              :     /// The primary (not linked) staff of this staff.</span>
 <span id="L2402"><span class="lineNum">    2402</span>              :     /// \since MuseScore 4.6</span>
 <span id="L2403"><span class="lineNum">    2403</span>              :     Q_PROPERTY(apiv1::Staff * primaryStaff READ primaryStaff)</span>
-<span id="L2404"><span class="lineNum">    2404</span>              : </span>
-<span id="L2405"><span class="lineNum">    2405</span>              : public:</span>
-<span id="L2406"><span class="lineNum">    2406</span>              :     /// \cond MS_INTERNAL</span>
-<span id="L2407"><span class="lineNum">    2407</span> <span class="tlaGNC">           6 :     Staff(mu::engraving::Staff* staff, bool addedToScore = false)</span></span>
-<span id="L2408"><span class="lineNum">    2408</span> <span class="tlaGNC">           6 :         : apiv1::ScoreElement(staff, addedToScore) {}</span></span>
-<span id="L2409"><span class="lineNum">    2409</span>              : </span>
-<span id="L2410"><span class="lineNum">    2410</span> <span class="tlaGNC">           3 :     mu::engraving::Staff* staff() { return toStaff(e); }</span></span>
-<span id="L2411"><span class="lineNum">    2411</span>              :     const mu::engraving::Staff* staff() const { return toStaff(e); }</span>
-<span id="L2412"><span class="lineNum">    2412</span>              : </span>
-<span id="L2413"><span class="lineNum">    2413</span>              :     Part* part();</span>
-<span id="L2414"><span class="lineNum">    2414</span> <span class="tlaUNC tlaBgUNC">           0 :     int idx() { return int(staff()-&gt;idx()); }</span></span>
-<span id="L2415"><span class="lineNum">    2415</span> <span class="tlaUNC">           0 :     bool show() { return staff()-&gt;show(); }</span></span>
-<span id="L2416"><span class="lineNum">    2416</span> <span class="tlaUNC">           0 :     Staff* primaryStaff() { return wrap&lt;Staff&gt;(staff()-&gt;primaryStaff()); }</span></span>
-<span id="L2417"><span class="lineNum">    2417</span>              :     /// \endcond</span>
-<span id="L2418"><span class="lineNum">    2418</span>              : </span>
-<span id="L2419"><span class="lineNum">    2419</span>              :     /// The current clef type at a given tick in the score, one of</span>
-<span id="L2420"><span class="lineNum">    2420</span>              :     /// PluginAPI::PluginAPI::ClefType values.</span>
-<span id="L2421"><span class="lineNum">    2421</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2422"><span class="lineNum">    2422</span>              :     /// \see PluginAPI::PluginAPI::ClefType</span>
-<span id="L2423"><span class="lineNum">    2423</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2424"><span class="lineNum">    2424</span>              :     Q_INVOKABLE int clefType(apiv1::Fraction* tick);</span>
-<span id="L2425"><span class="lineNum">    2425</span>              :     /// The current timestretch factor at a given tick in the score, i.e. the</span>
-<span id="L2426"><span class="lineNum">    2426</span>              :     /// ratio of the local time signature over the global time signature.</span>
-<span id="L2427"><span class="lineNum">    2427</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2404"><span class="lineNum">    2404</span>              :     /// \deprecated Use Score.brackets() instead</span>
+<span id="L2405"><span class="lineNum">    2405</span>              :     Q_PROPERTY(QQmlListProperty&lt;apiv1::EngravingItem&gt; brackets READ brackets)</span>
+<span id="L2406"><span class="lineNum">    2406</span>              : </span>
+<span id="L2407"><span class="lineNum">    2407</span>              : public:</span>
+<span id="L2408"><span class="lineNum">    2408</span>              :     /// \cond MS_INTERNAL</span>
+<span id="L2409"><span class="lineNum">    2409</span> <span class="tlaGNC">           6 :     Staff(mu::engraving::Staff* staff, bool addedToScore = false)</span></span>
+<span id="L2410"><span class="lineNum">    2410</span> <span class="tlaGNC">           6 :         : apiv1::ScoreElement(staff, addedToScore) {}</span></span>
+<span id="L2411"><span class="lineNum">    2411</span>              : </span>
+<span id="L2412"><span class="lineNum">    2412</span> <span class="tlaGNC">           3 :     mu::engraving::Staff* staff() { return toStaff(e); }</span></span>
+<span id="L2413"><span class="lineNum">    2413</span>              :     const mu::engraving::Staff* staff() const { return toStaff(e); }</span>
+<span id="L2414"><span class="lineNum">    2414</span>              : </span>
+<span id="L2415"><span class="lineNum">    2415</span>              :     Part* part();</span>
+<span id="L2416"><span class="lineNum">    2416</span> <span class="tlaUNC tlaBgUNC">           0 :     int idx() { return int(staff()-&gt;idx()); }</span></span>
+<span id="L2417"><span class="lineNum">    2417</span> <span class="tlaUNC">           0 :     bool show() { return staff()-&gt;show(); }</span></span>
+<span id="L2418"><span class="lineNum">    2418</span> <span class="tlaUNC">           0 :     Staff* primaryStaff() { return wrap&lt;Staff&gt;(staff()-&gt;primaryStaff()); }</span></span>
+<span id="L2419"><span class="lineNum">    2419</span> <span class="tlaUNC">           0 :     QQmlListProperty&lt;EngravingItem&gt; brackets() { return bracketsProperty(this, staff()); }</span></span>
+<span id="L2420"><span class="lineNum">    2420</span>              :     static QQmlListProperty&lt;EngravingItem&gt; bracketsProperty(QObject* obj, mu::engraving::Staff* staff);</span>
+<span id="L2421"><span class="lineNum">    2421</span>              : </span>
+<span id="L2422"><span class="lineNum">    2422</span>              :     /// \endcond</span>
+<span id="L2423"><span class="lineNum">    2423</span>              : </span>
+<span id="L2424"><span class="lineNum">    2424</span>              :     /// The current clef type at a given tick in the score, one of</span>
+<span id="L2425"><span class="lineNum">    2425</span>              :     /// PluginAPI::PluginAPI::ClefType values.</span>
+<span id="L2426"><span class="lineNum">    2426</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2427"><span class="lineNum">    2427</span>              :     /// \see PluginAPI::PluginAPI::ClefType</span>
 <span id="L2428"><span class="lineNum">    2428</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2429"><span class="lineNum">    2429</span>              :     Q_INVOKABLE apiv1::Fraction* timeStretch(apiv1::Fraction* tick);</span>
-<span id="L2430"><span class="lineNum">    2430</span>              :     /// The currently active time signature at a given tick in the score.</span>
-<span id="L2431"><span class="lineNum">    2431</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2432"><span class="lineNum">    2432</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2433"><span class="lineNum">    2433</span>              :     Q_INVOKABLE EngravingItem* timeSig(apiv1::Fraction* tick);</span>
-<span id="L2434"><span class="lineNum">    2434</span>              :     /// The current written key at a given tick in the score, one of</span>
-<span id="L2435"><span class="lineNum">    2435</span>              :     /// PluginAPI::PluginAPI::Key values.</span>
+<span id="L2429"><span class="lineNum">    2429</span>              :     Q_INVOKABLE int clefType(apiv1::Fraction* tick);</span>
+<span id="L2430"><span class="lineNum">    2430</span>              :     /// The current timestretch factor at a given tick in the score, i.e. the</span>
+<span id="L2431"><span class="lineNum">    2431</span>              :     /// ratio of the local time signature over the global time signature.</span>
+<span id="L2432"><span class="lineNum">    2432</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2433"><span class="lineNum">    2433</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2434"><span class="lineNum">    2434</span>              :     Q_INVOKABLE apiv1::Fraction* timeStretch(apiv1::Fraction* tick);</span>
+<span id="L2435"><span class="lineNum">    2435</span>              :     /// The currently active time signature at a given tick in the score.</span>
 <span id="L2436"><span class="lineNum">    2436</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2437"><span class="lineNum">    2437</span>              :     /// \see PluginAPI::PluginAPI::Key</span>
-<span id="L2438"><span class="lineNum">    2438</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2439"><span class="lineNum">    2439</span>              :     Q_INVOKABLE int key(apiv1::Fraction* tick);</span>
-<span id="L2440"><span class="lineNum">    2440</span>              :     /// The transposition at a given tick in the score, active if the</span>
-<span id="L2441"><span class="lineNum">    2441</span>              :     /// score is not in concert pitch.</span>
-<span id="L2442"><span class="lineNum">    2442</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2443"><span class="lineNum">    2443</span>              :     /// \see PluginAPI::IntervalWrapper</span>
-<span id="L2444"><span class="lineNum">    2444</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2445"><span class="lineNum">    2445</span>              :     Q_INVOKABLE apiv1::IntervalWrapper* transpose(apiv1::Fraction* tick);</span>
-<span id="L2446"><span class="lineNum">    2446</span>              : </span>
-<span id="L2447"><span class="lineNum">    2447</span>              :     /// The swing settings at a given tick.</span>
-<span id="L2448"><span class="lineNum">    2448</span>              :     /// \returns An object with the following fields:</span>
-<span id="L2449"><span class="lineNum">    2449</span>              :     /// - \p swingUnit - raw tick length value of the swing unit</span>
-<span id="L2450"><span class="lineNum">    2450</span>              :     /// - \p swingRatio - value of the ratio, percentage.</span>
-<span id="L2451"><span class="lineNum">    2451</span>              :     /// - \p isOn - whether swing is active.</span>
-<span id="L2452"><span class="lineNum">    2452</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2453"><span class="lineNum">    2453</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2454"><span class="lineNum">    2454</span>              :     Q_INVOKABLE QVariantMap swing(apiv1::Fraction* tick);</span>
-<span id="L2455"><span class="lineNum">    2455</span>              :     /// The capo settings at a given tick.</span>
-<span id="L2456"><span class="lineNum">    2456</span>              :     /// \returns An object with the following fields:</span>
-<span id="L2457"><span class="lineNum">    2457</span>              :     /// - \p active - whether there is a capo active.</span>
-<span id="L2458"><span class="lineNum">    2458</span>              :     /// - \p fretPosition - the fret of the capo</span>
-<span id="L2459"><span class="lineNum">    2459</span>              :     /// - \p ignoredStrings - list of strings not affected by the capo.</span>
-<span id="L2460"><span class="lineNum">    2460</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2461"><span class="lineNum">    2461</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2462"><span class="lineNum">    2462</span>              :     Q_INVOKABLE QVariantMap capo(apiv1::Fraction* tick);</span>
-<span id="L2463"><span class="lineNum">    2463</span>              : </span>
-<span id="L2464"><span class="lineNum">    2464</span>              :     /// Whether the notes at a given tick are stemless</span>
+<span id="L2437"><span class="lineNum">    2437</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2438"><span class="lineNum">    2438</span>              :     Q_INVOKABLE EngravingItem* timeSig(apiv1::Fraction* tick);</span>
+<span id="L2439"><span class="lineNum">    2439</span>              :     /// The current written key at a given tick in the score, one of</span>
+<span id="L2440"><span class="lineNum">    2440</span>              :     /// PluginAPI::PluginAPI::Key values.</span>
+<span id="L2441"><span class="lineNum">    2441</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2442"><span class="lineNum">    2442</span>              :     /// \see PluginAPI::PluginAPI::Key</span>
+<span id="L2443"><span class="lineNum">    2443</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2444"><span class="lineNum">    2444</span>              :     Q_INVOKABLE int key(apiv1::Fraction* tick);</span>
+<span id="L2445"><span class="lineNum">    2445</span>              :     /// The transposition at a given tick in the score, active if the</span>
+<span id="L2446"><span class="lineNum">    2446</span>              :     /// score is not in concert pitch.</span>
+<span id="L2447"><span class="lineNum">    2447</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2448"><span class="lineNum">    2448</span>              :     /// \see PluginAPI::IntervalWrapper</span>
+<span id="L2449"><span class="lineNum">    2449</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2450"><span class="lineNum">    2450</span>              :     Q_INVOKABLE apiv1::IntervalWrapper* transpose(apiv1::Fraction* tick);</span>
+<span id="L2451"><span class="lineNum">    2451</span>              : </span>
+<span id="L2452"><span class="lineNum">    2452</span>              :     /// The swing settings at a given tick.</span>
+<span id="L2453"><span class="lineNum">    2453</span>              :     /// \returns An object with the following fields:</span>
+<span id="L2454"><span class="lineNum">    2454</span>              :     /// - \p swingUnit - raw tick length value of the swing unit</span>
+<span id="L2455"><span class="lineNum">    2455</span>              :     /// - \p swingRatio - value of the ratio, percentage.</span>
+<span id="L2456"><span class="lineNum">    2456</span>              :     /// - \p isOn - whether swing is active.</span>
+<span id="L2457"><span class="lineNum">    2457</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2458"><span class="lineNum">    2458</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2459"><span class="lineNum">    2459</span>              :     Q_INVOKABLE QVariantMap swing(apiv1::Fraction* tick);</span>
+<span id="L2460"><span class="lineNum">    2460</span>              :     /// The capo settings at a given tick.</span>
+<span id="L2461"><span class="lineNum">    2461</span>              :     /// \returns An object with the following fields:</span>
+<span id="L2462"><span class="lineNum">    2462</span>              :     /// - \p active - whether there is a capo active.</span>
+<span id="L2463"><span class="lineNum">    2463</span>              :     /// - \p fretPosition - the fret of the capo</span>
+<span id="L2464"><span class="lineNum">    2464</span>              :     /// - \p ignoredStrings - list of strings not affected by the capo.</span>
 <span id="L2465"><span class="lineNum">    2465</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
 <span id="L2466"><span class="lineNum">    2466</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2467"><span class="lineNum">    2467</span>              :     Q_INVOKABLE bool stemless(apiv1::Fraction* tick);</span>
-<span id="L2468"><span class="lineNum">    2468</span>              :     /// The staff height at a given tick in spatium units.</span>
-<span id="L2469"><span class="lineNum">    2469</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2470"><span class="lineNum">    2470</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2471"><span class="lineNum">    2471</span>              :     Q_INVOKABLE qreal staffHeight(apiv1::Fraction* tick);</span>
-<span id="L2472"><span class="lineNum">    2472</span>              :     // StaffType helper functions</span>
-<span id="L2473"><span class="lineNum">    2473</span>              :     /// Whether the staff is a pitched staff at a given tick.</span>
+<span id="L2467"><span class="lineNum">    2467</span>              :     Q_INVOKABLE QVariantMap capo(apiv1::Fraction* tick);</span>
+<span id="L2468"><span class="lineNum">    2468</span>              : </span>
+<span id="L2469"><span class="lineNum">    2469</span>              :     /// Whether the notes at a given tick are stemless</span>
+<span id="L2470"><span class="lineNum">    2470</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2471"><span class="lineNum">    2471</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2472"><span class="lineNum">    2472</span>              :     Q_INVOKABLE bool stemless(apiv1::Fraction* tick);</span>
+<span id="L2473"><span class="lineNum">    2473</span>              :     /// The staff height at a given tick in spatium units.</span>
 <span id="L2474"><span class="lineNum">    2474</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
 <span id="L2475"><span class="lineNum">    2475</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2476"><span class="lineNum">    2476</span>              :     Q_INVOKABLE bool isPitchedStaff(apiv1::Fraction* tick);</span>
-<span id="L2477"><span class="lineNum">    2477</span>              :     /// Whether the staff is a tab staff at a given tick.</span>
-<span id="L2478"><span class="lineNum">    2478</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2479"><span class="lineNum">    2479</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2480"><span class="lineNum">    2480</span>              :     Q_INVOKABLE bool isTabStaff(apiv1::Fraction* tick);</span>
-<span id="L2481"><span class="lineNum">    2481</span>              :     /// Whether the staff is a drum staff at a given tick.</span>
-<span id="L2482"><span class="lineNum">    2482</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2483"><span class="lineNum">    2483</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2484"><span class="lineNum">    2484</span>              :     Q_INVOKABLE bool isDrumStaff(apiv1::Fraction* tick);</span>
-<span id="L2485"><span class="lineNum">    2485</span>              :     /// The number of staff lines at a given tick.</span>
-<span id="L2486"><span class="lineNum">    2486</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2487"><span class="lineNum">    2487</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2488"><span class="lineNum">    2488</span>              :     Q_INVOKABLE int lines(apiv1::Fraction* tick);</span>
-<span id="L2489"><span class="lineNum">    2489</span>              :     /// The distance between staff lines at a given tick, in spatium units.</span>
-<span id="L2490"><span class="lineNum">    2490</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2491"><span class="lineNum">    2491</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2492"><span class="lineNum">    2492</span>              :     Q_INVOKABLE qreal lineDistance(apiv1::Fraction* tick);</span>
-<span id="L2493"><span class="lineNum">    2493</span>              :     /// Whether the staff lines are invisible at a given tick.</span>
-<span id="L2494"><span class="lineNum">    2494</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2495"><span class="lineNum">    2495</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2496"><span class="lineNum">    2496</span>              :     Q_INVOKABLE bool isLinesInvisible(apiv1::Fraction* tick);</span>
-<span id="L2497"><span class="lineNum">    2497</span>              :     /// The middle line of this staff at a given tick.</span>
-<span id="L2498"><span class="lineNum">    2498</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2499"><span class="lineNum">    2499</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2500"><span class="lineNum">    2500</span>              :     Q_INVOKABLE int middleLine(apiv1::Fraction* tick);</span>
-<span id="L2501"><span class="lineNum">    2501</span>              :     /// The bottom line of this staff at a given tick.</span>
-<span id="L2502"><span class="lineNum">    2502</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2503"><span class="lineNum">    2503</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2504"><span class="lineNum">    2504</span>              :     Q_INVOKABLE int bottomLine(apiv1::Fraction* tick);</span>
-<span id="L2505"><span class="lineNum">    2505</span>              :     /// The staff scaling at a given tick.</span>
-<span id="L2506"><span class="lineNum">    2506</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2507"><span class="lineNum">    2507</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2508"><span class="lineNum">    2508</span>              :     Q_INVOKABLE qreal staffMag(apiv1::Fraction* tick);</span>
-<span id="L2509"><span class="lineNum">    2509</span>              :     /// The spatium value at a given tick.</span>
-<span id="L2510"><span class="lineNum">    2510</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2511"><span class="lineNum">    2511</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2512"><span class="lineNum">    2512</span>              :     Q_INVOKABLE qreal spatium(apiv1::Fraction* tick);</span>
-<span id="L2513"><span class="lineNum">    2513</span>              :     /// The pitch offset value at a given tick, determined by active ottavas.</span>
-<span id="L2514"><span class="lineNum">    2514</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
-<span id="L2515"><span class="lineNum">    2515</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2516"><span class="lineNum">    2516</span>              :     Q_INVOKABLE int pitchOffset(apiv1::Fraction* tick);</span>
-<span id="L2517"><span class="lineNum">    2517</span>              : </span>
-<span id="L2518"><span class="lineNum">    2518</span>              :     /// For staves in part scores: Whether the given voice</span>
-<span id="L2519"><span class="lineNum">    2519</span>              :     /// is displayed in the score.</span>
-<span id="L2520"><span class="lineNum">    2520</span>              :     /// \param voice The voice number (0-3) to check.</span>
-<span id="L2521"><span class="lineNum">    2521</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2522"><span class="lineNum">    2522</span>              :     Q_INVOKABLE bool isVoiceVisible(int voice);</span>
-<span id="L2523"><span class="lineNum">    2523</span>              : };</span>
-<span id="L2524"><span class="lineNum">    2524</span>              : </span>
-<span id="L2525"><span class="lineNum">    2525</span>              : //---------------------------------------------------------</span>
-<span id="L2526"><span class="lineNum">    2526</span>              : //   SpannerSegment</span>
-<span id="L2527"><span class="lineNum">    2527</span>              : ///  Provides access to internal mu::engraving::SpannerSegment objects.</span>
-<span id="L2528"><span class="lineNum">    2528</span>              : ///  \since MuseScore 4.6</span>
-<span id="L2529"><span class="lineNum">    2529</span>              : //---------------------------------------------------------</span>
-<span id="L2530"><span class="lineNum">    2530</span>              : </span>
-<span id="L2531"><span class="lineNum">    2531</span>              : class SpannerSegment : public EngravingItem</span>
-<span id="L2532"><span class="lineNum">    2532</span>              : {</span>
-<span id="L2533"><span class="lineNum">    2533</span>              :     Q_OBJECT</span>
-<span id="L2534"><span class="lineNum">    2534</span>              :     /// The spanner object of this spanner segment.</span>
-<span id="L2535"><span class="lineNum">    2535</span>              :     /// \see PluginAPI::Spanner</span>
-<span id="L2536"><span class="lineNum">    2536</span>              :     Q_PROPERTY(apiv1::Spanner * spanner READ spanner)</span>
-<span id="L2537"><span class="lineNum">    2537</span>              :     /// The spanner segment type of this spanner segment,</span>
-<span id="L2538"><span class="lineNum">    2538</span>              :     /// one of PluginAPI::PluginAPI::SpannerSegmentType values.</span>
-<span id="L2539"><span class="lineNum">    2539</span>              :     Q_PROPERTY(int spannerSegmentType READ spannerSegmentType)</span>
-<span id="L2540"><span class="lineNum">    2540</span>              :     /// Position of the spanner segment's end part,</span>
-<span id="L2541"><span class="lineNum">    2541</span>              :     /// including manual offset through \ref userOff2.</span>
-<span id="L2542"><span class="lineNum">    2542</span>              :     /// \see EngravingItem::userOff2</span>
-<span id="L2543"><span class="lineNum">    2543</span>              :     Q_PROPERTY(QPointF pos2 READ pos2)</span>
-<span id="L2544"><span class="lineNum">    2544</span>              :     /// For line segments:</span>
-<span id="L2545"><span class="lineNum">    2545</span>              :     /// The manual offset of the spanner segment's end part.</span>
-<span id="L2546"><span class="lineNum">    2546</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(QPointF, userOff2,     OFFSET2)</span></span>
-<span id="L2547"><span class="lineNum">    2547</span>              :     /// For slur and tie segments:</span>
-<span id="L2548"><span class="lineNum">    2548</span>              :     /// The manual offset applied to the first point.</span>
-<span id="L2549"><span class="lineNum">    2549</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(QPointF, slurUoff1,    BEZIER_OFFSET1)</span></span>
-<span id="L2550"><span class="lineNum">    2550</span>              :     /// For slur and tie segments:</span>
-<span id="L2551"><span class="lineNum">    2551</span>              :     /// The manual offset applied to the second point.</span>
-<span id="L2552"><span class="lineNum">    2552</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(QPointF, slurUoff2,    BEZIER_OFFSET2)</span></span>
-<span id="L2553"><span class="lineNum">    2553</span>              :     /// For slur and tie segments:</span>
-<span id="L2554"><span class="lineNum">    2554</span>              :     /// The manual offset applied to the third point.</span>
-<span id="L2555"><span class="lineNum">    2555</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(QPointF, slurUoff3,    BEZIER_OFFSET3)</span></span>
-<span id="L2556"><span class="lineNum">    2556</span>              :     /// For slur and tie segments:</span>
-<span id="L2557"><span class="lineNum">    2557</span>              :     /// The manual offset applied to the fourth point.</span>
-<span id="L2558"><span class="lineNum">    2558</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(QPointF, slurUoff4,    BEZIER_OFFSET4)</span></span>
-<span id="L2559"><span class="lineNum">    2559</span>              : </span>
-<span id="L2560"><span class="lineNum">    2560</span>              :     /// \cond MS_INTERNAL</span>
-<span id="L2561"><span class="lineNum">    2561</span>              : </span>
-<span id="L2562"><span class="lineNum">    2562</span>              : public:</span>
-<span id="L2563"><span class="lineNum">    2563</span> <span class="tlaUNC">           0 :     SpannerSegment(mu::engraving::SpannerSegment* spannerSegment, bool addedToScore = false)</span></span>
-<span id="L2564"><span class="lineNum">    2564</span> <span class="tlaUNC">           0 :         : EngravingItem(spannerSegment, addedToScore) {}</span></span>
-<span id="L2565"><span class="lineNum">    2565</span>              : </span>
-<span id="L2566"><span class="lineNum">    2566</span> <span class="tlaUNC">           0 :     mu::engraving::SpannerSegment* spannerSegment() { return toSpannerSegment(e); }</span></span>
-<span id="L2567"><span class="lineNum">    2567</span> <span class="tlaUNC">           0 :     const mu::engraving::SpannerSegment* spannerSegment() const { return toSpannerSegment(e); }</span></span>
-<span id="L2568"><span class="lineNum">    2568</span>              : </span>
-<span id="L2569"><span class="lineNum">    2569</span> <span class="tlaUNC">           0 :     Spanner* spanner() { return wrap&lt;Spanner&gt;(spannerSegment()-&gt;spanner()); }</span></span>
-<span id="L2570"><span class="lineNum">    2570</span> <span class="tlaUNC">           0 :     int spannerSegmentType() { return int(spannerSegment()-&gt;spannerSegmentType()); }</span></span>
-<span id="L2571"><span class="lineNum">    2571</span> <span class="tlaUNC">           0 :     QPointF pos2() const { return PointF(spannerSegment()-&gt;pos2() / spannerSegment()-&gt;spatium()).toQPointF(); }</span></span>
-<span id="L2572"><span class="lineNum">    2572</span>              : </span>
-<span id="L2573"><span class="lineNum">    2573</span>              :     /// \endcond</span>
-<span id="L2574"><span class="lineNum">    2574</span>              : };</span>
-<span id="L2575"><span class="lineNum">    2575</span>              : </span>
-<span id="L2576"><span class="lineNum">    2576</span>              : /** APIDOC</span>
-<span id="L2577"><span class="lineNum">    2577</span>              :  * Provides access to internal mu::engraving::Spanner objects.</span>
-<span id="L2578"><span class="lineNum">    2578</span>              :  * @class Spanner</span>
-<span id="L2579"><span class="lineNum">    2579</span>              :  * @memberof Engraving</span>
-<span id="L2580"><span class="lineNum">    2580</span>              :  * @hideconstructor</span>
-<span id="L2581"><span class="lineNum">    2581</span>              :  * @since 4.6</span>
-<span id="L2582"><span class="lineNum">    2582</span>              : */</span>
-<span id="L2583"><span class="lineNum">    2583</span>              : class Spanner : public EngravingItem</span>
-<span id="L2584"><span class="lineNum">    2584</span>              : {</span>
-<span id="L2585"><span class="lineNum">    2585</span>              :     Q_OBJECT</span>
-<span id="L2586"><span class="lineNum">    2586</span>              :     /// The tick this spanner starts at.</span>
-<span id="L2587"><span class="lineNum">    2587</span> <span class="tlaUNC">           0 :     API_PROPERTY(spannerTick,             SPANNER_TICK)</span></span>
-<span id="L2588"><span class="lineNum">    2588</span>              :     /// The duration of this spanner.</span>
-<span id="L2589"><span class="lineNum">    2589</span> <span class="tlaUNC">           0 :     API_PROPERTY(spannerTicks,            SPANNER_TICKS)</span></span>
-<span id="L2590"><span class="lineNum">    2590</span>              :     /// The track this spanner end at.</span>
-<span id="L2591"><span class="lineNum">    2591</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(int, spannerTrack2,    SPANNER_TRACK2)</span></span>
-<span id="L2592"><span class="lineNum">    2592</span>              : </span>
-<span id="L2593"><span class="lineNum">    2593</span>              :     /// The starting element of the spanner.</span>
-<span id="L2594"><span class="lineNum">    2594</span>              :     Q_PROPERTY(apiv1::EngravingItem * startElement READ startElement)</span>
-<span id="L2595"><span class="lineNum">    2595</span>              :     /// The ending element of the spanner.</span>
-<span id="L2596"><span class="lineNum">    2596</span>              :     Q_PROPERTY(apiv1::EngravingItem * endElement READ endElement)</span>
-<span id="L2597"><span class="lineNum">    2597</span>              :     /// List of spanner segments belonging to this spanner.</span>
-<span id="L2598"><span class="lineNum">    2598</span>              :     Q_PROPERTY(QQmlListProperty&lt;apiv1::SpannerSegment&gt; spannerSegments READ spannerSegments)</span>
-<span id="L2599"><span class="lineNum">    2599</span>              :     /// The ornament object of this spanner</span>
-<span id="L2600"><span class="lineNum">    2600</span>              :     Q_PROPERTY(apiv1::Ornament * ornament READ ornament)</span>
-<span id="L2601"><span class="lineNum">    2601</span>              :     /// \cond MS_INTERNAL</span>
-<span id="L2602"><span class="lineNum">    2602</span>              : </span>
-<span id="L2603"><span class="lineNum">    2603</span>              : public:</span>
-<span id="L2604"><span class="lineNum">    2604</span> <span class="tlaGNC tlaBgGNC">          20 :     Spanner(mu::engraving::Spanner* spanner, bool addedToScore = false)</span></span>
-<span id="L2605"><span class="lineNum">    2605</span> <span class="tlaGNC">          20 :         : EngravingItem(spanner, addedToScore) {}</span></span>
-<span id="L2606"><span class="lineNum">    2606</span>              : </span>
-<span id="L2607"><span class="lineNum">    2607</span> <span class="tlaUNC tlaBgUNC">           0 :     mu::engraving::Spanner* spanner() { return toSpanner(e); }</span></span>
-<span id="L2608"><span class="lineNum">    2608</span> <span class="tlaUNC">           0 :     const mu::engraving::Spanner* spanner() const { return toSpanner(e); }</span></span>
+<span id="L2476"><span class="lineNum">    2476</span>              :     Q_INVOKABLE qreal staffHeight(apiv1::Fraction* tick);</span>
+<span id="L2477"><span class="lineNum">    2477</span>              :     // StaffType helper functions</span>
+<span id="L2478"><span class="lineNum">    2478</span>              :     /// Whether the staff is a pitched staff at a given tick.</span>
+<span id="L2479"><span class="lineNum">    2479</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2480"><span class="lineNum">    2480</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2481"><span class="lineNum">    2481</span>              :     Q_INVOKABLE bool isPitchedStaff(apiv1::Fraction* tick);</span>
+<span id="L2482"><span class="lineNum">    2482</span>              :     /// Whether the staff is a tab staff at a given tick.</span>
+<span id="L2483"><span class="lineNum">    2483</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2484"><span class="lineNum">    2484</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2485"><span class="lineNum">    2485</span>              :     Q_INVOKABLE bool isTabStaff(apiv1::Fraction* tick);</span>
+<span id="L2486"><span class="lineNum">    2486</span>              :     /// Whether the staff is a drum staff at a given tick.</span>
+<span id="L2487"><span class="lineNum">    2487</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2488"><span class="lineNum">    2488</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2489"><span class="lineNum">    2489</span>              :     Q_INVOKABLE bool isDrumStaff(apiv1::Fraction* tick);</span>
+<span id="L2490"><span class="lineNum">    2490</span>              :     /// The number of staff lines at a given tick.</span>
+<span id="L2491"><span class="lineNum">    2491</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2492"><span class="lineNum">    2492</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2493"><span class="lineNum">    2493</span>              :     Q_INVOKABLE int lines(apiv1::Fraction* tick);</span>
+<span id="L2494"><span class="lineNum">    2494</span>              :     /// The distance between staff lines at a given tick, in spatium units.</span>
+<span id="L2495"><span class="lineNum">    2495</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2496"><span class="lineNum">    2496</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2497"><span class="lineNum">    2497</span>              :     Q_INVOKABLE qreal lineDistance(apiv1::Fraction* tick);</span>
+<span id="L2498"><span class="lineNum">    2498</span>              :     /// Whether the staff lines are invisible at a given tick.</span>
+<span id="L2499"><span class="lineNum">    2499</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2500"><span class="lineNum">    2500</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2501"><span class="lineNum">    2501</span>              :     Q_INVOKABLE bool isLinesInvisible(apiv1::Fraction* tick);</span>
+<span id="L2502"><span class="lineNum">    2502</span>              :     /// The middle line of this staff at a given tick.</span>
+<span id="L2503"><span class="lineNum">    2503</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2504"><span class="lineNum">    2504</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2505"><span class="lineNum">    2505</span>              :     Q_INVOKABLE int middleLine(apiv1::Fraction* tick);</span>
+<span id="L2506"><span class="lineNum">    2506</span>              :     /// The bottom line of this staff at a given tick.</span>
+<span id="L2507"><span class="lineNum">    2507</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2508"><span class="lineNum">    2508</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2509"><span class="lineNum">    2509</span>              :     Q_INVOKABLE int bottomLine(apiv1::Fraction* tick);</span>
+<span id="L2510"><span class="lineNum">    2510</span>              :     /// The staff scaling at a given tick.</span>
+<span id="L2511"><span class="lineNum">    2511</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2512"><span class="lineNum">    2512</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2513"><span class="lineNum">    2513</span>              :     Q_INVOKABLE qreal staffMag(apiv1::Fraction* tick);</span>
+<span id="L2514"><span class="lineNum">    2514</span>              :     /// The spatium value at a given tick.</span>
+<span id="L2515"><span class="lineNum">    2515</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2516"><span class="lineNum">    2516</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2517"><span class="lineNum">    2517</span>              :     Q_INVOKABLE qreal spatium(apiv1::Fraction* tick);</span>
+<span id="L2518"><span class="lineNum">    2518</span>              :     /// The pitch offset value at a given tick, determined by active ottavas.</span>
+<span id="L2519"><span class="lineNum">    2519</span>              :     /// \param tick Tick location in the score, as a fraction.</span>
+<span id="L2520"><span class="lineNum">    2520</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2521"><span class="lineNum">    2521</span>              :     Q_INVOKABLE int pitchOffset(apiv1::Fraction* tick);</span>
+<span id="L2522"><span class="lineNum">    2522</span>              : </span>
+<span id="L2523"><span class="lineNum">    2523</span>              :     /// For staves in part scores: Whether the given voice</span>
+<span id="L2524"><span class="lineNum">    2524</span>              :     /// is displayed in the score.</span>
+<span id="L2525"><span class="lineNum">    2525</span>              :     /// \param voice The voice number (0-3) to check.</span>
+<span id="L2526"><span class="lineNum">    2526</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2527"><span class="lineNum">    2527</span>              :     Q_INVOKABLE bool isVoiceVisible(int voice);</span>
+<span id="L2528"><span class="lineNum">    2528</span>              : };</span>
+<span id="L2529"><span class="lineNum">    2529</span>              : </span>
+<span id="L2530"><span class="lineNum">    2530</span>              : //---------------------------------------------------------</span>
+<span id="L2531"><span class="lineNum">    2531</span>              : //   SpannerSegment</span>
+<span id="L2532"><span class="lineNum">    2532</span>              : ///  Provides access to internal mu::engraving::SpannerSegment objects.</span>
+<span id="L2533"><span class="lineNum">    2533</span>              : ///  \since MuseScore 4.6</span>
+<span id="L2534"><span class="lineNum">    2534</span>              : //---------------------------------------------------------</span>
+<span id="L2535"><span class="lineNum">    2535</span>              : </span>
+<span id="L2536"><span class="lineNum">    2536</span>              : class SpannerSegment : public EngravingItem</span>
+<span id="L2537"><span class="lineNum">    2537</span>              : {</span>
+<span id="L2538"><span class="lineNum">    2538</span>              :     Q_OBJECT</span>
+<span id="L2539"><span class="lineNum">    2539</span>              :     /// The spanner object of this spanner segment.</span>
+<span id="L2540"><span class="lineNum">    2540</span>              :     /// \see PluginAPI::Spanner</span>
+<span id="L2541"><span class="lineNum">    2541</span>              :     Q_PROPERTY(apiv1::Spanner * spanner READ spanner)</span>
+<span id="L2542"><span class="lineNum">    2542</span>              :     /// The spanner segment type of this spanner segment,</span>
+<span id="L2543"><span class="lineNum">    2543</span>              :     /// one of PluginAPI::PluginAPI::SpannerSegmentType values.</span>
+<span id="L2544"><span class="lineNum">    2544</span>              :     Q_PROPERTY(int spannerSegmentType READ spannerSegmentType)</span>
+<span id="L2545"><span class="lineNum">    2545</span>              :     /// Position of the spanner segment's end part,</span>
+<span id="L2546"><span class="lineNum">    2546</span>              :     /// including manual offset through \ref userOff2.</span>
+<span id="L2547"><span class="lineNum">    2547</span>              :     /// \see EngravingItem::userOff2</span>
+<span id="L2548"><span class="lineNum">    2548</span>              :     Q_PROPERTY(QPointF pos2 READ pos2)</span>
+<span id="L2549"><span class="lineNum">    2549</span>              :     /// For line segments:</span>
+<span id="L2550"><span class="lineNum">    2550</span>              :     /// The manual offset of the spanner segment's end part.</span>
+<span id="L2551"><span class="lineNum">    2551</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(QPointF, userOff2,     OFFSET2)</span></span>
+<span id="L2552"><span class="lineNum">    2552</span>              :     /// For slur and tie segments:</span>
+<span id="L2553"><span class="lineNum">    2553</span>              :     /// The manual offset applied to the first point.</span>
+<span id="L2554"><span class="lineNum">    2554</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(QPointF, slurUoff1,    BEZIER_OFFSET1)</span></span>
+<span id="L2555"><span class="lineNum">    2555</span>              :     /// For slur and tie segments:</span>
+<span id="L2556"><span class="lineNum">    2556</span>              :     /// The manual offset applied to the second point.</span>
+<span id="L2557"><span class="lineNum">    2557</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(QPointF, slurUoff2,    BEZIER_OFFSET2)</span></span>
+<span id="L2558"><span class="lineNum">    2558</span>              :     /// For slur and tie segments:</span>
+<span id="L2559"><span class="lineNum">    2559</span>              :     /// The manual offset applied to the third point.</span>
+<span id="L2560"><span class="lineNum">    2560</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(QPointF, slurUoff3,    BEZIER_OFFSET3)</span></span>
+<span id="L2561"><span class="lineNum">    2561</span>              :     /// For slur and tie segments:</span>
+<span id="L2562"><span class="lineNum">    2562</span>              :     /// The manual offset applied to the fourth point.</span>
+<span id="L2563"><span class="lineNum">    2563</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(QPointF, slurUoff4,    BEZIER_OFFSET4)</span></span>
+<span id="L2564"><span class="lineNum">    2564</span>              : </span>
+<span id="L2565"><span class="lineNum">    2565</span>              :     /// \cond MS_INTERNAL</span>
+<span id="L2566"><span class="lineNum">    2566</span>              : </span>
+<span id="L2567"><span class="lineNum">    2567</span>              : public:</span>
+<span id="L2568"><span class="lineNum">    2568</span> <span class="tlaUNC">           0 :     SpannerSegment(mu::engraving::SpannerSegment* spannerSegment, bool addedToScore = false)</span></span>
+<span id="L2569"><span class="lineNum">    2569</span> <span class="tlaUNC">           0 :         : EngravingItem(spannerSegment, addedToScore) {}</span></span>
+<span id="L2570"><span class="lineNum">    2570</span>              : </span>
+<span id="L2571"><span class="lineNum">    2571</span> <span class="tlaUNC">           0 :     mu::engraving::SpannerSegment* spannerSegment() { return toSpannerSegment(e); }</span></span>
+<span id="L2572"><span class="lineNum">    2572</span> <span class="tlaUNC">           0 :     const mu::engraving::SpannerSegment* spannerSegment() const { return toSpannerSegment(e); }</span></span>
+<span id="L2573"><span class="lineNum">    2573</span>              : </span>
+<span id="L2574"><span class="lineNum">    2574</span> <span class="tlaUNC">           0 :     Spanner* spanner() { return wrap&lt;Spanner&gt;(spannerSegment()-&gt;spanner()); }</span></span>
+<span id="L2575"><span class="lineNum">    2575</span> <span class="tlaUNC">           0 :     int spannerSegmentType() { return int(spannerSegment()-&gt;spannerSegmentType()); }</span></span>
+<span id="L2576"><span class="lineNum">    2576</span> <span class="tlaUNC">           0 :     QPointF pos2() const { return PointF(spannerSegment()-&gt;pos2() / spannerSegment()-&gt;spatium()).toQPointF(); }</span></span>
+<span id="L2577"><span class="lineNum">    2577</span>              : </span>
+<span id="L2578"><span class="lineNum">    2578</span>              :     /// \endcond</span>
+<span id="L2579"><span class="lineNum">    2579</span>              : };</span>
+<span id="L2580"><span class="lineNum">    2580</span>              : </span>
+<span id="L2581"><span class="lineNum">    2581</span>              : /** APIDOC</span>
+<span id="L2582"><span class="lineNum">    2582</span>              :  * Provides access to internal mu::engraving::Spanner objects.</span>
+<span id="L2583"><span class="lineNum">    2583</span>              :  * @class Spanner</span>
+<span id="L2584"><span class="lineNum">    2584</span>              :  * @memberof Engraving</span>
+<span id="L2585"><span class="lineNum">    2585</span>              :  * @hideconstructor</span>
+<span id="L2586"><span class="lineNum">    2586</span>              :  * @since 4.6</span>
+<span id="L2587"><span class="lineNum">    2587</span>              : */</span>
+<span id="L2588"><span class="lineNum">    2588</span>              : class Spanner : public EngravingItem</span>
+<span id="L2589"><span class="lineNum">    2589</span>              : {</span>
+<span id="L2590"><span class="lineNum">    2590</span>              :     Q_OBJECT</span>
+<span id="L2591"><span class="lineNum">    2591</span>              :     /// The tick this spanner starts at.</span>
+<span id="L2592"><span class="lineNum">    2592</span> <span class="tlaUNC">           0 :     API_PROPERTY(spannerTick,             SPANNER_TICK)</span></span>
+<span id="L2593"><span class="lineNum">    2593</span>              :     /// The duration of this spanner.</span>
+<span id="L2594"><span class="lineNum">    2594</span> <span class="tlaUNC">           0 :     API_PROPERTY(spannerTicks,            SPANNER_TICKS)</span></span>
+<span id="L2595"><span class="lineNum">    2595</span>              :     /// The track this spanner end at.</span>
+<span id="L2596"><span class="lineNum">    2596</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(int, spannerTrack2,    SPANNER_TRACK2)</span></span>
+<span id="L2597"><span class="lineNum">    2597</span>              : </span>
+<span id="L2598"><span class="lineNum">    2598</span>              :     /// The starting element of the spanner.</span>
+<span id="L2599"><span class="lineNum">    2599</span>              :     Q_PROPERTY(apiv1::EngravingItem * startElement READ startElement)</span>
+<span id="L2600"><span class="lineNum">    2600</span>              :     /// The ending element of the spanner.</span>
+<span id="L2601"><span class="lineNum">    2601</span>              :     Q_PROPERTY(apiv1::EngravingItem * endElement READ endElement)</span>
+<span id="L2602"><span class="lineNum">    2602</span>              :     /// List of spanner segments belonging to this spanner.</span>
+<span id="L2603"><span class="lineNum">    2603</span>              :     Q_PROPERTY(QQmlListProperty&lt;apiv1::SpannerSegment&gt; spannerSegments READ spannerSegments)</span>
+<span id="L2604"><span class="lineNum">    2604</span>              :     /// The ornament object of this spanner</span>
+<span id="L2605"><span class="lineNum">    2605</span>              :     Q_PROPERTY(apiv1::Ornament * ornament READ ornament)</span>
+<span id="L2606"><span class="lineNum">    2606</span>              :     /// \deprecated Read-only, one of PluginAPI::PluginAPI::Spanner values</span>
+<span id="L2607"><span class="lineNum">    2607</span>              :     Q_PROPERTY(int anchor READ anchor)</span>
+<span id="L2608"><span class="lineNum">    2608</span>              :     /// \cond MS_INTERNAL</span>
 <span id="L2609"><span class="lineNum">    2609</span>              : </span>
-<span id="L2610"><span class="lineNum">    2610</span> <span class="tlaUNC">           0 :     EngravingItem* startElement() const { return wrap(spanner()-&gt;startElement()); }</span></span>
-<span id="L2611"><span class="lineNum">    2611</span> <span class="tlaUNC">           0 :     EngravingItem* endElement() const { return wrap(spanner()-&gt;endElement()); }</span></span>
-<span id="L2612"><span class="lineNum">    2612</span>              : </span>
-<span id="L2613"><span class="lineNum">    2613</span> <span class="tlaUNC">           0 :     QQmlListProperty&lt;SpannerSegment&gt; spannerSegments()</span></span>
-<span id="L2614"><span class="lineNum">    2614</span>              :     {</span>
-<span id="L2615"><span class="lineNum">    2615</span> <span class="tlaUNC">           0 :         return wrapContainerProperty&lt;SpannerSegment&gt;(this, spanner()-&gt;spannerSegments());</span></span>
-<span id="L2616"><span class="lineNum">    2616</span>              :     }</span>
-<span id="L2617"><span class="lineNum">    2617</span>              : </span>
-<span id="L2618"><span class="lineNum">    2618</span>              :     Ornament* ornament() const;</span>
-<span id="L2619"><span class="lineNum">    2619</span>              : </span>
-<span id="L2620"><span class="lineNum">    2620</span>              :     /// \endcond</span>
-<span id="L2621"><span class="lineNum">    2621</span>              : };</span>
-<span id="L2622"><span class="lineNum">    2622</span>              : </span>
-<span id="L2623"><span class="lineNum">    2623</span>              : //---------------------------------------------------------</span>
-<span id="L2624"><span class="lineNum">    2624</span>              : //   Tie</span>
-<span id="L2625"><span class="lineNum">    2625</span>              : ///  Provides access to internal mu::engraving::Tie objects.</span>
-<span id="L2626"><span class="lineNum">    2626</span>              : ///  \since MuseScore 3.3</span>
-<span id="L2627"><span class="lineNum">    2627</span>              : //---------------------------------------------------------</span>
-<span id="L2628"><span class="lineNum">    2628</span>              : </span>
-<span id="L2629"><span class="lineNum">    2629</span>              : class Tie : public Spanner</span>
-<span id="L2630"><span class="lineNum">    2630</span>              : {</span>
-<span id="L2631"><span class="lineNum">    2631</span>              :     Q_OBJECT</span>
-<span id="L2632"><span class="lineNum">    2632</span>              :     /// The starting note of the tie.</span>
-<span id="L2633"><span class="lineNum">    2633</span>              :     Q_PROPERTY(apiv1::Note * startNote READ startNote)</span>
-<span id="L2634"><span class="lineNum">    2634</span>              :     /// The ending note of the tie.</span>
-<span id="L2635"><span class="lineNum">    2635</span>              :     Q_PROPERTY(apiv1::Note * endNote READ endNote)</span>
-<span id="L2636"><span class="lineNum">    2636</span>              :     /// Whether the placement is inside.</span>
-<span id="L2637"><span class="lineNum">    2637</span>              :     /// \since MuseScore 4.6</span>
-<span id="L2638"><span class="lineNum">    2638</span>              :     Q_PROPERTY(bool isInside READ isInside)</span>
-<span id="L2639"><span class="lineNum">    2639</span>              : </span>
-<span id="L2640"><span class="lineNum">    2640</span>              :     /// \cond MS_INTERNAL</span>
-<span id="L2641"><span class="lineNum">    2641</span>              : </span>
-<span id="L2642"><span class="lineNum">    2642</span>              : public:</span>
-<span id="L2643"><span class="lineNum">    2643</span> <span class="tlaUNC">           0 :     Tie(mu::engraving::Tie* tie, bool addedToScore = false)</span></span>
-<span id="L2644"><span class="lineNum">    2644</span> <span class="tlaUNC">           0 :         : Spanner(tie, addedToScore) {}</span></span>
-<span id="L2645"><span class="lineNum">    2645</span>              : </span>
-<span id="L2646"><span class="lineNum">    2646</span>              :     mu::engraving::Tie* tie() { return toTie(e); }</span>
-<span id="L2647"><span class="lineNum">    2647</span> <span class="tlaUNC">           0 :     const mu::engraving::Tie* tie() const { return toTie(e); }</span></span>
-<span id="L2648"><span class="lineNum">    2648</span>              : </span>
-<span id="L2649"><span class="lineNum">    2649</span> <span class="tlaUNC">           0 :     Note* startNote() const { return wrap&lt;Note&gt;(tie()-&gt;startNote()); }</span></span>
-<span id="L2650"><span class="lineNum">    2650</span> <span class="tlaUNC">           0 :     Note* endNote() const { return wrap&lt;Note&gt;(tie()-&gt;endNote()); }</span></span>
-<span id="L2651"><span class="lineNum">    2651</span> <span class="tlaUNC">           0 :     bool isInside() const { return tie()-&gt;isInside(); }</span></span>
-<span id="L2652"><span class="lineNum">    2652</span>              : </span>
-<span id="L2653"><span class="lineNum">    2653</span>              :     /// \endcond</span>
-<span id="L2654"><span class="lineNum">    2654</span>              : };</span>
-<span id="L2655"><span class="lineNum">    2655</span>              : </span>
-<span id="L2656"><span class="lineNum">    2656</span>              : /** APIDOC</span>
-<span id="L2657"><span class="lineNum">    2657</span>              :  * Class representing a lyric.</span>
-<span id="L2658"><span class="lineNum">    2658</span>              :  * @class Lyrics</span>
-<span id="L2659"><span class="lineNum">    2659</span>              :  * @memberof Engraving</span>
-<span id="L2660"><span class="lineNum">    2660</span>              :  * @hideconstructor</span>
-<span id="L2661"><span class="lineNum">    2661</span>              :  * @since 4.7</span>
-<span id="L2662"><span class="lineNum">    2662</span>              : */</span>
-<span id="L2663"><span class="lineNum">    2663</span>              : class Lyrics : public EngravingItem</span>
-<span id="L2664"><span class="lineNum">    2664</span>              : {</span>
-<span id="L2665"><span class="lineNum">    2665</span>              :     Q_OBJECT</span>
-<span id="L2666"><span class="lineNum">    2666</span>              :     Q_PROPERTY(QString plainText READ plainText)</span>
-<span id="L2667"><span class="lineNum">    2667</span>              :     Q_PROPERTY(bool isMelisma READ isMelisma)</span>
-<span id="L2668"><span class="lineNum">    2668</span>              :     Q_PROPERTY(apiv1::EngravingItem * separator READ separator)</span>
-<span id="L2669"><span class="lineNum">    2669</span>              : </span>
-<span id="L2670"><span class="lineNum">    2670</span>              :     /// The syllabic property determines hyphenation for lyrics.</span>
-<span id="L2671"><span class="lineNum">    2671</span>              :     /// One of PluginAPI::PluginAPI::Syllabic values.</span>
-<span id="L2672"><span class="lineNum">    2672</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(int, syllabic,         SYLLABIC)</span></span>
-<span id="L2673"><span class="lineNum">    2673</span>              :     /// The tick length of a lyrics object.</span>
-<span id="L2674"><span class="lineNum">    2674</span> <span class="tlaUNC">           0 :     API_PROPERTY(lyricTicks,              LYRIC_TICKS)</span></span>
-<span id="L2675"><span class="lineNum">    2675</span>              : </span>
-<span id="L2676"><span class="lineNum">    2676</span>              : public:</span>
+<span id="L2610"><span class="lineNum">    2610</span>              : public:</span>
+<span id="L2611"><span class="lineNum">    2611</span> <span class="tlaGNC tlaBgGNC">          20 :     Spanner(mu::engraving::Spanner* spanner, bool addedToScore = false)</span></span>
+<span id="L2612"><span class="lineNum">    2612</span> <span class="tlaGNC">          20 :         : EngravingItem(spanner, addedToScore) {}</span></span>
+<span id="L2613"><span class="lineNum">    2613</span>              : </span>
+<span id="L2614"><span class="lineNum">    2614</span> <span class="tlaUNC tlaBgUNC">           0 :     mu::engraving::Spanner* spanner() { return toSpanner(e); }</span></span>
+<span id="L2615"><span class="lineNum">    2615</span> <span class="tlaUNC">           0 :     const mu::engraving::Spanner* spanner() const { return toSpanner(e); }</span></span>
+<span id="L2616"><span class="lineNum">    2616</span>              : </span>
+<span id="L2617"><span class="lineNum">    2617</span> <span class="tlaUNC">           0 :     EngravingItem* startElement() const { return wrap(spanner()-&gt;startElement()); }</span></span>
+<span id="L2618"><span class="lineNum">    2618</span> <span class="tlaUNC">           0 :     EngravingItem* endElement() const { return wrap(spanner()-&gt;endElement()); }</span></span>
+<span id="L2619"><span class="lineNum">    2619</span> <span class="tlaUNC">           0 :     int anchor() const { return int(spanner()-&gt;anchor()); }</span></span>
+<span id="L2620"><span class="lineNum">    2620</span>              : </span>
+<span id="L2621"><span class="lineNum">    2621</span> <span class="tlaUNC">           0 :     QQmlListProperty&lt;SpannerSegment&gt; spannerSegments()</span></span>
+<span id="L2622"><span class="lineNum">    2622</span>              :     {</span>
+<span id="L2623"><span class="lineNum">    2623</span> <span class="tlaUNC">           0 :         return wrapContainerProperty&lt;SpannerSegment&gt;(this, spanner()-&gt;spannerSegments());</span></span>
+<span id="L2624"><span class="lineNum">    2624</span>              :     }</span>
+<span id="L2625"><span class="lineNum">    2625</span>              : </span>
+<span id="L2626"><span class="lineNum">    2626</span>              :     Ornament* ornament() const;</span>
+<span id="L2627"><span class="lineNum">    2627</span>              : </span>
+<span id="L2628"><span class="lineNum">    2628</span>              :     /// \endcond</span>
+<span id="L2629"><span class="lineNum">    2629</span>              : };</span>
+<span id="L2630"><span class="lineNum">    2630</span>              : </span>
+<span id="L2631"><span class="lineNum">    2631</span>              : //---------------------------------------------------------</span>
+<span id="L2632"><span class="lineNum">    2632</span>              : //   Tie</span>
+<span id="L2633"><span class="lineNum">    2633</span>              : ///  Provides access to internal mu::engraving::Tie objects.</span>
+<span id="L2634"><span class="lineNum">    2634</span>              : ///  \since MuseScore 3.3</span>
+<span id="L2635"><span class="lineNum">    2635</span>              : //---------------------------------------------------------</span>
+<span id="L2636"><span class="lineNum">    2636</span>              : </span>
+<span id="L2637"><span class="lineNum">    2637</span>              : class Tie : public Spanner</span>
+<span id="L2638"><span class="lineNum">    2638</span>              : {</span>
+<span id="L2639"><span class="lineNum">    2639</span>              :     Q_OBJECT</span>
+<span id="L2640"><span class="lineNum">    2640</span>              :     /// The starting note of the tie.</span>
+<span id="L2641"><span class="lineNum">    2641</span>              :     Q_PROPERTY(apiv1::Note * startNote READ startNote)</span>
+<span id="L2642"><span class="lineNum">    2642</span>              :     /// The ending note of the tie.</span>
+<span id="L2643"><span class="lineNum">    2643</span>              :     Q_PROPERTY(apiv1::Note * endNote READ endNote)</span>
+<span id="L2644"><span class="lineNum">    2644</span>              :     /// Whether the placement is inside.</span>
+<span id="L2645"><span class="lineNum">    2645</span>              :     /// \since MuseScore 4.6</span>
+<span id="L2646"><span class="lineNum">    2646</span>              :     Q_PROPERTY(bool isInside READ isInside)</span>
+<span id="L2647"><span class="lineNum">    2647</span>              : </span>
+<span id="L2648"><span class="lineNum">    2648</span>              :     /// \cond MS_INTERNAL</span>
+<span id="L2649"><span class="lineNum">    2649</span>              : </span>
+<span id="L2650"><span class="lineNum">    2650</span>              : public:</span>
+<span id="L2651"><span class="lineNum">    2651</span> <span class="tlaUNC">           0 :     Tie(mu::engraving::Tie* tie, bool addedToScore = false)</span></span>
+<span id="L2652"><span class="lineNum">    2652</span> <span class="tlaUNC">           0 :         : Spanner(tie, addedToScore) {}</span></span>
+<span id="L2653"><span class="lineNum">    2653</span>              : </span>
+<span id="L2654"><span class="lineNum">    2654</span>              :     mu::engraving::Tie* tie() { return toTie(e); }</span>
+<span id="L2655"><span class="lineNum">    2655</span> <span class="tlaUNC">           0 :     const mu::engraving::Tie* tie() const { return toTie(e); }</span></span>
+<span id="L2656"><span class="lineNum">    2656</span>              : </span>
+<span id="L2657"><span class="lineNum">    2657</span> <span class="tlaUNC">           0 :     Note* startNote() const { return wrap&lt;Note&gt;(tie()-&gt;startNote()); }</span></span>
+<span id="L2658"><span class="lineNum">    2658</span> <span class="tlaUNC">           0 :     Note* endNote() const { return wrap&lt;Note&gt;(tie()-&gt;endNote()); }</span></span>
+<span id="L2659"><span class="lineNum">    2659</span> <span class="tlaUNC">           0 :     bool isInside() const { return tie()-&gt;isInside(); }</span></span>
+<span id="L2660"><span class="lineNum">    2660</span>              : </span>
+<span id="L2661"><span class="lineNum">    2661</span>              :     /// \endcond</span>
+<span id="L2662"><span class="lineNum">    2662</span>              : };</span>
+<span id="L2663"><span class="lineNum">    2663</span>              : </span>
+<span id="L2664"><span class="lineNum">    2664</span>              : /** APIDOC</span>
+<span id="L2665"><span class="lineNum">    2665</span>              :  * Class representing a lyric.</span>
+<span id="L2666"><span class="lineNum">    2666</span>              :  * @class Lyrics</span>
+<span id="L2667"><span class="lineNum">    2667</span>              :  * @memberof Engraving</span>
+<span id="L2668"><span class="lineNum">    2668</span>              :  * @hideconstructor</span>
+<span id="L2669"><span class="lineNum">    2669</span>              :  * @since 4.7</span>
+<span id="L2670"><span class="lineNum">    2670</span>              : */</span>
+<span id="L2671"><span class="lineNum">    2671</span>              : class Lyrics : public EngravingItem</span>
+<span id="L2672"><span class="lineNum">    2672</span>              : {</span>
+<span id="L2673"><span class="lineNum">    2673</span>              :     Q_OBJECT</span>
+<span id="L2674"><span class="lineNum">    2674</span>              :     Q_PROPERTY(QString plainText READ plainText)</span>
+<span id="L2675"><span class="lineNum">    2675</span>              :     Q_PROPERTY(bool isMelisma READ isMelisma)</span>
+<span id="L2676"><span class="lineNum">    2676</span>              :     Q_PROPERTY(apiv1::EngravingItem * separator READ separator)</span>
 <span id="L2677"><span class="lineNum">    2677</span>              : </span>
-<span id="L2678"><span class="lineNum">    2678</span> <span class="tlaUNC">           0 :     Lyrics(mu::engraving::Lyrics* l = nullptr, bool addedToScore = false)</span></span>
-<span id="L2679"><span class="lineNum">    2679</span> <span class="tlaUNC">           0 :         : EngravingItem(l, addedToScore) {}</span></span>
-<span id="L2680"><span class="lineNum">    2680</span>              : </span>
-<span id="L2681"><span class="lineNum">    2681</span>              :     mu::engraving::Lyrics* lyrics() { return toLyrics(e); }</span>
-<span id="L2682"><span class="lineNum">    2682</span> <span class="tlaUNC">           0 :     const mu::engraving::Lyrics* lyrics() const { return toLyrics(e); }</span></span>
+<span id="L2678"><span class="lineNum">    2678</span>              :     /// The syllabic property determines hyphenation for lyrics.</span>
+<span id="L2679"><span class="lineNum">    2679</span>              :     /// One of PluginAPI::PluginAPI::Syllabic values.</span>
+<span id="L2680"><span class="lineNum">    2680</span> <span class="tlaUNC">           0 :     API_PROPERTY_T(int, syllabic,         SYLLABIC)</span></span>
+<span id="L2681"><span class="lineNum">    2681</span>              :     /// The tick length of a lyrics object.</span>
+<span id="L2682"><span class="lineNum">    2682</span> <span class="tlaUNC">           0 :     API_PROPERTY(lyricTicks,              LYRIC_TICKS)</span></span>
 <span id="L2683"><span class="lineNum">    2683</span>              : </span>
-<span id="L2684"><span class="lineNum">    2684</span>              :     /** APIDOC @property {string} - plain text of lyric, i.e. text with formatting removed */</span>
-<span id="L2685"><span class="lineNum">    2685</span> <span class="tlaUNC">           0 :     QString plainText() const { return lyrics()-&gt;plainText(); }</span></span>
-<span id="L2686"><span class="lineNum">    2686</span>              :     /** APIDOC @property {bool} - whether this lyric is a melisma */</span>
-<span id="L2687"><span class="lineNum">    2687</span> <span class="tlaUNC">           0 :     bool isMelisma() const { return lyrics()-&gt;isMelisma(); }</span></span>
-<span id="L2688"><span class="lineNum">    2688</span>              :     /** APIDOC @property {EngravingItem} - the lyrics line for this lyric, if it exists */</span>
-<span id="L2689"><span class="lineNum">    2689</span> <span class="tlaUNC">           0 :     apiv1::EngravingItem* separator() const { return wrap(lyrics()-&gt;separator()); }</span></span>
-<span id="L2690"><span class="lineNum">    2690</span>              : };</span>
+<span id="L2684"><span class="lineNum">    2684</span>              : public:</span>
+<span id="L2685"><span class="lineNum">    2685</span>              : </span>
+<span id="L2686"><span class="lineNum">    2686</span> <span class="tlaUNC">           0 :     Lyrics(mu::engraving::Lyrics* l = nullptr, bool addedToScore = false)</span></span>
+<span id="L2687"><span class="lineNum">    2687</span> <span class="tlaUNC">           0 :         : EngravingItem(l, addedToScore) {}</span></span>
+<span id="L2688"><span class="lineNum">    2688</span>              : </span>
+<span id="L2689"><span class="lineNum">    2689</span>              :     mu::engraving::Lyrics* lyrics() { return toLyrics(e); }</span>
+<span id="L2690"><span class="lineNum">    2690</span> <span class="tlaUNC">           0 :     const mu::engraving::Lyrics* lyrics() const { return toLyrics(e); }</span></span>
 <span id="L2691"><span class="lineNum">    2691</span>              : </span>
-<span id="L2692"><span class="lineNum">    2692</span>              : //---------------------------------------------------------</span>
-<span id="L2693"><span class="lineNum">    2693</span>              : //   Harmony</span>
-<span id="L2694"><span class="lineNum">    2694</span>              : //---------------------------------------------------------</span>
-<span id="L2695"><span class="lineNum">    2695</span>              : </span>
-<span id="L2696"><span class="lineNum">    2696</span>              : /** APIDOC</span>
-<span id="L2697"><span class="lineNum">    2697</span>              :  * Class representing a chord symbol (Harmony).</span>
-<span id="L2698"><span class="lineNum">    2698</span>              :  * @class Harmony</span>
-<span id="L2699"><span class="lineNum">    2699</span>              :  * @memberof Engraving</span>
-<span id="L2700"><span class="lineNum">    2700</span>              :  * @hideconstructor</span>
-<span id="L2701"><span class="lineNum">    2701</span>              :  * @since 4.7</span>
-<span id="L2702"><span class="lineNum">    2702</span>              : */</span>
-<span id="L2703"><span class="lineNum">    2703</span>              : class Harmony : public EngravingItem</span>
-<span id="L2704"><span class="lineNum">    2704</span>              : {</span>
-<span id="L2705"><span class="lineNum">    2705</span>              :     Q_OBJECT</span>
-<span id="L2706"><span class="lineNum">    2706</span>              :     /// Plain text representation of the chord symbol (no formatting).</span>
-<span id="L2707"><span class="lineNum">    2707</span>              :     Q_PROPERTY(QString plainText READ plainText)</span>
-<span id="L2708"><span class="lineNum">    2708</span>              :     /// Display text of the chord symbol (with formatting).</span>
-<span id="L2709"><span class="lineNum">    2709</span>              :     Q_PROPERTY(QString displayText READ displayText)</span>
-<span id="L2710"><span class="lineNum">    2710</span>              :     /// Internal harmony name used for chord matching against the diagram database.</span>
-<span id="L2711"><span class="lineNum">    2711</span>              :     Q_PROPERTY(QString harmonyName READ harmonyName)</span>
-<span id="L2712"><span class="lineNum">    2712</span>              : </span>
-<span id="L2713"><span class="lineNum">    2713</span>              : public:</span>
-<span id="L2714"><span class="lineNum">    2714</span>              :     /// \cond MS_INTERNAL</span>
-<span id="L2715"><span class="lineNum">    2715</span> <span class="tlaGNC tlaBgGNC">           2 :     Harmony(mu::engraving::Harmony* h = nullptr, bool addedToScore = false)</span></span>
-<span id="L2716"><span class="lineNum">    2716</span> <span class="tlaGNC">           2 :         : EngravingItem(h, addedToScore) {}</span></span>
-<span id="L2717"><span class="lineNum">    2717</span>              : </span>
-<span id="L2718"><span class="lineNum">    2718</span>              :     mu::engraving::Harmony* harmony() { return toHarmony(e); }</span>
-<span id="L2719"><span class="lineNum">    2719</span> <span class="tlaGNC">           4 :     const mu::engraving::Harmony* harmony() const { return toHarmony(e); }</span></span>
+<span id="L2692"><span class="lineNum">    2692</span>              :     /** APIDOC @property {string} - plain text of lyric, i.e. text with formatting removed */</span>
+<span id="L2693"><span class="lineNum">    2693</span> <span class="tlaUNC">           0 :     QString plainText() const { return lyrics()-&gt;plainText(); }</span></span>
+<span id="L2694"><span class="lineNum">    2694</span>              :     /** APIDOC @property {bool} - whether this lyric is a melisma */</span>
+<span id="L2695"><span class="lineNum">    2695</span> <span class="tlaUNC">           0 :     bool isMelisma() const { return lyrics()-&gt;isMelisma(); }</span></span>
+<span id="L2696"><span class="lineNum">    2696</span>              :     /** APIDOC @property {EngravingItem} - the lyrics line for this lyric, if it exists */</span>
+<span id="L2697"><span class="lineNum">    2697</span> <span class="tlaUNC">           0 :     apiv1::EngravingItem* separator() const { return wrap(lyrics()-&gt;separator()); }</span></span>
+<span id="L2698"><span class="lineNum">    2698</span>              : };</span>
+<span id="L2699"><span class="lineNum">    2699</span>              : </span>
+<span id="L2700"><span class="lineNum">    2700</span>              : //---------------------------------------------------------</span>
+<span id="L2701"><span class="lineNum">    2701</span>              : //   Harmony</span>
+<span id="L2702"><span class="lineNum">    2702</span>              : //---------------------------------------------------------</span>
+<span id="L2703"><span class="lineNum">    2703</span>              : </span>
+<span id="L2704"><span class="lineNum">    2704</span>              : /** APIDOC</span>
+<span id="L2705"><span class="lineNum">    2705</span>              :  * Class representing a chord symbol (Harmony).</span>
+<span id="L2706"><span class="lineNum">    2706</span>              :  * @class Harmony</span>
+<span id="L2707"><span class="lineNum">    2707</span>              :  * @memberof Engraving</span>
+<span id="L2708"><span class="lineNum">    2708</span>              :  * @hideconstructor</span>
+<span id="L2709"><span class="lineNum">    2709</span>              :  * @since 4.7</span>
+<span id="L2710"><span class="lineNum">    2710</span>              : */</span>
+<span id="L2711"><span class="lineNum">    2711</span>              : class Harmony : public EngravingItem</span>
+<span id="L2712"><span class="lineNum">    2712</span>              : {</span>
+<span id="L2713"><span class="lineNum">    2713</span>              :     Q_OBJECT</span>
+<span id="L2714"><span class="lineNum">    2714</span>              :     /// Plain text representation of the chord symbol (no formatting).</span>
+<span id="L2715"><span class="lineNum">    2715</span>              :     Q_PROPERTY(QString plainText READ plainText)</span>
+<span id="L2716"><span class="lineNum">    2716</span>              :     /// Display text of the chord symbol (with formatting).</span>
+<span id="L2717"><span class="lineNum">    2717</span>              :     Q_PROPERTY(QString displayText READ displayText)</span>
+<span id="L2718"><span class="lineNum">    2718</span>              :     /// Internal harmony name used for chord matching against the diagram database.</span>
+<span id="L2719"><span class="lineNum">    2719</span>              :     Q_PROPERTY(QString harmonyName READ harmonyName)</span>
 <span id="L2720"><span class="lineNum">    2720</span>              : </span>
-<span id="L2721"><span class="lineNum">    2721</span> <span class="tlaGNC">           2 :     QString plainText() const { return harmony()-&gt;plainText(); }</span></span>
-<span id="L2722"><span class="lineNum">    2722</span> <span class="tlaGNC">           1 :     QString displayText() const { return harmony()-&gt;displayText().toQString(); }</span></span>
-<span id="L2723"><span class="lineNum">    2723</span> <span class="tlaGNC">           1 :     QString harmonyName() const { return harmony()-&gt;harmonyName().toQString(); }</span></span>
-<span id="L2724"><span class="lineNum">    2724</span>              :     /// \endcond</span>
-<span id="L2725"><span class="lineNum">    2725</span>              : };</span>
-<span id="L2726"><span class="lineNum">    2726</span>              : </span>
-<span id="L2727"><span class="lineNum">    2727</span>              : //---------------------------------------------------------</span>
-<span id="L2728"><span class="lineNum">    2728</span>              : //   FretDiagram</span>
-<span id="L2729"><span class="lineNum">    2729</span>              : //---------------------------------------------------------</span>
-<span id="L2730"><span class="lineNum">    2730</span>              : </span>
-<span id="L2731"><span class="lineNum">    2731</span>              : /** APIDOC</span>
-<span id="L2732"><span class="lineNum">    2732</span>              :  * Class representing a fretboard diagram. The chord symbol that this diagram is</span>
-<span id="L2733"><span class="lineNum">    2733</span>              :  * associated with (when present) is nested inside it and can be reached via the</span>
-<span id="L2734"><span class="lineNum">    2734</span>              :  * `harmony` property.</span>
-<span id="L2735"><span class="lineNum">    2735</span>              :  * @class FretDiagram</span>
-<span id="L2736"><span class="lineNum">    2736</span>              :  * @memberof Engraving</span>
-<span id="L2737"><span class="lineNum">    2737</span>              :  * @hideconstructor</span>
-<span id="L2738"><span class="lineNum">    2738</span>              :  * @since 4.7</span>
-<span id="L2739"><span class="lineNum">    2739</span>              : */</span>
-<span id="L2740"><span class="lineNum">    2740</span>              : class FretDiagram : public EngravingItem</span>
-<span id="L2741"><span class="lineNum">    2741</span>              : {</span>
-<span id="L2742"><span class="lineNum">    2742</span>              :     Q_OBJECT</span>
-<span id="L2743"><span class="lineNum">    2743</span>              :     /// The chord symbol nested inside this fretboard diagram, or null if none.</span>
-<span id="L2744"><span class="lineNum">    2744</span>              :     Q_PROPERTY(apiv1::Harmony * harmony READ harmony)</span>
-<span id="L2745"><span class="lineNum">    2745</span>              :     /// Plain text of the nested chord symbol, or an empty string if none.</span>
-<span id="L2746"><span class="lineNum">    2746</span>              :     Q_PROPERTY(QString harmonyPlainText READ harmonyPlainText)</span>
-<span id="L2747"><span class="lineNum">    2747</span>              :     /// Display text of the nested chord symbol, or an empty string if none.</span>
-<span id="L2748"><span class="lineNum">    2748</span>              :     Q_PROPERTY(QString harmonyDisplayText READ harmonyDisplayText)</span>
-<span id="L2749"><span class="lineNum">    2749</span>              :     /// Number of strings in this diagram.</span>
-<span id="L2750"><span class="lineNum">    2750</span>              :     Q_PROPERTY(int strings READ strings)</span>
-<span id="L2751"><span class="lineNum">    2751</span>              :     /// Number of frets displayed in this diagram.</span>
-<span id="L2752"><span class="lineNum">    2752</span>              :     Q_PROPERTY(int frets READ frets)</span>
-<span id="L2753"><span class="lineNum">    2753</span>              :     // fretOffset comes writable from EngravingItem; redeclaring it here would make it read-only</span>
-<span id="L2754"><span class="lineNum">    2754</span>              : </span>
-<span id="L2755"><span class="lineNum">    2755</span>              : public:</span>
-<span id="L2756"><span class="lineNum">    2756</span>              :     /// \cond MS_INTERNAL</span>
-<span id="L2757"><span class="lineNum">    2757</span> <span class="tlaGNC">           7 :     FretDiagram(mu::engraving::FretDiagram* fd = nullptr, bool addedToScore = false)</span></span>
-<span id="L2758"><span class="lineNum">    2758</span> <span class="tlaGNC">           7 :         : EngravingItem(fd, addedToScore) {}</span></span>
-<span id="L2759"><span class="lineNum">    2759</span>              : </span>
-<span id="L2760"><span class="lineNum">    2760</span> <span class="tlaGNC">          17 :     mu::engraving::FretDiagram* fretDiagram() { return toFretDiagram(e); }</span></span>
-<span id="L2761"><span class="lineNum">    2761</span> <span class="tlaGNC">           8 :     const mu::engraving::FretDiagram* fretDiagram() const { return toFretDiagram(e); }</span></span>
+<span id="L2721"><span class="lineNum">    2721</span>              : public:</span>
+<span id="L2722"><span class="lineNum">    2722</span>              :     /// \cond MS_INTERNAL</span>
+<span id="L2723"><span class="lineNum">    2723</span> <span class="tlaGNC tlaBgGNC">           2 :     Harmony(mu::engraving::Harmony* h = nullptr, bool addedToScore = false)</span></span>
+<span id="L2724"><span class="lineNum">    2724</span> <span class="tlaGNC">           2 :         : EngravingItem(h, addedToScore) {}</span></span>
+<span id="L2725"><span class="lineNum">    2725</span>              : </span>
+<span id="L2726"><span class="lineNum">    2726</span>              :     mu::engraving::Harmony* harmony() { return toHarmony(e); }</span>
+<span id="L2727"><span class="lineNum">    2727</span> <span class="tlaGNC">           4 :     const mu::engraving::Harmony* harmony() const { return toHarmony(e); }</span></span>
+<span id="L2728"><span class="lineNum">    2728</span>              : </span>
+<span id="L2729"><span class="lineNum">    2729</span> <span class="tlaGNC">           2 :     QString plainText() const { return harmony()-&gt;plainText(); }</span></span>
+<span id="L2730"><span class="lineNum">    2730</span> <span class="tlaGNC">           1 :     QString displayText() const { return harmony()-&gt;displayText().toQString(); }</span></span>
+<span id="L2731"><span class="lineNum">    2731</span> <span class="tlaGNC">           1 :     QString harmonyName() const { return harmony()-&gt;harmonyName().toQString(); }</span></span>
+<span id="L2732"><span class="lineNum">    2732</span>              :     /// \endcond</span>
+<span id="L2733"><span class="lineNum">    2733</span>              : };</span>
+<span id="L2734"><span class="lineNum">    2734</span>              : </span>
+<span id="L2735"><span class="lineNum">    2735</span>              : //---------------------------------------------------------</span>
+<span id="L2736"><span class="lineNum">    2736</span>              : //   FretDiagram</span>
+<span id="L2737"><span class="lineNum">    2737</span>              : //---------------------------------------------------------</span>
+<span id="L2738"><span class="lineNum">    2738</span>              : </span>
+<span id="L2739"><span class="lineNum">    2739</span>              : /** APIDOC</span>
+<span id="L2740"><span class="lineNum">    2740</span>              :  * Class representing a fretboard diagram. The chord symbol that this diagram is</span>
+<span id="L2741"><span class="lineNum">    2741</span>              :  * associated with (when present) is nested inside it and can be reached via the</span>
+<span id="L2742"><span class="lineNum">    2742</span>              :  * `harmony` property.</span>
+<span id="L2743"><span class="lineNum">    2743</span>              :  * @class FretDiagram</span>
+<span id="L2744"><span class="lineNum">    2744</span>              :  * @memberof Engraving</span>
+<span id="L2745"><span class="lineNum">    2745</span>              :  * @hideconstructor</span>
+<span id="L2746"><span class="lineNum">    2746</span>              :  * @since 4.7</span>
+<span id="L2747"><span class="lineNum">    2747</span>              : */</span>
+<span id="L2748"><span class="lineNum">    2748</span>              : class FretDiagram : public EngravingItem</span>
+<span id="L2749"><span class="lineNum">    2749</span>              : {</span>
+<span id="L2750"><span class="lineNum">    2750</span>              :     Q_OBJECT</span>
+<span id="L2751"><span class="lineNum">    2751</span>              :     /// The chord symbol nested inside this fretboard diagram, or null if none.</span>
+<span id="L2752"><span class="lineNum">    2752</span>              :     Q_PROPERTY(apiv1::Harmony * harmony READ harmony)</span>
+<span id="L2753"><span class="lineNum">    2753</span>              :     /// Plain text of the nested chord symbol, or an empty string if none.</span>
+<span id="L2754"><span class="lineNum">    2754</span>              :     Q_PROPERTY(QString harmonyPlainText READ harmonyPlainText)</span>
+<span id="L2755"><span class="lineNum">    2755</span>              :     /// Display text of the nested chord symbol, or an empty string if none.</span>
+<span id="L2756"><span class="lineNum">    2756</span>              :     Q_PROPERTY(QString harmonyDisplayText READ harmonyDisplayText)</span>
+<span id="L2757"><span class="lineNum">    2757</span>              :     /// Number of strings in this diagram.</span>
+<span id="L2758"><span class="lineNum">    2758</span>              :     Q_PROPERTY(int strings READ strings)</span>
+<span id="L2759"><span class="lineNum">    2759</span>              :     /// Number of frets displayed in this diagram.</span>
+<span id="L2760"><span class="lineNum">    2760</span>              :     Q_PROPERTY(int frets READ frets)</span>
+<span id="L2761"><span class="lineNum">    2761</span>              :     // fretOffset comes writable from EngravingItem; redeclaring it here would make it read-only</span>
 <span id="L2762"><span class="lineNum">    2762</span>              : </span>
-<span id="L2763"><span class="lineNum">    2763</span> <span class="tlaGNC">           1 :     apiv1::Harmony* harmony() const</span></span>
-<span id="L2764"><span class="lineNum">    2764</span>              :     {</span>
-<span id="L2765"><span class="lineNum">    2765</span> <span class="tlaGNC">           1 :         return wrap&lt;apiv1::Harmony&gt;(fretDiagram()-&gt;harmony());</span></span>
-<span id="L2766"><span class="lineNum">    2766</span>              :     }</span>
+<span id="L2763"><span class="lineNum">    2763</span>              : public:</span>
+<span id="L2764"><span class="lineNum">    2764</span>              :     /// \cond MS_INTERNAL</span>
+<span id="L2765"><span class="lineNum">    2765</span> <span class="tlaGNC">           7 :     FretDiagram(mu::engraving::FretDiagram* fd = nullptr, bool addedToScore = false)</span></span>
+<span id="L2766"><span class="lineNum">    2766</span> <span class="tlaGNC">           7 :         : EngravingItem(fd, addedToScore) {}</span></span>
 <span id="L2767"><span class="lineNum">    2767</span>              : </span>
-<span id="L2768"><span class="lineNum">    2768</span> <span class="tlaGNC">           1 :     QString harmonyPlainText() const { return fretDiagram()-&gt;harmonyPlainText().toQString(); }</span></span>
-<span id="L2769"><span class="lineNum">    2769</span> <span class="tlaGNC">           1 :     QString harmonyDisplayText() const { return fretDiagram()-&gt;harmonyDisplayText().toQString(); }</span></span>
+<span id="L2768"><span class="lineNum">    2768</span> <span class="tlaGNC">          17 :     mu::engraving::FretDiagram* fretDiagram() { return toFretDiagram(e); }</span></span>
+<span id="L2769"><span class="lineNum">    2769</span> <span class="tlaGNC">           8 :     const mu::engraving::FretDiagram* fretDiagram() const { return toFretDiagram(e); }</span></span>
 <span id="L2770"><span class="lineNum">    2770</span>              : </span>
-<span id="L2771"><span class="lineNum">    2771</span> <span class="tlaGNC">           1 :     int strings() const { return fretDiagram()-&gt;strings(); }</span></span>
-<span id="L2772"><span class="lineNum">    2772</span> <span class="tlaGNC">           1 :     int frets() const { return fretDiagram()-&gt;frets(); }</span></span>
-<span id="L2773"><span class="lineNum">    2773</span>              :     /// \endcond</span>
-<span id="L2774"><span class="lineNum">    2774</span>              : </span>
-<span id="L2775"><span class="lineNum">    2775</span>              :     /** APIDOC</span>
-<span id="L2776"><span class="lineNum">    2776</span>              :      * Return all dots currently placed on this diagram as a list of objects,</span>
-<span id="L2777"><span class="lineNum">    2777</span>              :      * each with `string` (0-based), `fret` (1-based), and `dotType`</span>
-<span id="L2778"><span class="lineNum">    2778</span>              :      * (one of PluginAPI::PluginAPI::FretDotType values).</span>
-<span id="L2779"><span class="lineNum">    2779</span>              :      * @method</span>
-<span id="L2780"><span class="lineNum">    2780</span>              :      * @returns {Array.&lt;{string: Number, fret: Number, dotType: Number}&gt;}</span>
-<span id="L2781"><span class="lineNum">    2781</span>              :      * @since 4.7</span>
-<span id="L2782"><span class="lineNum">    2782</span>              :      */</span>
-<span id="L2783"><span class="lineNum">    2783</span>              :     Q_INVOKABLE QVariantList dots() const;</span>
-<span id="L2784"><span class="lineNum">    2784</span>              : </span>
-<span id="L2785"><span class="lineNum">    2785</span>              :     /** APIDOC</span>
-<span id="L2786"><span class="lineNum">    2786</span>              :      * Return all string markers on this diagram as a list of objects,</span>
-<span id="L2787"><span class="lineNum">    2787</span>              :      * each with `string` (0-based) and `markerType`</span>
-<span id="L2788"><span class="lineNum">    2788</span>              :      * (one of PluginAPI::PluginAPI::FretMarkerType values).</span>
-<span id="L2789"><span class="lineNum">    2789</span>              :      * Only strings with an active marker (open or muted) are included.</span>
-<span id="L2790"><span class="lineNum">    2790</span>              :      * @method</span>
-<span id="L2791"><span class="lineNum">    2791</span>              :      * @returns {Array.&lt;{string: Number, markerType: Number}&gt;}</span>
-<span id="L2792"><span class="lineNum">    2792</span>              :      * @since 4.7</span>
-<span id="L2793"><span class="lineNum">    2793</span>              :      */</span>
-<span id="L2794"><span class="lineNum">    2794</span>              :     Q_INVOKABLE QVariantList markers() const;</span>
-<span id="L2795"><span class="lineNum">    2795</span>              : </span>
-<span id="L2796"><span class="lineNum">    2796</span>              :     /** APIDOC</span>
-<span id="L2797"><span class="lineNum">    2797</span>              :      * Return all barres on this diagram as a list of objects,</span>
-<span id="L2798"><span class="lineNum">    2798</span>              :      * each with `fret` (1-based), `startString` and `endString` (0-based).</span>
-<span id="L2799"><span class="lineNum">    2799</span>              :      * @method</span>
-<span id="L2800"><span class="lineNum">    2800</span>              :      * @returns {Array.&lt;{fret: Number, startString: Number, endString: Number}&gt;}</span>
-<span id="L2801"><span class="lineNum">    2801</span>              :      * @since 4.7</span>
-<span id="L2802"><span class="lineNum">    2802</span>              :      */</span>
-<span id="L2803"><span class="lineNum">    2803</span>              :     Q_INVOKABLE QVariantList barres() const;</span>
-<span id="L2804"><span class="lineNum">    2804</span>              : </span>
-<span id="L2805"><span class="lineNum">    2805</span>              :     /** APIDOC</span>
-<span id="L2806"><span class="lineNum">    2806</span>              :      * Place or remove a dot at the given fret on the given string. The change is</span>
-<span id="L2807"><span class="lineNum">    2807</span>              :      * undoable and propagates to all linked clones of the diagram.</span>
-<span id="L2808"><span class="lineNum">    2808</span>              :      * @method</span>
-<span id="L2809"><span class="lineNum">    2809</span>              :      * @param {Number} string  0-based string index (0 is the lowest pitched string).</span>
-<span id="L2810"><span class="lineNum">    2810</span>              :      * @param {Number} fret    fret number (1-based, relative to fretOffset).</span>
-<span id="L2811"><span class="lineNum">    2811</span>              :      *                         Pass 0 to clear the dots on that string.</span>
-<span id="L2812"><span class="lineNum">    2812</span>              :      * @param {Boolean} add    If true, append to existing dots instead of replacing.</span>
-<span id="L2813"><span class="lineNum">    2813</span>              :      * @param {Number} dotType One of PluginAPI::PluginAPI::FretDotType values.</span>
-<span id="L2814"><span class="lineNum">    2814</span>              :      * @since 4.7</span>
-<span id="L2815"><span class="lineNum">    2815</span>              :      */</span>
-<span id="L2816"><span class="lineNum">    2816</span>              :     Q_INVOKABLE void setDot(int string, int fret, bool add = false, int dotType = int(mu::engraving::FretDotType::NORMAL));</span>
-<span id="L2817"><span class="lineNum">    2817</span>              : </span>
-<span id="L2818"><span class="lineNum">    2818</span>              :     /** APIDOC</span>
-<span id="L2819"><span class="lineNum">    2819</span>              :      * Set the marker for a string (open circle / muted X / none). Undoable and</span>
-<span id="L2820"><span class="lineNum">    2820</span>              :      * propagates to all linked clones.</span>
-<span id="L2821"><span class="lineNum">    2821</span>              :      * @method</span>
-<span id="L2822"><span class="lineNum">    2822</span>              :      * @param {Number} string 0-based string index.</span>
-<span id="L2823"><span class="lineNum">    2823</span>              :      * @param {Number} marker One of PluginAPI::PluginAPI::FretMarkerType values.</span>
-<span id="L2824"><span class="lineNum">    2824</span>              :      * @since 4.7</span>
-<span id="L2825"><span class="lineNum">    2825</span>              :      */</span>
-<span id="L2826"><span class="lineNum">    2826</span>              :     Q_INVOKABLE void setMarker(int string, int marker);</span>
-<span id="L2827"><span class="lineNum">    2827</span>              : </span>
-<span id="L2828"><span class="lineNum">    2828</span>              :     /** APIDOC</span>
-<span id="L2829"><span class="lineNum">    2829</span>              :      * Add a barre at the given fret extending up to the given string. Undoable and</span>
-<span id="L2830"><span class="lineNum">    2830</span>              :      * propagates to all linked clones.</span>
-<span id="L2831"><span class="lineNum">    2831</span>              :      * @method</span>
-<span id="L2832"><span class="lineNum">    2832</span>              :      * @param {Number} string 0-based last string covered by the barre.</span>
-<span id="L2833"><span class="lineNum">    2833</span>              :      * @param {Number} fret   fret number (1-based, relative to fretOffset).</span>
-<span id="L2834"><span class="lineNum">    2834</span>              :      * @param {Boolean} add   If true, append to existing barres at that fret.</span>
-<span id="L2835"><span class="lineNum">    2835</span>              :      * @since 4.7</span>
-<span id="L2836"><span class="lineNum">    2836</span>              :      */</span>
-<span id="L2837"><span class="lineNum">    2837</span>              :     Q_INVOKABLE void setBarre(int string, int fret, bool add = false);</span>
-<span id="L2838"><span class="lineNum">    2838</span>              : </span>
-<span id="L2839"><span class="lineNum">    2839</span>              :     /** APIDOC</span>
-<span id="L2840"><span class="lineNum">    2840</span>              :      * Clear all dots, markers, and barres from this diagram. Undoable and</span>
-<span id="L2841"><span class="lineNum">    2841</span>              :      * propagates to all linked clones.</span>
-<span id="L2842"><span class="lineNum">    2842</span>              :      * @method</span>
+<span id="L2771"><span class="lineNum">    2771</span> <span class="tlaGNC">           1 :     apiv1::Harmony* harmony() const</span></span>
+<span id="L2772"><span class="lineNum">    2772</span>              :     {</span>
+<span id="L2773"><span class="lineNum">    2773</span> <span class="tlaGNC">           1 :         return wrap&lt;apiv1::Harmony&gt;(fretDiagram()-&gt;harmony());</span></span>
+<span id="L2774"><span class="lineNum">    2774</span>              :     }</span>
+<span id="L2775"><span class="lineNum">    2775</span>              : </span>
+<span id="L2776"><span class="lineNum">    2776</span> <span class="tlaGNC">           1 :     QString harmonyPlainText() const { return fretDiagram()-&gt;harmonyPlainText().toQString(); }</span></span>
+<span id="L2777"><span class="lineNum">    2777</span> <span class="tlaGNC">           1 :     QString harmonyDisplayText() const { return fretDiagram()-&gt;harmonyDisplayText().toQString(); }</span></span>
+<span id="L2778"><span class="lineNum">    2778</span>              : </span>
+<span id="L2779"><span class="lineNum">    2779</span> <span class="tlaGNC">           1 :     int strings() const { return fretDiagram()-&gt;strings(); }</span></span>
+<span id="L2780"><span class="lineNum">    2780</span> <span class="tlaGNC">           1 :     int frets() const { return fretDiagram()-&gt;frets(); }</span></span>
+<span id="L2781"><span class="lineNum">    2781</span>              :     /// \endcond</span>
+<span id="L2782"><span class="lineNum">    2782</span>              : </span>
+<span id="L2783"><span class="lineNum">    2783</span>              :     /** APIDOC</span>
+<span id="L2784"><span class="lineNum">    2784</span>              :      * Return all dots currently placed on this diagram as a list of objects,</span>
+<span id="L2785"><span class="lineNum">    2785</span>              :      * each with `string` (0-based), `fret` (1-based), and `dotType`</span>
+<span id="L2786"><span class="lineNum">    2786</span>              :      * (one of PluginAPI::PluginAPI::FretDotType values).</span>
+<span id="L2787"><span class="lineNum">    2787</span>              :      * @method</span>
+<span id="L2788"><span class="lineNum">    2788</span>              :      * @returns {Array.&lt;{string: Number, fret: Number, dotType: Number}&gt;}</span>
+<span id="L2789"><span class="lineNum">    2789</span>              :      * @since 4.7</span>
+<span id="L2790"><span class="lineNum">    2790</span>              :      */</span>
+<span id="L2791"><span class="lineNum">    2791</span>              :     Q_INVOKABLE QVariantList dots() const;</span>
+<span id="L2792"><span class="lineNum">    2792</span>              : </span>
+<span id="L2793"><span class="lineNum">    2793</span>              :     /** APIDOC</span>
+<span id="L2794"><span class="lineNum">    2794</span>              :      * Return all string markers on this diagram as a list of objects,</span>
+<span id="L2795"><span class="lineNum">    2795</span>              :      * each with `string` (0-based) and `markerType`</span>
+<span id="L2796"><span class="lineNum">    2796</span>              :      * (one of PluginAPI::PluginAPI::FretMarkerType values).</span>
+<span id="L2797"><span class="lineNum">    2797</span>              :      * Only strings with an active marker (open or muted) are included.</span>
+<span id="L2798"><span class="lineNum">    2798</span>              :      * @method</span>
+<span id="L2799"><span class="lineNum">    2799</span>              :      * @returns {Array.&lt;{string: Number, markerType: Number}&gt;}</span>
+<span id="L2800"><span class="lineNum">    2800</span>              :      * @since 4.7</span>
+<span id="L2801"><span class="lineNum">    2801</span>              :      */</span>
+<span id="L2802"><span class="lineNum">    2802</span>              :     Q_INVOKABLE QVariantList markers() const;</span>
+<span id="L2803"><span class="lineNum">    2803</span>              : </span>
+<span id="L2804"><span class="lineNum">    2804</span>              :     /** APIDOC</span>
+<span id="L2805"><span class="lineNum">    2805</span>              :      * Return all barres on this diagram as a list of objects,</span>
+<span id="L2806"><span class="lineNum">    2806</span>              :      * each with `fret` (1-based), `startString` and `endString` (0-based).</span>
+<span id="L2807"><span class="lineNum">    2807</span>              :      * @method</span>
+<span id="L2808"><span class="lineNum">    2808</span>              :      * @returns {Array.&lt;{fret: Number, startString: Number, endString: Number}&gt;}</span>
+<span id="L2809"><span class="lineNum">    2809</span>              :      * @since 4.7</span>
+<span id="L2810"><span class="lineNum">    2810</span>              :      */</span>
+<span id="L2811"><span class="lineNum">    2811</span>              :     Q_INVOKABLE QVariantList barres() const;</span>
+<span id="L2812"><span class="lineNum">    2812</span>              : </span>
+<span id="L2813"><span class="lineNum">    2813</span>              :     /** APIDOC</span>
+<span id="L2814"><span class="lineNum">    2814</span>              :      * Place or remove a dot at the given fret on the given string. The change is</span>
+<span id="L2815"><span class="lineNum">    2815</span>              :      * undoable and propagates to all linked clones of the diagram.</span>
+<span id="L2816"><span class="lineNum">    2816</span>              :      * @method</span>
+<span id="L2817"><span class="lineNum">    2817</span>              :      * @param {Number} string  0-based string index (0 is the lowest pitched string).</span>
+<span id="L2818"><span class="lineNum">    2818</span>              :      * @param {Number} fret    fret number (1-based, relative to fretOffset).</span>
+<span id="L2819"><span class="lineNum">    2819</span>              :      *                         Pass 0 to clear the dots on that string.</span>
+<span id="L2820"><span class="lineNum">    2820</span>              :      * @param {Boolean} add    If true, append to existing dots instead of replacing.</span>
+<span id="L2821"><span class="lineNum">    2821</span>              :      * @param {Number} dotType One of PluginAPI::PluginAPI::FretDotType values.</span>
+<span id="L2822"><span class="lineNum">    2822</span>              :      * @since 4.7</span>
+<span id="L2823"><span class="lineNum">    2823</span>              :      */</span>
+<span id="L2824"><span class="lineNum">    2824</span>              :     Q_INVOKABLE void setDot(int string, int fret, bool add = false, int dotType = int(mu::engraving::FretDotType::NORMAL));</span>
+<span id="L2825"><span class="lineNum">    2825</span>              : </span>
+<span id="L2826"><span class="lineNum">    2826</span>              :     /** APIDOC</span>
+<span id="L2827"><span class="lineNum">    2827</span>              :      * Set the marker for a string (open circle / muted X / none). Undoable and</span>
+<span id="L2828"><span class="lineNum">    2828</span>              :      * propagates to all linked clones.</span>
+<span id="L2829"><span class="lineNum">    2829</span>              :      * @method</span>
+<span id="L2830"><span class="lineNum">    2830</span>              :      * @param {Number} string 0-based string index.</span>
+<span id="L2831"><span class="lineNum">    2831</span>              :      * @param {Number} marker One of PluginAPI::PluginAPI::FretMarkerType values.</span>
+<span id="L2832"><span class="lineNum">    2832</span>              :      * @since 4.7</span>
+<span id="L2833"><span class="lineNum">    2833</span>              :      */</span>
+<span id="L2834"><span class="lineNum">    2834</span>              :     Q_INVOKABLE void setMarker(int string, int marker);</span>
+<span id="L2835"><span class="lineNum">    2835</span>              : </span>
+<span id="L2836"><span class="lineNum">    2836</span>              :     /** APIDOC</span>
+<span id="L2837"><span class="lineNum">    2837</span>              :      * Add a barre at the given fret extending up to the given string. Undoable and</span>
+<span id="L2838"><span class="lineNum">    2838</span>              :      * propagates to all linked clones.</span>
+<span id="L2839"><span class="lineNum">    2839</span>              :      * @method</span>
+<span id="L2840"><span class="lineNum">    2840</span>              :      * @param {Number} string 0-based last string covered by the barre.</span>
+<span id="L2841"><span class="lineNum">    2841</span>              :      * @param {Number} fret   fret number (1-based, relative to fretOffset).</span>
+<span id="L2842"><span class="lineNum">    2842</span>              :      * @param {Boolean} add   If true, append to existing barres at that fret.</span>
 <span id="L2843"><span class="lineNum">    2843</span>              :      * @since 4.7</span>
 <span id="L2844"><span class="lineNum">    2844</span>              :      */</span>
-<span id="L2845"><span class="lineNum">    2845</span>              :     Q_INVOKABLE void clear();</span>
-<span id="L2846"><span class="lineNum">    2846</span>              : };</span>
-<span id="L2847"><span class="lineNum">    2847</span>              : </span>
-<span id="L2848"><span class="lineNum">    2848</span>              : #undef API_PROPERTY</span>
-<span id="L2849"><span class="lineNum">    2849</span>              : #undef API_PROPERTY_T</span>
-<span id="L2850"><span class="lineNum">    2850</span>              : #undef API_PROPERTY_READ_ONLY</span>
-<span id="L2851"><span class="lineNum">    2851</span>              : #undef API_PROPERTY_READ_ONLY_T</span>
-<span id="L2852"><span class="lineNum">    2852</span>              : }</span>
+<span id="L2845"><span class="lineNum">    2845</span>              :     Q_INVOKABLE void setBarre(int string, int fret, bool add = false);</span>
+<span id="L2846"><span class="lineNum">    2846</span>              : </span>
+<span id="L2847"><span class="lineNum">    2847</span>              :     /** APIDOC</span>
+<span id="L2848"><span class="lineNum">    2848</span>              :      * Clear all dots, markers, and barres from this diagram. Undoable and</span>
+<span id="L2849"><span class="lineNum">    2849</span>              :      * propagates to all linked clones.</span>
+<span id="L2850"><span class="lineNum">    2850</span>              :      * @method</span>
+<span id="L2851"><span class="lineNum">    2851</span>              :      * @since 4.7</span>
+<span id="L2852"><span class="lineNum">    2852</span>              :      */</span>
+<span id="L2853"><span class="lineNum">    2853</span>              :     Q_INVOKABLE void clear();</span>
+<span id="L2854"><span class="lineNum">    2854</span>              : };</span>
+<span id="L2855"><span class="lineNum">    2855</span>              : </span>
+<span id="L2856"><span class="lineNum">    2856</span>              : #undef API_PROPERTY</span>
+<span id="L2857"><span class="lineNum">    2857</span>              : #undef API_PROPERTY_T</span>
+<span id="L2858"><span class="lineNum">    2858</span>              : #undef API_PROPERTY_READ_ONLY</span>
+<span id="L2859"><span class="lineNum">    2859</span>              : #undef API_PROPERTY_READ_ONLY_T</span>
+<span id="L2860"><span class="lineNum">    2860</span>              : }</span>
         </pre>
               </td>
             </tr>

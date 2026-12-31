@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -2835,7 +2835,7 @@
 <span id="L2777"><span class="lineNum">    2777</span> <span class="tlaUNC">           0 :             read400::TRead::read(ks, e, ctx);</span></span>
 <span id="L2778"><span class="lineNum">    2778</span> <span class="tlaUNC">           0 :             delete ks;</span></span>
 <span id="L2779"><span class="lineNum">    2779</span> <span class="tlaGNC tlaBgGNC">         355 :         } else if (tag == &quot;siglist&quot;) {</span></span>
-<span id="L2780"><span class="lineNum">    2780</span> <span class="tlaGNC">          26 :             Read206::readTimeSigMap(masterScore-&gt;m_sigmap, e, ctx);</span></span>
+<span id="L2780"><span class="lineNum">    2780</span> <span class="tlaGNC">          26 :             Read206::readTimeSigMap(masterScore-&gt;sigmap(), e, ctx);</span></span>
 <span id="L2781"><span class="lineNum">    2781</span> <span class="tlaGNC">         329 :         } else if (tag == &quot;programVersion&quot;) {</span></span>
 <span id="L2782"><span class="lineNum">    2782</span> <span class="tlaGNC">          24 :             masterScore-&gt;setMscoreVersion(e.readText());</span></span>
 <span id="L2783"><span class="lineNum">    2783</span> <span class="tlaGNC">         305 :         } else if (tag == &quot;programRevision&quot;) {</span></span>
@@ -2865,7 +2865,7 @@
 <span id="L2807"><span class="lineNum">    2807</span> <span class="tlaGNC tlaBgGNC">         232 :         } else if (tag == &quot;playMode&quot;) {</span></span>
 <span id="L2808"><span class="lineNum">    2808</span> <span class="tlaUNC tlaBgUNC">           0 :             e.skipCurrentElement();</span></span>
 <span id="L2809"><span class="lineNum">    2809</span> <span class="tlaGNC tlaBgGNC">         232 :         } else if (tag == &quot;SyntiSettings&quot;) {</span></span>
-<span id="L2810"><span class="lineNum">    2810</span> <span class="tlaUNC tlaBgUNC">           0 :             masterScore-&gt;m_synthesizerState.read(e);</span></span>
+<span id="L2810"><span class="lineNum">    2810</span> <span class="tlaUNC tlaBgUNC">           0 :             masterScore-&gt;synthesizerState().read(e);</span></span>
 <span id="L2811"><span class="lineNum">    2811</span> <span class="tlaGNC tlaBgGNC">         232 :         } else if (tag == &quot;Spatium&quot;) {</span></span>
 <span id="L2812"><span class="lineNum">    2812</span> <span class="tlaGNC">          26 :             if (ctx.overrideSpatium()) {</span></span>
 <span id="L2813"><span class="lineNum">    2813</span> <span class="tlaUNC tlaBgUNC">           0 :                 masterScore-&gt;style().setSpatium(ctx.spatium());</span></span>
@@ -2878,7 +2878,7 @@
 <span id="L2820"><span class="lineNum">    2820</span> <span class="tlaGNC tlaBgGNC">          26 :                 masterScore-&gt;style().setSpatium(e.readDouble() * DPMM);</span></span>
 <span id="L2821"><span class="lineNum">    2821</span>              :             }</span>
 <span id="L2822"><span class="lineNum">    2822</span> <span class="tlaGNC">         206 :         } else if (tag == &quot;Division&quot;) {</span></span>
-<span id="L2823"><span class="lineNum">    2823</span> <span class="tlaGNC">          26 :             masterScore-&gt;m_fileDivision = e.readInt();</span></span>
+<span id="L2823"><span class="lineNum">    2823</span> <span class="tlaGNC">          26 :             masterScore-&gt;setFileDivision(e.readInt());</span></span>
 <span id="L2824"><span class="lineNum">    2824</span> <span class="tlaGNC">         180 :         } else if (tag == &quot;showInvisible&quot;) {</span></span>
 <span id="L2825"><span class="lineNum">    2825</span> <span class="tlaGNC">          26 :             masterScore-&gt;setShowInvisible(e.readInt());</span></span>
 <span id="L2826"><span class="lineNum">    2826</span> <span class="tlaGNC">         154 :         } else if (tag == &quot;showFrames&quot;) {</span></span>
@@ -2972,7 +2972,7 @@
 <span id="L2914"><span class="lineNum">    2914</span> <span class="tlaUNC tlaBgUNC">           0 :         } else if (tag == &quot;Excerpt&quot;) {</span></span>
 <span id="L2915"><span class="lineNum">    2915</span> <span class="tlaUNC">           0 :             Excerpt* ex = new Excerpt(masterScore);</span></span>
 <span id="L2916"><span class="lineNum">    2916</span> <span class="tlaUNC">           0 :             readExcerpt(ex, e, ctx);</span></span>
-<span id="L2917"><span class="lineNum">    2917</span> <span class="tlaUNC">           0 :             masterScore-&gt;m_excerpts.push_back(ex);</span></span>
+<span id="L2917"><span class="lineNum">    2917</span> <span class="tlaUNC">           0 :             masterScore-&gt;excerpts().push_back(ex);</span></span>
 <span id="L2918"><span class="lineNum">    2918</span> <span class="tlaUNC">           0 :         } else if (tag == &quot;Beam&quot;) {</span></span>
 <span id="L2919"><span class="lineNum">    2919</span> <span class="tlaUNC">           0 :             Beam* beam = Factory::createBeam(masterScore);</span></span>
 <span id="L2920"><span class="lineNum">    2920</span> <span class="tlaUNC">           0 :             read400::TRead::read(beam, e, ctx);</span></span>
@@ -3124,7 +3124,7 @@
 <span id="L3066"><span class="lineNum">    3066</span>              :         }</span>
 <span id="L3067"><span class="lineNum">    3067</span>              :     }</span>
 <span id="L3068"><span class="lineNum">    3068</span>              : </span>
-<span id="L3069"><span class="lineNum">    3069</span> <span class="tlaGNC">          26 :     masterScore-&gt;m_fileDivision = Constants::DIVISION;</span></span>
+<span id="L3069"><span class="lineNum">    3069</span> <span class="tlaGNC">          26 :     masterScore-&gt;setFileDivision(Constants::DIVISION);</span></span>
 <span id="L3070"><span class="lineNum">    3070</span>              : </span>
 <span id="L3071"><span class="lineNum">    3071</span> <span class="tlaGNC">          59 :     for (Staff* staff : masterScore-&gt;staves()) {</span></span>
 <span id="L3072"><span class="lineNum">    3072</span> <span class="tlaGNC">          33 :         staff-&gt;updateOttava();</span></span>
@@ -3200,13 +3200,13 @@
 <span id="L3142"><span class="lineNum">    3142</span>              :     // create excerpts</span>
 <span id="L3143"><span class="lineNum">    3143</span>              :     {</span>
 <span id="L3144"><span class="lineNum">    3144</span> <span class="tlaGNC">          26 :         std::vector&lt;Excerpt*&gt; readExcerpts;</span></span>
-<span id="L3145"><span class="lineNum">    3145</span> <span class="tlaGNC">          26 :         readExcerpts.swap(masterScore-&gt;m_excerpts);</span></span>
+<span id="L3145"><span class="lineNum">    3145</span> <span class="tlaGNC">          26 :         readExcerpts.swap(masterScore-&gt;excerpts());</span></span>
 <span id="L3146"><span class="lineNum">    3146</span> <span class="tlaGNC">          26 :         for (Excerpt* excerpt : readExcerpts) {</span></span>
 <span id="L3147"><span class="lineNum">    3147</span> <span class="tlaUNC tlaBgUNC">           0 :             if (excerpt-&gt;parts().empty()) {         // ignore empty parts</span></span>
 <span id="L3148"><span class="lineNum">    3148</span> <span class="tlaUNC">           0 :                 delete excerpt;</span></span>
 <span id="L3149"><span class="lineNum">    3149</span> <span class="tlaUNC">           0 :                 continue;</span></span>
 <span id="L3150"><span class="lineNum">    3150</span>              :             }</span>
-<span id="L3151"><span class="lineNum">    3151</span> <span class="tlaUNC">           0 :             masterScore-&gt;m_excerpts.push_back(excerpt);</span></span>
+<span id="L3151"><span class="lineNum">    3151</span> <span class="tlaUNC">           0 :             masterScore-&gt;excerpts().push_back(excerpt);</span></span>
 <span id="L3152"><span class="lineNum">    3152</span> <span class="tlaUNC">           0 :             Score* nscore = masterScore-&gt;createScore();</span></span>
 <span id="L3153"><span class="lineNum">    3153</span> <span class="tlaUNC">           0 :             ReadStyleHook::setupDefaultStyle(nscore);</span></span>
 <span id="L3154"><span class="lineNum">    3154</span> <span class="tlaUNC">           0 :             excerpt-&gt;setExcerptScore(nscore);</span></span>

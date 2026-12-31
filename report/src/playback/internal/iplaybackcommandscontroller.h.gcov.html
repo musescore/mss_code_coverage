@@ -31,13 +31,13 @@
             <td class="headerValue">filtered_coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
             <td class="headerCovTableEntry">2</td>
-            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry">2</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -82,19 +82,57 @@
 <span id="L24"><span class="lineNum">      24</span>              : </span>
 <span id="L25"><span class="lineNum">      25</span>              : #include &quot;global/modularity/imoduleinterface.h&quot;</span>
 <span id="L26"><span class="lineNum">      26</span>              : </span>
-<span id="L27"><span class="lineNum">      27</span>              : #include &quot;global/async/channel.h&quot;</span>
-<span id="L28"><span class="lineNum">      28</span>              : </span>
-<span id="L29"><span class="lineNum">      29</span>              : #include &quot;../playbacktypes.h&quot;</span>
-<span id="L30"><span class="lineNum">      30</span>              : </span>
-<span id="L31"><span class="lineNum">      31</span>              : namespace mu::playback {</span>
-<span id="L32"><span class="lineNum">      32</span>              : class IPlaybackCommandsController : MODULE_CONTEXT_INTERFACE</span>
-<span id="L33"><span class="lineNum">      33</span>              : {</span>
-<span id="L34"><span class="lineNum">      34</span> <span class="tlaUNC tlaBgUNC">           0 :     INTERFACE_ID(IPlaybackCommandsController)</span></span>
-<span id="L35"><span class="lineNum">      35</span>              : </span>
-<span id="L36"><span class="lineNum">      36</span>              : public:</span>
-<span id="L37"><span class="lineNum">      37</span> <span class="tlaUNC">           0 :     virtual ~IPlaybackCommandsController() = default;</span></span>
-<span id="L38"><span class="lineNum">      38</span>              : };</span>
-<span id="L39"><span class="lineNum">      39</span>              : }</span>
+<span id="L27"><span class="lineNum">      27</span>              : #include &quot;global/async/notification.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>              : #include &quot;global/types/ret.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>              : </span>
+<span id="L30"><span class="lineNum">      30</span>              : namespace mu::playback {</span>
+<span id="L31"><span class="lineNum">      31</span>              : class IPlaybackCommandsController : MODULE_CONTEXT_INTERFACE</span>
+<span id="L32"><span class="lineNum">      32</span>              : {</span>
+<span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC tlaBgGNC">          49 :     INTERFACE_ID(IPlaybackCommandsController)</span></span>
+<span id="L34"><span class="lineNum">      34</span>              : </span>
+<span id="L35"><span class="lineNum">      35</span>              : public:</span>
+<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">          13 :     virtual ~IPlaybackCommandsController() = default;</span></span>
+<span id="L37"><span class="lineNum">      37</span>              : </span>
+<span id="L38"><span class="lineNum">      38</span>              :     virtual muse::Ret isPlayAllowed() const = 0;</span>
+<span id="L39"><span class="lineNum">      39</span>              :     virtual muse::async::Notification isPlayAllowedChanged() const = 0;</span>
+<span id="L40"><span class="lineNum">      40</span>              : </span>
+<span id="L41"><span class="lineNum">      41</span>              :     virtual muse::Ret isPlaySelectionAllowed() const = 0;</span>
+<span id="L42"><span class="lineNum">      42</span>              :     virtual muse::async::Notification isPlaySelectionAllowedChanged() const = 0;</span>
+<span id="L43"><span class="lineNum">      43</span>              : </span>
+<span id="L44"><span class="lineNum">      44</span>              :     virtual bool isPlaying() const = 0;</span>
+<span id="L45"><span class="lineNum">      45</span>              :     virtual muse::async::Notification isPlayingChanged() const = 0;</span>
+<span id="L46"><span class="lineNum">      46</span>              : </span>
+<span id="L47"><span class="lineNum">      47</span>              :     virtual bool isLoopEnabled() const = 0;</span>
+<span id="L48"><span class="lineNum">      48</span>              :     virtual muse::async::Notification loopEnabledChanged() const = 0;</span>
+<span id="L49"><span class="lineNum">      49</span>              : </span>
+<span id="L50"><span class="lineNum">      50</span>              :     virtual bool isMetronomeEnabled() const = 0;</span>
+<span id="L51"><span class="lineNum">      51</span>              :     virtual muse::async::Notification isMetronomeEnabledChanged() const = 0;</span>
+<span id="L52"><span class="lineNum">      52</span>              : </span>
+<span id="L53"><span class="lineNum">      53</span>              :     virtual bool isMidiInputEnabled() const = 0;</span>
+<span id="L54"><span class="lineNum">      54</span>              :     virtual muse::async::Notification isMidiInputEnabledChanged() const = 0;</span>
+<span id="L55"><span class="lineNum">      55</span>              : </span>
+<span id="L56"><span class="lineNum">      56</span>              :     virtual bool midiUseWrittenPitch() const = 0;</span>
+<span id="L57"><span class="lineNum">      57</span>              :     virtual muse::async::Notification midiUseWrittenPitchChanged() const = 0;</span>
+<span id="L58"><span class="lineNum">      58</span>              : </span>
+<span id="L59"><span class="lineNum">      59</span>              :     virtual bool isPlayRepeatsEnabled() const = 0;</span>
+<span id="L60"><span class="lineNum">      60</span>              :     virtual muse::async::Notification isPlayRepeatsChanged() const = 0;</span>
+<span id="L61"><span class="lineNum">      61</span>              : </span>
+<span id="L62"><span class="lineNum">      62</span>              :     virtual bool isPlayChordSymbolsEnabled() const = 0;</span>
+<span id="L63"><span class="lineNum">      63</span>              :     virtual muse::async::Notification isPlayChordSymbolsChanged() const = 0;</span>
+<span id="L64"><span class="lineNum">      64</span>              : </span>
+<span id="L65"><span class="lineNum">      65</span>              :     virtual bool playNotesWhenEditing() const = 0;</span>
+<span id="L66"><span class="lineNum">      66</span>              :     virtual muse::async::Notification playNotesWhenEditingChanged() const = 0;</span>
+<span id="L67"><span class="lineNum">      67</span>              : </span>
+<span id="L68"><span class="lineNum">      68</span>              :     virtual bool isAutomaticallyPanEnabled() const = 0;</span>
+<span id="L69"><span class="lineNum">      69</span>              :     virtual muse::async::Notification isAutomaticallyPanEnabledChanged() const = 0;</span>
+<span id="L70"><span class="lineNum">      70</span>              : </span>
+<span id="L71"><span class="lineNum">      71</span>              :     virtual bool isCountInEnabled() const = 0;</span>
+<span id="L72"><span class="lineNum">      72</span>              :     virtual muse::async::Notification isCountInEnabledChanged() const = 0;</span>
+<span id="L73"><span class="lineNum">      73</span>              : </span>
+<span id="L74"><span class="lineNum">      74</span>              :     virtual bool hasOnlineSounds() const = 0;</span>
+<span id="L75"><span class="lineNum">      75</span>              :     virtual muse::async::Notification onlineSoundsChanged() const = 0;</span>
+<span id="L76"><span class="lineNum">      76</span>              : };</span>
+<span id="L77"><span class="lineNum">      77</span>              : }</span>
         </pre>
               </td>
             </tr>

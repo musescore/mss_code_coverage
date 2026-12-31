@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -203,69 +203,76 @@
 <span id="L145"><span class="lineNum">     145</span>              :     void setState(State state, bool arg) override;</span>
 <span id="L146"><span class="lineNum">     146</span>              :     // -----</span>
 <span id="L147"><span class="lineNum">     147</span>              : </span>
-<span id="L148"><span class="lineNum">     148</span>              :     QAccessibleInterface* parentIface(const IAccessible* item) const;</span>
-<span id="L149"><span class="lineNum">     149</span>              :     int childCount(const IAccessible* item) const;</span>
-<span id="L150"><span class="lineNum">     150</span>              :     QAccessibleInterface* child(const IAccessible* item, int i) const;</span>
-<span id="L151"><span class="lineNum">     151</span>              :     int indexOfChild(const IAccessible* item, const QAccessibleInterface* iface) const;</span>
-<span id="L152"><span class="lineNum">     152</span>              :     QAccessibleInterface* focusedChild(const IAccessible* item) const;</span>
-<span id="L153"><span class="lineNum">     153</span>              : </span>
-<span id="L154"><span class="lineNum">     154</span>              :     IAccessible* pretendFocus() const;</span>
-<span id="L155"><span class="lineNum">     155</span>              :     async::Channel&lt;QAccessibleEvent*&gt; eventSent() const;</span>
+<span id="L148"><span class="lineNum">     148</span>              :     //! The window argument restricts the direct children of the item to the ones shown by that</span>
+<span id="L149"><span class="lineNum">     149</span>              :     //! window; it is meant for the interface of a window, whose children are those of a root</span>
+<span id="L150"><span class="lineNum">     150</span>              :     QAccessibleInterface* parentIface(const IAccessible* item) const;</span>
+<span id="L151"><span class="lineNum">     151</span>              :     int childCount(const IAccessible* item, const QWindow* window = nullptr) const;</span>
+<span id="L152"><span class="lineNum">     152</span>              :     QAccessibleInterface* child(const IAccessible* item, int i, const QWindow* window = nullptr) const;</span>
+<span id="L153"><span class="lineNum">     153</span>              :     QAccessibleInterface* childAt(const IAccessible* item, int x, int y, const QWindow* window = nullptr) const;</span>
+<span id="L154"><span class="lineNum">     154</span>              :     int indexOfChild(const IAccessible* item, const QAccessibleInterface* iface, const QWindow* window = nullptr) const;</span>
+<span id="L155"><span class="lineNum">     155</span>              :     QAccessibleInterface* focusedChild(const IAccessible* item, const QWindow* window = nullptr) const;</span>
 <span id="L156"><span class="lineNum">     156</span>              : </span>
-<span id="L157"><span class="lineNum">     157</span>              : private:</span>
-<span id="L158"><span class="lineNum">     158</span>              : </span>
-<span id="L159"><span class="lineNum">     159</span>              :     friend class muse::diagnostics::DiagnosticAccessibleModel;</span>
-<span id="L160"><span class="lineNum">     160</span>              : </span>
-<span id="L161"><span class="lineNum">     161</span>              :     struct Item</span>
-<span id="L162"><span class="lineNum">     162</span>              :     {</span>
-<span id="L163"><span class="lineNum">     163</span>              :         IAccessible* item = nullptr;</span>
-<span id="L164"><span class="lineNum">     164</span>              :         AccessibleObject* object = nullptr;</span>
-<span id="L165"><span class="lineNum">     165</span>              :         QAccessibleInterface* iface = nullptr;</span>
-<span id="L166"><span class="lineNum">     166</span>              : </span>
-<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC tlaBgGNC">          12 :         bool isValid() const { return item != nullptr; }</span></span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaUNC tlaBgUNC">           0 :         bool isUsable() const { return item &amp;&amp; iface &amp;&amp; !item-&gt;accessibleIgnored(); }</span></span>
-<span id="L169"><span class="lineNum">     169</span>              :     };</span>
-<span id="L170"><span class="lineNum">     170</span>              : </span>
-<span id="L171"><span class="lineNum">     171</span>              :     void init();</span>
-<span id="L172"><span class="lineNum">     172</span>              : </span>
-<span id="L173"><span class="lineNum">     173</span>              :     const Item&amp; findItem(const IAccessible* aitem) const;</span>
-<span id="L174"><span class="lineNum">     174</span>              : </span>
-<span id="L175"><span class="lineNum">     175</span>              :     void propertyChanged(IAccessible* item, IAccessible::Property property, const Val&amp; value);</span>
-<span id="L176"><span class="lineNum">     176</span>              :     void stateChanged(IAccessible* item, IAccessible::State state, bool arg);</span>
-<span id="L177"><span class="lineNum">     177</span>              : </span>
-<span id="L178"><span class="lineNum">     178</span>              :     void sendEvent(QAccessibleEvent* ev);</span>
-<span id="L179"><span class="lineNum">     179</span>              : </span>
-<span id="L180"><span class="lineNum">     180</span>              :     void cancelPreviousReading();</span>
-<span id="L181"><span class="lineNum">     181</span>              :     void savePanelAccessibleName(const IAccessible* oldItem, const IAccessible* newItem);</span>
-<span id="L182"><span class="lineNum">     182</span>              :     bool needsRevoicing(const QAccessibleInterface&amp; iface, QAccessible::Event eventType) const;</span>
-<span id="L183"><span class="lineNum">     183</span>              :     void triggerRevoicing(const Item&amp; current);</span>
-<span id="L184"><span class="lineNum">     184</span>              :     void restoreFocus();</span>
-<span id="L185"><span class="lineNum">     185</span>              :     void setExternalFocus(const Item&amp; other);</span>
+<span id="L157"><span class="lineNum">     157</span>              :     IAccessible* pretendFocus() const;</span>
+<span id="L158"><span class="lineNum">     158</span>              :     async::Channel&lt;QAccessibleEvent*&gt; eventSent() const;</span>
+<span id="L159"><span class="lineNum">     159</span>              : </span>
+<span id="L160"><span class="lineNum">     160</span>              : private:</span>
+<span id="L161"><span class="lineNum">     161</span>              : </span>
+<span id="L162"><span class="lineNum">     162</span>              :     friend class muse::diagnostics::DiagnosticAccessibleModel;</span>
+<span id="L163"><span class="lineNum">     163</span>              : </span>
+<span id="L164"><span class="lineNum">     164</span>              :     struct Item</span>
+<span id="L165"><span class="lineNum">     165</span>              :     {</span>
+<span id="L166"><span class="lineNum">     166</span>              :         IAccessible* item = nullptr;</span>
+<span id="L167"><span class="lineNum">     167</span>              :         AccessibleObject* object = nullptr;</span>
+<span id="L168"><span class="lineNum">     168</span>              :         QAccessibleInterface* iface = nullptr;</span>
+<span id="L169"><span class="lineNum">     169</span>              : </span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC tlaBgGNC">         116 :         bool isValid() const { return item != nullptr; }</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaUNC tlaBgUNC">           0 :         bool isUsable() const { return item &amp;&amp; iface &amp;&amp; !item-&gt;accessibleIgnored(); }</span></span>
+<span id="L172"><span class="lineNum">     172</span>              :     };</span>
+<span id="L173"><span class="lineNum">     173</span>              : </span>
+<span id="L174"><span class="lineNum">     174</span>              :     void init();</span>
+<span id="L175"><span class="lineNum">     175</span>              : </span>
+<span id="L176"><span class="lineNum">     176</span>              :     const Item&amp; findItem(const IAccessible* aitem) const;</span>
+<span id="L177"><span class="lineNum">     177</span>              :     QWindow* presentingWindow(QWindow* window) const;</span>
+<span id="L178"><span class="lineNum">     178</span>              :     bool belongsToWindow(const IAccessible* item, const QWindow* window) const;</span>
+<span id="L179"><span class="lineNum">     179</span>              :     QAccessibleInterface* hitTest(const IAccessible* item, const QPoint&amp; pos, const QWindow* window, qint64&amp; foundArea) const;</span>
+<span id="L180"><span class="lineNum">     180</span>              :     const IAccessible* childInWindow(const IAccessible* item, int index, const QWindow* window) const;</span>
+<span id="L181"><span class="lineNum">     181</span>              : </span>
+<span id="L182"><span class="lineNum">     182</span>              :     void propertyChanged(IAccessible* item, IAccessible::Property property, const Val&amp; value);</span>
+<span id="L183"><span class="lineNum">     183</span>              :     void stateChanged(IAccessible* item, IAccessible::State state, bool arg);</span>
+<span id="L184"><span class="lineNum">     184</span>              : </span>
+<span id="L185"><span class="lineNum">     185</span>              :     void sendEvent(QAccessibleEvent* ev);</span>
 <span id="L186"><span class="lineNum">     186</span>              : </span>
-<span id="L187"><span class="lineNum">     187</span>              :     const IAccessible* panel(const IAccessible* item) const;</span>
-<span id="L188"><span class="lineNum">     188</span>              : </span>
-<span id="L189"><span class="lineNum">     189</span>              :     const Item&amp; findSiblingItem(const Item&amp; parent, const Item&amp; current) const;</span>
-<span id="L190"><span class="lineNum">     190</span>              : </span>
-<span id="L191"><span class="lineNum">     191</span>              :     QHash&lt;const IAccessible*, Item&gt; m_allItems;</span>
-<span id="L192"><span class="lineNum">     192</span>              : </span>
-<span id="L193"><span class="lineNum">     193</span>              :     QList&lt;IAccessible*&gt; m_children;</span>
-<span id="L194"><span class="lineNum">     194</span>              :     async::Channel&lt;QAccessibleEvent*&gt; m_eventSent;</span>
-<span id="L195"><span class="lineNum">     195</span>              :     IAccessible* m_lastFocused = nullptr;</span>
-<span id="L196"><span class="lineNum">     196</span>              :     IAccessible* m_pretendFocus = nullptr;</span>
-<span id="L197"><span class="lineNum">     197</span>              :     QTimer m_pretendFocusTimer;</span>
-<span id="L198"><span class="lineNum">     198</span>              :     QString m_announcement;</span>
+<span id="L187"><span class="lineNum">     187</span>              :     void cancelPreviousReading();</span>
+<span id="L188"><span class="lineNum">     188</span>              :     void savePanelAccessibleName(const IAccessible* oldItem, const IAccessible* newItem);</span>
+<span id="L189"><span class="lineNum">     189</span>              :     bool needsRevoicing(const QAccessibleInterface&amp; iface, QAccessible::Event eventType) const;</span>
+<span id="L190"><span class="lineNum">     190</span>              :     void triggerRevoicing(const Item&amp; current);</span>
+<span id="L191"><span class="lineNum">     191</span>              :     void restoreFocus();</span>
+<span id="L192"><span class="lineNum">     192</span>              :     void setExternalFocus(const Item&amp; other);</span>
+<span id="L193"><span class="lineNum">     193</span>              : </span>
+<span id="L194"><span class="lineNum">     194</span>              :     const IAccessible* panel(const IAccessible* item) const;</span>
+<span id="L195"><span class="lineNum">     195</span>              : </span>
+<span id="L196"><span class="lineNum">     196</span>              :     const Item&amp; findSiblingItem(const Item&amp; parent, const Item&amp; current) const;</span>
+<span id="L197"><span class="lineNum">     197</span>              : </span>
+<span id="L198"><span class="lineNum">     198</span>              :     QHash&lt;const IAccessible*, Item&gt; m_allItems;</span>
 <span id="L199"><span class="lineNum">     199</span>              : </span>
-<span id="L200"><span class="lineNum">     200</span>              :     IAccessible* m_preDispatchFocus = nullptr;</span>
-<span id="L201"><span class="lineNum">     201</span>              :     QString m_preDispatchName;</span>
-<span id="L202"><span class="lineNum">     202</span>              : </span>
-<span id="L203"><span class="lineNum">     203</span>              :     bool m_inited = false;</span>
-<span id="L204"><span class="lineNum">     204</span>              :     bool m_enabled = false;</span>
-<span id="L205"><span class="lineNum">     205</span>              :     bool m_treeConnected = false;</span>
+<span id="L200"><span class="lineNum">     200</span>              :     QList&lt;IAccessible*&gt; m_children;</span>
+<span id="L201"><span class="lineNum">     201</span>              :     async::Channel&lt;QAccessibleEvent*&gt; m_eventSent;</span>
+<span id="L202"><span class="lineNum">     202</span>              :     IAccessible* m_lastFocused = nullptr;</span>
+<span id="L203"><span class="lineNum">     203</span>              :     IAccessible* m_pretendFocus = nullptr;</span>
+<span id="L204"><span class="lineNum">     204</span>              :     QTimer m_pretendFocusTimer;</span>
+<span id="L205"><span class="lineNum">     205</span>              :     QString m_announcement;</span>
 <span id="L206"><span class="lineNum">     206</span>              : </span>
-<span id="L207"><span class="lineNum">     207</span>              :     bool m_ignorePanelChangingVoice = false;</span>
-<span id="L208"><span class="lineNum">     208</span>              :     bool m_needToVoicePanelInfo = false;</span>
-<span id="L209"><span class="lineNum">     209</span>              : };</span>
-<span id="L210"><span class="lineNum">     210</span>              : }</span>
+<span id="L207"><span class="lineNum">     207</span>              :     IAccessible* m_preDispatchFocus = nullptr;</span>
+<span id="L208"><span class="lineNum">     208</span>              :     QString m_preDispatchName;</span>
+<span id="L209"><span class="lineNum">     209</span>              : </span>
+<span id="L210"><span class="lineNum">     210</span>              :     bool m_inited = false;</span>
+<span id="L211"><span class="lineNum">     211</span>              :     bool m_enabled = false;</span>
+<span id="L212"><span class="lineNum">     212</span>              :     bool m_treeConnected = false;</span>
+<span id="L213"><span class="lineNum">     213</span>              : </span>
+<span id="L214"><span class="lineNum">     214</span>              :     bool m_ignorePanelChangingVoice = false;</span>
+<span id="L215"><span class="lineNum">     215</span>              :     bool m_needToVoicePanelInfo = false;</span>
+<span id="L216"><span class="lineNum">     216</span>              : };</span>
+<span id="L217"><span class="lineNum">     217</span>              : }</span>
         </pre>
               </td>
             </tr>

@@ -31,13 +31,13 @@
             <td class="headerValue">filtered_coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryHi">95.2&nbsp;%</td>
-            <td class="headerCovTableEntry">84</td>
-            <td class="headerCovTableEntry">80</td>
+            <td class="headerCovTableEntryHi">90.0&nbsp;%</td>
+            <td class="headerCovTableEntry">259</td>
+            <td class="headerCovTableEntry">233</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -88,161 +88,471 @@
 <span id="L30"><span class="lineNum">      30</span>              : #include &quot;../dom/chord.h&quot;</span>
 <span id="L31"><span class="lineNum">      31</span>              : #include &quot;../dom/chordrest.h&quot;</span>
 <span id="L32"><span class="lineNum">      32</span>              : #include &quot;../dom/durationtype.h&quot;</span>
-<span id="L33"><span class="lineNum">      33</span>              : #include &quot;../dom/input.h&quot;</span>
-<span id="L34"><span class="lineNum">      34</span>              : #include &quot;../dom/mscore.h&quot;</span>
-<span id="L35"><span class="lineNum">      35</span>              : #include &quot;../dom/note.h&quot;</span>
-<span id="L36"><span class="lineNum">      36</span>              : #include &quot;../dom/score.h&quot;</span>
-<span id="L37"><span class="lineNum">      37</span>              : #include &quot;../dom/select.h&quot;</span>
-<span id="L38"><span class="lineNum">      38</span>              : </span>
-<span id="L39"><span class="lineNum">      39</span>              : #include &quot;editerror.h&quot;</span>
-<span id="L40"><span class="lineNum">      40</span>              : </span>
-<span id="L41"><span class="lineNum">      41</span>              : #include &quot;log.h&quot;</span>
-<span id="L42"><span class="lineNum">      42</span>              : </span>
-<span id="L43"><span class="lineNum">      43</span>              : using namespace mu::engraving;</span>
+<span id="L33"><span class="lineNum">      33</span>              : #include &quot;../dom/factory.h&quot;</span>
+<span id="L34"><span class="lineNum">      34</span>              : #include &quot;../dom/input.h&quot;</span>
+<span id="L35"><span class="lineNum">      35</span>              : #include &quot;../dom/measure.h&quot;</span>
+<span id="L36"><span class="lineNum">      36</span>              : #include &quot;../dom/mscore.h&quot;</span>
+<span id="L37"><span class="lineNum">      37</span>              : #include &quot;../dom/note.h&quot;</span>
+<span id="L38"><span class="lineNum">      38</span>              : #include &quot;../dom/rest.h&quot;</span>
+<span id="L39"><span class="lineNum">      39</span>              : #include &quot;../dom/score.h&quot;</span>
+<span id="L40"><span class="lineNum">      40</span>              : #include &quot;../dom/select.h&quot;</span>
+<span id="L41"><span class="lineNum">      41</span>              : #include &quot;../dom/staff.h&quot;</span>
+<span id="L42"><span class="lineNum">      42</span>              : #include &quot;../dom/tuplet.h&quot;</span>
+<span id="L43"><span class="lineNum">      43</span>              : #include &quot;../dom/utils.h&quot;</span>
 <span id="L44"><span class="lineNum">      44</span>              : </span>
-<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC tlaBgGNC">          11 : static Fraction dividingRatio(const ChordRest* chordRest, const Fraction&amp; ratio, bool autoBaseLen)</span></span>
-<span id="L46"><span class="lineNum">      46</span>              : {</span>
-<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">          11 :     Fraction result = ratio;</span></span>
-<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">          11 :     if (autoBaseLen) {</span></span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">          11 :         result.setDenominator(Tuplet::computeTupletDenominator(ratio.numerator(), chordRest-&gt;ticks()));</span></span>
-<span id="L50"><span class="lineNum">      50</span>              :     }</span>
-<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          11 :     return result;</span></span>
-<span id="L52"><span class="lineNum">      52</span>              : }</span>
-<span id="L53"><span class="lineNum">      53</span>              : </span>
-<span id="L54"><span class="lineNum">      54</span>              : // Selected chords/rests a tuplet can start at, in score order</span>
-<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">          63 : static std::vector&lt;ChordRest*&gt; selectedTupletChordRests(const Score* score)</span></span>
-<span id="L56"><span class="lineNum">      56</span>              : {</span>
-<span id="L57"><span class="lineNum">      57</span>              :     // Score order, not pointer order</span>
-<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">          63 :     const std::set&lt;ChordRest*&gt; selectedChordRests = score-&gt;getSelectedChordRests();</span></span>
-<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">          63 :     std::vector&lt;ChordRest*&gt; sortedChordRests(selectedChordRests.begin(), selectedChordRests.end());</span></span>
-<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">          63 :     std::sort(sortedChordRests.begin(), sortedChordRests.end(), [](const ChordRest* a, const ChordRest* b) {</span></span>
-<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">         194 :         return a-&gt;tick() != b-&gt;tick() ? a-&gt;tick() &lt; b-&gt;tick() : a-&gt;track() &lt; b-&gt;track();</span></span>
-<span id="L62"><span class="lineNum">      62</span>              :     });</span>
-<span id="L63"><span class="lineNum">      63</span>              : </span>
-<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">          63 :     std::vector&lt;ChordRest*&gt; chordRests;</span></span>
-<span id="L65"><span class="lineNum">      65</span>              : </span>
-<span id="L66"><span class="lineNum">      66</span>              :     // Make sure each linked group is handled only once</span>
-<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">          63 :     std::unordered_set&lt;const LinkedObjects*&gt; handledLinks;</span></span>
+<span id="L45"><span class="lineNum">      45</span>              : #include &quot;editerror.h&quot;</span>
+<span id="L46"><span class="lineNum">      46</span>              : #include &quot;noteinput.h&quot;</span>
+<span id="L47"><span class="lineNum">      47</span>              : #include &quot;transaction/transaction.h&quot;</span>
+<span id="L48"><span class="lineNum">      48</span>              : </span>
+<span id="L49"><span class="lineNum">      49</span>              : #include &quot;log.h&quot;</span>
+<span id="L50"><span class="lineNum">      50</span>              : </span>
+<span id="L51"><span class="lineNum">      51</span>              : using namespace mu::engraving;</span>
+<span id="L52"><span class="lineNum">      52</span>              : </span>
+<span id="L53"><span class="lineNum">      53</span>              : // The ratio of a tuplet that divides a duration of `ticks`</span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC tlaBgGNC">          11 : static Fraction dividingRatio(const Fraction&amp; ratio, const Fraction&amp; ticks, bool autoBaseLen)</span></span>
+<span id="L55"><span class="lineNum">      55</span>              : {</span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">          11 :     Fraction result = ratio;</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          11 :     if (autoBaseLen) {</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">          11 :         result.setDenominator(Tuplet::computeTupletDenominator(ratio.numerator(), ticks));</span></span>
+<span id="L59"><span class="lineNum">      59</span>              :     }</span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">          11 :     return result;</span></span>
+<span id="L61"><span class="lineNum">      61</span>              : }</span>
+<span id="L62"><span class="lineNum">      62</span>              : </span>
+<span id="L63"><span class="lineNum">      63</span>              : // Too short to divide into a tuplet, since the tuplet's notes would be shorter than any note value</span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">          47 : static bool isTooShortToDivide(const TDuration&amp; duration)</span></span>
+<span id="L65"><span class="lineNum">      65</span>              : {</span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">          47 :     return duration &lt; TDuration(DurationType::V_512TH) &amp;&amp; !duration.isMeasure();</span></span>
+<span id="L67"><span class="lineNum">      67</span>              : }</span>
 <span id="L68"><span class="lineNum">      68</span>              : </span>
-<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">         219 :     for (ChordRest* chordRest : sortedChordRests) {</span></span>
-<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">         156 :         if (chordRest-&gt;links() &amp;&amp; !handledLinks.insert(chordRest-&gt;links()).second) {</span></span>
-<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">           4 :             continue;</span></span>
-<span id="L72"><span class="lineNum">      72</span>              :         }</span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">         517 : static bool isValidTuplet(const Fraction&amp; ratio, const TDuration&amp; baseLen)</span></span>
+<span id="L70"><span class="lineNum">      70</span>              : {</span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">         517 :     return baseLen.isValid() &amp;&amp; !baseLen.isMeasure() &amp;&amp; ratio.numerator() &gt; 0 &amp;&amp; ratio.denominator() &gt; 0;</span></span>
+<span id="L72"><span class="lineNum">      72</span>              : }</span>
 <span id="L73"><span class="lineNum">      73</span>              : </span>
-<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">         152 :         if (!chordRest-&gt;isGrace() &amp;&amp; !(chordRest-&gt;isChord() &amp;&amp; toChord(chordRest)-&gt;isTrillCueNote())) {</span></span>
-<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">         152 :             chordRests.push_back(chordRest);</span></span>
-<span id="L76"><span class="lineNum">      76</span>              :         }</span>
-<span id="L77"><span class="lineNum">      77</span>              :     }</span>
-<span id="L78"><span class="lineNum">      78</span>              : </span>
-<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">          63 :     return chordRests;</span></span>
-<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">          63 : }</span></span>
-<span id="L81"><span class="lineNum">      81</span>              : </span>
-<span id="L82"><span class="lineNum">      82</span>              : // The selected chords/rests that get a tuplet: one whose tuplet doesn't fit is left as it is (as is a measure rest,</span>
-<span id="L83"><span class="lineNum">      83</span>              : // which has no duration to use as the subdivision), and one that the tuplet before it in its track will replace gets none</span>
-<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">          34 : static std::vector&lt;ChordRest*&gt; tupletStarts(const Score* score, const Fraction&amp; ratio)</span></span>
-<span id="L85"><span class="lineNum">      85</span>              : {</span>
-<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">          34 :     std::vector&lt;ChordRest*&gt; starts;</span></span>
-<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">          34 :     std::map&lt;track_idx_t, Fraction&gt; tupletEndTicks;</span></span>
-<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">         122 :     for (ChordRest* chordRest : selectedTupletChordRests(score)) {</span></span>
-<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">          88 :         const auto previous = tupletEndTicks.find(chordRest-&gt;track());</span></span>
-<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">          88 :         if (previous != tupletEndTicks.end() &amp;&amp; chordRest-&gt;tick() &lt; previous-&gt;second) {</span></span>
-<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">          50 :             continue;</span></span>
-<span id="L92"><span class="lineNum">      92</span>              :         }</span>
-<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">          62 :         if (!score-&gt;canAddTuplet(chordRest, ratio, chordRest-&gt;durationType())) {</span></span>
-<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">          24 :             continue;</span></span>
-<span id="L95"><span class="lineNum">      95</span>              :         }</span>
-<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">          38 :         tupletEndTicks[chordRest-&gt;track()] = score-&gt;tupletEndTick(chordRest, ratio, chordRest-&gt;durationType());</span></span>
-<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">          38 :         starts.push_back(chordRest);</span></span>
-<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">          34 :     }</span></span>
-<span id="L99"><span class="lineNum">      99</span>              : </span>
-<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">          34 :     return starts;</span></span>
-<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">          34 : }</span></span>
-<span id="L102"><span class="lineNum">     102</span>              : </span>
-<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">           5 : static void selectTupletStart(Score* score, const Tuplet* tuplet)</span></span>
-<span id="L104"><span class="lineNum">     104</span>              : {</span>
-<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">           5 :     if (tuplet-&gt;elements().empty()) {</span></span>
-<span id="L106"><span class="lineNum">     106</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
-<span id="L107"><span class="lineNum">     107</span>              :     }</span>
-<span id="L108"><span class="lineNum">     108</span>              : </span>
-<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC tlaBgGNC">           5 :     DurationElement* firstElement = tuplet-&gt;elements().front();</span></span>
-<span id="L110"><span class="lineNum">     110</span>              :     // SINGLE also moves the input position</span>
-<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">           5 :     if (firstElement-&gt;isChord()) {</span></span>
-<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">           5 :         const std::vector&lt;Note*&gt;&amp; notes = toChord(firstElement)-&gt;notes();</span></span>
-<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">           5 :         IF_ASSERT_FAILED(!notes.empty()) {</span></span>
-<span id="L114"><span class="lineNum">     114</span> <span class="tlaUNC tlaBgUNC">           0 :             score-&gt;select(firstElement, SelectType::SINGLE);</span></span>
-<span id="L115"><span class="lineNum">     115</span>              :         } else {</span>
-<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC tlaBgGNC">           5 :             score-&gt;select(notes.front(), SelectType::SINGLE);</span></span>
-<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">          15 :             score-&gt;select({ notes.begin() + 1, notes.end() }, SelectType::ADD);</span></span>
-<span id="L118"><span class="lineNum">     118</span>              :         }</span>
-<span id="L119"><span class="lineNum">     119</span>              :     } else {</span>
-<span id="L120"><span class="lineNum">     120</span> <span class="tlaUNC tlaBgUNC">           0 :         score-&gt;select(firstElement, SelectType::SINGLE);</span></span>
-<span id="L121"><span class="lineNum">     121</span>              :     }</span>
-<span id="L122"><span class="lineNum">     122</span>              : }</span>
-<span id="L123"><span class="lineNum">     123</span>              : </span>
-<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC tlaBgGNC">          24 : muse::Ret EditTuplet::checkAddTupletsWithSelectedDurations(const Score* score, const Fraction&amp; ratio)</span></span>
-<span id="L125"><span class="lineNum">     125</span>              : {</span>
-<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">          24 :     if (!selectedTupletChordRests(score).empty() &amp;&amp; tupletStarts(score, ratio).empty()) {</span></span>
-<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">          14 :         return make_ret(EditError::NO_SPACE_FOR_TUPLET);</span></span>
-<span id="L128"><span class="lineNum">     128</span>              :     }</span>
-<span id="L129"><span class="lineNum">     129</span>              : </span>
-<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">          10 :     return muse::make_ok();</span></span>
-<span id="L131"><span class="lineNum">     131</span>              : }</span>
-<span id="L132"><span class="lineNum">     132</span>              : </span>
-<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">          15 : std::vector&lt;Tuplet*&gt; EditTuplet::addTuplets(Transaction&amp; tx, Score* score, const Fraction&amp; ratio, TupletNumberType numberType,</span></span>
-<span id="L134"><span class="lineNum">     134</span>              :                                             TupletBracketType bracketType, bool autoBaseLen, TupletSelectedDuration selectedDurationAs)</span>
-<span id="L135"><span class="lineNum">     135</span>              : {</span>
-<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">          15 :     const bool asSubdivision = selectedDurationAs == TupletSelectedDuration::SUBDIVISION;</span></span>
-<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">          15 :     Selection&amp; selection = score-&gt;selection();</span></span>
-<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">          15 :     const bool wasRangeSelection = selection.isRange();</span></span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">          15 :     const Fraction startTick = selection.tickStart();</span></span>
-<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">          15 :     const Fraction endTick = selection.tickEnd();</span></span>
-<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">          15 :     const staff_idx_t startStaff = selection.staffStart();</span></span>
-<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">          15 :     const staff_idx_t endStaff = selection.staffEnd();</span></span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">          15 :     Box* startBox = selection.startBox();</span></span>
-<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">          15 :     Box* endBox = selection.endBox();</span></span>
-<span id="L145"><span class="lineNum">     145</span>              : </span>
-<span id="L146"><span class="lineNum">     146</span>              :     // ticks taken before any tuplet is created</span>
-<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">          15 :     std::vector&lt;std::pair&lt;ChordRest*, Fraction&gt; &gt; starts;</span></span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">          45 :     for (ChordRest* chordRest : asSubdivision ? tupletStarts(score, ratio) : selectedTupletChordRests(score)) {</span></span>
-<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">          30 :         starts.emplace_back(chordRest, chordRest-&gt;tick());</span></span>
-<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">          15 :     }</span></span>
-<span id="L151"><span class="lineNum">     151</span>              : </span>
-<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">          15 :     std::vector&lt;Tuplet*&gt; tuplets;</span></span>
-<span id="L153"><span class="lineNum">     153</span>              :     // a subdivision tuplet can end after the range</span>
-<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          15 :     Fraction rangeEndTick = endTick;</span></span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">          45 :     for (const auto&amp; [chordRest, tick] : starts) {</span></span>
-<span id="L156"><span class="lineNum">     156</span>              :         // an earlier tuplet may have replaced it, e.g. on a linked staff</span>
-<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">          30 :         if (asSubdivision &amp;&amp; score-&gt;findCR(tick, chordRest-&gt;track()) != chordRest) {</span></span>
-<span id="L158"><span class="lineNum">     158</span> <span class="tlaUNC tlaBgUNC">           0 :             continue;</span></span>
-<span id="L159"><span class="lineNum">     159</span>              :         }</span>
-<span id="L160"><span class="lineNum">     160</span>              : </span>
-<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC tlaBgGNC">          30 :         Tuplet* tuplet = nullptr;</span></span>
-<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">          30 :         if (asSubdivision) {</span></span>
-<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">          19 :             tuplet = score-&gt;addTuplet(tx, chordRest, ratio, chordRest-&gt;durationType(), numberType, bracketType);</span></span>
-<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">          19 :             if (tuplet) {</span></span>
-<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">          19 :                 rangeEndTick = std::max(rangeEndTick, tuplet-&gt;endTick());</span></span>
-<span id="L166"><span class="lineNum">     166</span>              :             }</span>
-<span id="L167"><span class="lineNum">     167</span>              :         } else {</span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">          11 :             tuplet = score-&gt;addTuplet(tx, chordRest, dividingRatio(chordRest, ratio, autoBaseLen), numberType, bracketType);</span></span>
-<span id="L169"><span class="lineNum">     169</span>              :         }</span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">          30 :         if (tuplet) {</span></span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">          30 :             tuplets.push_back(tuplet);</span></span>
-<span id="L172"><span class="lineNum">     172</span>              :         }</span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">         534 : static Fraction tupletEnd(const Staff* staff, const Fraction&amp; tick, Tuplet* parent, const Fraction&amp; ratio, const TDuration&amp; baseLen)</span></span>
+<span id="L75"><span class="lineNum">      75</span>              : {</span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">         534 :     const Fraction ticks = baseLen.fraction() * ratio.denominator();</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">         534 :     return tick + actualTicks(ticks, parent, staff-&gt;timeStretch(tick));</span></span>
+<span id="L78"><span class="lineNum">      78</span>              : }</span>
+<span id="L79"><span class="lineNum">      79</span>              : </span>
+<span id="L80"><span class="lineNum">      80</span>              : // A tuplet must not cross a barline or the end of its parent tuplet</span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">         514 : static Fraction tupletLimit(const Tuplet* parent, const Measure* measure)</span></span>
+<span id="L82"><span class="lineNum">      82</span>              : {</span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">         514 :     return parent ? parent-&gt;tick() + parent-&gt;actualTicks() : measure-&gt;endTick();</span></span>
+<span id="L84"><span class="lineNum">      84</span>              : }</span>
+<span id="L85"><span class="lineNum">      85</span>              : </span>
+<span id="L86"><span class="lineNum">      86</span>              : // Selected chords/rests a tuplet can start at, in score order</span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">          40 : static std::vector&lt;ChordRest*&gt; selectedTupletChordRests(const Score* score)</span></span>
+<span id="L88"><span class="lineNum">      88</span>              : {</span>
+<span id="L89"><span class="lineNum">      89</span>              :     // Score order, not pointer order</span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">          40 :     const std::set&lt;ChordRest*&gt; selectedChordRests = score-&gt;selection().chordRests();</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">          40 :     std::vector&lt;ChordRest*&gt; sortedChordRests(selectedChordRests.begin(), selectedChordRests.end());</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">          40 :     std::sort(sortedChordRests.begin(), sortedChordRests.end(), [](const ChordRest* a, const ChordRest* b) {</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">         131 :         return a-&gt;tick() != b-&gt;tick() ? a-&gt;tick() &lt; b-&gt;tick() : a-&gt;track() &lt; b-&gt;track();</span></span>
+<span id="L94"><span class="lineNum">      94</span>              :     });</span>
+<span id="L95"><span class="lineNum">      95</span>              : </span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">          40 :     std::vector&lt;ChordRest*&gt; chordRests;</span></span>
+<span id="L97"><span class="lineNum">      97</span>              : </span>
+<span id="L98"><span class="lineNum">      98</span>              :     // Make sure each linked group is handled only once</span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">          40 :     std::unordered_set&lt;const LinkedObjects*&gt; handledLinks;</span></span>
+<span id="L100"><span class="lineNum">     100</span>              : </span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">         144 :     for (ChordRest* chordRest : sortedChordRests) {</span></span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">         104 :         if (chordRest-&gt;links() &amp;&amp; !handledLinks.insert(chordRest-&gt;links()).second) {</span></span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">           3 :             continue;</span></span>
+<span id="L104"><span class="lineNum">     104</span>              :         }</span>
+<span id="L105"><span class="lineNum">     105</span>              : </span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">         101 :         if (!chordRest-&gt;isGrace() &amp;&amp; !(chordRest-&gt;isChord() &amp;&amp; toChord(chordRest)-&gt;isTrillCueNote())) {</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">         101 :             chordRests.push_back(chordRest);</span></span>
+<span id="L108"><span class="lineNum">     108</span>              :         }</span>
+<span id="L109"><span class="lineNum">     109</span>              :     }</span>
+<span id="L110"><span class="lineNum">     110</span>              : </span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">          40 :     return chordRests;</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">          40 : }</span></span>
+<span id="L113"><span class="lineNum">     113</span>              : </span>
+<span id="L114"><span class="lineNum">     114</span>              : // The selected chords/rests that get a tuplet: one whose tuplet doesn't fit is left as it is (as is a measure rest,</span>
+<span id="L115"><span class="lineNum">     115</span>              : // which has no duration to use as the subdivision), and one that the tuplet before it in its track will replace gets none</span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">          17 : static std::vector&lt;ChordRest*&gt; tupletStarts(const Score* score, const Fraction&amp; ratio)</span></span>
+<span id="L117"><span class="lineNum">     117</span>              : {</span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">          17 :     std::vector&lt;ChordRest*&gt; starts;</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">          17 :     std::map&lt;track_idx_t, Fraction&gt; tupletEndTicks;</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">          61 :     for (ChordRest* chordRest : selectedTupletChordRests(score)) {</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">          44 :         const auto previous = tupletEndTicks.find(chordRest-&gt;track());</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">          44 :         if (previous != tupletEndTicks.end() &amp;&amp; chordRest-&gt;tick() &lt; previous-&gt;second) {</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">          25 :             continue;</span></span>
+<span id="L124"><span class="lineNum">     124</span>              :         }</span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">          31 :         if (!EditTuplet::canAddTuplet(chordRest, ratio, chordRest-&gt;durationType())) {</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">          12 :             continue;</span></span>
+<span id="L127"><span class="lineNum">     127</span>              :         }</span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">          19 :         tupletEndTicks[chordRest-&gt;track()] = EditTuplet::tupletEndTick(chordRest, ratio, chordRest-&gt;durationType());</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">          19 :         starts.push_back(chordRest);</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">          17 :     }</span></span>
+<span id="L131"><span class="lineNum">     131</span>              : </span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">          17 :     return starts;</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">          17 : }</span></span>
+<span id="L134"><span class="lineNum">     134</span>              : </span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">           5 : static void selectTupletStart(Score* score, const Tuplet* tuplet)</span></span>
+<span id="L136"><span class="lineNum">     136</span>              : {</span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">           5 :     if (tuplet-&gt;elements().empty()) {</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
+<span id="L139"><span class="lineNum">     139</span>              :     }</span>
+<span id="L140"><span class="lineNum">     140</span>              : </span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC tlaBgGNC">           5 :     DurationElement* firstElement = tuplet-&gt;elements().front();</span></span>
+<span id="L142"><span class="lineNum">     142</span>              :     // SINGLE also moves the input position</span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">           5 :     if (firstElement-&gt;isChord()) {</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">           5 :         const std::vector&lt;Note*&gt;&amp; notes = toChord(firstElement)-&gt;notes();</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">           5 :         IF_ASSERT_FAILED(!notes.empty()) {</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaUNC tlaBgUNC">           0 :             score-&gt;select(firstElement, SelectType::SINGLE);</span></span>
+<span id="L147"><span class="lineNum">     147</span>              :         } else {</span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC tlaBgGNC">           5 :             score-&gt;select(notes.front(), SelectType::SINGLE);</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">          15 :             score-&gt;select({ notes.begin() + 1, notes.end() }, SelectType::ADD);</span></span>
+<span id="L150"><span class="lineNum">     150</span>              :         }</span>
+<span id="L151"><span class="lineNum">     151</span>              :     } else {</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaUNC tlaBgUNC">           0 :         score-&gt;select(firstElement, SelectType::SINGLE);</span></span>
+<span id="L153"><span class="lineNum">     153</span>              :     }</span>
+<span id="L154"><span class="lineNum">     154</span>              : }</span>
+<span id="L155"><span class="lineNum">     155</span>              : </span>
+<span id="L156"><span class="lineNum">     156</span>              : // Selects where input continues in a new tuplet, and uses its base length as the input duration</span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC tlaBgGNC">           7 : static void selectNewTuplet(Score* score, Tuplet* tuplet)</span></span>
+<span id="L158"><span class="lineNum">     158</span>              : {</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">           7 :     const std::vector&lt;DurationElement*&gt;&amp; elements = tuplet-&gt;elements();</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">           7 :     DurationElement* elementForSelect = nullptr;</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">           7 :     if (!elements.empty()) {</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">           7 :         DurationElement* firstElement = elements.front();</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">           7 :         if (firstElement-&gt;isRest()) {</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">           7 :             elementForSelect = firstElement;</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaUNC tlaBgUNC">           0 :         } else if (elements.size() &gt; 1) {</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaUNC">           0 :             elementForSelect = elements[1];</span></span>
+<span id="L167"><span class="lineNum">     167</span>              :         }</span>
+<span id="L168"><span class="lineNum">     168</span>              :     }</span>
+<span id="L169"><span class="lineNum">     169</span>              : </span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC tlaBgGNC">           7 :     if (elementForSelect) {</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">           7 :         score-&gt;select(elementForSelect, SelectType::SINGLE, 0);</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">           7 :         score-&gt;inputState().setDuration(tuplet-&gt;baseLen());</span></span>
 <span id="L173"><span class="lineNum">     173</span>              :     }</span>
-<span id="L174"><span class="lineNum">     174</span>              : </span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">          15 :     if (wasRangeSelection) {</span></span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">          10 :         selection.setRangeTicks(startTick, rangeEndTick, startStaff, endStaff, startBox, endBox);</span></span>
-<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">          10 :         selection.updateSelectedElements();</span></span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">           5 :     } else if (!tuplets.empty()) {</span></span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">           5 :         selectTupletStart(score, tuplets.front());</span></span>
-<span id="L180"><span class="lineNum">     180</span>              :     }</span>
-<span id="L181"><span class="lineNum">     181</span>              : </span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          15 :     if (!tuplets.empty()) {</span></span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">          15 :         score-&gt;inputState().setDuration(tuplets.front()-&gt;baseLen());</span></span>
-<span id="L184"><span class="lineNum">     184</span>              :     }</span>
-<span id="L185"><span class="lineNum">     185</span>              : </span>
-<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">          15 :     return tuplets;</span></span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">          15 : }</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">           7 : }</span></span>
+<span id="L175"><span class="lineNum">     175</span>              : </span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">          23 : std::vector&lt;Tuplet*&gt; EditTuplet::addTuplets(Transaction&amp; tx, Score* score, const Fraction&amp; ratio, TupletNumberType numberType,</span></span>
+<span id="L177"><span class="lineNum">     177</span>              :                                             TupletBracketType bracketType, bool autoBaseLen, TupletSelectedDuration selectedDurationAs)</span>
+<span id="L178"><span class="lineNum">     178</span>              : {</span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">          23 :     const bool asSubdivision = selectedDurationAs == TupletSelectedDuration::SUBDIVISION;</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">          23 :     Selection&amp; selection = score-&gt;selection();</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">          23 :     const bool wasRangeSelection = selection.isRange();</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          23 :     const Fraction startTick = selection.tickStart();</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">          23 :     const Fraction endTick = selection.tickEnd();</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">          23 :     const staff_idx_t startStaff = selection.staffStart();</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">          23 :     const staff_idx_t endStaff = selection.staffEnd();</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">          23 :     Box* startBox = selection.startBox();</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">          23 :     Box* endBox = selection.endBox();</span></span>
+<span id="L188"><span class="lineNum">     188</span>              : </span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">          23 :     const std::vector&lt;ChordRest*&gt; selectedChordRests = selectedTupletChordRests(score);</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">          23 :     const std::vector&lt;ChordRest*&gt; tupletChordRests = asSubdivision ? tupletStarts(score, ratio) : selectedChordRests;</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">          23 :     if (asSubdivision &amp;&amp; !selectedChordRests.empty() &amp;&amp; tupletChordRests.empty()) {</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">           7 :         tx.fail(EditError::NO_SPACE_FOR_TUPLET);</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">           7 :         return {};</span></span>
+<span id="L194"><span class="lineNum">     194</span>              :     }</span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">          16 :     if (!asSubdivision &amp;&amp; std::any_of(selectedChordRests.begin(), selectedChordRests.end(), [](const ChordRest* chordRest) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">          13 :         return isTooShortToDivide(chordRest-&gt;durationType());</span></span>
+<span id="L197"><span class="lineNum">     197</span>              :     })) {</span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">           1 :         tx.fail(EditError::TUPLET_NOTE_VALUE_TOO_SHORT);</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">           1 :         return {};</span></span>
+<span id="L200"><span class="lineNum">     200</span>              :     }</span>
+<span id="L201"><span class="lineNum">     201</span>              : </span>
+<span id="L202"><span class="lineNum">     202</span>              :     // ticks taken before any tuplet is created</span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">          15 :     std::vector&lt;std::pair&lt;ChordRest*, Fraction&gt; &gt; starts;</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">          45 :     for (ChordRest* chordRest : tupletChordRests) {</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">          30 :         starts.emplace_back(chordRest, chordRest-&gt;tick());</span></span>
+<span id="L206"><span class="lineNum">     206</span>              :     }</span>
+<span id="L207"><span class="lineNum">     207</span>              : </span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">          15 :     std::vector&lt;Tuplet*&gt; tuplets;</span></span>
+<span id="L209"><span class="lineNum">     209</span>              :     // a subdivision tuplet can end after the range</span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">          15 :     Fraction rangeEndTick = endTick;</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">          45 :     for (const auto&amp; [chordRest, tick] : starts) {</span></span>
+<span id="L212"><span class="lineNum">     212</span>              :         // an earlier tuplet may have replaced it, e.g. on a linked staff</span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">          30 :         if (asSubdivision &amp;&amp; score-&gt;findCR(tick, chordRest-&gt;track()) != chordRest) {</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaUNC tlaBgUNC">           0 :             continue;</span></span>
+<span id="L215"><span class="lineNum">     215</span>              :         }</span>
+<span id="L216"><span class="lineNum">     216</span>              : </span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC tlaBgGNC">          30 :         Tuplet* tuplet = nullptr;</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">          30 :         if (asSubdivision) {</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">          19 :             tuplet = addTuplet(tx, score, chordRest, ratio, chordRest-&gt;durationType(), numberType, bracketType);</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">          19 :             if (tuplet) {</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">          19 :                 rangeEndTick = std::max(rangeEndTick, tuplet-&gt;endTick());</span></span>
+<span id="L222"><span class="lineNum">     222</span>              :             }</span>
+<span id="L223"><span class="lineNum">     223</span>              :         } else {</span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">          11 :             tuplet = addTuplet(tx, score, chordRest, dividingRatio(ratio, chordRest-&gt;ticks(), autoBaseLen), numberType, bracketType);</span></span>
+<span id="L225"><span class="lineNum">     225</span>              :         }</span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">          30 :         if (tuplet) {</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">          30 :             tuplets.push_back(tuplet);</span></span>
+<span id="L228"><span class="lineNum">     228</span>              :         }</span>
+<span id="L229"><span class="lineNum">     229</span>              :     }</span>
+<span id="L230"><span class="lineNum">     230</span>              : </span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">          15 :     if (wasRangeSelection) {</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">          10 :         selection.setRangeTicks(startTick, rangeEndTick, startStaff, endStaff, startBox, endBox);</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">          10 :         selection.updateSelectedElements();</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           5 :     } else if (!tuplets.empty()) {</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">           5 :         selectTupletStart(score, tuplets.front());</span></span>
+<span id="L236"><span class="lineNum">     236</span>              :     }</span>
+<span id="L237"><span class="lineNum">     237</span>              : </span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">          15 :     if (!tuplets.empty()) {</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">          15 :         score-&gt;inputState().setDuration(tuplets.front()-&gt;baseLen());</span></span>
+<span id="L240"><span class="lineNum">     240</span>              :     }</span>
+<span id="L241"><span class="lineNum">     241</span>              : </span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">          15 :     return tuplets;</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">          23 : }</span></span>
+<span id="L244"><span class="lineNum">     244</span>              : </span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">          15 : Tuplet* EditTuplet::addTupletAtInputPosition(Transaction&amp; tx, Score* score, const Fraction&amp; ratio, TupletNumberType numberType,</span></span>
+<span id="L246"><span class="lineNum">     246</span>              :                                              TupletBracketType bracketType, bool autoBaseLen, TupletSelectedDuration selectedDurationAs)</span>
+<span id="L247"><span class="lineNum">     247</span>              : {</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">          15 :     const InputState&amp; is = score-&gt;inputState();</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">          15 :     const bool asSubdivision = selectedDurationAs == TupletSelectedDuration::SUBDIVISION;</span></span>
+<span id="L250"><span class="lineNum">     250</span>              : </span>
+<span id="L251"><span class="lineNum">     251</span>              :     // Insert input inserts the tuplet's time, so it needn't fit where the input position is</span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">          15 :     if (is.usingNoteEntryMethod(NoteEntryMethod::TIMEWISE)) {</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">          11 :         PendingTuplet pending;</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">          11 :         pending.ratio = ratio;</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">          11 :         pending.numberType = numberType;</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">          11 :         pending.bracketType = bracketType;</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">          11 :         pending.autoBaseLen = autoBaseLen;</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">          11 :         pending.durationAsSubdivision = asSubdivision;</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">          11 :         Tuplet* tuplet = NoteInput::insertTuplet(tx, score, pending);</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">          11 :         if (tuplet) {</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">           7 :             selectNewTuplet(score, tuplet);</span></span>
+<span id="L262"><span class="lineNum">     262</span>              :         }</span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">          11 :         return tuplet;</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">          11 :     }</span></span>
+<span id="L265"><span class="lineNum">     265</span>              : </span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">           4 :     if (asSubdivision &amp;&amp; !canAddTuplet(is.segment(), is.track(), ratio, is.duration())) {</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaUNC tlaBgUNC">           0 :         tx.fail(EditError::NO_SPACE_FOR_TUPLET);</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L269"><span class="lineNum">     269</span>              :     }</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC tlaBgGNC">           4 :     if (!asSubdivision &amp;&amp; isTooShortToDivide(is.duration())) {</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaUNC tlaBgUNC">           0 :         tx.fail(EditError::TUPLET_NOTE_VALUE_TOO_SHORT);</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L273"><span class="lineNum">     273</span>              :     }</span>
+<span id="L274"><span class="lineNum">     274</span>              : </span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC tlaBgGNC">           4 :     score-&gt;expandVoice();</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">           4 :     ChordRest* chordRest = is.cr();</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           4 :     if (!chordRest) {</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaUNC tlaBgUNC">           0 :         return nullptr;</span></span>
+<span id="L279"><span class="lineNum">     279</span>              :     }</span>
+<span id="L280"><span class="lineNum">     280</span>              : </span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC tlaBgGNC">           4 :     Tuplet* tuplet = nullptr;</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">           4 :     if (asSubdivision) {</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaUNC tlaBgUNC">           0 :         tuplet = addTuplet(tx, score, chordRest, ratio, is.duration(), numberType, bracketType);</span></span>
+<span id="L284"><span class="lineNum">     284</span>              :     } else {</span>
+<span id="L285"><span class="lineNum">     285</span>              :         // changeCRlen() would continue in the next measure, and the tuplet would divide only the first part</span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC tlaBgGNC">           8 :         const Fraction endTick = chordRest-&gt;tick() + actualTicks(is.ticks(), chordRest-&gt;tuplet(),</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">           8 :                                                                  chordRest-&gt;staff()-&gt;timeStretch(chordRest-&gt;tick()));</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">           4 :         if (endTick &gt; tupletLimit(chordRest-&gt;tuplet(), chordRest-&gt;measure())) {</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">           4 :             tx.fail(EditError::NO_SPACE_FOR_TUPLET);</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">           4 :             return nullptr;</span></span>
+<span id="L291"><span class="lineNum">     291</span>              :         }</span>
+<span id="L292"><span class="lineNum">     292</span>              : </span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaUNC tlaBgUNC">           0 :         score-&gt;changeCRlen(chordRest, is.duration());</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaUNC">           0 :         tuplet = addTuplet(tx, score, chordRest, dividingRatio(ratio, is.ticks(), autoBaseLen), numberType, bracketType);</span></span>
+<span id="L295"><span class="lineNum">     295</span>              :     }</span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaUNC">           0 :     if (tuplet) {</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaUNC">           0 :         selectNewTuplet(score, tuplet);</span></span>
+<span id="L298"><span class="lineNum">     298</span>              :     }</span>
+<span id="L299"><span class="lineNum">     299</span>              : </span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaUNC">           0 :     return tuplet;</span></span>
+<span id="L301"><span class="lineNum">     301</span>              : }</span>
+<span id="L302"><span class="lineNum">     302</span>              : </span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC tlaBgGNC">          30 : Tuplet* EditTuplet::addTuplet(Transaction&amp; tx, Score* score, ChordRest* destinationChordRest, const Fraction&amp; ratio,</span></span>
+<span id="L304"><span class="lineNum">     304</span>              :                               TupletNumberType numberType, TupletBracketType bracketType)</span>
+<span id="L305"><span class="lineNum">     305</span>              : {</span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">          30 :     if (isTooShortToDivide(destinationChordRest-&gt;durationType())) {</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaUNC tlaBgUNC">           0 :         tx.fail(EditError::TUPLET_NOTE_VALUE_TOO_SHORT);</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L309"><span class="lineNum">     309</span>              :     }</span>
+<span id="L310"><span class="lineNum">     310</span>              : </span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC tlaBgGNC">          30 :     Measure* measure = destinationChordRest-&gt;measure();</span></span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">          30 :     if (measure &amp;&amp; measure-&gt;isMMRest()) {</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaUNC tlaBgUNC">           0 :         return nullptr;</span></span>
+<span id="L314"><span class="lineNum">     314</span>              :     }</span>
+<span id="L315"><span class="lineNum">     315</span>              : </span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC tlaBgGNC">          30 :     Fraction f(destinationChordRest-&gt;ticks());</span></span>
+<span id="L317"><span class="lineNum">     317</span>              : </span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">          30 :     f.reduce();         //measure duration might not be reduced</span></span>
+<span id="L319"><span class="lineNum">     319</span>              : </span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">          30 :     Fraction _ratio;</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">          30 :     _ratio.setNumerator(ratio.numerator() != -1 ? ratio.numerator() : f.numerator());</span></span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">          30 :     _ratio.setDenominator(ratio.denominator() != -1 ? ratio.denominator() : f.numerator());</span></span>
+<span id="L323"><span class="lineNum">     323</span>              : </span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">          30 :     Fraction fr = f * Fraction(1, _ratio.denominator());</span></span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">          30 :     if (!TDuration::isValid(fr)) {</span></span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">           1 :         LOGD() &lt;&lt; &quot;cannot create tuplet with ratio &quot; &lt;&lt; _ratio.toString() &lt;&lt; &quot; for duration &quot; &lt;&lt; f.toString();</span></span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">           1 :         tx.fail(EditError::TUPLET_RATIO_NOT_POSSIBLE);</span></span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">           1 :         return nullptr;</span></span>
+<span id="L329"><span class="lineNum">     329</span>              :     }</span>
+<span id="L330"><span class="lineNum">     330</span>              : </span>
+<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">          29 :     return addTuplet(tx, score, destinationChordRest, _ratio, TDuration(fr), numberType, bracketType);</span></span>
+<span id="L332"><span class="lineNum">     332</span>              : }</span>
+<span id="L333"><span class="lineNum">     333</span>              : </span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">         487 : bool EditTuplet::canAddTuplet(const ChordRest* chordRest, const Fraction&amp; ratio, const TDuration&amp; baseLen)</span></span>
+<span id="L335"><span class="lineNum">     335</span>              : {</span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">         487 :     if (!chordRest || !isValidTuplet(ratio, baseLen)) {</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">           5 :         return false;</span></span>
+<span id="L338"><span class="lineNum">     338</span>              :     }</span>
+<span id="L339"><span class="lineNum">     339</span>              : </span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">         482 :     const Measure* measure = chordRest-&gt;measure();</span></span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">         482 :     if (!measure || measure-&gt;isMMRest() || chordRest-&gt;isGrace()) {</span></span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaUNC tlaBgUNC">           0 :         return false;</span></span>
+<span id="L343"><span class="lineNum">     343</span>              :     }</span>
+<span id="L344"><span class="lineNum">     344</span>              : </span>
+<span id="L345"><span class="lineNum">     345</span>              :     // changeCRlen() can't change the length of a measure repeat</span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC tlaBgGNC">         482 :     if (chordRest-&gt;isMeasureRepeat() &amp;&amp; baseLen.fraction() * ratio.denominator() != chordRest-&gt;ticks()) {</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaUNC tlaBgUNC">           0 :         return false;</span></span>
+<span id="L348"><span class="lineNum">     348</span>              :     }</span>
+<span id="L349"><span class="lineNum">     349</span>              : </span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC tlaBgGNC">         482 :     return tupletEndTick(chordRest, ratio, baseLen) &lt;= tupletLimit(chordRest-&gt;tuplet(), measure);</span></span>
+<span id="L351"><span class="lineNum">     351</span>              : }</span>
+<span id="L352"><span class="lineNum">     352</span>              : </span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">         217 : bool EditTuplet::canAddTuplet(const Segment* segment, track_idx_t track, const Fraction&amp; ratio, const TDuration&amp; baseLen)</span></span>
+<span id="L354"><span class="lineNum">     354</span>              : {</span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">         217 :     if (!segment || track == muse::nidx) {</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">           1 :         return false;</span></span>
+<span id="L357"><span class="lineNum">     357</span>              :     }</span>
+<span id="L358"><span class="lineNum">     358</span>              : </span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">         216 :     if (const ChordRest* chordRest = segment-&gt;cr(track)) {</span></span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">         187 :         return canAddTuplet(chordRest, ratio, baseLen);</span></span>
+<span id="L361"><span class="lineNum">     361</span>              :     }</span>
+<span id="L362"><span class="lineNum">     362</span>              : </span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">          29 :     const Measure* measure = segment-&gt;measure();</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">          29 :     const Staff* staff = segment-&gt;score()-&gt;staff(track2staff(track));</span></span>
+<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">          29 :     if (!isValidTuplet(ratio, baseLen) || !measure || measure-&gt;isMMRest() || !staff) {</span></span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">           1 :         return false;</span></span>
+<span id="L367"><span class="lineNum">     367</span>              :     }</span>
+<span id="L368"><span class="lineNum">     368</span>              : </span>
+<span id="L369"><span class="lineNum">     369</span>              :     // inside a longer chord/rest, the tuplet would be in that chord/rest's tuplet</span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">          28 :     const ChordRest* previous = segment-&gt;nextChordRest(track, /*backwards*/ true, /*stopAtMeasureBoundary*/ true);</span></span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">          28 :     Tuplet* parent = previous &amp;&amp; previous-&gt;endTick() &gt; segment-&gt;tick() ? previous-&gt;tuplet() : nullptr;</span></span>
+<span id="L372"><span class="lineNum">     372</span>              : </span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">          28 :     return tupletEnd(staff, segment-&gt;tick(), parent, ratio, baseLen) &lt;= tupletLimit(parent, measure);</span></span>
+<span id="L374"><span class="lineNum">     374</span>              : }</span>
+<span id="L375"><span class="lineNum">     375</span>              : </span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">         506 : Fraction EditTuplet::tupletEndTick(const ChordRest* chordRest, const Fraction&amp; ratio, const TDuration&amp; baseLen)</span></span>
+<span id="L377"><span class="lineNum">     377</span>              : {</span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">         506 :     return tupletEnd(chordRest-&gt;staff(), chordRest-&gt;tick(), chordRest-&gt;tuplet(), ratio, baseLen);</span></span>
+<span id="L379"><span class="lineNum">     379</span>              : }</span>
+<span id="L380"><span class="lineNum">     380</span>              : </span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">         253 : Tuplet* EditTuplet::addTuplet(Transaction&amp; tx, Score* score, ChordRest* destinationChordRest, const Fraction&amp; ratio,</span></span>
+<span id="L382"><span class="lineNum">     382</span>              :                               const TDuration&amp; baseLen, TupletNumberType numberType, TupletBracketType bracketType)</span>
+<span id="L383"><span class="lineNum">     383</span>              : {</span>
+<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">         253 :     if (!canAddTuplet(destinationChordRest, ratio, baseLen)) {</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">           2 :         LOGD() &lt;&lt; &quot;cannot create tuplet with ratio &quot; &lt;&lt; ratio.toString()</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">           1 :                &lt;&lt; &quot; for duration &quot; &lt;&lt; (baseLen.fraction() * ratio.denominator()).toString();</span></span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">           1 :         tx.fail(isValidTuplet(ratio, baseLen) ? EditError::NO_SPACE_FOR_TUPLET : EditError::TUPLET_RATIO_NOT_POSSIBLE);</span></span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">           1 :         return nullptr;</span></span>
+<span id="L389"><span class="lineNum">     389</span>              :     }</span>
+<span id="L390"><span class="lineNum">     390</span>              : </span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">         252 :     Measure* measure = destinationChordRest-&gt;measure();</span></span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">         252 :     Tuplet* ot = destinationChordRest-&gt;tuplet();</span></span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">         252 :     const Fraction f = baseLen.fraction() * ratio.denominator();</span></span>
+<span id="L394"><span class="lineNum">     394</span>              : </span>
+<span id="L395"><span class="lineNum">     395</span>              :     // Shorten a longer chord/rest first, so that the remainder is filled with rests. Shorten it to</span>
+<span id="L396"><span class="lineNum">     396</span>              :     // the base length, since changeCRlen() only shortens correctly to a single note value</span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">         252 :     if (destinationChordRest-&gt;ticks() &gt; f) {</span></span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">         112 :         score-&gt;changeCRlen(destinationChordRest, baseLen.fraction());</span></span>
+<span id="L399"><span class="lineNum">     399</span>              :     }</span>
+<span id="L400"><span class="lineNum">     400</span>              : </span>
+<span id="L401"><span class="lineNum">     401</span>              :     // Clear the rest of the time the tuplet will take</span>
+<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">         252 :     if (destinationChordRest-&gt;ticks() &lt; f) {</span></span>
+<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">         159 :         score-&gt;makeGap(destinationChordRest-&gt;segment(), destinationChordRest-&gt;track(), f, ot, /*keepChord*/ true);</span></span>
+<span id="L404"><span class="lineNum">     404</span>              :     }</span>
+<span id="L405"><span class="lineNum">     405</span>              : </span>
+<span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">         252 :     Tuplet* tuplet = Factory::createTuplet(measure);</span></span>
+<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">         252 :     tuplet-&gt;setRatio(ratio);</span></span>
+<span id="L408"><span class="lineNum">     408</span>              : </span>
+<span id="L409"><span class="lineNum">     409</span> <span class="tlaGNC">         252 :     tuplet-&gt;setNumberType(numberType);</span></span>
+<span id="L410"><span class="lineNum">     410</span> <span class="tlaGNC">         252 :     if (tuplet-&gt;numberType() == TupletNumberType(tuplet-&gt;style().styleI(Sid::tupletNumberType))) {</span></span>
+<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">         252 :         tuplet-&gt;setPropertyFlags(Pid::NUMBER_TYPE, PropertyFlags::STYLED);</span></span>
+<span id="L412"><span class="lineNum">     412</span>              :     } else {</span>
+<span id="L413"><span class="lineNum">     413</span> <span class="tlaUNC tlaBgUNC">           0 :         tuplet-&gt;setPropertyFlags(Pid::NUMBER_TYPE, PropertyFlags::UNSTYLED);</span></span>
+<span id="L414"><span class="lineNum">     414</span>              :     }</span>
+<span id="L415"><span class="lineNum">     415</span>              : </span>
+<span id="L416"><span class="lineNum">     416</span> <span class="tlaGNC tlaBgGNC">         252 :     tuplet-&gt;setBracketType(bracketType);</span></span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">         252 :     if (tuplet-&gt;bracketType() == TupletBracketType(tuplet-&gt;style().styleI(Sid::tupletBracketType))) {</span></span>
+<span id="L418"><span class="lineNum">     418</span> <span class="tlaGNC">         252 :         tuplet-&gt;setPropertyFlags(Pid::BRACKET_TYPE, PropertyFlags::STYLED);</span></span>
+<span id="L419"><span class="lineNum">     419</span>              :     } else {</span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaUNC tlaBgUNC">           0 :         tuplet-&gt;setPropertyFlags(Pid::BRACKET_TYPE, PropertyFlags::UNSTYLED);</span></span>
+<span id="L421"><span class="lineNum">     421</span>              :     }</span>
+<span id="L422"><span class="lineNum">     422</span>              : </span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC tlaBgGNC">         252 :     tuplet-&gt;setTicks(f);</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">         252 :     tuplet-&gt;setBaseLen(baseLen);</span></span>
+<span id="L425"><span class="lineNum">     425</span>              : </span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">         252 :     tuplet-&gt;setTrack(destinationChordRest-&gt;track());</span></span>
+<span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">         252 :     tuplet-&gt;setTick(destinationChordRest-&gt;tick());</span></span>
+<span id="L428"><span class="lineNum">     428</span>              : </span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">         252 :     if (ot) {</span></span>
+<span id="L430"><span class="lineNum">     430</span> <span class="tlaGNC">          47 :         tuplet-&gt;setTuplet(ot);</span></span>
+<span id="L431"><span class="lineNum">     431</span>              :     }</span>
+<span id="L432"><span class="lineNum">     432</span>              : </span>
+<span id="L433"><span class="lineNum">     433</span> <span class="tlaGNC">         252 :     createTuplet(tx, score, destinationChordRest, tuplet);</span></span>
+<span id="L434"><span class="lineNum">     434</span>              : </span>
+<span id="L435"><span class="lineNum">     435</span> <span class="tlaGNC">         252 :     return tuplet;</span></span>
+<span id="L436"><span class="lineNum">     436</span>              : }</span>
+<span id="L437"><span class="lineNum">     437</span>              : </span>
+<span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC">         254 : void EditTuplet::createTuplet(Transaction&amp;, Score* score, ChordRest* ocr, Tuplet* tuplet)</span></span>
+<span id="L439"><span class="lineNum">     439</span>              : {</span>
+<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">         254 :     track_idx_t track = ocr-&gt;track();</span></span>
+<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">         254 :     Measure* measure = ocr-&gt;measure();</span></span>
+<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">         254 :     Fraction tick = ocr-&gt;tick();</span></span>
+<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">         254 :     Fraction an = (tuplet-&gt;ticks() * tuplet-&gt;ratio()) / tuplet-&gt;baseLen().fraction();</span></span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">         254 :     if (!an.denominator()) {</span></span>
+<span id="L445"><span class="lineNum">     445</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
+<span id="L446"><span class="lineNum">     446</span>              :     }</span>
+<span id="L447"><span class="lineNum">     447</span>              : </span>
+<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC tlaBgGNC">         254 :     if (ocr-&gt;tuplet()) {</span></span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">          47 :         tuplet-&gt;setTuplet(ocr-&gt;tuplet());</span></span>
+<span id="L450"><span class="lineNum">     450</span>              :     }</span>
+<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">         254 :     score-&gt;removeChordRest(ocr, false);</span></span>
+<span id="L452"><span class="lineNum">     452</span>              : </span>
+<span id="L453"><span class="lineNum">     453</span>              :     ChordRest* cr;</span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">         254 :     if (ocr-&gt;isMeasureRepeat()) {</span></span>
+<span id="L455"><span class="lineNum">     455</span> <span class="tlaUNC tlaBgUNC">           0 :         cr = Factory::createRest(score-&gt;dummy());</span></span>
+<span id="L456"><span class="lineNum">     456</span>              :     } else {</span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC tlaBgGNC">         254 :         cr = toChordRest(ocr-&gt;clone());</span></span>
+<span id="L458"><span class="lineNum">     458</span>              :     }</span>
+<span id="L459"><span class="lineNum">     459</span>              : </span>
+<span id="L460"><span class="lineNum">     460</span> <span class="tlaGNC">         254 :     int actualNotes = an.numerator() / an.denominator();</span></span>
+<span id="L461"><span class="lineNum">     461</span>              : </span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">         254 :     tuplet-&gt;setTrack(track);</span></span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">         254 :     cr-&gt;setTuplet(tuplet);</span></span>
+<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">         254 :     cr-&gt;setTrack(track);</span></span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">         254 :     cr-&gt;setDurationType(tuplet-&gt;baseLen());</span></span>
+<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">         254 :     cr-&gt;setTicks(tuplet-&gt;baseLen().fraction());</span></span>
+<span id="L467"><span class="lineNum">     467</span>              : </span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">         254 :     score-&gt;undoAddCR(cr, measure, tick);</span></span>
+<span id="L469"><span class="lineNum">     469</span>              : </span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">         254 :     Fraction ticks = cr-&gt;actualTicks();</span></span>
+<span id="L471"><span class="lineNum">     471</span>              : </span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">         802 :     for (int i = 0; i &lt; (actualNotes - 1); ++i) {</span></span>
+<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC">         548 :         tick += ticks;</span></span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">         548 :         Rest* rest = Factory::createRest(score-&gt;dummy());</span></span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">         548 :         rest-&gt;setTuplet(tuplet);</span></span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">         548 :         rest-&gt;setTrack(track);</span></span>
+<span id="L477"><span class="lineNum">     477</span> <span class="tlaGNC">         548 :         rest-&gt;setDurationType(tuplet-&gt;baseLen());</span></span>
+<span id="L478"><span class="lineNum">     478</span> <span class="tlaGNC">         548 :         rest-&gt;setTicks(tuplet-&gt;baseLen().fraction());</span></span>
+<span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">         548 :         score-&gt;undoAddCR(rest, measure, tick);</span></span>
+<span id="L480"><span class="lineNum">     480</span>              :     }</span>
+<span id="L481"><span class="lineNum">     481</span>              : }</span>
+<span id="L482"><span class="lineNum">     482</span>              : </span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">          48 : void EditTuplet::deleteTuplet(Transaction&amp; tx, Score* score, Tuplet* tuplet, bool replaceWithRest)</span></span>
+<span id="L484"><span class="lineNum">     484</span>              : {</span>
+<span id="L485"><span class="lineNum">     485</span> <span class="tlaGNC">          48 :     std::vector&lt;DurationElement*&gt; elements = tuplet-&gt;elements();</span></span>
+<span id="L486"><span class="lineNum">     486</span> <span class="tlaGNC">         199 :     for (DurationElement* de : elements) {</span></span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC">         151 :         if (de-&gt;isChordRest()) {</span></span>
+<span id="L488"><span class="lineNum">     488</span> <span class="tlaGNC">         134 :             score-&gt;removeChordRest(toChordRest(de), true);</span></span>
+<span id="L489"><span class="lineNum">     489</span>              :         } else {</span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">          17 :             assert(de-&gt;isTuplet());</span></span>
+<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">          17 :             deleteTuplet(tx, score, toTuplet(de), false);</span></span>
+<span id="L492"><span class="lineNum">     492</span>              :         }</span>
+<span id="L493"><span class="lineNum">     493</span>              :     }</span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">          48 :     if (replaceWithRest) {</span></span>
+<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">           7 :         score-&gt;setRest(tuplet-&gt;tick(), tuplet-&gt;track(), tuplet-&gt;ticks(), true, tuplet-&gt;tuplet());</span></span>
+<span id="L496"><span class="lineNum">     496</span>              :     }</span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">          48 : }</span></span>
         </pre>
               </td>
             </tr>

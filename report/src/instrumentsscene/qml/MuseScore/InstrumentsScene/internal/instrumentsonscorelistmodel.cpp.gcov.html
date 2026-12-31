@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">94.4&nbsp;%</td>
-            <td class="headerCovTableEntry">483</td>
-            <td class="headerCovTableEntry">456</td>
+            <td class="headerCovTableEntry">486</td>
+            <td class="headerCovTableEntry">459</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -258,7 +258,7 @@
 <span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">           7 :     result.reserve(static_cast&lt;int&gt;(m_scoreOrders.size()));</span></span>
 <span id="L201"><span class="lineNum">     201</span>              : </span>
 <span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">          31 :     for (const ScoreOrder&amp; order: m_scoreOrders) {</span></span>
-<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">          24 :         result &lt;&lt; order.getName().qTranslated();</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">          24 :         result &lt;&lt; order.getTranslatedName().toQString();</span></span>
 <span id="L204"><span class="lineNum">     204</span>              :     }</span>
 <span id="L205"><span class="lineNum">     205</span>              : </span>
 <span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">           7 :     return result;</span></span>
@@ -383,552 +383,557 @@
 <span id="L325"><span class="lineNum">     325</span>              :     }</span>
 <span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">          51 : }</span></span>
 <span id="L327"><span class="lineNum">     327</span>              : </span>
-<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">          10 : int InstrumentsOnScoreListModel::addInstruments(const QStringList&amp; instrumentIdList)</span></span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">          10 : int InstrumentsOnScoreListModel::addInstruments(const QVariantList&amp; instruments)</span></span>
 <span id="L329"><span class="lineNum">     329</span>              : {</span>
 <span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">          11 :     TRACEFUNC;</span></span>
 <span id="L331"><span class="lineNum">     331</span>              : </span>
-<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">          10 :     InstrumentList instruments = m_instruments;</span></span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">          10 :     InstrumentList newInstruments = m_instruments;</span></span>
 <span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">          10 :     int firstRow = -1;</span></span>
 <span id="L334"><span class="lineNum">     334</span>              : </span>
-<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">          20 :     for (const QString&amp; id : instrumentIdList) {</span></span>
-<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">          10 :         const InstrumentTemplate&amp; templ = repository()-&gt;instrumentTemplate(id);</span></span>
-<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">          10 :         if (!templ.isValid()) {</span></span>
-<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">           1 :             continue;</span></span>
-<span id="L339"><span class="lineNum">     339</span>              :         }</span>
-<span id="L340"><span class="lineNum">     340</span>              : </span>
-<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">           9 :         InstrumentItem instrument;</span></span>
-<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">           9 :         instrument.id = ++m_lastInstrumentItemId;</span></span>
-<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">           9 :         instrument.instrumentId = templ.id;</span></span>
-<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">           9 :         instrument.name = formatInstrumentTitle(templ.trackName, templ.trait).toQString();</span></span>
-<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">           9 :         instrument.description = templ.description.toQString();</span></span>
-<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">           9 :         instrument.hasTablatureVersion = mu::engraving::searchTablatureTemplate(templ.id) != nullptr;</span></span>
-<span id="L347"><span class="lineNum">     347</span>              : </span>
-<span id="L348"><span class="lineNum">     348</span>              :         // Inserting above an earlier instrument shifts it down</span>
-<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">           9 :         const int row = insertInstrument(instruments, instrument);</span></span>
-<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">           9 :         firstRow = firstRow &lt; 0 ? row : std::min(firstRow, row);</span></span>
-<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">           9 :     }</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">          20 :     for (const QVariant&amp; item : instruments) {</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">          10 :         const QVariantMap map = item.toMap();</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">          10 :         const InstrumentTemplate&amp; templ = repository()-&gt;instrumentTemplate(map.value(&quot;instrumentId&quot;).toString());</span></span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">          10 :         if (!templ.isValid()) {</span></span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">           1 :             continue;</span></span>
+<span id="L340"><span class="lineNum">     340</span>              :         }</span>
+<span id="L341"><span class="lineNum">     341</span>              : </span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">           9 :         InstrumentItem instrument;</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">           9 :         instrument.id = ++m_lastInstrumentItemId;</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">           9 :         instrument.instrumentId = templ.id;</span></span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">           9 :         instrument.name = formatInstrumentTitle(templ.trackName, templ.trait).toQString();</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">           9 :         instrument.description = templ.description.toQString();</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">           9 :         instrument.hasTablatureVersion = templ.tablatureLink == TablatureLink::HasTablature;</span></span>
+<span id="L348"><span class="lineNum">     348</span>              : </span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">           9 :         if (instrument.hasTablatureVersion) {</span></span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">           2 :             instrument.tablatureOption = static_cast&lt;TablatureOption&gt;(map.value(&quot;tablatureOption&quot;).toInt());</span></span>
+<span id="L351"><span class="lineNum">     351</span>              :         }</span>
 <span id="L352"><span class="lineNum">     352</span>              : </span>
-<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">          10 :     setInstruments(instruments);</span></span>
-<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">          10 :     verifyScoreOrder();</span></span>
-<span id="L355"><span class="lineNum">     355</span>              : </span>
-<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">          10 :     return firstRow;</span></span>
-<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">          10 : }</span></span>
-<span id="L358"><span class="lineNum">     358</span>              : </span>
-<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">          24 : void InstrumentsOnScoreListModel::selectRow(int row, bool extend)</span></span>
-<span id="L360"><span class="lineNum">     360</span>              : {</span>
-<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">          24 :     if (!extend || !m_selection-&gt;hasSelection()) {</span></span>
-<span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">          22 :         m_selection-&gt;select(index(row));</span></span>
-<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">          22 :         return;</span></span>
-<span id="L364"><span class="lineNum">     364</span>              :     }</span>
-<span id="L365"><span class="lineNum">     365</span>              : </span>
-<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">           2 :     const int anchorRow = m_selection-&gt;selectedIndexes().last().row();</span></span>
-<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">           2 :     const InstrumentItem&amp; anchor = m_instruments.at(anchorRow);</span></span>
-<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">           2 :     const InstrumentItem&amp; clicked = m_instruments.at(row);</span></span>
-<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">           2 :     const bool isInOneGroup = anchor.isInGroupOf(clicked) &amp;&amp; clicked.isGroupMember();</span></span>
+<span id="L353"><span class="lineNum">     353</span>              :         // Inserting above an earlier instrument shifts it down</span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">           9 :         const int row = insertInstrument(newInstruments, instrument);</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">           9 :         firstRow = firstRow &lt; 0 ? row : std::min(firstRow, row);</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">          10 :     }</span></span>
+<span id="L357"><span class="lineNum">     357</span>              : </span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">          10 :     setInstruments(newInstruments);</span></span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">          10 :     verifyScoreOrder();</span></span>
+<span id="L360"><span class="lineNum">     360</span>              : </span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">          10 :     return firstRow;</span></span>
+<span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">          10 : }</span></span>
+<span id="L363"><span class="lineNum">     363</span>              : </span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">          24 : void InstrumentsOnScoreListModel::selectRow(int row, bool extend)</span></span>
+<span id="L365"><span class="lineNum">     365</span>              : {</span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">          24 :     if (!extend || !m_selection-&gt;hasSelection()) {</span></span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">          22 :         m_selection-&gt;select(index(row));</span></span>
+<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">          22 :         return;</span></span>
+<span id="L369"><span class="lineNum">     369</span>              :     }</span>
 <span id="L370"><span class="lineNum">     370</span>              : </span>
-<span id="L371"><span class="lineNum">     371</span>              :     // A range across groups leaves out their instruments</span>
-<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">           2 :     QItemSelection range;</span></span>
-<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">           9 :     for (int rangeRow = std::min(anchorRow, row); rangeRow &lt;= std::max(anchorRow, row); ++rangeRow) {</span></span>
-<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           7 :         if (rangeRow == row || isInOneGroup || !m_showsSharedGroups || !m_instruments.at(rangeRow).isGroupMember()) {</span></span>
-<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">           5 :             range.select(index(rangeRow), index(rangeRow));</span></span>
-<span id="L376"><span class="lineNum">     376</span>              :         }</span>
-<span id="L377"><span class="lineNum">     377</span>              :     }</span>
-<span id="L378"><span class="lineNum">     378</span>              : </span>
-<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">           2 :     m_selection-&gt;select(range, QItemSelectionModel::Select);</span></span>
-<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">           2 : }</span></span>
-<span id="L381"><span class="lineNum">     381</span>              : </span>
-<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">           6 : void InstrumentsOnScoreListModel::moveSelectionUp()</span></span>
-<span id="L383"><span class="lineNum">     383</span>              : {</span>
-<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">           6 :     if (!m_isMovingUpAvailable) {</span></span>
-<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">           1 :         return;</span></span>
-<span id="L386"><span class="lineNum">     386</span>              :     }</span>
-<span id="L387"><span class="lineNum">     387</span>              : </span>
-<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">           5 :     const std::vector&lt;RowRange&gt; selected = selectedBlocks();</span></span>
-<span id="L389"><span class="lineNum">     389</span>              : </span>
-<span id="L390"><span class="lineNum">     390</span>              :     // Gathered, in order, above the block above the first one (an instrument, or a whole group), which closes the gaps</span>
-<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">           5 :     int destinationRow = blockFirst(selected.front().first - 1);</span></span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">           2 :     const int anchorRow = m_selection-&gt;selectedIndexes().last().row();</span></span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">           2 :     const InstrumentItem&amp; anchor = m_instruments.at(anchorRow);</span></span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">           2 :     const InstrumentItem&amp; clicked = m_instruments.at(row);</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           2 :     const bool isInOneGroup = anchor.isInGroupOf(clicked) &amp;&amp; clicked.isGroupMember();</span></span>
+<span id="L375"><span class="lineNum">     375</span>              : </span>
+<span id="L376"><span class="lineNum">     376</span>              :     // A range across groups leaves out their instruments</span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">           2 :     QItemSelection range;</span></span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">           9 :     for (int rangeRow = std::min(anchorRow, row); rangeRow &lt;= std::max(anchorRow, row); ++rangeRow) {</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">           7 :         if (rangeRow == row || isInOneGroup || !m_showsSharedGroups || !m_instruments.at(rangeRow).isGroupMember()) {</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">           5 :             range.select(index(rangeRow), index(rangeRow));</span></span>
+<span id="L381"><span class="lineNum">     381</span>              :         }</span>
+<span id="L382"><span class="lineNum">     382</span>              :     }</span>
+<span id="L383"><span class="lineNum">     383</span>              : </span>
+<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">           2 :     m_selection-&gt;select(range, QItemSelectionModel::Select);</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">           2 : }</span></span>
+<span id="L386"><span class="lineNum">     386</span>              : </span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">           6 : void InstrumentsOnScoreListModel::moveSelectionUp()</span></span>
+<span id="L388"><span class="lineNum">     388</span>              : {</span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">           6 :     if (!m_isMovingUpAvailable) {</span></span>
+<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">           1 :         return;</span></span>
+<span id="L391"><span class="lineNum">     391</span>              :     }</span>
 <span id="L392"><span class="lineNum">     392</span>              : </span>
-<span id="L393"><span class="lineNum">     393</span>              :     // Moving a block up doesn't shift the selected blocks below it</span>
-<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">          12 :     for (const RowRange&amp; block : selected) {</span></span>
-<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">           7 :         if (block.first != destinationRow) {</span></span>
-<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">           7 :             moveBlock(block, destinationRow);</span></span>
-<span id="L397"><span class="lineNum">     397</span>              :         }</span>
-<span id="L398"><span class="lineNum">     398</span>              : </span>
-<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">           7 :         destinationRow += block.count();</span></span>
-<span id="L400"><span class="lineNum">     400</span>              :     }</span>
-<span id="L401"><span class="lineNum">     401</span>              : </span>
-<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">           5 :     updateMovingAvailability();</span></span>
-<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">           5 :     verifyScoreOrder();</span></span>
-<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">           5 : }</span></span>
-<span id="L405"><span class="lineNum">     405</span>              : </span>
-<span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">           3 : void InstrumentsOnScoreListModel::moveSelectionDown()</span></span>
-<span id="L407"><span class="lineNum">     407</span>              : {</span>
-<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">           3 :     if (!m_isMovingDownAvailable) {</span></span>
-<span id="L409"><span class="lineNum">     409</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
-<span id="L410"><span class="lineNum">     410</span>              :     }</span>
-<span id="L411"><span class="lineNum">     411</span>              : </span>
-<span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC tlaBgGNC">           3 :     const std::vector&lt;RowRange&gt; selected = selectedBlocks();</span></span>
-<span id="L413"><span class="lineNum">     413</span>              : </span>
-<span id="L414"><span class="lineNum">     414</span>              :     // Gathered, in order, below the block below the last one</span>
-<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">           3 :     int destinationRow = blockLast(selected.back().last + 1);</span></span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">           5 :     const std::vector&lt;RowRange&gt; selected = selectedBlocks();</span></span>
+<span id="L394"><span class="lineNum">     394</span>              : </span>
+<span id="L395"><span class="lineNum">     395</span>              :     // Gathered, in order, above the block above the first one (an instrument, or a whole group), which closes the gaps</span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">           5 :     int destinationRow = blockFirst(selected.front().first - 1);</span></span>
+<span id="L397"><span class="lineNum">     397</span>              : </span>
+<span id="L398"><span class="lineNum">     398</span>              :     // Moving a block up doesn't shift the selected blocks below it</span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">          12 :     for (const RowRange&amp; block : selected) {</span></span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">           7 :         if (block.first != destinationRow) {</span></span>
+<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">           7 :             moveBlock(block, destinationRow);</span></span>
+<span id="L402"><span class="lineNum">     402</span>              :         }</span>
+<span id="L403"><span class="lineNum">     403</span>              : </span>
+<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">           7 :         destinationRow += block.count();</span></span>
+<span id="L405"><span class="lineNum">     405</span>              :     }</span>
+<span id="L406"><span class="lineNum">     406</span>              : </span>
+<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">           5 :     updateMovingAvailability();</span></span>
+<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">           5 :     verifyScoreOrder();</span></span>
+<span id="L409"><span class="lineNum">     409</span> <span class="tlaGNC">           5 : }</span></span>
+<span id="L410"><span class="lineNum">     410</span>              : </span>
+<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">           3 : void InstrumentsOnScoreListModel::moveSelectionDown()</span></span>
+<span id="L412"><span class="lineNum">     412</span>              : {</span>
+<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">           3 :     if (!m_isMovingDownAvailable) {</span></span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
+<span id="L415"><span class="lineNum">     415</span>              :     }</span>
 <span id="L416"><span class="lineNum">     416</span>              : </span>
-<span id="L417"><span class="lineNum">     417</span>              :     // From the bottom up: moving a block down doesn't shift the selected blocks above it</span>
-<span id="L418"><span class="lineNum">     418</span> <span class="tlaGNC">           7 :     for (auto it = selected.crbegin(); it != selected.crend(); ++it) {</span></span>
-<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">           4 :         if (it-&gt;last != destinationRow) {</span></span>
-<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">           4 :             moveBlock(*it, destinationRow);</span></span>
-<span id="L421"><span class="lineNum">     421</span>              :         }</span>
-<span id="L422"><span class="lineNum">     422</span>              : </span>
-<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">           4 :         destinationRow -= it-&gt;count();</span></span>
-<span id="L424"><span class="lineNum">     424</span>              :     }</span>
-<span id="L425"><span class="lineNum">     425</span>              : </span>
-<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">           3 :     updateMovingAvailability();</span></span>
-<span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">           3 :     verifyScoreOrder();</span></span>
-<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">           3 : }</span></span>
-<span id="L429"><span class="lineNum">     429</span>              : </span>
-<span id="L430"><span class="lineNum">     430</span> <span class="tlaGNC">           7 : void InstrumentsOnScoreListModel::removeSelection()</span></span>
-<span id="L431"><span class="lineNum">     431</span>              : {</span>
-<span id="L432"><span class="lineNum">     432</span> <span class="tlaGNC">           7 :     if (!hasSelection()) {</span></span>
-<span id="L433"><span class="lineNum">     433</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
-<span id="L434"><span class="lineNum">     434</span>              :     }</span>
-<span id="L435"><span class="lineNum">     435</span>              : </span>
-<span id="L436"><span class="lineNum">     436</span> <span class="tlaGNC tlaBgGNC">           7 :     InstrumentList remaining;</span></span>
-<span id="L437"><span class="lineNum">     437</span> <span class="tlaGNC">          21 :     for (const RowRange&amp; block : blocks(m_instruments)) {</span></span>
-<span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC">          14 :         bool allInstrumentsSelected = true;</span></span>
-<span id="L439"><span class="lineNum">     439</span> <span class="tlaGNC">          21 :         for (int row = block.first + 1; row &lt;= block.last &amp;&amp; allInstrumentsSelected; ++row) {</span></span>
-<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">           7 :             allInstrumentsSelected = m_selection-&gt;isSelected(index(row));</span></span>
-<span id="L441"><span class="lineNum">     441</span>              :         }</span>
-<span id="L442"><span class="lineNum">     442</span>              : </span>
-<span id="L443"><span class="lineNum">     443</span>              :         // removing a group's header, or all its instruments, removes both</span>
-<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">          14 :         const bool isHeader = m_instruments.at(block.first).isSharedGroupHeader;</span></span>
-<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">          14 :         if (isHeader &amp;&amp; (allInstrumentsSelected || m_selection-&gt;isSelected(index(block.first)))) {</span></span>
-<span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC">           3 :             continue;</span></span>
-<span id="L447"><span class="lineNum">     447</span>              :         }</span>
-<span id="L448"><span class="lineNum">     448</span>              : </span>
-<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">          25 :         for (int row = block.first; row &lt;= block.last; ++row) {</span></span>
-<span id="L450"><span class="lineNum">     450</span> <span class="tlaGNC">          14 :             if (!m_selection-&gt;isSelected(index(row))) {</span></span>
-<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">          10 :                 remaining &lt;&lt; m_instruments.at(row);</span></span>
-<span id="L452"><span class="lineNum">     452</span>              :             }</span>
-<span id="L453"><span class="lineNum">     453</span>              :         }</span>
-<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">           7 :     }</span></span>
-<span id="L455"><span class="lineNum">     455</span>              : </span>
-<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">           7 :     setInstruments(remaining);</span></span>
-<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">           7 :     verifyScoreOrder();</span></span>
-<span id="L458"><span class="lineNum">     458</span> <span class="tlaGNC">           7 : }</span></span>
-<span id="L459"><span class="lineNum">     459</span>              : </span>
-<span id="L460"><span class="lineNum">     460</span> <span class="tlaGNC">           4 : int InstrumentsOnScoreListModel::toggleSoloistForSelection()</span></span>
-<span id="L461"><span class="lineNum">     461</span>              : {</span>
-<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">           4 :     const QList&lt;int&gt; instrumentRows = selectedInstrumentRows();</span></span>
-<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">           4 :     if (instrumentRows.isEmpty()) {</span></span>
-<span id="L464"><span class="lineNum">     464</span> <span class="tlaUNC tlaBgUNC">           0 :         return -1;</span></span>
-<span id="L465"><span class="lineNum">     465</span>              :     }</span>
-<span id="L466"><span class="lineNum">     466</span>              : </span>
-<span id="L467"><span class="lineNum">     467</span>              :     // In a mixed selection, all of them become soloists</span>
-<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC tlaBgGNC">           4 :     const bool makeSoloists = !isSelectionSoloist();</span></span>
-<span id="L469"><span class="lineNum">     469</span>              : </span>
-<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">           9 :     for (int row : instrumentRows) {</span></span>
-<span id="L471"><span class="lineNum">     471</span> <span class="tlaGNC">           5 :         m_instruments[row].isSoloist = makeSoloists;</span></span>
-<span id="L472"><span class="lineNum">     472</span>              :     }</span>
-<span id="L473"><span class="lineNum">     473</span>              : </span>
-<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">           4 :     InstrumentList reorderedInstruments = m_instruments;</span></span>
-<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">           4 :     InstrumentList movedInstruments;</span></span>
-<span id="L476"><span class="lineNum">     476</span>              : </span>
-<span id="L477"><span class="lineNum">     477</span>              :     // Soloists are sorted separately, but a group's instruments stay in their group</span>
-<span id="L478"><span class="lineNum">     478</span> <span class="tlaGNC">           9 :     for (int row : instrumentRows) {</span></span>
-<span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">           5 :         const InstrumentItem&amp; instrument = m_instruments.at(row);</span></span>
-<span id="L480"><span class="lineNum">     480</span> <span class="tlaGNC">           5 :         if (instrument.isGroupMember()) {</span></span>
-<span id="L481"><span class="lineNum">     481</span> <span class="tlaGNC">           2 :             emit dataChanged(index(row), index(row), { RoleIsSoloist });</span></span>
-<span id="L482"><span class="lineNum">     482</span> <span class="tlaGNC">           2 :             continue;</span></span>
-<span id="L483"><span class="lineNum">     483</span>              :         }</span>
-<span id="L484"><span class="lineNum">     484</span>              : </span>
-<span id="L485"><span class="lineNum">     485</span> <span class="tlaGNC">           3 :         movedInstruments &lt;&lt; instrument;</span></span>
-<span id="L486"><span class="lineNum">     486</span>              :     }</span>
-<span id="L487"><span class="lineNum">     487</span>              : </span>
-<span id="L488"><span class="lineNum">     488</span> <span class="tlaGNC">           4 :     reorderedInstruments.removeIf([&amp;movedInstruments](const InstrumentItem&amp; item) {</span></span>
-<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">          10 :         return std::any_of(movedInstruments.cbegin(), movedInstruments.cend(), [&amp;item](const InstrumentItem&amp; moved) {</span></span>
-<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">           7 :             return moved.id == item.id;</span></span>
-<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">          10 :         });</span></span>
-<span id="L492"><span class="lineNum">     492</span>              :     });</span>
-<span id="L493"><span class="lineNum">     493</span>              : </span>
-<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">           7 :     for (const InstrumentItem&amp; instrument : movedInstruments) {</span></span>
-<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">           3 :         insertInstrument(reorderedInstruments, instrument);</span></span>
-<span id="L496"><span class="lineNum">     496</span>              :     }</span>
-<span id="L497"><span class="lineNum">     497</span>              : </span>
-<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">           4 :     int firstRow = -1;</span></span>
-<span id="L499"><span class="lineNum">     499</span>              : </span>
-<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">           4 :     if (!movedInstruments.isEmpty()) {</span></span>
-<span id="L501"><span class="lineNum">     501</span>              :         // Kept, so that the selection can be toggled back</span>
-<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">           2 :         setInstruments(reorderedInstruments, true);</span></span>
-<span id="L503"><span class="lineNum">     503</span>              : </span>
-<span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">           2 :         const QList&lt;int&gt; rows = m_selection-&gt;selectedRows();</span></span>
-<span id="L505"><span class="lineNum">     505</span> <span class="tlaGNC">           2 :         firstRow = *std::min_element(rows.cbegin(), rows.cend());</span></span>
-<span id="L506"><span class="lineNum">     506</span> <span class="tlaGNC">           2 :     }</span></span>
-<span id="L507"><span class="lineNum">     507</span>              : </span>
-<span id="L508"><span class="lineNum">     508</span> <span class="tlaGNC">           4 :     verifyScoreOrder();</span></span>
-<span id="L509"><span class="lineNum">     509</span>              : </span>
-<span id="L510"><span class="lineNum">     510</span> <span class="tlaGNC">           4 :     emit isSelectionSoloistChanged();</span></span>
-<span id="L511"><span class="lineNum">     511</span>              : </span>
-<span id="L512"><span class="lineNum">     512</span> <span class="tlaGNC">           4 :     return firstRow;</span></span>
-<span id="L513"><span class="lineNum">     513</span> <span class="tlaGNC">           4 : }</span></span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC tlaBgGNC">           3 :     const std::vector&lt;RowRange&gt; selected = selectedBlocks();</span></span>
+<span id="L418"><span class="lineNum">     418</span>              : </span>
+<span id="L419"><span class="lineNum">     419</span>              :     // Gathered, in order, below the block below the last one</span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">           3 :     int destinationRow = blockLast(selected.back().last + 1);</span></span>
+<span id="L421"><span class="lineNum">     421</span>              : </span>
+<span id="L422"><span class="lineNum">     422</span>              :     // From the bottom up: moving a block down doesn't shift the selected blocks above it</span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">           7 :     for (auto it = selected.crbegin(); it != selected.crend(); ++it) {</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">           4 :         if (it-&gt;last != destinationRow) {</span></span>
+<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">           4 :             moveBlock(*it, destinationRow);</span></span>
+<span id="L426"><span class="lineNum">     426</span>              :         }</span>
+<span id="L427"><span class="lineNum">     427</span>              : </span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">           4 :         destinationRow -= it-&gt;count();</span></span>
+<span id="L429"><span class="lineNum">     429</span>              :     }</span>
+<span id="L430"><span class="lineNum">     430</span>              : </span>
+<span id="L431"><span class="lineNum">     431</span> <span class="tlaGNC">           3 :     updateMovingAvailability();</span></span>
+<span id="L432"><span class="lineNum">     432</span> <span class="tlaGNC">           3 :     verifyScoreOrder();</span></span>
+<span id="L433"><span class="lineNum">     433</span> <span class="tlaGNC">           3 : }</span></span>
+<span id="L434"><span class="lineNum">     434</span>              : </span>
+<span id="L435"><span class="lineNum">     435</span> <span class="tlaGNC">           7 : void InstrumentsOnScoreListModel::removeSelection()</span></span>
+<span id="L436"><span class="lineNum">     436</span>              : {</span>
+<span id="L437"><span class="lineNum">     437</span> <span class="tlaGNC">           7 :     if (!hasSelection()) {</span></span>
+<span id="L438"><span class="lineNum">     438</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
+<span id="L439"><span class="lineNum">     439</span>              :     }</span>
+<span id="L440"><span class="lineNum">     440</span>              : </span>
+<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC tlaBgGNC">           7 :     InstrumentList remaining;</span></span>
+<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">          21 :     for (const RowRange&amp; block : blocks(m_instruments)) {</span></span>
+<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">          14 :         bool allInstrumentsSelected = true;</span></span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">          21 :         for (int row = block.first + 1; row &lt;= block.last &amp;&amp; allInstrumentsSelected; ++row) {</span></span>
+<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">           7 :             allInstrumentsSelected = m_selection-&gt;isSelected(index(row));</span></span>
+<span id="L446"><span class="lineNum">     446</span>              :         }</span>
+<span id="L447"><span class="lineNum">     447</span>              : </span>
+<span id="L448"><span class="lineNum">     448</span>              :         // removing a group's header, or all its instruments, removes both</span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">          14 :         const bool isHeader = m_instruments.at(block.first).isSharedGroupHeader;</span></span>
+<span id="L450"><span class="lineNum">     450</span> <span class="tlaGNC">          14 :         if (isHeader &amp;&amp; (allInstrumentsSelected || m_selection-&gt;isSelected(index(block.first)))) {</span></span>
+<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">           3 :             continue;</span></span>
+<span id="L452"><span class="lineNum">     452</span>              :         }</span>
+<span id="L453"><span class="lineNum">     453</span>              : </span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">          25 :         for (int row = block.first; row &lt;= block.last; ++row) {</span></span>
+<span id="L455"><span class="lineNum">     455</span> <span class="tlaGNC">          14 :             if (!m_selection-&gt;isSelected(index(row))) {</span></span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">          10 :                 remaining &lt;&lt; m_instruments.at(row);</span></span>
+<span id="L457"><span class="lineNum">     457</span>              :             }</span>
+<span id="L458"><span class="lineNum">     458</span>              :         }</span>
+<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">           7 :     }</span></span>
+<span id="L460"><span class="lineNum">     460</span>              : </span>
+<span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">           7 :     setInstruments(remaining);</span></span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">           7 :     verifyScoreOrder();</span></span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">           7 : }</span></span>
+<span id="L464"><span class="lineNum">     464</span>              : </span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">           4 : int InstrumentsOnScoreListModel::toggleSoloistForSelection()</span></span>
+<span id="L466"><span class="lineNum">     466</span>              : {</span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">           4 :     const QList&lt;int&gt; instrumentRows = selectedInstrumentRows();</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">           4 :     if (instrumentRows.isEmpty()) {</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaUNC tlaBgUNC">           0 :         return -1;</span></span>
+<span id="L470"><span class="lineNum">     470</span>              :     }</span>
+<span id="L471"><span class="lineNum">     471</span>              : </span>
+<span id="L472"><span class="lineNum">     472</span>              :     // In a mixed selection, all of them become soloists</span>
+<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC tlaBgGNC">           4 :     const bool makeSoloists = !isSelectionSoloist();</span></span>
+<span id="L474"><span class="lineNum">     474</span>              : </span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">           9 :     for (int row : instrumentRows) {</span></span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">           5 :         m_instruments[row].isSoloist = makeSoloists;</span></span>
+<span id="L477"><span class="lineNum">     477</span>              :     }</span>
+<span id="L478"><span class="lineNum">     478</span>              : </span>
+<span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">           4 :     InstrumentList reorderedInstruments = m_instruments;</span></span>
+<span id="L480"><span class="lineNum">     480</span> <span class="tlaGNC">           4 :     InstrumentList movedInstruments;</span></span>
+<span id="L481"><span class="lineNum">     481</span>              : </span>
+<span id="L482"><span class="lineNum">     482</span>              :     // Soloists are sorted separately, but a group's instruments stay in their group</span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">           9 :     for (int row : instrumentRows) {</span></span>
+<span id="L484"><span class="lineNum">     484</span> <span class="tlaGNC">           5 :         const InstrumentItem&amp; instrument = m_instruments.at(row);</span></span>
+<span id="L485"><span class="lineNum">     485</span> <span class="tlaGNC">           5 :         if (instrument.isGroupMember()) {</span></span>
+<span id="L486"><span class="lineNum">     486</span> <span class="tlaGNC">           2 :             emit dataChanged(index(row), index(row), { RoleIsSoloist });</span></span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC">           2 :             continue;</span></span>
+<span id="L488"><span class="lineNum">     488</span>              :         }</span>
+<span id="L489"><span class="lineNum">     489</span>              : </span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">           3 :         movedInstruments &lt;&lt; instrument;</span></span>
+<span id="L491"><span class="lineNum">     491</span>              :     }</span>
+<span id="L492"><span class="lineNum">     492</span>              : </span>
+<span id="L493"><span class="lineNum">     493</span> <span class="tlaGNC">           4 :     reorderedInstruments.removeIf([&amp;movedInstruments](const InstrumentItem&amp; item) {</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">          10 :         return std::any_of(movedInstruments.cbegin(), movedInstruments.cend(), [&amp;item](const InstrumentItem&amp; moved) {</span></span>
+<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">           7 :             return moved.id == item.id;</span></span>
+<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">          10 :         });</span></span>
+<span id="L497"><span class="lineNum">     497</span>              :     });</span>
+<span id="L498"><span class="lineNum">     498</span>              : </span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">           7 :     for (const InstrumentItem&amp; instrument : movedInstruments) {</span></span>
+<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">           3 :         insertInstrument(reorderedInstruments, instrument);</span></span>
+<span id="L501"><span class="lineNum">     501</span>              :     }</span>
+<span id="L502"><span class="lineNum">     502</span>              : </span>
+<span id="L503"><span class="lineNum">     503</span> <span class="tlaGNC">           4 :     int firstRow = -1;</span></span>
+<span id="L504"><span class="lineNum">     504</span>              : </span>
+<span id="L505"><span class="lineNum">     505</span> <span class="tlaGNC">           4 :     if (!movedInstruments.isEmpty()) {</span></span>
+<span id="L506"><span class="lineNum">     506</span>              :         // Kept, so that the selection can be toggled back</span>
+<span id="L507"><span class="lineNum">     507</span> <span class="tlaGNC">           2 :         setInstruments(reorderedInstruments, true);</span></span>
+<span id="L508"><span class="lineNum">     508</span>              : </span>
+<span id="L509"><span class="lineNum">     509</span> <span class="tlaGNC">           2 :         const QList&lt;int&gt; rows = m_selection-&gt;selectedRows();</span></span>
+<span id="L510"><span class="lineNum">     510</span> <span class="tlaGNC">           2 :         firstRow = *std::min_element(rows.cbegin(), rows.cend());</span></span>
+<span id="L511"><span class="lineNum">     511</span> <span class="tlaGNC">           2 :     }</span></span>
+<span id="L512"><span class="lineNum">     512</span>              : </span>
+<span id="L513"><span class="lineNum">     513</span> <span class="tlaGNC">           4 :     verifyScoreOrder();</span></span>
 <span id="L514"><span class="lineNum">     514</span>              : </span>
-<span id="L515"><span class="lineNum">     515</span> <span class="tlaGNC">           1 : QVariant InstrumentsOnScoreListModel::currentOrder() const</span></span>
-<span id="L516"><span class="lineNum">     516</span>              : {</span>
-<span id="L517"><span class="lineNum">     517</span> <span class="tlaGNC">           1 :     const ScoreOrder&amp; order = currentScoreOrder();</span></span>
-<span id="L518"><span class="lineNum">     518</span>              : </span>
-<span id="L519"><span class="lineNum">     519</span> <span class="tlaGNC">           1 :     QVariantMap map;</span></span>
-<span id="L520"><span class="lineNum">     520</span> <span class="tlaGNC">           1 :     map[&quot;id&quot;] = order.id.toQString();</span></span>
-<span id="L521"><span class="lineNum">     521</span> <span class="tlaGNC">           1 :     map[&quot;customized&quot;] = order.customized;</span></span>
-<span id="L522"><span class="lineNum">     522</span>              : </span>
-<span id="L523"><span class="lineNum">     523</span> <span class="tlaGNC">           2 :     return map;</span></span>
-<span id="L524"><span class="lineNum">     524</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L525"><span class="lineNum">     525</span>              : </span>
-<span id="L526"><span class="lineNum">     526</span> <span class="tlaGNC">          17 : QVariantList InstrumentsOnScoreListModel::instruments() const</span></span>
-<span id="L527"><span class="lineNum">     527</span>              : {</span>
-<span id="L528"><span class="lineNum">     528</span> <span class="tlaGNC">          18 :     TRACEFUNC;</span></span>
-<span id="L529"><span class="lineNum">     529</span>              : </span>
-<span id="L530"><span class="lineNum">     530</span> <span class="tlaGNC">          17 :     QVariantList result;</span></span>
-<span id="L531"><span class="lineNum">     531</span> <span class="tlaGNC">          17 :     result.reserve(m_instruments.size() + static_cast&lt;int&gt;(m_sharedParts.size()));</span></span>
-<span id="L532"><span class="lineNum">     532</span>              : </span>
-<span id="L533"><span class="lineNum">     533</span> <span class="tlaGNC">          38 :     auto appendPart = [&amp;result](const ID&amp; partId, const QString&amp; instrumentId, bool isExistingPart, bool isSoloist,</span></span>
-<span id="L534"><span class="lineNum">     534</span>              :                                 TablatureOption tablatureOption = TablatureOption::Notation) {</span>
-<span id="L535"><span class="lineNum">     535</span> <span class="tlaGNC">          38 :         QVariantMap obj;</span></span>
-<span id="L536"><span class="lineNum">     536</span> <span class="tlaGNC">          38 :         obj[&quot;partId&quot;] = partId.toQString();</span></span>
-<span id="L537"><span class="lineNum">     537</span> <span class="tlaGNC">          38 :         obj[&quot;instrumentId&quot;] = instrumentId;</span></span>
-<span id="L538"><span class="lineNum">     538</span> <span class="tlaGNC">          38 :         obj[&quot;isExistingPart&quot;] = isExistingPart;</span></span>
-<span id="L539"><span class="lineNum">     539</span> <span class="tlaGNC">          38 :         obj[&quot;isSoloist&quot;] = isSoloist;</span></span>
-<span id="L540"><span class="lineNum">     540</span> <span class="tlaGNC">          38 :         obj[&quot;tablatureOption&quot;] = static_cast&lt;int&gt;(tablatureOption);</span></span>
-<span id="L541"><span class="lineNum">     541</span>              : </span>
-<span id="L542"><span class="lineNum">     542</span> <span class="tlaGNC">          38 :         result &lt;&lt; obj;</span></span>
-<span id="L543"><span class="lineNum">     543</span> <span class="tlaGNC">          38 :     };</span></span>
-<span id="L544"><span class="lineNum">     544</span>              : </span>
-<span id="L545"><span class="lineNum">     545</span>              :     //! NOTE Parts that aren't listed are removed from the score: shared parts are listed before their first</span>
-<span id="L546"><span class="lineNum">     546</span>              :     //! instrument, so they stay. A shared part none of whose instruments are left is removed</span>
-<span id="L547"><span class="lineNum">     547</span> <span class="tlaGNC">          17 :     std::set&lt;ID&gt; listedSharedParts;</span></span>
-<span id="L548"><span class="lineNum">     548</span>              : </span>
-<span id="L549"><span class="lineNum">     549</span> <span class="tlaGNC">          52 :     for (const InstrumentItem&amp; instrument : m_instruments) {</span></span>
-<span id="L550"><span class="lineNum">     550</span> <span class="tlaGNC">          35 :         if (instrument.isSharedGroupHeader) {</span></span>
-<span id="L551"><span class="lineNum">     551</span> <span class="tlaGNC">           4 :             continue;</span></span>
-<span id="L552"><span class="lineNum">     552</span>              :         }</span>
+<span id="L515"><span class="lineNum">     515</span> <span class="tlaGNC">           4 :     emit isSelectionSoloistChanged();</span></span>
+<span id="L516"><span class="lineNum">     516</span>              : </span>
+<span id="L517"><span class="lineNum">     517</span> <span class="tlaGNC">           4 :     return firstRow;</span></span>
+<span id="L518"><span class="lineNum">     518</span> <span class="tlaGNC">           4 : }</span></span>
+<span id="L519"><span class="lineNum">     519</span>              : </span>
+<span id="L520"><span class="lineNum">     520</span> <span class="tlaGNC">           1 : QVariant InstrumentsOnScoreListModel::currentOrder() const</span></span>
+<span id="L521"><span class="lineNum">     521</span>              : {</span>
+<span id="L522"><span class="lineNum">     522</span> <span class="tlaGNC">           1 :     const ScoreOrder&amp; order = currentScoreOrder();</span></span>
+<span id="L523"><span class="lineNum">     523</span>              : </span>
+<span id="L524"><span class="lineNum">     524</span> <span class="tlaGNC">           1 :     QVariantMap map;</span></span>
+<span id="L525"><span class="lineNum">     525</span> <span class="tlaGNC">           1 :     map[&quot;id&quot;] = order.id.toQString();</span></span>
+<span id="L526"><span class="lineNum">     526</span> <span class="tlaGNC">           1 :     map[&quot;customized&quot;] = order.customized;</span></span>
+<span id="L527"><span class="lineNum">     527</span>              : </span>
+<span id="L528"><span class="lineNum">     528</span> <span class="tlaGNC">           2 :     return map;</span></span>
+<span id="L529"><span class="lineNum">     529</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L530"><span class="lineNum">     530</span>              : </span>
+<span id="L531"><span class="lineNum">     531</span> <span class="tlaGNC">          17 : QVariantList InstrumentsOnScoreListModel::instruments() const</span></span>
+<span id="L532"><span class="lineNum">     532</span>              : {</span>
+<span id="L533"><span class="lineNum">     533</span> <span class="tlaGNC">          18 :     TRACEFUNC;</span></span>
+<span id="L534"><span class="lineNum">     534</span>              : </span>
+<span id="L535"><span class="lineNum">     535</span> <span class="tlaGNC">          17 :     QVariantList result;</span></span>
+<span id="L536"><span class="lineNum">     536</span> <span class="tlaGNC">          17 :     result.reserve(m_instruments.size() + static_cast&lt;int&gt;(m_sharedParts.size()));</span></span>
+<span id="L537"><span class="lineNum">     537</span>              : </span>
+<span id="L538"><span class="lineNum">     538</span> <span class="tlaGNC">          38 :     auto appendPart = [&amp;result](const ID&amp; partId, const QString&amp; instrumentId, bool isExistingPart, bool isSoloist,</span></span>
+<span id="L539"><span class="lineNum">     539</span>              :                                 TablatureOption tablatureOption = TablatureOption::Notation) {</span>
+<span id="L540"><span class="lineNum">     540</span> <span class="tlaGNC">          38 :         QVariantMap obj;</span></span>
+<span id="L541"><span class="lineNum">     541</span> <span class="tlaGNC">          38 :         obj[&quot;partId&quot;] = partId.toQString();</span></span>
+<span id="L542"><span class="lineNum">     542</span> <span class="tlaGNC">          38 :         obj[&quot;instrumentId&quot;] = instrumentId;</span></span>
+<span id="L543"><span class="lineNum">     543</span> <span class="tlaGNC">          38 :         obj[&quot;isExistingPart&quot;] = isExistingPart;</span></span>
+<span id="L544"><span class="lineNum">     544</span> <span class="tlaGNC">          38 :         obj[&quot;isSoloist&quot;] = isSoloist;</span></span>
+<span id="L545"><span class="lineNum">     545</span> <span class="tlaGNC">          38 :         obj[&quot;tablatureOption&quot;] = static_cast&lt;int&gt;(tablatureOption);</span></span>
+<span id="L546"><span class="lineNum">     546</span>              : </span>
+<span id="L547"><span class="lineNum">     547</span> <span class="tlaGNC">          38 :         result &lt;&lt; obj;</span></span>
+<span id="L548"><span class="lineNum">     548</span> <span class="tlaGNC">          38 :     };</span></span>
+<span id="L549"><span class="lineNum">     549</span>              : </span>
+<span id="L550"><span class="lineNum">     550</span>              :     //! NOTE Parts that aren't listed are removed from the score: shared parts are listed before their first</span>
+<span id="L551"><span class="lineNum">     551</span>              :     //! instrument, so they stay. A shared part none of whose instruments are left is removed</span>
+<span id="L552"><span class="lineNum">     552</span> <span class="tlaGNC">          17 :     std::set&lt;ID&gt; listedSharedParts;</span></span>
 <span id="L553"><span class="lineNum">     553</span>              : </span>
-<span id="L554"><span class="lineNum">     554</span> <span class="tlaGNC">          31 :         const ID&amp; sharedPartId = instrument.sharedPartId;</span></span>
-<span id="L555"><span class="lineNum">     555</span> <span class="tlaGNC">          31 :         if (sharedPartId.isValid() &amp;&amp; listedSharedParts.insert(sharedPartId).second) {</span></span>
-<span id="L556"><span class="lineNum">     556</span> <span class="tlaGNC">           7 :             if (auto it = m_sharedParts.find(sharedPartId); it != m_sharedParts.end()) {</span></span>
-<span id="L557"><span class="lineNum">     557</span> <span class="tlaGNC">           7 :                 appendPart(sharedPartId, it-&gt;second, true, false);</span></span>
-<span id="L558"><span class="lineNum">     558</span>              :             }</span>
-<span id="L559"><span class="lineNum">     559</span>              :         }</span>
-<span id="L560"><span class="lineNum">     560</span>              : </span>
-<span id="L561"><span class="lineNum">     561</span> <span class="tlaGNC">          31 :         appendPart(instrument.partId, instrument.instrumentId, instrument.isExistingPart, instrument.isSoloist,</span></span>
-<span id="L562"><span class="lineNum">     562</span> <span class="tlaGNC">          31 :                    instrument.tablatureOption);</span></span>
-<span id="L563"><span class="lineNum">     563</span>              :     }</span>
-<span id="L564"><span class="lineNum">     564</span>              : </span>
-<span id="L565"><span class="lineNum">     565</span> <span class="tlaGNC">          17 :     return result;</span></span>
-<span id="L566"><span class="lineNum">     566</span> <span class="tlaGNC">          17 : }</span></span>
-<span id="L567"><span class="lineNum">     567</span>              : </span>
-<span id="L568"><span class="lineNum">     568</span> <span class="tlaGNC">           4 : bool InstrumentsOnScoreListModel::isSharedGroupSelected(const QString&amp; sharedGroupId) const</span></span>
-<span id="L569"><span class="lineNum">     569</span>              : {</span>
-<span id="L570"><span class="lineNum">     570</span> <span class="tlaGNC">           4 :     if (!m_showsSharedGroups || sharedGroupId.isEmpty()) {</span></span>
-<span id="L571"><span class="lineNum">     571</span> <span class="tlaUNC tlaBgUNC">           0 :         return false;</span></span>
-<span id="L572"><span class="lineNum">     572</span>              :     }</span>
-<span id="L573"><span class="lineNum">     573</span>              : </span>
-<span id="L574"><span class="lineNum">     574</span> <span class="tlaGNC tlaBgGNC">           4 :     const ID groupId(sharedGroupId);</span></span>
-<span id="L575"><span class="lineNum">     575</span>              : </span>
-<span id="L576"><span class="lineNum">     576</span> <span class="tlaGNC">           7 :     for (int row = 0; row &lt; m_instruments.size(); ++row) {</span></span>
-<span id="L577"><span class="lineNum">     577</span> <span class="tlaGNC">           7 :         const InstrumentItem&amp; instrument = m_instruments.at(row);</span></span>
-<span id="L578"><span class="lineNum">     578</span> <span class="tlaGNC">           7 :         if (instrument.isSharedGroupHeader &amp;&amp; instrument.sharedPartId == groupId) {</span></span>
-<span id="L579"><span class="lineNum">     579</span> <span class="tlaGNC">           4 :             return m_selection-&gt;isSelected(index(row));</span></span>
-<span id="L580"><span class="lineNum">     580</span>              :         }</span>
-<span id="L581"><span class="lineNum">     581</span>              :     }</span>
-<span id="L582"><span class="lineNum">     582</span>              : </span>
-<span id="L583"><span class="lineNum">     583</span> <span class="tlaUNC tlaBgUNC">           0 :     return false;</span></span>
-<span id="L584"><span class="lineNum">     584</span>              : }</span>
-<span id="L585"><span class="lineNum">     585</span>              : </span>
-<span id="L586"><span class="lineNum">     586</span> <span class="tlaGNC tlaBgGNC">           3 : void InstrumentsOnScoreListModel::setCurrentOrderIndex(int index)</span></span>
-<span id="L587"><span class="lineNum">     587</span>              : {</span>
-<span id="L588"><span class="lineNum">     588</span> <span class="tlaGNC">           3 :     if (m_currentOrderIndex == index) {</span></span>
-<span id="L589"><span class="lineNum">     589</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
-<span id="L590"><span class="lineNum">     590</span>              :     }</span>
-<span id="L591"><span class="lineNum">     591</span>              : </span>
-<span id="L592"><span class="lineNum">     592</span> <span class="tlaGNC tlaBgGNC">           3 :     doSetCurrentOrderIndex(index);</span></span>
-<span id="L593"><span class="lineNum">     593</span> <span class="tlaGNC">           3 :     updateInstrumentsOrder();</span></span>
-<span id="L594"><span class="lineNum">     594</span>              : }</span>
-<span id="L595"><span class="lineNum">     595</span>              : </span>
-<span id="L596"><span class="lineNum">     596</span> <span class="tlaGNC">          58 : void InstrumentsOnScoreListModel::doSetCurrentOrderIndex(int index)</span></span>
-<span id="L597"><span class="lineNum">     597</span>              : {</span>
-<span id="L598"><span class="lineNum">     598</span> <span class="tlaGNC">          58 :     m_currentOrderIndex = index;</span></span>
-<span id="L599"><span class="lineNum">     599</span>              : </span>
-<span id="L600"><span class="lineNum">     600</span> <span class="tlaGNC">          58 :     emit currentOrderChanged();</span></span>
-<span id="L601"><span class="lineNum">     601</span> <span class="tlaGNC">          58 : }</span></span>
-<span id="L602"><span class="lineNum">     602</span>              : </span>
-<span id="L603"><span class="lineNum">     603</span> <span class="tlaGNC">          12 : QList&lt;int&gt; InstrumentsOnScoreListModel::selectedInstrumentRows() const</span></span>
-<span id="L604"><span class="lineNum">     604</span>              : {</span>
-<span id="L605"><span class="lineNum">     605</span> <span class="tlaGNC">          12 :     QList&lt;int&gt; rows = m_selection-&gt;selectedRows();</span></span>
-<span id="L606"><span class="lineNum">     606</span> <span class="tlaGNC">          12 :     std::sort(rows.begin(), rows.end());</span></span>
+<span id="L554"><span class="lineNum">     554</span> <span class="tlaGNC">          52 :     for (const InstrumentItem&amp; instrument : m_instruments) {</span></span>
+<span id="L555"><span class="lineNum">     555</span> <span class="tlaGNC">          35 :         if (instrument.isSharedGroupHeader) {</span></span>
+<span id="L556"><span class="lineNum">     556</span> <span class="tlaGNC">           4 :             continue;</span></span>
+<span id="L557"><span class="lineNum">     557</span>              :         }</span>
+<span id="L558"><span class="lineNum">     558</span>              : </span>
+<span id="L559"><span class="lineNum">     559</span> <span class="tlaGNC">          31 :         const ID&amp; sharedPartId = instrument.sharedPartId;</span></span>
+<span id="L560"><span class="lineNum">     560</span> <span class="tlaGNC">          31 :         if (sharedPartId.isValid() &amp;&amp; listedSharedParts.insert(sharedPartId).second) {</span></span>
+<span id="L561"><span class="lineNum">     561</span> <span class="tlaGNC">           7 :             if (auto it = m_sharedParts.find(sharedPartId); it != m_sharedParts.end()) {</span></span>
+<span id="L562"><span class="lineNum">     562</span> <span class="tlaGNC">           7 :                 appendPart(sharedPartId, it-&gt;second, true, false);</span></span>
+<span id="L563"><span class="lineNum">     563</span>              :             }</span>
+<span id="L564"><span class="lineNum">     564</span>              :         }</span>
+<span id="L565"><span class="lineNum">     565</span>              : </span>
+<span id="L566"><span class="lineNum">     566</span> <span class="tlaGNC">          31 :         appendPart(instrument.partId, instrument.instrumentId, instrument.isExistingPart, instrument.isSoloist,</span></span>
+<span id="L567"><span class="lineNum">     567</span> <span class="tlaGNC">          31 :                    instrument.tablatureOption);</span></span>
+<span id="L568"><span class="lineNum">     568</span>              :     }</span>
+<span id="L569"><span class="lineNum">     569</span>              : </span>
+<span id="L570"><span class="lineNum">     570</span> <span class="tlaGNC">          17 :     return result;</span></span>
+<span id="L571"><span class="lineNum">     571</span> <span class="tlaGNC">          17 : }</span></span>
+<span id="L572"><span class="lineNum">     572</span>              : </span>
+<span id="L573"><span class="lineNum">     573</span> <span class="tlaGNC">           4 : bool InstrumentsOnScoreListModel::isSharedGroupSelected(const QString&amp; sharedGroupId) const</span></span>
+<span id="L574"><span class="lineNum">     574</span>              : {</span>
+<span id="L575"><span class="lineNum">     575</span> <span class="tlaGNC">           4 :     if (!m_showsSharedGroups || sharedGroupId.isEmpty()) {</span></span>
+<span id="L576"><span class="lineNum">     576</span> <span class="tlaUNC tlaBgUNC">           0 :         return false;</span></span>
+<span id="L577"><span class="lineNum">     577</span>              :     }</span>
+<span id="L578"><span class="lineNum">     578</span>              : </span>
+<span id="L579"><span class="lineNum">     579</span> <span class="tlaGNC tlaBgGNC">           4 :     const ID groupId(sharedGroupId);</span></span>
+<span id="L580"><span class="lineNum">     580</span>              : </span>
+<span id="L581"><span class="lineNum">     581</span> <span class="tlaGNC">           7 :     for (int row = 0; row &lt; m_instruments.size(); ++row) {</span></span>
+<span id="L582"><span class="lineNum">     582</span> <span class="tlaGNC">           7 :         const InstrumentItem&amp; instrument = m_instruments.at(row);</span></span>
+<span id="L583"><span class="lineNum">     583</span> <span class="tlaGNC">           7 :         if (instrument.isSharedGroupHeader &amp;&amp; instrument.sharedPartId == groupId) {</span></span>
+<span id="L584"><span class="lineNum">     584</span> <span class="tlaGNC">           4 :             return m_selection-&gt;isSelected(index(row));</span></span>
+<span id="L585"><span class="lineNum">     585</span>              :         }</span>
+<span id="L586"><span class="lineNum">     586</span>              :     }</span>
+<span id="L587"><span class="lineNum">     587</span>              : </span>
+<span id="L588"><span class="lineNum">     588</span> <span class="tlaUNC tlaBgUNC">           0 :     return false;</span></span>
+<span id="L589"><span class="lineNum">     589</span>              : }</span>
+<span id="L590"><span class="lineNum">     590</span>              : </span>
+<span id="L591"><span class="lineNum">     591</span> <span class="tlaGNC tlaBgGNC">           3 : void InstrumentsOnScoreListModel::setCurrentOrderIndex(int index)</span></span>
+<span id="L592"><span class="lineNum">     592</span>              : {</span>
+<span id="L593"><span class="lineNum">     593</span> <span class="tlaGNC">           3 :     if (m_currentOrderIndex == index) {</span></span>
+<span id="L594"><span class="lineNum">     594</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
+<span id="L595"><span class="lineNum">     595</span>              :     }</span>
+<span id="L596"><span class="lineNum">     596</span>              : </span>
+<span id="L597"><span class="lineNum">     597</span> <span class="tlaGNC tlaBgGNC">           3 :     doSetCurrentOrderIndex(index);</span></span>
+<span id="L598"><span class="lineNum">     598</span> <span class="tlaGNC">           3 :     updateInstrumentsOrder();</span></span>
+<span id="L599"><span class="lineNum">     599</span>              : }</span>
+<span id="L600"><span class="lineNum">     600</span>              : </span>
+<span id="L601"><span class="lineNum">     601</span> <span class="tlaGNC">          58 : void InstrumentsOnScoreListModel::doSetCurrentOrderIndex(int index)</span></span>
+<span id="L602"><span class="lineNum">     602</span>              : {</span>
+<span id="L603"><span class="lineNum">     603</span> <span class="tlaGNC">          58 :     m_currentOrderIndex = index;</span></span>
+<span id="L604"><span class="lineNum">     604</span>              : </span>
+<span id="L605"><span class="lineNum">     605</span> <span class="tlaGNC">          58 :     emit currentOrderChanged();</span></span>
+<span id="L606"><span class="lineNum">     606</span> <span class="tlaGNC">          58 : }</span></span>
 <span id="L607"><span class="lineNum">     607</span>              : </span>
-<span id="L608"><span class="lineNum">     608</span>              :     // Groups themselves can't be soloists (their instruments can)</span>
-<span id="L609"><span class="lineNum">     609</span> <span class="tlaGNC">          12 :     rows.removeIf([this](int row) {</span></span>
-<span id="L610"><span class="lineNum">     610</span> <span class="tlaGNC">          17 :         return m_instruments.at(row).isSharedGroupHeader;</span></span>
-<span id="L611"><span class="lineNum">     611</span>              :     });</span>
+<span id="L608"><span class="lineNum">     608</span> <span class="tlaGNC">          12 : QList&lt;int&gt; InstrumentsOnScoreListModel::selectedInstrumentRows() const</span></span>
+<span id="L609"><span class="lineNum">     609</span>              : {</span>
+<span id="L610"><span class="lineNum">     610</span> <span class="tlaGNC">          12 :     QList&lt;int&gt; rows = m_selection-&gt;selectedRows();</span></span>
+<span id="L611"><span class="lineNum">     611</span> <span class="tlaGNC">          12 :     std::sort(rows.begin(), rows.end());</span></span>
 <span id="L612"><span class="lineNum">     612</span>              : </span>
-<span id="L613"><span class="lineNum">     613</span> <span class="tlaGNC">          12 :     return rows;</span></span>
-<span id="L614"><span class="lineNum">     614</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
-<span id="L615"><span class="lineNum">     615</span>              : </span>
-<span id="L616"><span class="lineNum">     616</span> <span class="tlaGNC tlaBgGNC">           6 : InstrumentsOnScoreListModel::SharedGroupRole InstrumentsOnScoreListModel::sharedGroupRole(int row) const</span></span>
-<span id="L617"><span class="lineNum">     617</span>              : {</span>
-<span id="L618"><span class="lineNum">     618</span> <span class="tlaGNC">           6 :     if (!m_showsSharedGroups) {</span></span>
-<span id="L619"><span class="lineNum">     619</span> <span class="tlaGNC">           2 :         return NotInGroup;</span></span>
-<span id="L620"><span class="lineNum">     620</span>              :     }</span>
-<span id="L621"><span class="lineNum">     621</span>              : </span>
-<span id="L622"><span class="lineNum">     622</span> <span class="tlaGNC">           4 :     const InstrumentItem&amp; instrument = m_instruments.at(row);</span></span>
-<span id="L623"><span class="lineNum">     623</span> <span class="tlaGNC">           4 :     if (!instrument.sharedPartId.isValid()) {</span></span>
-<span id="L624"><span class="lineNum">     624</span> <span class="tlaGNC">           1 :         return NotInGroup;</span></span>
+<span id="L613"><span class="lineNum">     613</span>              :     // Groups themselves can't be soloists (their instruments can)</span>
+<span id="L614"><span class="lineNum">     614</span> <span class="tlaGNC">          12 :     rows.removeIf([this](int row) {</span></span>
+<span id="L615"><span class="lineNum">     615</span> <span class="tlaGNC">          17 :         return m_instruments.at(row).isSharedGroupHeader;</span></span>
+<span id="L616"><span class="lineNum">     616</span>              :     });</span>
+<span id="L617"><span class="lineNum">     617</span>              : </span>
+<span id="L618"><span class="lineNum">     618</span> <span class="tlaGNC">          12 :     return rows;</span></span>
+<span id="L619"><span class="lineNum">     619</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
+<span id="L620"><span class="lineNum">     620</span>              : </span>
+<span id="L621"><span class="lineNum">     621</span> <span class="tlaGNC tlaBgGNC">           6 : InstrumentsOnScoreListModel::SharedGroupRole InstrumentsOnScoreListModel::sharedGroupRole(int row) const</span></span>
+<span id="L622"><span class="lineNum">     622</span>              : {</span>
+<span id="L623"><span class="lineNum">     623</span> <span class="tlaGNC">           6 :     if (!m_showsSharedGroups) {</span></span>
+<span id="L624"><span class="lineNum">     624</span> <span class="tlaGNC">           2 :         return NotInGroup;</span></span>
 <span id="L625"><span class="lineNum">     625</span>              :     }</span>
 <span id="L626"><span class="lineNum">     626</span>              : </span>
-<span id="L627"><span class="lineNum">     627</span> <span class="tlaGNC">           3 :     if (instrument.isSharedGroupHeader) {</span></span>
-<span id="L628"><span class="lineNum">     628</span> <span class="tlaGNC">           1 :         return GroupHeader;</span></span>
-<span id="L629"><span class="lineNum">     629</span>              :     }</span>
-<span id="L630"><span class="lineNum">     630</span>              : </span>
-<span id="L631"><span class="lineNum">     631</span> <span class="tlaGNC">           2 :     const bool nextIsMember = row + 1 &lt; m_instruments.size() &amp;&amp; m_instruments.at(row + 1).isInGroupOf(instrument);</span></span>
-<span id="L632"><span class="lineNum">     632</span>              : </span>
-<span id="L633"><span class="lineNum">     633</span> <span class="tlaGNC">           2 :     return nextIsMember ? GroupMember : GroupLastMember;</span></span>
-<span id="L634"><span class="lineNum">     634</span>              : }</span>
+<span id="L627"><span class="lineNum">     627</span> <span class="tlaGNC">           4 :     const InstrumentItem&amp; instrument = m_instruments.at(row);</span></span>
+<span id="L628"><span class="lineNum">     628</span> <span class="tlaGNC">           4 :     if (!instrument.sharedPartId.isValid()) {</span></span>
+<span id="L629"><span class="lineNum">     629</span> <span class="tlaGNC">           1 :         return NotInGroup;</span></span>
+<span id="L630"><span class="lineNum">     630</span>              :     }</span>
+<span id="L631"><span class="lineNum">     631</span>              : </span>
+<span id="L632"><span class="lineNum">     632</span> <span class="tlaGNC">           3 :     if (instrument.isSharedGroupHeader) {</span></span>
+<span id="L633"><span class="lineNum">     633</span> <span class="tlaGNC">           1 :         return GroupHeader;</span></span>
+<span id="L634"><span class="lineNum">     634</span>              :     }</span>
 <span id="L635"><span class="lineNum">     635</span>              : </span>
-<span id="L636"><span class="lineNum">     636</span> <span class="tlaGNC">          59 : std::vector&lt;InstrumentsOnScoreListModel::RowRange&gt; InstrumentsOnScoreListModel::blocks(const InstrumentList&amp; instruments) const</span></span>
-<span id="L637"><span class="lineNum">     637</span>              : {</span>
-<span id="L638"><span class="lineNum">     638</span>              :     // a group's header (sharing on only) with its instruments, or a single row</span>
-<span id="L639"><span class="lineNum">     639</span> <span class="tlaGNC">          59 :     std::vector&lt;RowRange&gt; result;</span></span>
+<span id="L636"><span class="lineNum">     636</span> <span class="tlaGNC">           2 :     const bool nextIsMember = row + 1 &lt; m_instruments.size() &amp;&amp; m_instruments.at(row + 1).isInGroupOf(instrument);</span></span>
+<span id="L637"><span class="lineNum">     637</span>              : </span>
+<span id="L638"><span class="lineNum">     638</span> <span class="tlaGNC">           2 :     return nextIsMember ? GroupMember : GroupLastMember;</span></span>
+<span id="L639"><span class="lineNum">     639</span>              : }</span>
 <span id="L640"><span class="lineNum">     640</span>              : </span>
-<span id="L641"><span class="lineNum">     641</span> <span class="tlaGNC">         234 :     for (int row = 0; row &lt; instruments.size(); ++row) {</span></span>
-<span id="L642"><span class="lineNum">     642</span> <span class="tlaGNC">         175 :         const bool continuesGroup = !result.empty() &amp;&amp; instruments.at(row).isInGroupOf(instruments.at(result.back().first));</span></span>
-<span id="L643"><span class="lineNum">     643</span>              : </span>
-<span id="L644"><span class="lineNum">     644</span> <span class="tlaGNC">         175 :         if (continuesGroup) {</span></span>
-<span id="L645"><span class="lineNum">     645</span> <span class="tlaGNC">          48 :             result.back().last = row;</span></span>
-<span id="L646"><span class="lineNum">     646</span>              :         } else {</span>
-<span id="L647"><span class="lineNum">     647</span> <span class="tlaGNC">         127 :             result.push_back({ row, row });</span></span>
-<span id="L648"><span class="lineNum">     648</span>              :         }</span>
-<span id="L649"><span class="lineNum">     649</span>              :     }</span>
-<span id="L650"><span class="lineNum">     650</span>              : </span>
-<span id="L651"><span class="lineNum">     651</span> <span class="tlaGNC">          59 :     return result;</span></span>
-<span id="L652"><span class="lineNum">     652</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
-<span id="L653"><span class="lineNum">     653</span>              : </span>
-<span id="L654"><span class="lineNum">     654</span> <span class="tlaGNC tlaBgGNC">          76 : int InstrumentsOnScoreListModel::blockFirst(int row) const</span></span>
-<span id="L655"><span class="lineNum">     655</span>              : {</span>
-<span id="L656"><span class="lineNum">     656</span> <span class="tlaGNC">          98 :     while (row &gt; 0 &amp;&amp; m_instruments.at(row).isInGroupOf(m_instruments.at(row - 1))) {</span></span>
-<span id="L657"><span class="lineNum">     657</span> <span class="tlaGNC">          22 :         --row;</span></span>
-<span id="L658"><span class="lineNum">     658</span>              :     }</span>
-<span id="L659"><span class="lineNum">     659</span>              : </span>
-<span id="L660"><span class="lineNum">     660</span> <span class="tlaGNC">          76 :     return row;</span></span>
-<span id="L661"><span class="lineNum">     661</span>              : }</span>
-<span id="L662"><span class="lineNum">     662</span>              : </span>
-<span id="L663"><span class="lineNum">     663</span> <span class="tlaGNC">          37 : int InstrumentsOnScoreListModel::blockLast(int row) const</span></span>
-<span id="L664"><span class="lineNum">     664</span>              : {</span>
-<span id="L665"><span class="lineNum">     665</span> <span class="tlaGNC">          37 :     const int first = blockFirst(row);</span></span>
-<span id="L666"><span class="lineNum">     666</span> <span class="tlaGNC">          52 :     while (row + 1 &lt; m_instruments.size() &amp;&amp; m_instruments.at(row + 1).isInGroupOf(m_instruments.at(first))) {</span></span>
-<span id="L667"><span class="lineNum">     667</span> <span class="tlaGNC">          15 :         ++row;</span></span>
-<span id="L668"><span class="lineNum">     668</span>              :     }</span>
-<span id="L669"><span class="lineNum">     669</span>              : </span>
-<span id="L670"><span class="lineNum">     670</span> <span class="tlaGNC">          37 :     return row;</span></span>
-<span id="L671"><span class="lineNum">     671</span>              : }</span>
-<span id="L672"><span class="lineNum">     672</span>              : </span>
-<span id="L673"><span class="lineNum">     673</span> <span class="tlaGNC">          90 : int InstrumentsOnScoreListModel::sortingIndex(const InstrumentList&amp; instruments, const RowRange&amp; block) const</span></span>
-<span id="L674"><span class="lineNum">     674</span>              : {</span>
-<span id="L675"><span class="lineNum">     675</span>              :     // a group is sorted by its first instrument, not its header</span>
-<span id="L676"><span class="lineNum">     676</span> <span class="tlaGNC">          90 :     const int row = instruments.at(block.first).isSharedGroupHeader &amp;&amp; block.count() &gt; 1 ? block.first + 1 : block.first;</span></span>
-<span id="L677"><span class="lineNum">     677</span> <span class="tlaGNC">          90 :     const InstrumentItem&amp; instrument = instruments.at(row);</span></span>
-<span id="L678"><span class="lineNum">     678</span>              : </span>
-<span id="L679"><span class="lineNum">     679</span> <span class="tlaGNC">          90 :     return currentScoreOrder().instrumentSortingIndex(instrument.instrumentId, instrument.isSoloist);</span></span>
-<span id="L680"><span class="lineNum">     680</span>              : }</span>
-<span id="L681"><span class="lineNum">     681</span>              : </span>
-<span id="L682"><span class="lineNum">     682</span> <span class="tlaGNC">           8 : std::vector&lt;InstrumentsOnScoreListModel::RowRange&gt; InstrumentsOnScoreListModel::selectedBlocks() const</span></span>
-<span id="L683"><span class="lineNum">     683</span>              : {</span>
-<span id="L684"><span class="lineNum">     684</span>              :     // A selected header, or (group not shown) instrument, brings the whole group</span>
-<span id="L685"><span class="lineNum">     685</span> <span class="tlaGNC">           8 :     std::vector&lt;RowRange&gt; result;</span></span>
-<span id="L686"><span class="lineNum">     686</span> <span class="tlaGNC">          31 :     for (const RowRange&amp; block : blocks(m_instruments)) {</span></span>
-<span id="L687"><span class="lineNum">     687</span> <span class="tlaGNC">          23 :         bool isBlockSelected = false;</span></span>
-<span id="L688"><span class="lineNum">     688</span> <span class="tlaGNC">          51 :         for (int row = block.first; row &lt;= block.last &amp;&amp; !isBlockSelected; ++row) {</span></span>
-<span id="L689"><span class="lineNum">     689</span> <span class="tlaGNC">          28 :             isBlockSelected = m_selection-&gt;isSelected(index(row));</span></span>
-<span id="L690"><span class="lineNum">     690</span>              :         }</span>
-<span id="L691"><span class="lineNum">     691</span>              : </span>
-<span id="L692"><span class="lineNum">     692</span> <span class="tlaGNC">          23 :         if (isBlockSelected) {</span></span>
-<span id="L693"><span class="lineNum">     693</span> <span class="tlaGNC">          11 :             result.push_back(block);</span></span>
-<span id="L694"><span class="lineNum">     694</span>              :         }</span>
-<span id="L695"><span class="lineNum">     695</span> <span class="tlaGNC">           8 :     }</span></span>
+<span id="L641"><span class="lineNum">     641</span> <span class="tlaGNC">          59 : std::vector&lt;InstrumentsOnScoreListModel::RowRange&gt; InstrumentsOnScoreListModel::blocks(const InstrumentList&amp; instruments) const</span></span>
+<span id="L642"><span class="lineNum">     642</span>              : {</span>
+<span id="L643"><span class="lineNum">     643</span>              :     // a group's header (sharing on only) with its instruments, or a single row</span>
+<span id="L644"><span class="lineNum">     644</span> <span class="tlaGNC">          59 :     std::vector&lt;RowRange&gt; result;</span></span>
+<span id="L645"><span class="lineNum">     645</span>              : </span>
+<span id="L646"><span class="lineNum">     646</span> <span class="tlaGNC">         234 :     for (int row = 0; row &lt; instruments.size(); ++row) {</span></span>
+<span id="L647"><span class="lineNum">     647</span> <span class="tlaGNC">         175 :         const bool continuesGroup = !result.empty() &amp;&amp; instruments.at(row).isInGroupOf(instruments.at(result.back().first));</span></span>
+<span id="L648"><span class="lineNum">     648</span>              : </span>
+<span id="L649"><span class="lineNum">     649</span> <span class="tlaGNC">         175 :         if (continuesGroup) {</span></span>
+<span id="L650"><span class="lineNum">     650</span> <span class="tlaGNC">          48 :             result.back().last = row;</span></span>
+<span id="L651"><span class="lineNum">     651</span>              :         } else {</span>
+<span id="L652"><span class="lineNum">     652</span> <span class="tlaGNC">         127 :             result.push_back({ row, row });</span></span>
+<span id="L653"><span class="lineNum">     653</span>              :         }</span>
+<span id="L654"><span class="lineNum">     654</span>              :     }</span>
+<span id="L655"><span class="lineNum">     655</span>              : </span>
+<span id="L656"><span class="lineNum">     656</span> <span class="tlaGNC">          59 :     return result;</span></span>
+<span id="L657"><span class="lineNum">     657</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
+<span id="L658"><span class="lineNum">     658</span>              : </span>
+<span id="L659"><span class="lineNum">     659</span> <span class="tlaGNC tlaBgGNC">          76 : int InstrumentsOnScoreListModel::blockFirst(int row) const</span></span>
+<span id="L660"><span class="lineNum">     660</span>              : {</span>
+<span id="L661"><span class="lineNum">     661</span> <span class="tlaGNC">          98 :     while (row &gt; 0 &amp;&amp; m_instruments.at(row).isInGroupOf(m_instruments.at(row - 1))) {</span></span>
+<span id="L662"><span class="lineNum">     662</span> <span class="tlaGNC">          22 :         --row;</span></span>
+<span id="L663"><span class="lineNum">     663</span>              :     }</span>
+<span id="L664"><span class="lineNum">     664</span>              : </span>
+<span id="L665"><span class="lineNum">     665</span> <span class="tlaGNC">          76 :     return row;</span></span>
+<span id="L666"><span class="lineNum">     666</span>              : }</span>
+<span id="L667"><span class="lineNum">     667</span>              : </span>
+<span id="L668"><span class="lineNum">     668</span> <span class="tlaGNC">          37 : int InstrumentsOnScoreListModel::blockLast(int row) const</span></span>
+<span id="L669"><span class="lineNum">     669</span>              : {</span>
+<span id="L670"><span class="lineNum">     670</span> <span class="tlaGNC">          37 :     const int first = blockFirst(row);</span></span>
+<span id="L671"><span class="lineNum">     671</span> <span class="tlaGNC">          52 :     while (row + 1 &lt; m_instruments.size() &amp;&amp; m_instruments.at(row + 1).isInGroupOf(m_instruments.at(first))) {</span></span>
+<span id="L672"><span class="lineNum">     672</span> <span class="tlaGNC">          15 :         ++row;</span></span>
+<span id="L673"><span class="lineNum">     673</span>              :     }</span>
+<span id="L674"><span class="lineNum">     674</span>              : </span>
+<span id="L675"><span class="lineNum">     675</span> <span class="tlaGNC">          37 :     return row;</span></span>
+<span id="L676"><span class="lineNum">     676</span>              : }</span>
+<span id="L677"><span class="lineNum">     677</span>              : </span>
+<span id="L678"><span class="lineNum">     678</span> <span class="tlaGNC">          90 : int InstrumentsOnScoreListModel::sortingIndex(const InstrumentList&amp; instruments, const RowRange&amp; block) const</span></span>
+<span id="L679"><span class="lineNum">     679</span>              : {</span>
+<span id="L680"><span class="lineNum">     680</span>              :     // a group is sorted by its first instrument, not its header</span>
+<span id="L681"><span class="lineNum">     681</span> <span class="tlaGNC">          90 :     const int row = instruments.at(block.first).isSharedGroupHeader &amp;&amp; block.count() &gt; 1 ? block.first + 1 : block.first;</span></span>
+<span id="L682"><span class="lineNum">     682</span> <span class="tlaGNC">          90 :     const InstrumentItem&amp; instrument = instruments.at(row);</span></span>
+<span id="L683"><span class="lineNum">     683</span>              : </span>
+<span id="L684"><span class="lineNum">     684</span> <span class="tlaGNC">          90 :     return currentScoreOrder().instrumentSortingIndex(instrument.instrumentId, instrument.isSoloist);</span></span>
+<span id="L685"><span class="lineNum">     685</span>              : }</span>
+<span id="L686"><span class="lineNum">     686</span>              : </span>
+<span id="L687"><span class="lineNum">     687</span> <span class="tlaGNC">           8 : std::vector&lt;InstrumentsOnScoreListModel::RowRange&gt; InstrumentsOnScoreListModel::selectedBlocks() const</span></span>
+<span id="L688"><span class="lineNum">     688</span>              : {</span>
+<span id="L689"><span class="lineNum">     689</span>              :     // A selected header, or (group not shown) instrument, brings the whole group</span>
+<span id="L690"><span class="lineNum">     690</span> <span class="tlaGNC">           8 :     std::vector&lt;RowRange&gt; result;</span></span>
+<span id="L691"><span class="lineNum">     691</span> <span class="tlaGNC">          31 :     for (const RowRange&amp; block : blocks(m_instruments)) {</span></span>
+<span id="L692"><span class="lineNum">     692</span> <span class="tlaGNC">          23 :         bool isBlockSelected = false;</span></span>
+<span id="L693"><span class="lineNum">     693</span> <span class="tlaGNC">          51 :         for (int row = block.first; row &lt;= block.last &amp;&amp; !isBlockSelected; ++row) {</span></span>
+<span id="L694"><span class="lineNum">     694</span> <span class="tlaGNC">          28 :             isBlockSelected = m_selection-&gt;isSelected(index(row));</span></span>
+<span id="L695"><span class="lineNum">     695</span>              :         }</span>
 <span id="L696"><span class="lineNum">     696</span>              : </span>
-<span id="L697"><span class="lineNum">     697</span> <span class="tlaGNC">           8 :     return result;</span></span>
-<span id="L698"><span class="lineNum">     698</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
-<span id="L699"><span class="lineNum">     699</span>              : </span>
-<span id="L700"><span class="lineNum">     700</span> <span class="tlaGNC tlaBgGNC">          73 : void InstrumentsOnScoreListModel::setInstruments(const InstrumentList&amp; instruments, bool keepSelection)</span></span>
-<span id="L701"><span class="lineNum">     701</span>              : {</span>
-<span id="L702"><span class="lineNum">     702</span> <span class="tlaGNC">          73 :     std::unordered_set&lt;int&gt; selectedIds;</span></span>
-<span id="L703"><span class="lineNum">     703</span> <span class="tlaGNC">          73 :     if (keepSelection) {</span></span>
-<span id="L704"><span class="lineNum">     704</span> <span class="tlaGNC">           5 :         for (int row : m_selection-&gt;selectedRows()) {</span></span>
-<span id="L705"><span class="lineNum">     705</span> <span class="tlaGNC">           3 :             selectedIds.insert(m_instruments.at(row).id);</span></span>
-<span id="L706"><span class="lineNum">     706</span> <span class="tlaGNC">           2 :         }</span></span>
-<span id="L707"><span class="lineNum">     707</span>              :     }</span>
-<span id="L708"><span class="lineNum">     708</span>              : </span>
-<span id="L709"><span class="lineNum">     709</span> <span class="tlaGNC">          73 :     beginResetModel();</span></span>
-<span id="L710"><span class="lineNum">     710</span> <span class="tlaGNC">          73 :     m_selection-&gt;clear();</span></span>
-<span id="L711"><span class="lineNum">     711</span> <span class="tlaGNC">          73 :     m_instruments = instruments;</span></span>
-<span id="L712"><span class="lineNum">     712</span> <span class="tlaGNC">          73 :     endResetModel();</span></span>
+<span id="L697"><span class="lineNum">     697</span> <span class="tlaGNC">          23 :         if (isBlockSelected) {</span></span>
+<span id="L698"><span class="lineNum">     698</span> <span class="tlaGNC">          11 :             result.push_back(block);</span></span>
+<span id="L699"><span class="lineNum">     699</span>              :         }</span>
+<span id="L700"><span class="lineNum">     700</span> <span class="tlaGNC">           8 :     }</span></span>
+<span id="L701"><span class="lineNum">     701</span>              : </span>
+<span id="L702"><span class="lineNum">     702</span> <span class="tlaGNC">           8 :     return result;</span></span>
+<span id="L703"><span class="lineNum">     703</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
+<span id="L704"><span class="lineNum">     704</span>              : </span>
+<span id="L705"><span class="lineNum">     705</span> <span class="tlaGNC tlaBgGNC">          73 : void InstrumentsOnScoreListModel::setInstruments(const InstrumentList&amp; instruments, bool keepSelection)</span></span>
+<span id="L706"><span class="lineNum">     706</span>              : {</span>
+<span id="L707"><span class="lineNum">     707</span> <span class="tlaGNC">          73 :     std::unordered_set&lt;int&gt; selectedIds;</span></span>
+<span id="L708"><span class="lineNum">     708</span> <span class="tlaGNC">          73 :     if (keepSelection) {</span></span>
+<span id="L709"><span class="lineNum">     709</span> <span class="tlaGNC">           5 :         for (int row : m_selection-&gt;selectedRows()) {</span></span>
+<span id="L710"><span class="lineNum">     710</span> <span class="tlaGNC">           3 :             selectedIds.insert(m_instruments.at(row).id);</span></span>
+<span id="L711"><span class="lineNum">     711</span> <span class="tlaGNC">           2 :         }</span></span>
+<span id="L712"><span class="lineNum">     712</span>              :     }</span>
 <span id="L713"><span class="lineNum">     713</span>              : </span>
-<span id="L714"><span class="lineNum">     714</span> <span class="tlaGNC">          73 :     emit countChanged();</span></span>
-<span id="L715"><span class="lineNum">     715</span>              : </span>
-<span id="L716"><span class="lineNum">     716</span> <span class="tlaGNC">          73 :     if (selectedIds.empty()) {</span></span>
-<span id="L717"><span class="lineNum">     717</span> <span class="tlaGNC">          71 :         return;</span></span>
-<span id="L718"><span class="lineNum">     718</span>              :     }</span>
-<span id="L719"><span class="lineNum">     719</span>              : </span>
-<span id="L720"><span class="lineNum">     720</span> <span class="tlaGNC">           2 :     QItemSelection restored;</span></span>
-<span id="L721"><span class="lineNum">     721</span> <span class="tlaGNC">           7 :     for (int row = 0; row &lt; m_instruments.size(); ++row) {</span></span>
-<span id="L722"><span class="lineNum">     722</span> <span class="tlaGNC">           5 :         if (selectedIds.contains(m_instruments.at(row).id)) {</span></span>
-<span id="L723"><span class="lineNum">     723</span> <span class="tlaGNC">           3 :             restored.select(index(row), index(row));</span></span>
-<span id="L724"><span class="lineNum">     724</span>              :         }</span>
-<span id="L725"><span class="lineNum">     725</span>              :     }</span>
-<span id="L726"><span class="lineNum">     726</span>              : </span>
-<span id="L727"><span class="lineNum">     727</span> <span class="tlaGNC">           2 :     m_selection-&gt;select(restored, QItemSelectionModel::Select);</span></span>
-<span id="L728"><span class="lineNum">     728</span> <span class="tlaGNC">          73 : }</span></span>
-<span id="L729"><span class="lineNum">     729</span>              : </span>
-<span id="L730"><span class="lineNum">     730</span> <span class="tlaGNC">          11 : void InstrumentsOnScoreListModel::moveBlock(const RowRange&amp; block, int destinationRow)</span></span>
-<span id="L731"><span class="lineNum">     731</span>              : {</span>
-<span id="L732"><span class="lineNum">     732</span>              :     // destinationRow: where the block's first row (moving up) / last row (moving down) ends up</span>
-<span id="L733"><span class="lineNum">     733</span> <span class="tlaGNC">          11 :     const bool movingUp = destinationRow &lt; block.first;</span></span>
+<span id="L714"><span class="lineNum">     714</span> <span class="tlaGNC">          73 :     beginResetModel();</span></span>
+<span id="L715"><span class="lineNum">     715</span> <span class="tlaGNC">          73 :     m_selection-&gt;clear();</span></span>
+<span id="L716"><span class="lineNum">     716</span> <span class="tlaGNC">          73 :     m_instruments = instruments;</span></span>
+<span id="L717"><span class="lineNum">     717</span> <span class="tlaGNC">          73 :     endResetModel();</span></span>
+<span id="L718"><span class="lineNum">     718</span>              : </span>
+<span id="L719"><span class="lineNum">     719</span> <span class="tlaGNC">          73 :     emit countChanged();</span></span>
+<span id="L720"><span class="lineNum">     720</span>              : </span>
+<span id="L721"><span class="lineNum">     721</span> <span class="tlaGNC">          73 :     if (selectedIds.empty()) {</span></span>
+<span id="L722"><span class="lineNum">     722</span> <span class="tlaGNC">          71 :         return;</span></span>
+<span id="L723"><span class="lineNum">     723</span>              :     }</span>
+<span id="L724"><span class="lineNum">     724</span>              : </span>
+<span id="L725"><span class="lineNum">     725</span> <span class="tlaGNC">           2 :     QItemSelection restored;</span></span>
+<span id="L726"><span class="lineNum">     726</span> <span class="tlaGNC">           7 :     for (int row = 0; row &lt; m_instruments.size(); ++row) {</span></span>
+<span id="L727"><span class="lineNum">     727</span> <span class="tlaGNC">           5 :         if (selectedIds.contains(m_instruments.at(row).id)) {</span></span>
+<span id="L728"><span class="lineNum">     728</span> <span class="tlaGNC">           3 :             restored.select(index(row), index(row));</span></span>
+<span id="L729"><span class="lineNum">     729</span>              :         }</span>
+<span id="L730"><span class="lineNum">     730</span>              :     }</span>
+<span id="L731"><span class="lineNum">     731</span>              : </span>
+<span id="L732"><span class="lineNum">     732</span> <span class="tlaGNC">           2 :     m_selection-&gt;select(restored, QItemSelectionModel::Select);</span></span>
+<span id="L733"><span class="lineNum">     733</span> <span class="tlaGNC">          73 : }</span></span>
 <span id="L734"><span class="lineNum">     734</span>              : </span>
-<span id="L735"><span class="lineNum">     735</span> <span class="tlaGNC">          11 :     beginMoveRows(QModelIndex(), block.first, block.last, QModelIndex(), movingUp ? destinationRow : destinationRow + 1);</span></span>
-<span id="L736"><span class="lineNum">     736</span>              : </span>
-<span id="L737"><span class="lineNum">     737</span> <span class="tlaGNC">          11 :     if (movingUp) {</span></span>
-<span id="L738"><span class="lineNum">     738</span> <span class="tlaGNC">           7 :         std::rotate(m_instruments.begin() + destinationRow, m_instruments.begin() + block.first, m_instruments.begin() + block.last + 1);</span></span>
-<span id="L739"><span class="lineNum">     739</span>              :     } else {</span>
-<span id="L740"><span class="lineNum">     740</span> <span class="tlaGNC">           4 :         std::rotate(m_instruments.begin() + block.first, m_instruments.begin() + block.last + 1,</span></span>
-<span id="L741"><span class="lineNum">     741</span> <span class="tlaGNC">           8 :                     m_instruments.begin() + destinationRow + 1);</span></span>
-<span id="L742"><span class="lineNum">     742</span>              :     }</span>
-<span id="L743"><span class="lineNum">     743</span>              : </span>
-<span id="L744"><span class="lineNum">     744</span> <span class="tlaGNC">          11 :     endMoveRows();</span></span>
-<span id="L745"><span class="lineNum">     745</span> <span class="tlaGNC">          11 : }</span></span>
-<span id="L746"><span class="lineNum">     746</span>              : </span>
-<span id="L747"><span class="lineNum">     747</span> <span class="tlaGNC">           3 : void InstrumentsOnScoreListModel::updateInstrumentsOrder()</span></span>
-<span id="L748"><span class="lineNum">     748</span>              : {</span>
-<span id="L749"><span class="lineNum">     749</span> <span class="tlaGNC">           3 :     InstrumentList instruments = m_instruments;</span></span>
-<span id="L750"><span class="lineNum">     750</span> <span class="tlaGNC">           3 :     sortInstruments(instruments);</span></span>
-<span id="L751"><span class="lineNum">     751</span> <span class="tlaGNC">           3 :     setInstruments(instruments);</span></span>
-<span id="L752"><span class="lineNum">     752</span> <span class="tlaGNC">           3 : }</span></span>
-<span id="L753"><span class="lineNum">     753</span>              : </span>
-<span id="L754"><span class="lineNum">     754</span> <span class="tlaGNC">           3 : void InstrumentsOnScoreListModel::sortInstruments(InstrumentList&amp; instruments)</span></span>
-<span id="L755"><span class="lineNum">     755</span>              : {</span>
-<span id="L756"><span class="lineNum">     756</span> <span class="tlaGNC">           4 :     TRACEFUNC;</span></span>
-<span id="L757"><span class="lineNum">     757</span>              : </span>
-<span id="L758"><span class="lineNum">     758</span>              :     //! NOTE Groups are sorted as a whole. The sorting index is worked out once per block: it searches all</span>
-<span id="L759"><span class="lineNum">     759</span>              :     //! instrument templates</span>
-<span id="L760"><span class="lineNum">     760</span> <span class="tlaGNC">           3 :     const std::vector&lt;RowRange&gt; instrumentBlocks = blocks(instruments);</span></span>
-<span id="L761"><span class="lineNum">     761</span> <span class="tlaGNC">           3 :     std::vector&lt;std::pair&lt;int, RowRange&gt; &gt; keyed;</span></span>
-<span id="L762"><span class="lineNum">     762</span> <span class="tlaGNC">           3 :     keyed.reserve(instrumentBlocks.size());</span></span>
-<span id="L763"><span class="lineNum">     763</span> <span class="tlaGNC">          27 :     for (const RowRange&amp; block : instrumentBlocks) {</span></span>
-<span id="L764"><span class="lineNum">     764</span> <span class="tlaGNC">          24 :         keyed.emplace_back(sortingIndex(instruments, block), block);</span></span>
-<span id="L765"><span class="lineNum">     765</span>              :     }</span>
-<span id="L766"><span class="lineNum">     766</span>              : </span>
-<span id="L767"><span class="lineNum">     767</span>              :     //! NOTE Stable: instruments with the same index (e.g. two of the same instrument) keep their order</span>
-<span id="L768"><span class="lineNum">     768</span> <span class="tlaGNC">           3 :     std::stable_sort(keyed.begin(), keyed.end(), [](const auto&amp; a, const auto&amp; b) {</span></span>
-<span id="L769"><span class="lineNum">     769</span> <span class="tlaGNC">          58 :         return a.first &lt; b.first;</span></span>
-<span id="L770"><span class="lineNum">     770</span>              :     });</span>
+<span id="L735"><span class="lineNum">     735</span> <span class="tlaGNC">          11 : void InstrumentsOnScoreListModel::moveBlock(const RowRange&amp; block, int destinationRow)</span></span>
+<span id="L736"><span class="lineNum">     736</span>              : {</span>
+<span id="L737"><span class="lineNum">     737</span>              :     // destinationRow: where the block's first row (moving up) / last row (moving down) ends up</span>
+<span id="L738"><span class="lineNum">     738</span> <span class="tlaGNC">          11 :     const bool movingUp = destinationRow &lt; block.first;</span></span>
+<span id="L739"><span class="lineNum">     739</span>              : </span>
+<span id="L740"><span class="lineNum">     740</span> <span class="tlaGNC">          11 :     beginMoveRows(QModelIndex(), block.first, block.last, QModelIndex(), movingUp ? destinationRow : destinationRow + 1);</span></span>
+<span id="L741"><span class="lineNum">     741</span>              : </span>
+<span id="L742"><span class="lineNum">     742</span> <span class="tlaGNC">          11 :     if (movingUp) {</span></span>
+<span id="L743"><span class="lineNum">     743</span> <span class="tlaGNC">           7 :         std::rotate(m_instruments.begin() + destinationRow, m_instruments.begin() + block.first, m_instruments.begin() + block.last + 1);</span></span>
+<span id="L744"><span class="lineNum">     744</span>              :     } else {</span>
+<span id="L745"><span class="lineNum">     745</span> <span class="tlaGNC">           4 :         std::rotate(m_instruments.begin() + block.first, m_instruments.begin() + block.last + 1,</span></span>
+<span id="L746"><span class="lineNum">     746</span> <span class="tlaGNC">           8 :                     m_instruments.begin() + destinationRow + 1);</span></span>
+<span id="L747"><span class="lineNum">     747</span>              :     }</span>
+<span id="L748"><span class="lineNum">     748</span>              : </span>
+<span id="L749"><span class="lineNum">     749</span> <span class="tlaGNC">          11 :     endMoveRows();</span></span>
+<span id="L750"><span class="lineNum">     750</span> <span class="tlaGNC">          11 : }</span></span>
+<span id="L751"><span class="lineNum">     751</span>              : </span>
+<span id="L752"><span class="lineNum">     752</span> <span class="tlaGNC">           3 : void InstrumentsOnScoreListModel::updateInstrumentsOrder()</span></span>
+<span id="L753"><span class="lineNum">     753</span>              : {</span>
+<span id="L754"><span class="lineNum">     754</span> <span class="tlaGNC">           3 :     InstrumentList instruments = m_instruments;</span></span>
+<span id="L755"><span class="lineNum">     755</span> <span class="tlaGNC">           3 :     sortInstruments(instruments);</span></span>
+<span id="L756"><span class="lineNum">     756</span> <span class="tlaGNC">           3 :     setInstruments(instruments);</span></span>
+<span id="L757"><span class="lineNum">     757</span> <span class="tlaGNC">           3 : }</span></span>
+<span id="L758"><span class="lineNum">     758</span>              : </span>
+<span id="L759"><span class="lineNum">     759</span> <span class="tlaGNC">           3 : void InstrumentsOnScoreListModel::sortInstruments(InstrumentList&amp; instruments)</span></span>
+<span id="L760"><span class="lineNum">     760</span>              : {</span>
+<span id="L761"><span class="lineNum">     761</span> <span class="tlaGNC">           4 :     TRACEFUNC;</span></span>
+<span id="L762"><span class="lineNum">     762</span>              : </span>
+<span id="L763"><span class="lineNum">     763</span>              :     //! NOTE Groups are sorted as a whole. The sorting index is worked out once per block: it searches all</span>
+<span id="L764"><span class="lineNum">     764</span>              :     //! instrument templates</span>
+<span id="L765"><span class="lineNum">     765</span> <span class="tlaGNC">           3 :     const std::vector&lt;RowRange&gt; instrumentBlocks = blocks(instruments);</span></span>
+<span id="L766"><span class="lineNum">     766</span> <span class="tlaGNC">           3 :     std::vector&lt;std::pair&lt;int, RowRange&gt; &gt; keyed;</span></span>
+<span id="L767"><span class="lineNum">     767</span> <span class="tlaGNC">           3 :     keyed.reserve(instrumentBlocks.size());</span></span>
+<span id="L768"><span class="lineNum">     768</span> <span class="tlaGNC">          27 :     for (const RowRange&amp; block : instrumentBlocks) {</span></span>
+<span id="L769"><span class="lineNum">     769</span> <span class="tlaGNC">          24 :         keyed.emplace_back(sortingIndex(instruments, block), block);</span></span>
+<span id="L770"><span class="lineNum">     770</span>              :     }</span>
 <span id="L771"><span class="lineNum">     771</span>              : </span>
-<span id="L772"><span class="lineNum">     772</span> <span class="tlaGNC">           3 :     InstrumentList sorted;</span></span>
-<span id="L773"><span class="lineNum">     773</span> <span class="tlaGNC">           3 :     sorted.reserve(instruments.size());</span></span>
-<span id="L774"><span class="lineNum">     774</span> <span class="tlaGNC">          27 :     for (const auto&amp; entry : keyed) {</span></span>
-<span id="L775"><span class="lineNum">     775</span> <span class="tlaGNC">          24 :         sorted &lt;&lt; instruments.mid(entry.second.first, entry.second.count());</span></span>
-<span id="L776"><span class="lineNum">     776</span>              :     }</span>
-<span id="L777"><span class="lineNum">     777</span>              : </span>
-<span id="L778"><span class="lineNum">     778</span> <span class="tlaGNC">           3 :     instruments = std::move(sorted);</span></span>
-<span id="L779"><span class="lineNum">     779</span> <span class="tlaGNC">           3 : }</span></span>
-<span id="L780"><span class="lineNum">     780</span>              : </span>
-<span id="L781"><span class="lineNum">     781</span> <span class="tlaGNC">          12 : int InstrumentsOnScoreListModel::insertInstrument(InstrumentList&amp; instruments, const InstrumentItem&amp; newInstrument)</span></span>
-<span id="L782"><span class="lineNum">     782</span>              : {</span>
-<span id="L783"><span class="lineNum">     783</span> <span class="tlaGNC">          12 :     const int newIndex = currentScoreOrder().instrumentSortingIndex(newInstrument.instrumentId, newInstrument.isSoloist);</span></span>
-<span id="L784"><span class="lineNum">     784</span>              : </span>
-<span id="L785"><span class="lineNum">     785</span>              :     // Never in among a group's instruments</span>
-<span id="L786"><span class="lineNum">     786</span> <span class="tlaGNC">          20 :     for (const RowRange&amp; block : blocks(instruments)) {</span></span>
-<span id="L787"><span class="lineNum">     787</span> <span class="tlaGNC">          11 :         if (sortingIndex(instruments, block) &gt; newIndex) {</span></span>
-<span id="L788"><span class="lineNum">     788</span> <span class="tlaGNC">           3 :             instruments.insert(block.first, newInstrument);</span></span>
-<span id="L789"><span class="lineNum">     789</span> <span class="tlaGNC">           3 :             return block.first;</span></span>
-<span id="L790"><span class="lineNum">     790</span>              :         }</span>
-<span id="L791"><span class="lineNum">     791</span> <span class="tlaGNC">          12 :     }</span></span>
-<span id="L792"><span class="lineNum">     792</span>              : </span>
-<span id="L793"><span class="lineNum">     793</span> <span class="tlaGNC">           9 :     instruments &lt;&lt; newInstrument;</span></span>
-<span id="L794"><span class="lineNum">     794</span> <span class="tlaGNC">           9 :     return static_cast&lt;int&gt;(instruments.size()) - 1;</span></span>
-<span id="L795"><span class="lineNum">     795</span>              : }</span>
-<span id="L796"><span class="lineNum">     796</span>              : </span>
-<span id="L797"><span class="lineNum">     797</span> <span class="tlaGNC">         132 : const InstrumentsOnScoreListModel::InstrumentItem* InstrumentsOnScoreListModel::modelIndexToItem(const QModelIndex&amp; index) const</span></span>
-<span id="L798"><span class="lineNum">     798</span>              : {</span>
-<span id="L799"><span class="lineNum">     799</span> <span class="tlaGNC">         132 :     const int row = index.row();</span></span>
-<span id="L800"><span class="lineNum">     800</span> <span class="tlaGNC">         132 :     if (row &lt; 0 || row &gt;= m_instruments.size()) {</span></span>
-<span id="L801"><span class="lineNum">     801</span> <span class="tlaUNC tlaBgUNC">           0 :         return nullptr;</span></span>
-<span id="L802"><span class="lineNum">     802</span>              :     }</span>
-<span id="L803"><span class="lineNum">     803</span>              : </span>
-<span id="L804"><span class="lineNum">     804</span> <span class="tlaGNC tlaBgGNC">         132 :     return &amp;m_instruments.at(row);</span></span>
-<span id="L805"><span class="lineNum">     805</span>              : }</span>
-<span id="L806"><span class="lineNum">     806</span>              : </span>
-<span id="L807"><span class="lineNum">     807</span> <span class="tlaGNC">         161 : const ScoreOrder&amp; InstrumentsOnScoreListModel::currentScoreOrder() const</span></span>
-<span id="L808"><span class="lineNum">     808</span>              : {</span>
-<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">         161 :     if (m_currentOrderIndex &lt; 0 || m_currentOrderIndex &gt;= static_cast&lt;int&gt;(m_scoreOrders.size())) {</span></span>
-<span id="L810"><span class="lineNum">     810</span> <span class="tlaUNC tlaBgUNC">           0 :         static ScoreOrder dummy;</span></span>
-<span id="L811"><span class="lineNum">     811</span> <span class="tlaUNC">           0 :         return dummy;</span></span>
-<span id="L812"><span class="lineNum">     812</span>              :     }</span>
-<span id="L813"><span class="lineNum">     813</span>              : </span>
-<span id="L814"><span class="lineNum">     814</span> <span class="tlaGNC tlaBgGNC">         161 :     return m_scoreOrders.at(m_currentOrderIndex);</span></span>
-<span id="L815"><span class="lineNum">     815</span>              : }</span>
-<span id="L816"><span class="lineNum">     816</span>              : </span>
-<span id="L817"><span class="lineNum">     817</span> <span class="tlaGNC">          29 : bool InstrumentsOnScoreListModel::matchesScoreOrder() const</span></span>
-<span id="L818"><span class="lineNum">     818</span>              : {</span>
-<span id="L819"><span class="lineNum">     819</span> <span class="tlaGNC">          29 :     const std::vector&lt;RowRange&gt; instrumentBlocks = blocks(m_instruments);</span></span>
-<span id="L820"><span class="lineNum">     820</span>              : </span>
-<span id="L821"><span class="lineNum">     821</span> <span class="tlaGNC">          29 :     std::vector&lt;int&gt; blockIndices;</span></span>
-<span id="L822"><span class="lineNum">     822</span> <span class="tlaGNC">          29 :     blockIndices.reserve(instrumentBlocks.size());</span></span>
-<span id="L823"><span class="lineNum">     823</span>              : </span>
-<span id="L824"><span class="lineNum">     824</span> <span class="tlaGNC">          84 :     for (const RowRange&amp; block : instrumentBlocks) {</span></span>
-<span id="L825"><span class="lineNum">     825</span> <span class="tlaGNC">          55 :         blockIndices.push_back(sortingIndex(m_instruments, block));</span></span>
-<span id="L826"><span class="lineNum">     826</span>              :     }</span>
-<span id="L827"><span class="lineNum">     827</span>              : </span>
-<span id="L828"><span class="lineNum">     828</span> <span class="tlaGNC">          58 :     return currentScoreOrder().isScoreOrder(blockIndices);</span></span>
-<span id="L829"><span class="lineNum">     829</span> <span class="tlaGNC">          29 : }</span></span>
-<span id="L830"><span class="lineNum">     830</span>              : </span>
-<span id="L831"><span class="lineNum">     831</span> <span class="tlaGNC">          29 : void InstrumentsOnScoreListModel::verifyScoreOrder()</span></span>
-<span id="L832"><span class="lineNum">     832</span>              : {</span>
-<span id="L833"><span class="lineNum">     833</span> <span class="tlaGNC">          29 :     const ScoreOrder&amp; currentOrder = currentScoreOrder();</span></span>
-<span id="L834"><span class="lineNum">     834</span> <span class="tlaGNC">          29 :     bool matchingScoreOrder = matchesScoreOrder();</span></span>
+<span id="L772"><span class="lineNum">     772</span>              :     //! NOTE Stable: instruments with the same index (e.g. two of the same instrument) keep their order</span>
+<span id="L773"><span class="lineNum">     773</span> <span class="tlaGNC">           3 :     std::stable_sort(keyed.begin(), keyed.end(), [](const auto&amp; a, const auto&amp; b) {</span></span>
+<span id="L774"><span class="lineNum">     774</span> <span class="tlaGNC">          58 :         return a.first &lt; b.first;</span></span>
+<span id="L775"><span class="lineNum">     775</span>              :     });</span>
+<span id="L776"><span class="lineNum">     776</span>              : </span>
+<span id="L777"><span class="lineNum">     777</span> <span class="tlaGNC">           3 :     InstrumentList sorted;</span></span>
+<span id="L778"><span class="lineNum">     778</span> <span class="tlaGNC">           3 :     sorted.reserve(instruments.size());</span></span>
+<span id="L779"><span class="lineNum">     779</span> <span class="tlaGNC">          27 :     for (const auto&amp; entry : keyed) {</span></span>
+<span id="L780"><span class="lineNum">     780</span> <span class="tlaGNC">          24 :         sorted &lt;&lt; instruments.mid(entry.second.first, entry.second.count());</span></span>
+<span id="L781"><span class="lineNum">     781</span>              :     }</span>
+<span id="L782"><span class="lineNum">     782</span>              : </span>
+<span id="L783"><span class="lineNum">     783</span> <span class="tlaGNC">           3 :     instruments = std::move(sorted);</span></span>
+<span id="L784"><span class="lineNum">     784</span> <span class="tlaGNC">           3 : }</span></span>
+<span id="L785"><span class="lineNum">     785</span>              : </span>
+<span id="L786"><span class="lineNum">     786</span> <span class="tlaGNC">          12 : int InstrumentsOnScoreListModel::insertInstrument(InstrumentList&amp; instruments, const InstrumentItem&amp; newInstrument)</span></span>
+<span id="L787"><span class="lineNum">     787</span>              : {</span>
+<span id="L788"><span class="lineNum">     788</span> <span class="tlaGNC">          12 :     const int newIndex = currentScoreOrder().instrumentSortingIndex(newInstrument.instrumentId, newInstrument.isSoloist);</span></span>
+<span id="L789"><span class="lineNum">     789</span>              : </span>
+<span id="L790"><span class="lineNum">     790</span>              :     // Never in among a group's instruments</span>
+<span id="L791"><span class="lineNum">     791</span> <span class="tlaGNC">          20 :     for (const RowRange&amp; block : blocks(instruments)) {</span></span>
+<span id="L792"><span class="lineNum">     792</span> <span class="tlaGNC">          11 :         if (sortingIndex(instruments, block) &gt; newIndex) {</span></span>
+<span id="L793"><span class="lineNum">     793</span> <span class="tlaGNC">           3 :             instruments.insert(block.first, newInstrument);</span></span>
+<span id="L794"><span class="lineNum">     794</span> <span class="tlaGNC">           3 :             return block.first;</span></span>
+<span id="L795"><span class="lineNum">     795</span>              :         }</span>
+<span id="L796"><span class="lineNum">     796</span> <span class="tlaGNC">          12 :     }</span></span>
+<span id="L797"><span class="lineNum">     797</span>              : </span>
+<span id="L798"><span class="lineNum">     798</span> <span class="tlaGNC">           9 :     instruments &lt;&lt; newInstrument;</span></span>
+<span id="L799"><span class="lineNum">     799</span> <span class="tlaGNC">           9 :     return static_cast&lt;int&gt;(instruments.size()) - 1;</span></span>
+<span id="L800"><span class="lineNum">     800</span>              : }</span>
+<span id="L801"><span class="lineNum">     801</span>              : </span>
+<span id="L802"><span class="lineNum">     802</span> <span class="tlaGNC">         132 : const InstrumentsOnScoreListModel::InstrumentItem* InstrumentsOnScoreListModel::modelIndexToItem(const QModelIndex&amp; index) const</span></span>
+<span id="L803"><span class="lineNum">     803</span>              : {</span>
+<span id="L804"><span class="lineNum">     804</span> <span class="tlaGNC">         132 :     const int row = index.row();</span></span>
+<span id="L805"><span class="lineNum">     805</span> <span class="tlaGNC">         132 :     if (row &lt; 0 || row &gt;= m_instruments.size()) {</span></span>
+<span id="L806"><span class="lineNum">     806</span> <span class="tlaUNC tlaBgUNC">           0 :         return nullptr;</span></span>
+<span id="L807"><span class="lineNum">     807</span>              :     }</span>
+<span id="L808"><span class="lineNum">     808</span>              : </span>
+<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC tlaBgGNC">         132 :     return &amp;m_instruments.at(row);</span></span>
+<span id="L810"><span class="lineNum">     810</span>              : }</span>
+<span id="L811"><span class="lineNum">     811</span>              : </span>
+<span id="L812"><span class="lineNum">     812</span> <span class="tlaGNC">         161 : const ScoreOrder&amp; InstrumentsOnScoreListModel::currentScoreOrder() const</span></span>
+<span id="L813"><span class="lineNum">     813</span>              : {</span>
+<span id="L814"><span class="lineNum">     814</span> <span class="tlaGNC">         161 :     if (m_currentOrderIndex &lt; 0 || m_currentOrderIndex &gt;= static_cast&lt;int&gt;(m_scoreOrders.size())) {</span></span>
+<span id="L815"><span class="lineNum">     815</span> <span class="tlaUNC tlaBgUNC">           0 :         static ScoreOrder dummy;</span></span>
+<span id="L816"><span class="lineNum">     816</span> <span class="tlaUNC">           0 :         return dummy;</span></span>
+<span id="L817"><span class="lineNum">     817</span>              :     }</span>
+<span id="L818"><span class="lineNum">     818</span>              : </span>
+<span id="L819"><span class="lineNum">     819</span> <span class="tlaGNC tlaBgGNC">         161 :     return m_scoreOrders.at(m_currentOrderIndex);</span></span>
+<span id="L820"><span class="lineNum">     820</span>              : }</span>
+<span id="L821"><span class="lineNum">     821</span>              : </span>
+<span id="L822"><span class="lineNum">     822</span> <span class="tlaGNC">          29 : bool InstrumentsOnScoreListModel::matchesScoreOrder() const</span></span>
+<span id="L823"><span class="lineNum">     823</span>              : {</span>
+<span id="L824"><span class="lineNum">     824</span> <span class="tlaGNC">          29 :     const std::vector&lt;RowRange&gt; instrumentBlocks = blocks(m_instruments);</span></span>
+<span id="L825"><span class="lineNum">     825</span>              : </span>
+<span id="L826"><span class="lineNum">     826</span> <span class="tlaGNC">          29 :     std::vector&lt;int&gt; blockIndices;</span></span>
+<span id="L827"><span class="lineNum">     827</span> <span class="tlaGNC">          29 :     blockIndices.reserve(instrumentBlocks.size());</span></span>
+<span id="L828"><span class="lineNum">     828</span>              : </span>
+<span id="L829"><span class="lineNum">     829</span> <span class="tlaGNC">          84 :     for (const RowRange&amp; block : instrumentBlocks) {</span></span>
+<span id="L830"><span class="lineNum">     830</span> <span class="tlaGNC">          55 :         blockIndices.push_back(sortingIndex(m_instruments, block));</span></span>
+<span id="L831"><span class="lineNum">     831</span>              :     }</span>
+<span id="L832"><span class="lineNum">     832</span>              : </span>
+<span id="L833"><span class="lineNum">     833</span> <span class="tlaGNC">          58 :     return currentScoreOrder().isScoreOrder(blockIndices);</span></span>
+<span id="L834"><span class="lineNum">     834</span> <span class="tlaGNC">          29 : }</span></span>
 <span id="L835"><span class="lineNum">     835</span>              : </span>
-<span id="L836"><span class="lineNum">     836</span> <span class="tlaGNC">          29 :     if (matchingScoreOrder == currentOrder.customized) {</span></span>
-<span id="L837"><span class="lineNum">     837</span> <span class="tlaGNC">           2 :         if (matchingScoreOrder) {</span></span>
-<span id="L838"><span class="lineNum">     838</span> <span class="tlaGNC">           1 :             removeCustomizedScoreOrder(currentOrder);</span></span>
-<span id="L839"><span class="lineNum">     839</span>              :         } else {</span>
-<span id="L840"><span class="lineNum">     840</span> <span class="tlaGNC">           1 :             doSetCurrentOrderIndex(createCustomizedScoreOrder(currentOrder));</span></span>
-<span id="L841"><span class="lineNum">     841</span>              :         }</span>
-<span id="L842"><span class="lineNum">     842</span>              :     }</span>
-<span id="L843"><span class="lineNum">     843</span> <span class="tlaGNC">          29 : }</span></span>
-<span id="L844"><span class="lineNum">     844</span>              : </span>
-<span id="L845"><span class="lineNum">     845</span> <span class="tlaGNC">           3 : int InstrumentsOnScoreListModel::createCustomizedScoreOrder(const ScoreOrder&amp; order)</span></span>
-<span id="L846"><span class="lineNum">     846</span>              : {</span>
-<span id="L847"><span class="lineNum">     847</span> <span class="tlaGNC">           3 :     ScoreOrder customizedOrder = order.clone();</span></span>
-<span id="L848"><span class="lineNum">     848</span> <span class="tlaGNC">           3 :     customizedOrder.customized = true;</span></span>
-<span id="L849"><span class="lineNum">     849</span> <span class="tlaGNC">           3 :     int customizedIndex = m_currentOrderIndex + 1;</span></span>
-<span id="L850"><span class="lineNum">     850</span> <span class="tlaGNC">           3 :     m_scoreOrders.insert(m_scoreOrders.begin() + customizedIndex, customizedOrder);</span></span>
-<span id="L851"><span class="lineNum">     851</span>              : </span>
-<span id="L852"><span class="lineNum">     852</span> <span class="tlaGNC">           3 :     emit ordersChanged();</span></span>
-<span id="L853"><span class="lineNum">     853</span>              : </span>
-<span id="L854"><span class="lineNum">     854</span> <span class="tlaGNC">           3 :     return customizedIndex;</span></span>
-<span id="L855"><span class="lineNum">     855</span> <span class="tlaGNC">           3 : }</span></span>
+<span id="L836"><span class="lineNum">     836</span> <span class="tlaGNC">          29 : void InstrumentsOnScoreListModel::verifyScoreOrder()</span></span>
+<span id="L837"><span class="lineNum">     837</span>              : {</span>
+<span id="L838"><span class="lineNum">     838</span> <span class="tlaGNC">          29 :     const ScoreOrder&amp; currentOrder = currentScoreOrder();</span></span>
+<span id="L839"><span class="lineNum">     839</span> <span class="tlaGNC">          29 :     bool matchingScoreOrder = matchesScoreOrder();</span></span>
+<span id="L840"><span class="lineNum">     840</span>              : </span>
+<span id="L841"><span class="lineNum">     841</span> <span class="tlaGNC">          29 :     if (matchingScoreOrder == currentOrder.customized) {</span></span>
+<span id="L842"><span class="lineNum">     842</span> <span class="tlaGNC">           2 :         if (matchingScoreOrder) {</span></span>
+<span id="L843"><span class="lineNum">     843</span> <span class="tlaGNC">           1 :             removeCustomizedScoreOrder(currentOrder);</span></span>
+<span id="L844"><span class="lineNum">     844</span>              :         } else {</span>
+<span id="L845"><span class="lineNum">     845</span> <span class="tlaGNC">           1 :             doSetCurrentOrderIndex(createCustomizedScoreOrder(currentOrder));</span></span>
+<span id="L846"><span class="lineNum">     846</span>              :         }</span>
+<span id="L847"><span class="lineNum">     847</span>              :     }</span>
+<span id="L848"><span class="lineNum">     848</span> <span class="tlaGNC">          29 : }</span></span>
+<span id="L849"><span class="lineNum">     849</span>              : </span>
+<span id="L850"><span class="lineNum">     850</span> <span class="tlaGNC">           3 : int InstrumentsOnScoreListModel::createCustomizedScoreOrder(const ScoreOrder&amp; order)</span></span>
+<span id="L851"><span class="lineNum">     851</span>              : {</span>
+<span id="L852"><span class="lineNum">     852</span> <span class="tlaGNC">           3 :     ScoreOrder customizedOrder = order.clone();</span></span>
+<span id="L853"><span class="lineNum">     853</span> <span class="tlaGNC">           3 :     customizedOrder.customized = true;</span></span>
+<span id="L854"><span class="lineNum">     854</span> <span class="tlaGNC">           3 :     int customizedIndex = m_currentOrderIndex + 1;</span></span>
+<span id="L855"><span class="lineNum">     855</span> <span class="tlaGNC">           3 :     m_scoreOrders.insert(m_scoreOrders.begin() + customizedIndex, customizedOrder);</span></span>
 <span id="L856"><span class="lineNum">     856</span>              : </span>
-<span id="L857"><span class="lineNum">     857</span> <span class="tlaGNC">           1 : void InstrumentsOnScoreListModel::removeCustomizedScoreOrder(const ScoreOrder&amp; order)</span></span>
-<span id="L858"><span class="lineNum">     858</span>              : {</span>
-<span id="L859"><span class="lineNum">     859</span> <span class="tlaGNC">           1 :     if (!order.customized) {</span></span>
-<span id="L860"><span class="lineNum">     860</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
-<span id="L861"><span class="lineNum">     861</span>              :     }</span>
-<span id="L862"><span class="lineNum">     862</span>              : </span>
-<span id="L863"><span class="lineNum">     863</span> <span class="tlaGNC tlaBgGNC">           1 :     for (size_t i = 0; i &lt; m_scoreOrders.size(); ++i) {</span></span>
-<span id="L864"><span class="lineNum">     864</span> <span class="tlaGNC">           1 :         if (!m_scoreOrders.at(i).customized &amp;&amp; (m_scoreOrders.at(i).id == order.id)) {</span></span>
-<span id="L865"><span class="lineNum">     865</span> <span class="tlaGNC">           1 :             doSetCurrentOrderIndex(static_cast&lt;int&gt;(i));</span></span>
-<span id="L866"><span class="lineNum">     866</span>              : </span>
-<span id="L867"><span class="lineNum">     867</span> <span class="tlaGNC">           1 :             m_scoreOrders.erase(m_scoreOrders.begin() + i + 1);</span></span>
-<span id="L868"><span class="lineNum">     868</span>              : </span>
-<span id="L869"><span class="lineNum">     869</span> <span class="tlaGNC">           1 :             emit ordersChanged();</span></span>
-<span id="L870"><span class="lineNum">     870</span> <span class="tlaGNC">           1 :             break;</span></span>
-<span id="L871"><span class="lineNum">     871</span>              :         }</span>
-<span id="L872"><span class="lineNum">     872</span>              :     }</span>
-<span id="L873"><span class="lineNum">     873</span>              : }</span>
+<span id="L857"><span class="lineNum">     857</span> <span class="tlaGNC">           3 :     emit ordersChanged();</span></span>
+<span id="L858"><span class="lineNum">     858</span>              : </span>
+<span id="L859"><span class="lineNum">     859</span> <span class="tlaGNC">           3 :     return customizedIndex;</span></span>
+<span id="L860"><span class="lineNum">     860</span> <span class="tlaGNC">           3 : }</span></span>
+<span id="L861"><span class="lineNum">     861</span>              : </span>
+<span id="L862"><span class="lineNum">     862</span> <span class="tlaGNC">           1 : void InstrumentsOnScoreListModel::removeCustomizedScoreOrder(const ScoreOrder&amp; order)</span></span>
+<span id="L863"><span class="lineNum">     863</span>              : {</span>
+<span id="L864"><span class="lineNum">     864</span> <span class="tlaGNC">           1 :     if (!order.customized) {</span></span>
+<span id="L865"><span class="lineNum">     865</span> <span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
+<span id="L866"><span class="lineNum">     866</span>              :     }</span>
+<span id="L867"><span class="lineNum">     867</span>              : </span>
+<span id="L868"><span class="lineNum">     868</span> <span class="tlaGNC tlaBgGNC">           1 :     for (size_t i = 0; i &lt; m_scoreOrders.size(); ++i) {</span></span>
+<span id="L869"><span class="lineNum">     869</span> <span class="tlaGNC">           1 :         if (!m_scoreOrders.at(i).customized &amp;&amp; (m_scoreOrders.at(i).id == order.id)) {</span></span>
+<span id="L870"><span class="lineNum">     870</span> <span class="tlaGNC">           1 :             doSetCurrentOrderIndex(static_cast&lt;int&gt;(i));</span></span>
+<span id="L871"><span class="lineNum">     871</span>              : </span>
+<span id="L872"><span class="lineNum">     872</span> <span class="tlaGNC">           1 :             m_scoreOrders.erase(m_scoreOrders.begin() + i + 1);</span></span>
+<span id="L873"><span class="lineNum">     873</span>              : </span>
+<span id="L874"><span class="lineNum">     874</span> <span class="tlaGNC">           1 :             emit ordersChanged();</span></span>
+<span id="L875"><span class="lineNum">     875</span> <span class="tlaGNC">           1 :             break;</span></span>
+<span id="L876"><span class="lineNum">     876</span>              :         }</span>
+<span id="L877"><span class="lineNum">     877</span>              :     }</span>
+<span id="L878"><span class="lineNum">     878</span>              : }</span>
         </pre>
               </td>
             </tr>

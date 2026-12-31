@@ -31,13 +31,13 @@
             <td class="headerValue">filtered_coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryLo">42.1&nbsp;%</td>
-            <td class="headerCovTableEntry">847</td>
+            <td class="headerCovTableEntryLo">42.0&nbsp;%</td>
+            <td class="headerCovTableEntry">849</td>
             <td class="headerCovTableEntry">357</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -1188,380 +1188,383 @@
 <span id="L1130"><span class="lineNum">    1130</span> <span class="tlaUNC">           0 :         return;</span></span>
 <span id="L1131"><span class="lineNum">    1131</span>              :     }</span>
 <span id="L1132"><span class="lineNum">    1132</span>              : </span>
-<span id="L1133"><span class="lineNum">    1133</span> <span class="tlaUNC">           0 :     const PointF oldPos = m_view-&gt;toLogical(event.oldPosition);</span></span>
-<span id="L1134"><span class="lineNum">    1134</span> <span class="tlaUNC">           0 :     PointF pos = m_view-&gt;toLogical(event.position);</span></span>
-<span id="L1135"><span class="lineNum">    1135</span>              : </span>
-<span id="L1136"><span class="lineNum">    1136</span> <span class="tlaUNC">           0 :     const ShadowNote* shadowNote = viewInteraction()-&gt;shadowNote();</span></span>
-<span id="L1137"><span class="lineNum">    1137</span> <span class="tlaUNC">           0 :     if (shadowNote &amp;&amp; m_scene-&gt;isElementPopupOpen(elementPopupType(shadowNote-&gt;type()))) {</span></span>
-<span id="L1138"><span class="lineNum">    1138</span>              :         // Lock the X position to the shadow note X (prevents the popup from jumping horizontally to other input positions)</span>
-<span id="L1139"><span class="lineNum">    1139</span> <span class="tlaUNC">           0 :         pos.setX(shadowNote-&gt;canvasX());</span></span>
-<span id="L1140"><span class="lineNum">    1140</span>              :     }</span>
+<span id="L1133"><span class="lineNum">    1133</span>              :     // Hover events are also sent on redraw, when the mouse hasn't moved</span>
+<span id="L1134"><span class="lineNum">    1134</span> <span class="tlaUNC">           0 :     const bool moved = !m_lastHoverPos.isNull() &amp;&amp; m_lastHoverPos != event.position;</span></span>
+<span id="L1135"><span class="lineNum">    1135</span> <span class="tlaUNC">           0 :     m_lastHoverPos = event.position;</span></span>
+<span id="L1136"><span class="lineNum">    1136</span> <span class="tlaUNC">           0 :     if (!moved) {</span></span>
+<span id="L1137"><span class="lineNum">    1137</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1138"><span class="lineNum">    1138</span>              :     }</span>
+<span id="L1139"><span class="lineNum">    1139</span>              : </span>
+<span id="L1140"><span class="lineNum">    1140</span> <span class="tlaUNC">           0 :     PointF pos = m_view-&gt;toLogical(event.position);</span></span>
 <span id="L1141"><span class="lineNum">    1141</span>              : </span>
-<span id="L1142"><span class="lineNum">    1142</span> <span class="tlaUNC">           0 :     if (oldPos == pos) {</span></span>
-<span id="L1143"><span class="lineNum">    1143</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1144"><span class="lineNum">    1144</span>              :     }</span>
-<span id="L1145"><span class="lineNum">    1145</span>              : </span>
-<span id="L1146"><span class="lineNum">    1146</span> <span class="tlaUNC">           0 :     viewInteraction()-&gt;showShadowNoteForPosition(pos);</span></span>
+<span id="L1142"><span class="lineNum">    1142</span> <span class="tlaUNC">           0 :     const ShadowNote* shadowNote = viewInteraction()-&gt;shadowNote();</span></span>
+<span id="L1143"><span class="lineNum">    1143</span> <span class="tlaUNC">           0 :     if (shadowNote &amp;&amp; m_scene-&gt;isElementPopupOpen(elementPopupType(shadowNote-&gt;type()))) {</span></span>
+<span id="L1144"><span class="lineNum">    1144</span>              :         // Lock the X position to the shadow note X (prevents the popup from jumping horizontally to other input positions)</span>
+<span id="L1145"><span class="lineNum">    1145</span> <span class="tlaUNC">           0 :         pos.setX(shadowNote-&gt;canvasX());</span></span>
+<span id="L1146"><span class="lineNum">    1146</span>              :     }</span>
 <span id="L1147"><span class="lineNum">    1147</span>              : </span>
-<span id="L1148"><span class="lineNum">    1148</span> <span class="tlaUNC">           0 :     if (event.modifiers == notation::ShiftModifier) {</span></span>
-<span id="L1149"><span class="lineNum">    1149</span> <span class="tlaUNC">           0 :         updateShadowNotePopupVisibility();</span></span>
-<span id="L1150"><span class="lineNum">    1150</span>              :     }</span>
-<span id="L1151"><span class="lineNum">    1151</span>              : }</span>
-<span id="L1152"><span class="lineNum">    1152</span>              : </span>
-<span id="L1153"><span class="lineNum">    1153</span> <span class="tlaUNC">           0 : void NotationSceneInputController::hoverLeaveEvent(const HoverEvent&amp;)</span></span>
-<span id="L1154"><span class="lineNum">    1154</span>              : {</span>
-<span id="L1155"><span class="lineNum">    1155</span> <span class="tlaUNC">           0 :     viewInteraction()-&gt;hideShadowNote();</span></span>
-<span id="L1156"><span class="lineNum">    1156</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L1157"><span class="lineNum">    1157</span>              : </span>
-<span id="L1158"><span class="lineNum">    1158</span> <span class="tlaUNC">           0 : bool NotationSceneInputController::isAnchorEditingEvent(const KeyEvent&amp; event) const</span></span>
-<span id="L1159"><span class="lineNum">    1159</span>              : {</span>
-<span id="L1160"><span class="lineNum">    1160</span> <span class="tlaUNC">           0 :     bool anchorEditingKeyCombo = (event.key == engraving::Key_Left || event.key == engraving::Key_Right)</span></span>
-<span id="L1161"><span class="lineNum">    1161</span> <span class="tlaUNC">           0 :                                  &amp;&amp; event.modifiers &amp; notation::ShiftModifier;</span></span>
-<span id="L1162"><span class="lineNum">    1162</span> <span class="tlaUNC">           0 :     EngravingItem* selectedItem = viewInteraction()-&gt;selection()-&gt;element();</span></span>
-<span id="L1163"><span class="lineNum">    1163</span> <span class="tlaUNC">           0 :     return selectedItem &amp;&amp; selectedItem-&gt;allowTimeAnchor() &amp;&amp; anchorEditingKeyCombo;</span></span>
-<span id="L1164"><span class="lineNum">    1164</span>              : }</span>
-<span id="L1165"><span class="lineNum">    1165</span>              : </span>
-<span id="L1166"><span class="lineNum">    1166</span> <span class="tlaUNC">           0 : static EditKeyInput toEditKeyInput(const KeyEvent&amp; event)</span></span>
-<span id="L1167"><span class="lineNum">    1167</span>              : {</span>
-<span id="L1168"><span class="lineNum">    1168</span> <span class="tlaUNC">           0 :     EditKeyInput input;</span></span>
-<span id="L1169"><span class="lineNum">    1169</span> <span class="tlaUNC">           0 :     input.key = event.key;</span></span>
-<span id="L1170"><span class="lineNum">    1170</span> <span class="tlaUNC">           0 :     input.modifiers = event.modifiers;</span></span>
-<span id="L1171"><span class="lineNum">    1171</span> <span class="tlaUNC">           0 :     input.text = event.text;</span></span>
-<span id="L1172"><span class="lineNum">    1172</span> <span class="tlaUNC">           0 :     input.isRelease = event.type == KeyEvent::Type::Release;</span></span>
-<span id="L1173"><span class="lineNum">    1173</span> <span class="tlaUNC">           0 :     return input;</span></span>
-<span id="L1174"><span class="lineNum">    1174</span>              : }</span>
-<span id="L1175"><span class="lineNum">    1175</span>              : </span>
-<span id="L1176"><span class="lineNum">    1176</span> <span class="tlaUNC">           0 : bool NotationSceneInputController::shortcutOverrideEvent(const KeyEvent&amp; event)</span></span>
-<span id="L1177"><span class="lineNum">    1177</span>              : {</span>
-<span id="L1178"><span class="lineNum">    1178</span> <span class="tlaUNC">           0 :     auto key = event.key;</span></span>
-<span id="L1179"><span class="lineNum">    1179</span>              : </span>
-<span id="L1180"><span class="lineNum">    1180</span> <span class="tlaUNC">           0 :     const bool editTextKeysFound = key == engraving::Key_Return || key == engraving::Key_Enter;</span></span>
-<span id="L1181"><span class="lineNum">    1181</span> <span class="tlaUNC">           0 :     if (editTextKeysFound &amp;&amp; startTextEditingAllowed()) {</span></span>
-<span id="L1182"><span class="lineNum">    1182</span> <span class="tlaUNC">           0 :         return true;</span></span>
-<span id="L1183"><span class="lineNum">    1183</span>              :     }</span>
-<span id="L1184"><span class="lineNum">    1184</span>              : </span>
-<span id="L1185"><span class="lineNum">    1185</span> <span class="tlaUNC">           0 :     if (key == engraving::Key_Escape &amp;&amp; m_mouseDownInfo.dragAction == MouseDownInfo::PasteRangeOnRelease) {</span></span>
-<span id="L1186"><span class="lineNum">    1186</span> <span class="tlaUNC">           0 :         return true;</span></span>
-<span id="L1187"><span class="lineNum">    1187</span>              :     }</span>
-<span id="L1188"><span class="lineNum">    1188</span>              : </span>
-<span id="L1189"><span class="lineNum">    1189</span> <span class="tlaUNC">           0 :     if (viewInteraction()-&gt;isEditingElement()) {</span></span>
-<span id="L1190"><span class="lineNum">    1190</span> <span class="tlaUNC">           0 :         return viewInteraction()-&gt;isEditAllowed(toEditKeyInput(event));</span></span>
-<span id="L1191"><span class="lineNum">    1191</span>              :     }</span>
-<span id="L1192"><span class="lineNum">    1192</span>              : </span>
-<span id="L1193"><span class="lineNum">    1193</span> <span class="tlaUNC">           0 :     if (isAnchorEditingEvent(event)) {</span></span>
-<span id="L1194"><span class="lineNum">    1194</span> <span class="tlaUNC">           0 :         return true;</span></span>
-<span id="L1195"><span class="lineNum">    1195</span>              :     }</span>
-<span id="L1196"><span class="lineNum">    1196</span>              : </span>
-<span id="L1197"><span class="lineNum">    1197</span> <span class="tlaUNC">           0 :     return tryPercussionShortcut(event);</span></span>
-<span id="L1198"><span class="lineNum">    1198</span>              : }</span>
+<span id="L1148"><span class="lineNum">    1148</span> <span class="tlaUNC">           0 :     viewInteraction()-&gt;showShadowNoteForPosition(pos);</span></span>
+<span id="L1149"><span class="lineNum">    1149</span>              : </span>
+<span id="L1150"><span class="lineNum">    1150</span> <span class="tlaUNC">           0 :     if (event.modifiers == notation::ShiftModifier) {</span></span>
+<span id="L1151"><span class="lineNum">    1151</span> <span class="tlaUNC">           0 :         updateShadowNotePopupVisibility();</span></span>
+<span id="L1152"><span class="lineNum">    1152</span>              :     }</span>
+<span id="L1153"><span class="lineNum">    1153</span>              : }</span>
+<span id="L1154"><span class="lineNum">    1154</span>              : </span>
+<span id="L1155"><span class="lineNum">    1155</span> <span class="tlaUNC">           0 : void NotationSceneInputController::hoverLeaveEvent(const HoverEvent&amp;)</span></span>
+<span id="L1156"><span class="lineNum">    1156</span>              : {</span>
+<span id="L1157"><span class="lineNum">    1157</span> <span class="tlaUNC">           0 :     m_lastHoverPos = PointF();</span></span>
+<span id="L1158"><span class="lineNum">    1158</span> <span class="tlaUNC">           0 :     viewInteraction()-&gt;hideShadowNote();</span></span>
+<span id="L1159"><span class="lineNum">    1159</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1160"><span class="lineNum">    1160</span>              : </span>
+<span id="L1161"><span class="lineNum">    1161</span> <span class="tlaUNC">           0 : bool NotationSceneInputController::isAnchorEditingEvent(const KeyEvent&amp; event) const</span></span>
+<span id="L1162"><span class="lineNum">    1162</span>              : {</span>
+<span id="L1163"><span class="lineNum">    1163</span> <span class="tlaUNC">           0 :     bool anchorEditingKeyCombo = (event.key == engraving::Key_Left || event.key == engraving::Key_Right)</span></span>
+<span id="L1164"><span class="lineNum">    1164</span> <span class="tlaUNC">           0 :                                  &amp;&amp; event.modifiers &amp; notation::ShiftModifier;</span></span>
+<span id="L1165"><span class="lineNum">    1165</span> <span class="tlaUNC">           0 :     EngravingItem* selectedItem = viewInteraction()-&gt;selection()-&gt;element();</span></span>
+<span id="L1166"><span class="lineNum">    1166</span> <span class="tlaUNC">           0 :     return selectedItem &amp;&amp; selectedItem-&gt;allowTimeAnchor() &amp;&amp; anchorEditingKeyCombo;</span></span>
+<span id="L1167"><span class="lineNum">    1167</span>              : }</span>
+<span id="L1168"><span class="lineNum">    1168</span>              : </span>
+<span id="L1169"><span class="lineNum">    1169</span> <span class="tlaUNC">           0 : static EditKeyInput toEditKeyInput(const KeyEvent&amp; event)</span></span>
+<span id="L1170"><span class="lineNum">    1170</span>              : {</span>
+<span id="L1171"><span class="lineNum">    1171</span> <span class="tlaUNC">           0 :     EditKeyInput input;</span></span>
+<span id="L1172"><span class="lineNum">    1172</span> <span class="tlaUNC">           0 :     input.key = event.key;</span></span>
+<span id="L1173"><span class="lineNum">    1173</span> <span class="tlaUNC">           0 :     input.modifiers = event.modifiers;</span></span>
+<span id="L1174"><span class="lineNum">    1174</span> <span class="tlaUNC">           0 :     input.text = event.text;</span></span>
+<span id="L1175"><span class="lineNum">    1175</span> <span class="tlaUNC">           0 :     input.isRelease = event.type == KeyEvent::Type::Release;</span></span>
+<span id="L1176"><span class="lineNum">    1176</span> <span class="tlaUNC">           0 :     return input;</span></span>
+<span id="L1177"><span class="lineNum">    1177</span>              : }</span>
+<span id="L1178"><span class="lineNum">    1178</span>              : </span>
+<span id="L1179"><span class="lineNum">    1179</span> <span class="tlaUNC">           0 : bool NotationSceneInputController::shortcutOverrideEvent(const KeyEvent&amp; event)</span></span>
+<span id="L1180"><span class="lineNum">    1180</span>              : {</span>
+<span id="L1181"><span class="lineNum">    1181</span> <span class="tlaUNC">           0 :     auto key = event.key;</span></span>
+<span id="L1182"><span class="lineNum">    1182</span>              : </span>
+<span id="L1183"><span class="lineNum">    1183</span> <span class="tlaUNC">           0 :     const bool editTextKeysFound = key == engraving::Key_Return || key == engraving::Key_Enter;</span></span>
+<span id="L1184"><span class="lineNum">    1184</span> <span class="tlaUNC">           0 :     if (editTextKeysFound &amp;&amp; startTextEditingAllowed()) {</span></span>
+<span id="L1185"><span class="lineNum">    1185</span> <span class="tlaUNC">           0 :         return true;</span></span>
+<span id="L1186"><span class="lineNum">    1186</span>              :     }</span>
+<span id="L1187"><span class="lineNum">    1187</span>              : </span>
+<span id="L1188"><span class="lineNum">    1188</span> <span class="tlaUNC">           0 :     if (key == engraving::Key_Escape &amp;&amp; m_mouseDownInfo.dragAction == MouseDownInfo::PasteRangeOnRelease) {</span></span>
+<span id="L1189"><span class="lineNum">    1189</span> <span class="tlaUNC">           0 :         return true;</span></span>
+<span id="L1190"><span class="lineNum">    1190</span>              :     }</span>
+<span id="L1191"><span class="lineNum">    1191</span>              : </span>
+<span id="L1192"><span class="lineNum">    1192</span> <span class="tlaUNC">           0 :     if (viewInteraction()-&gt;isEditingElement()) {</span></span>
+<span id="L1193"><span class="lineNum">    1193</span> <span class="tlaUNC">           0 :         return viewInteraction()-&gt;isEditAllowed(toEditKeyInput(event));</span></span>
+<span id="L1194"><span class="lineNum">    1194</span>              :     }</span>
+<span id="L1195"><span class="lineNum">    1195</span>              : </span>
+<span id="L1196"><span class="lineNum">    1196</span> <span class="tlaUNC">           0 :     if (isAnchorEditingEvent(event)) {</span></span>
+<span id="L1197"><span class="lineNum">    1197</span> <span class="tlaUNC">           0 :         return true;</span></span>
+<span id="L1198"><span class="lineNum">    1198</span>              :     }</span>
 <span id="L1199"><span class="lineNum">    1199</span>              : </span>
-<span id="L1200"><span class="lineNum">    1200</span> <span class="tlaUNC">           0 : void NotationSceneInputController::keyPressEvent(KeyEvent&amp; event)</span></span>
-<span id="L1201"><span class="lineNum">    1201</span>              : {</span>
-<span id="L1202"><span class="lineNum">    1202</span> <span class="tlaUNC">           0 :     auto key = event.key;</span></span>
-<span id="L1203"><span class="lineNum">    1203</span>              : </span>
-<span id="L1204"><span class="lineNum">    1204</span> <span class="tlaUNC">           0 :     if (startTextEditingAllowed() &amp;&amp; (event.key == engraving::Key_Return || event.key == engraving::Key_Enter)) {</span></span>
-<span id="L1205"><span class="lineNum">    1205</span> <span class="tlaUNC">           0 :         commandDispatcher()-&gt;dispatch(ScreenEditTextCommand {});</span></span>
-<span id="L1206"><span class="lineNum">    1206</span> <span class="tlaUNC">           0 :         event.accept();</span></span>
-<span id="L1207"><span class="lineNum">    1207</span> <span class="tlaUNC">           0 :     } else if (event.key == engraving::Key_Escape &amp;&amp; m_mouseDownInfo.dragAction == MouseDownInfo::PasteRangeOnRelease) {</span></span>
-<span id="L1208"><span class="lineNum">    1208</span>              :         // Cancel &quot;Alt+click to paste range&quot;</span>
-<span id="L1209"><span class="lineNum">    1209</span> <span class="tlaUNC">           0 :         viewInteraction()-&gt;endDrop();</span></span>
-<span id="L1210"><span class="lineNum">    1210</span> <span class="tlaUNC">           0 :         m_mouseDownInfo.dragAction = MouseDownInfo::Nothing;</span></span>
-<span id="L1211"><span class="lineNum">    1211</span> <span class="tlaUNC">           0 :         m_scene-&gt;setViewCursor(ViewCursor::Default);</span></span>
-<span id="L1212"><span class="lineNum">    1212</span> <span class="tlaUNC">           0 :         event.accept();</span></span>
-<span id="L1213"><span class="lineNum">    1213</span> <span class="tlaUNC">           0 :     } else if (viewInteraction()-&gt;isEditingElement()) {</span></span>
-<span id="L1214"><span class="lineNum">    1214</span> <span class="tlaUNC">           0 :         if (viewInteraction()-&gt;editElement(toEditKeyInput(event))) {</span></span>
-<span id="L1215"><span class="lineNum">    1215</span> <span class="tlaUNC">           0 :             event.accept();</span></span>
-<span id="L1216"><span class="lineNum">    1216</span>              :         }</span>
-<span id="L1217"><span class="lineNum">    1217</span> <span class="tlaUNC">           0 :         if (key == engraving::Key_Shift) {</span></span>
-<span id="L1218"><span class="lineNum">    1218</span> <span class="tlaUNC">           0 :             viewInteraction()-&gt;updateTimeTickAnchors(toEditKeyInput(event));</span></span>
+<span id="L1200"><span class="lineNum">    1200</span> <span class="tlaUNC">           0 :     return tryPercussionShortcut(event);</span></span>
+<span id="L1201"><span class="lineNum">    1201</span>              : }</span>
+<span id="L1202"><span class="lineNum">    1202</span>              : </span>
+<span id="L1203"><span class="lineNum">    1203</span> <span class="tlaUNC">           0 : void NotationSceneInputController::keyPressEvent(KeyEvent&amp; event)</span></span>
+<span id="L1204"><span class="lineNum">    1204</span>              : {</span>
+<span id="L1205"><span class="lineNum">    1205</span> <span class="tlaUNC">           0 :     auto key = event.key;</span></span>
+<span id="L1206"><span class="lineNum">    1206</span>              : </span>
+<span id="L1207"><span class="lineNum">    1207</span> <span class="tlaUNC">           0 :     if (startTextEditingAllowed() &amp;&amp; (event.key == engraving::Key_Return || event.key == engraving::Key_Enter)) {</span></span>
+<span id="L1208"><span class="lineNum">    1208</span> <span class="tlaUNC">           0 :         commandDispatcher()-&gt;dispatch(ScreenEditTextCommand {});</span></span>
+<span id="L1209"><span class="lineNum">    1209</span> <span class="tlaUNC">           0 :         event.accept();</span></span>
+<span id="L1210"><span class="lineNum">    1210</span> <span class="tlaUNC">           0 :     } else if (event.key == engraving::Key_Escape &amp;&amp; m_mouseDownInfo.dragAction == MouseDownInfo::PasteRangeOnRelease) {</span></span>
+<span id="L1211"><span class="lineNum">    1211</span>              :         // Cancel &quot;Alt+click to paste range&quot;</span>
+<span id="L1212"><span class="lineNum">    1212</span> <span class="tlaUNC">           0 :         viewInteraction()-&gt;endDrop();</span></span>
+<span id="L1213"><span class="lineNum">    1213</span> <span class="tlaUNC">           0 :         m_mouseDownInfo.dragAction = MouseDownInfo::Nothing;</span></span>
+<span id="L1214"><span class="lineNum">    1214</span> <span class="tlaUNC">           0 :         m_scene-&gt;setViewCursor(ViewCursor::Default);</span></span>
+<span id="L1215"><span class="lineNum">    1215</span> <span class="tlaUNC">           0 :         event.accept();</span></span>
+<span id="L1216"><span class="lineNum">    1216</span> <span class="tlaUNC">           0 :     } else if (viewInteraction()-&gt;isEditingElement()) {</span></span>
+<span id="L1217"><span class="lineNum">    1217</span> <span class="tlaUNC">           0 :         if (viewInteraction()-&gt;editElement(toEditKeyInput(event))) {</span></span>
+<span id="L1218"><span class="lineNum">    1218</span> <span class="tlaUNC">           0 :             event.accept();</span></span>
 <span id="L1219"><span class="lineNum">    1219</span>              :         }</span>
-<span id="L1220"><span class="lineNum">    1220</span> <span class="tlaUNC">           0 :     } else if (key == engraving::Key_Shift) {</span></span>
-<span id="L1221"><span class="lineNum">    1221</span> <span class="tlaUNC">           0 :         viewInteraction()-&gt;updateTimeTickAnchors(toEditKeyInput(event));</span></span>
-<span id="L1222"><span class="lineNum">    1222</span> <span class="tlaUNC">           0 :         updateShadowNotePopupVisibility();</span></span>
-<span id="L1223"><span class="lineNum">    1223</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1224"><span class="lineNum">    1224</span> <span class="tlaUNC">           0 :     } else if (isAnchorEditingEvent(event)) {</span></span>
-<span id="L1225"><span class="lineNum">    1225</span> <span class="tlaUNC">           0 :         viewInteraction()-&gt;moveElementAnchors(toEditKeyInput(event));</span></span>
-<span id="L1226"><span class="lineNum">    1226</span>              :     }</span>
-<span id="L1227"><span class="lineNum">    1227</span>              : </span>
-<span id="L1228"><span class="lineNum">    1228</span> <span class="tlaUNC">           0 :     updateShadowNotePopupVisibility(/*forceHide*/ true);</span></span>
-<span id="L1229"><span class="lineNum">    1229</span>              : }</span>
+<span id="L1220"><span class="lineNum">    1220</span> <span class="tlaUNC">           0 :         if (key == engraving::Key_Shift) {</span></span>
+<span id="L1221"><span class="lineNum">    1221</span> <span class="tlaUNC">           0 :             viewInteraction()-&gt;updateTimeTickAnchors(toEditKeyInput(event));</span></span>
+<span id="L1222"><span class="lineNum">    1222</span>              :         }</span>
+<span id="L1223"><span class="lineNum">    1223</span> <span class="tlaUNC">           0 :     } else if (key == engraving::Key_Shift) {</span></span>
+<span id="L1224"><span class="lineNum">    1224</span> <span class="tlaUNC">           0 :         viewInteraction()-&gt;updateTimeTickAnchors(toEditKeyInput(event));</span></span>
+<span id="L1225"><span class="lineNum">    1225</span> <span class="tlaUNC">           0 :         updateShadowNotePopupVisibility();</span></span>
+<span id="L1226"><span class="lineNum">    1226</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1227"><span class="lineNum">    1227</span> <span class="tlaUNC">           0 :     } else if (isAnchorEditingEvent(event)) {</span></span>
+<span id="L1228"><span class="lineNum">    1228</span> <span class="tlaUNC">           0 :         viewInteraction()-&gt;moveElementAnchors(toEditKeyInput(event));</span></span>
+<span id="L1229"><span class="lineNum">    1229</span>              :     }</span>
 <span id="L1230"><span class="lineNum">    1230</span>              : </span>
-<span id="L1231"><span class="lineNum">    1231</span> <span class="tlaUNC">           0 : void NotationSceneInputController::keyReleaseEvent(KeyEvent&amp; event)</span></span>
-<span id="L1232"><span class="lineNum">    1232</span>              : {</span>
-<span id="L1233"><span class="lineNum">    1233</span> <span class="tlaUNC">           0 :     if (event.key != engraving::Key_Shift) {</span></span>
-<span id="L1234"><span class="lineNum">    1234</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1235"><span class="lineNum">    1235</span>              :     }</span>
-<span id="L1236"><span class="lineNum">    1236</span>              : </span>
-<span id="L1237"><span class="lineNum">    1237</span> <span class="tlaUNC">           0 :     const EditKeyInput input = toEditKeyInput(event);</span></span>
-<span id="L1238"><span class="lineNum">    1238</span> <span class="tlaUNC">           0 :     if (viewInteraction()-&gt;editElement(input)) {</span></span>
-<span id="L1239"><span class="lineNum">    1239</span> <span class="tlaUNC">           0 :         event.accept();</span></span>
-<span id="L1240"><span class="lineNum">    1240</span>              :     }</span>
-<span id="L1241"><span class="lineNum">    1241</span> <span class="tlaUNC">           0 :     updateShadowNotePopupVisibility(/*forceHide*/ true);</span></span>
-<span id="L1242"><span class="lineNum">    1242</span> <span class="tlaUNC">           0 :     viewInteraction()-&gt;updateTimeTickAnchors(input);</span></span>
-<span id="L1243"><span class="lineNum">    1243</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L1244"><span class="lineNum">    1244</span>              : </span>
-<span id="L1245"><span class="lineNum">    1245</span> <span class="tlaUNC">           0 : void NotationSceneInputController::inputMethodEvent(InputMethodEvent&amp; event)</span></span>
-<span id="L1246"><span class="lineNum">    1246</span>              : {</span>
-<span id="L1247"><span class="lineNum">    1247</span> <span class="tlaUNC">           0 :     if (viewInteraction()-&gt;isTextEditingStarted()) {</span></span>
-<span id="L1248"><span class="lineNum">    1248</span> <span class="tlaUNC">           0 :         EditTextInput input;</span></span>
-<span id="L1249"><span class="lineNum">    1249</span> <span class="tlaUNC">           0 :         input.commitString = event.commitString;</span></span>
-<span id="L1250"><span class="lineNum">    1250</span> <span class="tlaUNC">           0 :         input.preeditString = event.preeditString;</span></span>
-<span id="L1251"><span class="lineNum">    1251</span> <span class="tlaUNC">           0 :         if (viewInteraction()-&gt;editText(input)) {</span></span>
-<span id="L1252"><span class="lineNum">    1252</span> <span class="tlaUNC">           0 :             event.accept();</span></span>
-<span id="L1253"><span class="lineNum">    1253</span>              :         }</span>
-<span id="L1254"><span class="lineNum">    1254</span> <span class="tlaUNC">           0 :     }</span></span>
-<span id="L1255"><span class="lineNum">    1255</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L1256"><span class="lineNum">    1256</span>              : </span>
-<span id="L1257"><span class="lineNum">    1257</span>              : //! NOTE: Copied from ScoreView::inputMethodQuery</span>
-<span id="L1258"><span class="lineNum">    1258</span> <span class="tlaGNC tlaBgGNC">           1 : std::optional&lt;RectF&gt; NotationSceneInputController::textCursorRect() const</span></span>
-<span id="L1259"><span class="lineNum">    1259</span>              : {</span>
-<span id="L1260"><span class="lineNum">    1260</span> <span class="tlaGNC">           1 :     if (!viewInteraction()-&gt;isTextEditingStarted()) {</span></span>
-<span id="L1261"><span class="lineNum">    1261</span> <span class="tlaGNC">           1 :         return std::nullopt;</span></span>
-<span id="L1262"><span class="lineNum">    1262</span>              :     }</span>
-<span id="L1263"><span class="lineNum">    1263</span>              : </span>
-<span id="L1264"><span class="lineNum">    1264</span> <span class="tlaUNC tlaBgUNC">           0 :     const TextBase* editedText = viewInteraction()-&gt;editedText();</span></span>
-<span id="L1265"><span class="lineNum">    1265</span> <span class="tlaUNC">           0 :     RectF cursorRect = editedText-&gt;cursor()-&gt;cursorRect().translated(editedText-&gt;canvasPos());</span></span>
+<span id="L1231"><span class="lineNum">    1231</span> <span class="tlaUNC">           0 :     updateShadowNotePopupVisibility(/*forceHide*/ true);</span></span>
+<span id="L1232"><span class="lineNum">    1232</span>              : }</span>
+<span id="L1233"><span class="lineNum">    1233</span>              : </span>
+<span id="L1234"><span class="lineNum">    1234</span> <span class="tlaUNC">           0 : void NotationSceneInputController::keyReleaseEvent(KeyEvent&amp; event)</span></span>
+<span id="L1235"><span class="lineNum">    1235</span>              : {</span>
+<span id="L1236"><span class="lineNum">    1236</span> <span class="tlaUNC">           0 :     if (event.key != engraving::Key_Shift) {</span></span>
+<span id="L1237"><span class="lineNum">    1237</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1238"><span class="lineNum">    1238</span>              :     }</span>
+<span id="L1239"><span class="lineNum">    1239</span>              : </span>
+<span id="L1240"><span class="lineNum">    1240</span> <span class="tlaUNC">           0 :     const EditKeyInput input = toEditKeyInput(event);</span></span>
+<span id="L1241"><span class="lineNum">    1241</span> <span class="tlaUNC">           0 :     if (viewInteraction()-&gt;editElement(input)) {</span></span>
+<span id="L1242"><span class="lineNum">    1242</span> <span class="tlaUNC">           0 :         event.accept();</span></span>
+<span id="L1243"><span class="lineNum">    1243</span>              :     }</span>
+<span id="L1244"><span class="lineNum">    1244</span> <span class="tlaUNC">           0 :     updateShadowNotePopupVisibility(/*forceHide*/ true);</span></span>
+<span id="L1245"><span class="lineNum">    1245</span> <span class="tlaUNC">           0 :     viewInteraction()-&gt;updateTimeTickAnchors(input);</span></span>
+<span id="L1246"><span class="lineNum">    1246</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1247"><span class="lineNum">    1247</span>              : </span>
+<span id="L1248"><span class="lineNum">    1248</span> <span class="tlaUNC">           0 : void NotationSceneInputController::inputMethodEvent(InputMethodEvent&amp; event)</span></span>
+<span id="L1249"><span class="lineNum">    1249</span>              : {</span>
+<span id="L1250"><span class="lineNum">    1250</span> <span class="tlaUNC">           0 :     if (viewInteraction()-&gt;isTextEditingStarted()) {</span></span>
+<span id="L1251"><span class="lineNum">    1251</span> <span class="tlaUNC">           0 :         EditTextInput input;</span></span>
+<span id="L1252"><span class="lineNum">    1252</span> <span class="tlaUNC">           0 :         input.commitString = event.commitString;</span></span>
+<span id="L1253"><span class="lineNum">    1253</span> <span class="tlaUNC">           0 :         input.preeditString = event.preeditString;</span></span>
+<span id="L1254"><span class="lineNum">    1254</span> <span class="tlaUNC">           0 :         if (viewInteraction()-&gt;editText(input)) {</span></span>
+<span id="L1255"><span class="lineNum">    1255</span> <span class="tlaUNC">           0 :             event.accept();</span></span>
+<span id="L1256"><span class="lineNum">    1256</span>              :         }</span>
+<span id="L1257"><span class="lineNum">    1257</span> <span class="tlaUNC">           0 :     }</span></span>
+<span id="L1258"><span class="lineNum">    1258</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1259"><span class="lineNum">    1259</span>              : </span>
+<span id="L1260"><span class="lineNum">    1260</span>              : //! NOTE: Copied from ScoreView::inputMethodQuery</span>
+<span id="L1261"><span class="lineNum">    1261</span> <span class="tlaGNC tlaBgGNC">           1 : std::optional&lt;RectF&gt; NotationSceneInputController::textCursorRect() const</span></span>
+<span id="L1262"><span class="lineNum">    1262</span>              : {</span>
+<span id="L1263"><span class="lineNum">    1263</span> <span class="tlaGNC">           1 :     if (!viewInteraction()-&gt;isTextEditingStarted()) {</span></span>
+<span id="L1264"><span class="lineNum">    1264</span> <span class="tlaGNC">           1 :         return std::nullopt;</span></span>
+<span id="L1265"><span class="lineNum">    1265</span>              :     }</span>
 <span id="L1266"><span class="lineNum">    1266</span>              : </span>
-<span id="L1267"><span class="lineNum">    1267</span> <span class="tlaUNC">           0 :     return m_view-&gt;fromLogical(cursorRect);</span></span>
-<span id="L1268"><span class="lineNum">    1268</span>              : }</span>
+<span id="L1267"><span class="lineNum">    1267</span> <span class="tlaUNC tlaBgUNC">           0 :     const TextBase* editedText = viewInteraction()-&gt;editedText();</span></span>
+<span id="L1268"><span class="lineNum">    1268</span> <span class="tlaUNC">           0 :     RectF cursorRect = editedText-&gt;cursor()-&gt;cursorRect().translated(editedText-&gt;canvasPos());</span></span>
 <span id="L1269"><span class="lineNum">    1269</span>              : </span>
-<span id="L1270"><span class="lineNum">    1270</span> <span class="tlaGNC tlaBgGNC">          15 : bool NotationSceneInputController::isTripleClickPending() const</span></span>
-<span id="L1271"><span class="lineNum">    1271</span>              : {</span>
-<span id="L1272"><span class="lineNum">    1272</span> <span class="tlaGNC">          15 :     const auto elapsed = std::chrono::steady_clock::now() - m_lastDoubleClickTime;</span></span>
-<span id="L1273"><span class="lineNum">    1273</span> <span class="tlaGNC">          15 :     return elapsed &lt; std::chrono::milliseconds(notationViewConfiguration()-&gt;doubleClickIntervalMs());</span></span>
-<span id="L1274"><span class="lineNum">    1274</span>              : }</span>
-<span id="L1275"><span class="lineNum">    1275</span>              : </span>
-<span id="L1276"><span class="lineNum">    1276</span> <span class="tlaGNC">           1 : void NotationSceneInputController::dragEnterEvent(DragDropEvent&amp; event)</span></span>
-<span id="L1277"><span class="lineNum">    1277</span>              : {</span>
-<span id="L1278"><span class="lineNum">    1278</span>              :     //! NOTE Another drop would replace the one that waits for the user's answer</span>
-<span id="L1279"><span class="lineNum">    1279</span> <span class="tlaGNC">           1 :     if (m_readonly || m_pendingDrop) {</span></span>
-<span id="L1280"><span class="lineNum">    1280</span> <span class="tlaGNC">           1 :         event.ignore();</span></span>
-<span id="L1281"><span class="lineNum">    1281</span> <span class="tlaGNC">           1 :         return;</span></span>
-<span id="L1282"><span class="lineNum">    1282</span>              :     }</span>
-<span id="L1283"><span class="lineNum">    1283</span>              : </span>
-<span id="L1284"><span class="lineNum">    1284</span> <span class="tlaUNC tlaBgUNC">           0 :     const engraving::IMimeData* mimeData = event.mimeData.get();</span></span>
-<span id="L1285"><span class="lineNum">    1285</span> <span class="tlaUNC">           0 :     if (!mimeData) {</span></span>
-<span id="L1286"><span class="lineNum">    1286</span> <span class="tlaUNC">           0 :         event.ignore();</span></span>
-<span id="L1287"><span class="lineNum">    1287</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1288"><span class="lineNum">    1288</span>              :     }</span>
-<span id="L1289"><span class="lineNum">    1289</span>              : </span>
-<span id="L1290"><span class="lineNum">    1290</span> <span class="tlaUNC">           0 :     if (mimeData-&gt;hasFormat(mimeSymbolFormat)) {</span></span>
-<span id="L1291"><span class="lineNum">    1291</span> <span class="tlaUNC">           0 :         event.setDropAction(DropAction::Copy);</span></span>
-<span id="L1292"><span class="lineNum">    1292</span> <span class="tlaUNC">           0 :         if (event.dropAction != DropAction::Copy) {</span></span>
-<span id="L1293"><span class="lineNum">    1293</span> <span class="tlaUNC">           0 :             event.ignore();</span></span>
-<span id="L1294"><span class="lineNum">    1294</span> <span class="tlaUNC">           0 :             return;</span></span>
-<span id="L1295"><span class="lineNum">    1295</span>              :         }</span>
-<span id="L1296"><span class="lineNum">    1296</span>              : </span>
-<span id="L1297"><span class="lineNum">    1297</span> <span class="tlaUNC">           0 :         if (viewInteraction()-&gt;startDropSingle(mimeData-&gt;data(mimeSymbolFormat))) {</span></span>
-<span id="L1298"><span class="lineNum">    1298</span> <span class="tlaUNC">           0 :             event.accept();</span></span>
-<span id="L1299"><span class="lineNum">    1299</span> <span class="tlaUNC">           0 :             return;</span></span>
-<span id="L1300"><span class="lineNum">    1300</span>              :         }</span>
-<span id="L1301"><span class="lineNum">    1301</span>              : </span>
-<span id="L1302"><span class="lineNum">    1302</span> <span class="tlaUNC">           0 :         event.ignore();</span></span>
-<span id="L1303"><span class="lineNum">    1303</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1304"><span class="lineNum">    1304</span>              :     }</span>
-<span id="L1305"><span class="lineNum">    1305</span>              : </span>
-<span id="L1306"><span class="lineNum">    1306</span> <span class="tlaUNC">           0 :     if (mimeData-&gt;hasFormat(mimeStaffListFormat)) {</span></span>
-<span id="L1307"><span class="lineNum">    1307</span> <span class="tlaUNC">           0 :         bool isInternal = event.isFromThisView;</span></span>
-<span id="L1308"><span class="lineNum">    1308</span> <span class="tlaUNC">           0 :         if (!isInternal || event.modifiers &amp; notation::AltModifier) {</span></span>
-<span id="L1309"><span class="lineNum">    1309</span> <span class="tlaUNC">           0 :             event.setDropAction(DropAction::Copy);</span></span>
-<span id="L1310"><span class="lineNum">    1310</span> <span class="tlaUNC">           0 :             if (event.dropAction != DropAction::Copy) {</span></span>
-<span id="L1311"><span class="lineNum">    1311</span> <span class="tlaUNC">           0 :                 event.ignore();</span></span>
-<span id="L1312"><span class="lineNum">    1312</span> <span class="tlaUNC">           0 :                 return;</span></span>
-<span id="L1313"><span class="lineNum">    1313</span>              :             }</span>
-<span id="L1314"><span class="lineNum">    1314</span>              :         } else {</span>
-<span id="L1315"><span class="lineNum">    1315</span> <span class="tlaUNC">           0 :             event.setDropAction(DropAction::Move);</span></span>
-<span id="L1316"><span class="lineNum">    1316</span> <span class="tlaUNC">           0 :             if (event.dropAction != DropAction::Move) {</span></span>
-<span id="L1317"><span class="lineNum">    1317</span> <span class="tlaUNC">           0 :                 event.ignore();</span></span>
-<span id="L1318"><span class="lineNum">    1318</span> <span class="tlaUNC">           0 :                 return;</span></span>
-<span id="L1319"><span class="lineNum">    1319</span>              :             }</span>
-<span id="L1320"><span class="lineNum">    1320</span>              :         }</span>
-<span id="L1321"><span class="lineNum">    1321</span>              : </span>
-<span id="L1322"><span class="lineNum">    1322</span> <span class="tlaUNC">           0 :         if (viewInteraction()-&gt;startDropRange(mimeData-&gt;data(mimeStaffListFormat))) {</span></span>
-<span id="L1323"><span class="lineNum">    1323</span> <span class="tlaUNC">           0 :             event.accept();</span></span>
-<span id="L1324"><span class="lineNum">    1324</span> <span class="tlaUNC">           0 :             return;</span></span>
-<span id="L1325"><span class="lineNum">    1325</span>              :         }</span>
-<span id="L1326"><span class="lineNum">    1326</span>              : </span>
-<span id="L1327"><span class="lineNum">    1327</span> <span class="tlaUNC">           0 :         event.ignore();</span></span>
-<span id="L1328"><span class="lineNum">    1328</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1329"><span class="lineNum">    1329</span>              :     }</span>
-<span id="L1330"><span class="lineNum">    1330</span>              : </span>
-<span id="L1331"><span class="lineNum">    1331</span> <span class="tlaUNC">           0 :     for (const muse::io::path_t&amp; path : event.localFiles) {</span></span>
-<span id="L1332"><span class="lineNum">    1332</span> <span class="tlaUNC">           0 :         if (viewInteraction()-&gt;startDropImage(path)) {</span></span>
-<span id="L1333"><span class="lineNum">    1333</span> <span class="tlaUNC">           0 :             event.accept();</span></span>
-<span id="L1334"><span class="lineNum">    1334</span> <span class="tlaUNC">           0 :             return;</span></span>
-<span id="L1335"><span class="lineNum">    1335</span>              :         }</span>
-<span id="L1336"><span class="lineNum">    1336</span>              :     }</span>
-<span id="L1337"><span class="lineNum">    1337</span>              : </span>
-<span id="L1338"><span class="lineNum">    1338</span> <span class="tlaUNC">           0 :     event.ignore();</span></span>
-<span id="L1339"><span class="lineNum">    1339</span>              : }</span>
+<span id="L1270"><span class="lineNum">    1270</span> <span class="tlaUNC">           0 :     return m_view-&gt;fromLogical(cursorRect);</span></span>
+<span id="L1271"><span class="lineNum">    1271</span>              : }</span>
+<span id="L1272"><span class="lineNum">    1272</span>              : </span>
+<span id="L1273"><span class="lineNum">    1273</span> <span class="tlaGNC tlaBgGNC">          15 : bool NotationSceneInputController::isTripleClickPending() const</span></span>
+<span id="L1274"><span class="lineNum">    1274</span>              : {</span>
+<span id="L1275"><span class="lineNum">    1275</span> <span class="tlaGNC">          15 :     const auto elapsed = std::chrono::steady_clock::now() - m_lastDoubleClickTime;</span></span>
+<span id="L1276"><span class="lineNum">    1276</span> <span class="tlaGNC">          15 :     return elapsed &lt; std::chrono::milliseconds(notationViewConfiguration()-&gt;doubleClickIntervalMs());</span></span>
+<span id="L1277"><span class="lineNum">    1277</span>              : }</span>
+<span id="L1278"><span class="lineNum">    1278</span>              : </span>
+<span id="L1279"><span class="lineNum">    1279</span> <span class="tlaGNC">           1 : void NotationSceneInputController::dragEnterEvent(DragDropEvent&amp; event)</span></span>
+<span id="L1280"><span class="lineNum">    1280</span>              : {</span>
+<span id="L1281"><span class="lineNum">    1281</span>              :     //! NOTE Another drop would replace the one that waits for the user's answer</span>
+<span id="L1282"><span class="lineNum">    1282</span> <span class="tlaGNC">           1 :     if (m_readonly || m_pendingDrop) {</span></span>
+<span id="L1283"><span class="lineNum">    1283</span> <span class="tlaGNC">           1 :         event.ignore();</span></span>
+<span id="L1284"><span class="lineNum">    1284</span> <span class="tlaGNC">           1 :         return;</span></span>
+<span id="L1285"><span class="lineNum">    1285</span>              :     }</span>
+<span id="L1286"><span class="lineNum">    1286</span>              : </span>
+<span id="L1287"><span class="lineNum">    1287</span> <span class="tlaUNC tlaBgUNC">           0 :     const engraving::IMimeData* mimeData = event.mimeData.get();</span></span>
+<span id="L1288"><span class="lineNum">    1288</span> <span class="tlaUNC">           0 :     if (!mimeData) {</span></span>
+<span id="L1289"><span class="lineNum">    1289</span> <span class="tlaUNC">           0 :         event.ignore();</span></span>
+<span id="L1290"><span class="lineNum">    1290</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1291"><span class="lineNum">    1291</span>              :     }</span>
+<span id="L1292"><span class="lineNum">    1292</span>              : </span>
+<span id="L1293"><span class="lineNum">    1293</span> <span class="tlaUNC">           0 :     if (mimeData-&gt;hasFormat(mimeSymbolFormat)) {</span></span>
+<span id="L1294"><span class="lineNum">    1294</span> <span class="tlaUNC">           0 :         event.setDropAction(DropAction::Copy);</span></span>
+<span id="L1295"><span class="lineNum">    1295</span> <span class="tlaUNC">           0 :         if (event.dropAction != DropAction::Copy) {</span></span>
+<span id="L1296"><span class="lineNum">    1296</span> <span class="tlaUNC">           0 :             event.ignore();</span></span>
+<span id="L1297"><span class="lineNum">    1297</span> <span class="tlaUNC">           0 :             return;</span></span>
+<span id="L1298"><span class="lineNum">    1298</span>              :         }</span>
+<span id="L1299"><span class="lineNum">    1299</span>              : </span>
+<span id="L1300"><span class="lineNum">    1300</span> <span class="tlaUNC">           0 :         if (viewInteraction()-&gt;startDropSingle(mimeData-&gt;data(mimeSymbolFormat))) {</span></span>
+<span id="L1301"><span class="lineNum">    1301</span> <span class="tlaUNC">           0 :             event.accept();</span></span>
+<span id="L1302"><span class="lineNum">    1302</span> <span class="tlaUNC">           0 :             return;</span></span>
+<span id="L1303"><span class="lineNum">    1303</span>              :         }</span>
+<span id="L1304"><span class="lineNum">    1304</span>              : </span>
+<span id="L1305"><span class="lineNum">    1305</span> <span class="tlaUNC">           0 :         event.ignore();</span></span>
+<span id="L1306"><span class="lineNum">    1306</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1307"><span class="lineNum">    1307</span>              :     }</span>
+<span id="L1308"><span class="lineNum">    1308</span>              : </span>
+<span id="L1309"><span class="lineNum">    1309</span> <span class="tlaUNC">           0 :     if (mimeData-&gt;hasFormat(mimeStaffListFormat)) {</span></span>
+<span id="L1310"><span class="lineNum">    1310</span> <span class="tlaUNC">           0 :         bool isInternal = event.isFromThisView;</span></span>
+<span id="L1311"><span class="lineNum">    1311</span> <span class="tlaUNC">           0 :         if (!isInternal || event.modifiers &amp; notation::AltModifier) {</span></span>
+<span id="L1312"><span class="lineNum">    1312</span> <span class="tlaUNC">           0 :             event.setDropAction(DropAction::Copy);</span></span>
+<span id="L1313"><span class="lineNum">    1313</span> <span class="tlaUNC">           0 :             if (event.dropAction != DropAction::Copy) {</span></span>
+<span id="L1314"><span class="lineNum">    1314</span> <span class="tlaUNC">           0 :                 event.ignore();</span></span>
+<span id="L1315"><span class="lineNum">    1315</span> <span class="tlaUNC">           0 :                 return;</span></span>
+<span id="L1316"><span class="lineNum">    1316</span>              :             }</span>
+<span id="L1317"><span class="lineNum">    1317</span>              :         } else {</span>
+<span id="L1318"><span class="lineNum">    1318</span> <span class="tlaUNC">           0 :             event.setDropAction(DropAction::Move);</span></span>
+<span id="L1319"><span class="lineNum">    1319</span> <span class="tlaUNC">           0 :             if (event.dropAction != DropAction::Move) {</span></span>
+<span id="L1320"><span class="lineNum">    1320</span> <span class="tlaUNC">           0 :                 event.ignore();</span></span>
+<span id="L1321"><span class="lineNum">    1321</span> <span class="tlaUNC">           0 :                 return;</span></span>
+<span id="L1322"><span class="lineNum">    1322</span>              :             }</span>
+<span id="L1323"><span class="lineNum">    1323</span>              :         }</span>
+<span id="L1324"><span class="lineNum">    1324</span>              : </span>
+<span id="L1325"><span class="lineNum">    1325</span> <span class="tlaUNC">           0 :         if (viewInteraction()-&gt;startDropRange(mimeData-&gt;data(mimeStaffListFormat))) {</span></span>
+<span id="L1326"><span class="lineNum">    1326</span> <span class="tlaUNC">           0 :             event.accept();</span></span>
+<span id="L1327"><span class="lineNum">    1327</span> <span class="tlaUNC">           0 :             return;</span></span>
+<span id="L1328"><span class="lineNum">    1328</span>              :         }</span>
+<span id="L1329"><span class="lineNum">    1329</span>              : </span>
+<span id="L1330"><span class="lineNum">    1330</span> <span class="tlaUNC">           0 :         event.ignore();</span></span>
+<span id="L1331"><span class="lineNum">    1331</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1332"><span class="lineNum">    1332</span>              :     }</span>
+<span id="L1333"><span class="lineNum">    1333</span>              : </span>
+<span id="L1334"><span class="lineNum">    1334</span> <span class="tlaUNC">           0 :     for (const muse::io::path_t&amp; path : event.localFiles) {</span></span>
+<span id="L1335"><span class="lineNum">    1335</span> <span class="tlaUNC">           0 :         if (viewInteraction()-&gt;startDropImage(path)) {</span></span>
+<span id="L1336"><span class="lineNum">    1336</span> <span class="tlaUNC">           0 :             event.accept();</span></span>
+<span id="L1337"><span class="lineNum">    1337</span> <span class="tlaUNC">           0 :             return;</span></span>
+<span id="L1338"><span class="lineNum">    1338</span>              :         }</span>
+<span id="L1339"><span class="lineNum">    1339</span>              :     }</span>
 <span id="L1340"><span class="lineNum">    1340</span>              : </span>
-<span id="L1341"><span class="lineNum">    1341</span> <span class="tlaGNC tlaBgGNC">          10 : void NotationSceneInputController::dragMoveEvent(DragDropEvent&amp; event)</span></span>
-<span id="L1342"><span class="lineNum">    1342</span>              : {</span>
-<span id="L1343"><span class="lineNum">    1343</span> <span class="tlaGNC">          10 :     PointF pos = m_view-&gt;toLogical(event.position);</span></span>
-<span id="L1344"><span class="lineNum">    1344</span> <span class="tlaGNC">          10 :     const notation::KeyboardModifiers modifiers = event.modifiers;</span></span>
-<span id="L1345"><span class="lineNum">    1345</span>              : </span>
-<span id="L1346"><span class="lineNum">    1346</span> <span class="tlaGNC">          10 :     bool isAccepted = false;</span></span>
-<span id="L1347"><span class="lineNum">    1347</span> <span class="tlaGNC">          30 :     if (event.mimeData-&gt;hasFormat(mimeStaffListFormat)) {</span></span>
-<span id="L1348"><span class="lineNum">    1348</span> <span class="tlaUNC tlaBgUNC">           0 :         bool isInternal = event.isFromThisView;</span></span>
-<span id="L1349"><span class="lineNum">    1349</span> <span class="tlaUNC">           0 :         if (!isInternal || modifiers &amp; notation::AltModifier) {</span></span>
-<span id="L1350"><span class="lineNum">    1350</span> <span class="tlaUNC">           0 :             event.setDropAction(DropAction::Copy);</span></span>
-<span id="L1351"><span class="lineNum">    1351</span>              :         } else {</span>
-<span id="L1352"><span class="lineNum">    1352</span> <span class="tlaUNC">           0 :             event.setDropAction(DropAction::Move);</span></span>
-<span id="L1353"><span class="lineNum">    1353</span>              :         }</span>
-<span id="L1354"><span class="lineNum">    1354</span>              : </span>
-<span id="L1355"><span class="lineNum">    1355</span> <span class="tlaUNC">           0 :         isAccepted = viewInteraction()-&gt;updateDropRange(pos);</span></span>
-<span id="L1356"><span class="lineNum">    1356</span>              :     } else {</span>
-<span id="L1357"><span class="lineNum">    1357</span> <span class="tlaGNC tlaBgGNC">          10 :         event.setDropAction(DropAction::Copy);</span></span>
-<span id="L1358"><span class="lineNum">    1358</span>              : </span>
-<span id="L1359"><span class="lineNum">    1359</span> <span class="tlaGNC">          10 :         isAccepted = viewInteraction()-&gt;updateDropSingle(pos, modifiers);</span></span>
-<span id="L1360"><span class="lineNum">    1360</span>              :     }</span>
+<span id="L1341"><span class="lineNum">    1341</span> <span class="tlaUNC">           0 :     event.ignore();</span></span>
+<span id="L1342"><span class="lineNum">    1342</span>              : }</span>
+<span id="L1343"><span class="lineNum">    1343</span>              : </span>
+<span id="L1344"><span class="lineNum">    1344</span> <span class="tlaGNC tlaBgGNC">          10 : void NotationSceneInputController::dragMoveEvent(DragDropEvent&amp; event)</span></span>
+<span id="L1345"><span class="lineNum">    1345</span>              : {</span>
+<span id="L1346"><span class="lineNum">    1346</span> <span class="tlaGNC">          10 :     PointF pos = m_view-&gt;toLogical(event.position);</span></span>
+<span id="L1347"><span class="lineNum">    1347</span> <span class="tlaGNC">          10 :     const notation::KeyboardModifiers modifiers = event.modifiers;</span></span>
+<span id="L1348"><span class="lineNum">    1348</span>              : </span>
+<span id="L1349"><span class="lineNum">    1349</span> <span class="tlaGNC">          10 :     bool isAccepted = false;</span></span>
+<span id="L1350"><span class="lineNum">    1350</span> <span class="tlaGNC">          30 :     if (event.mimeData-&gt;hasFormat(mimeStaffListFormat)) {</span></span>
+<span id="L1351"><span class="lineNum">    1351</span> <span class="tlaUNC tlaBgUNC">           0 :         bool isInternal = event.isFromThisView;</span></span>
+<span id="L1352"><span class="lineNum">    1352</span> <span class="tlaUNC">           0 :         if (!isInternal || modifiers &amp; notation::AltModifier) {</span></span>
+<span id="L1353"><span class="lineNum">    1353</span> <span class="tlaUNC">           0 :             event.setDropAction(DropAction::Copy);</span></span>
+<span id="L1354"><span class="lineNum">    1354</span>              :         } else {</span>
+<span id="L1355"><span class="lineNum">    1355</span> <span class="tlaUNC">           0 :             event.setDropAction(DropAction::Move);</span></span>
+<span id="L1356"><span class="lineNum">    1356</span>              :         }</span>
+<span id="L1357"><span class="lineNum">    1357</span>              : </span>
+<span id="L1358"><span class="lineNum">    1358</span> <span class="tlaUNC">           0 :         isAccepted = viewInteraction()-&gt;updateDropRange(pos);</span></span>
+<span id="L1359"><span class="lineNum">    1359</span>              :     } else {</span>
+<span id="L1360"><span class="lineNum">    1360</span> <span class="tlaGNC tlaBgGNC">          10 :         event.setDropAction(DropAction::Copy);</span></span>
 <span id="L1361"><span class="lineNum">    1361</span>              : </span>
-<span id="L1362"><span class="lineNum">    1362</span> <span class="tlaGNC">          10 :     event.setAccepted(isAccepted);</span></span>
-<span id="L1363"><span class="lineNum">    1363</span>              : </span>
-<span id="L1364"><span class="lineNum">    1364</span> <span class="tlaGNC">          10 :     if (!notationViewConfiguration()-&gt;isSystemDragSupported()) {</span></span>
-<span id="L1365"><span class="lineNum">    1365</span> <span class="tlaGNC">          10 :         m_lastDragMoveEvent = event;</span></span>
-<span id="L1366"><span class="lineNum">    1366</span>              :     }</span>
-<span id="L1367"><span class="lineNum">    1367</span> <span class="tlaGNC">          10 : }</span></span>
-<span id="L1368"><span class="lineNum">    1368</span>              : </span>
-<span id="L1369"><span class="lineNum">    1369</span> <span class="tlaGNC">          10 : void NotationSceneInputController::dragLeaveEvent()</span></span>
-<span id="L1370"><span class="lineNum">    1370</span>              : {</span>
-<span id="L1371"><span class="lineNum">    1371</span> <span class="tlaGNC">          10 :     if (!notationViewConfiguration()-&gt;isSystemDragSupported()) {</span></span>
-<span id="L1372"><span class="lineNum">    1372</span> <span class="tlaGNC">          10 :         doDrop(m_lastDragMoveEvent);</span></span>
-<span id="L1373"><span class="lineNum">    1373</span>              :     }</span>
-<span id="L1374"><span class="lineNum">    1374</span>              : </span>
-<span id="L1375"><span class="lineNum">    1375</span>              :     //! NOTE The drop that waits for the user's answer is ended after the answer</span>
-<span id="L1376"><span class="lineNum">    1376</span> <span class="tlaGNC">          10 :     if (!m_pendingDrop) {</span></span>
-<span id="L1377"><span class="lineNum">    1377</span> <span class="tlaGNC">           1 :         viewInteraction()-&gt;endDrop();</span></span>
-<span id="L1378"><span class="lineNum">    1378</span>              :     }</span>
-<span id="L1379"><span class="lineNum">    1379</span> <span class="tlaGNC">          10 :     m_mouseDownInfo.dragAction = MouseDownInfo::Nothing;</span></span>
-<span id="L1380"><span class="lineNum">    1380</span> <span class="tlaGNC">          10 : }</span></span>
-<span id="L1381"><span class="lineNum">    1381</span>              : </span>
-<span id="L1382"><span class="lineNum">    1382</span> <span class="tlaUNC tlaBgUNC">           0 : void NotationSceneInputController::dropEvent(DragDropEvent&amp; event)</span></span>
-<span id="L1383"><span class="lineNum">    1383</span>              : {</span>
-<span id="L1384"><span class="lineNum">    1384</span> <span class="tlaUNC">           0 :     if (!notationViewConfiguration()-&gt;isSystemDragSupported()) {</span></span>
-<span id="L1385"><span class="lineNum">    1385</span> <span class="tlaUNC">           0 :         event.setAccepted(false);</span></span>
-<span id="L1386"><span class="lineNum">    1386</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1387"><span class="lineNum">    1387</span>              :     }</span>
-<span id="L1388"><span class="lineNum">    1388</span>              : </span>
-<span id="L1389"><span class="lineNum">    1389</span> <span class="tlaUNC">           0 :     event.setAccepted(doDrop(event));</span></span>
-<span id="L1390"><span class="lineNum">    1390</span>              : }</span>
+<span id="L1362"><span class="lineNum">    1362</span> <span class="tlaGNC">          10 :         isAccepted = viewInteraction()-&gt;updateDropSingle(pos, modifiers);</span></span>
+<span id="L1363"><span class="lineNum">    1363</span>              :     }</span>
+<span id="L1364"><span class="lineNum">    1364</span>              : </span>
+<span id="L1365"><span class="lineNum">    1365</span> <span class="tlaGNC">          10 :     event.setAccepted(isAccepted);</span></span>
+<span id="L1366"><span class="lineNum">    1366</span>              : </span>
+<span id="L1367"><span class="lineNum">    1367</span> <span class="tlaGNC">          10 :     if (!notationViewConfiguration()-&gt;isSystemDragSupported()) {</span></span>
+<span id="L1368"><span class="lineNum">    1368</span> <span class="tlaGNC">          10 :         m_lastDragMoveEvent = event;</span></span>
+<span id="L1369"><span class="lineNum">    1369</span>              :     }</span>
+<span id="L1370"><span class="lineNum">    1370</span> <span class="tlaGNC">          10 : }</span></span>
+<span id="L1371"><span class="lineNum">    1371</span>              : </span>
+<span id="L1372"><span class="lineNum">    1372</span> <span class="tlaGNC">          10 : void NotationSceneInputController::dragLeaveEvent()</span></span>
+<span id="L1373"><span class="lineNum">    1373</span>              : {</span>
+<span id="L1374"><span class="lineNum">    1374</span> <span class="tlaGNC">          10 :     if (!notationViewConfiguration()-&gt;isSystemDragSupported()) {</span></span>
+<span id="L1375"><span class="lineNum">    1375</span> <span class="tlaGNC">          10 :         doDrop(m_lastDragMoveEvent);</span></span>
+<span id="L1376"><span class="lineNum">    1376</span>              :     }</span>
+<span id="L1377"><span class="lineNum">    1377</span>              : </span>
+<span id="L1378"><span class="lineNum">    1378</span>              :     //! NOTE The drop that waits for the user's answer is ended after the answer</span>
+<span id="L1379"><span class="lineNum">    1379</span> <span class="tlaGNC">          10 :     if (!m_pendingDrop) {</span></span>
+<span id="L1380"><span class="lineNum">    1380</span> <span class="tlaGNC">           1 :         viewInteraction()-&gt;endDrop();</span></span>
+<span id="L1381"><span class="lineNum">    1381</span>              :     }</span>
+<span id="L1382"><span class="lineNum">    1382</span> <span class="tlaGNC">          10 :     m_mouseDownInfo.dragAction = MouseDownInfo::Nothing;</span></span>
+<span id="L1383"><span class="lineNum">    1383</span> <span class="tlaGNC">          10 : }</span></span>
+<span id="L1384"><span class="lineNum">    1384</span>              : </span>
+<span id="L1385"><span class="lineNum">    1385</span> <span class="tlaUNC tlaBgUNC">           0 : void NotationSceneInputController::dropEvent(DragDropEvent&amp; event)</span></span>
+<span id="L1386"><span class="lineNum">    1386</span>              : {</span>
+<span id="L1387"><span class="lineNum">    1387</span> <span class="tlaUNC">           0 :     if (!notationViewConfiguration()-&gt;isSystemDragSupported()) {</span></span>
+<span id="L1388"><span class="lineNum">    1388</span> <span class="tlaUNC">           0 :         event.setAccepted(false);</span></span>
+<span id="L1389"><span class="lineNum">    1389</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1390"><span class="lineNum">    1390</span>              :     }</span>
 <span id="L1391"><span class="lineNum">    1391</span>              : </span>
-<span id="L1392"><span class="lineNum">    1392</span> <span class="tlaGNC tlaBgGNC">          10 : bool NotationSceneInputController::doDrop(const DragDropEvent&amp; event)</span></span>
-<span id="L1393"><span class="lineNum">    1393</span>              : {</span>
-<span id="L1394"><span class="lineNum">    1394</span> <span class="tlaGNC">          10 :     if (m_readonly) {</span></span>
-<span id="L1395"><span class="lineNum">    1395</span> <span class="tlaUNC tlaBgUNC">           0 :         return false;</span></span>
-<span id="L1396"><span class="lineNum">    1396</span>              :     }</span>
-<span id="L1397"><span class="lineNum">    1397</span>              : </span>
-<span id="L1398"><span class="lineNum">    1398</span> <span class="tlaGNC tlaBgGNC">          10 :     PointF pos = m_view-&gt;toLogical(event.position);</span></span>
-<span id="L1399"><span class="lineNum">    1399</span>              : </span>
-<span id="L1400"><span class="lineNum">    1400</span> <span class="tlaGNC">          10 :     bool isAccepted = false;</span></span>
-<span id="L1401"><span class="lineNum">    1401</span> <span class="tlaGNC">          30 :     if (event.mimeData-&gt;hasFormat(mimeStaffListFormat)) {</span></span>
-<span id="L1402"><span class="lineNum">    1402</span> <span class="tlaUNC tlaBgUNC">           0 :         bool isInternal = event.isFromThisView;</span></span>
-<span id="L1403"><span class="lineNum">    1403</span> <span class="tlaUNC">           0 :         bool isMove = isInternal &amp;&amp; event.dropAction == DropAction::Move;</span></span>
-<span id="L1404"><span class="lineNum">    1404</span> <span class="tlaUNC">           0 :         isAccepted = viewInteraction()-&gt;dropRange(event.mimeData-&gt;data(mimeStaffListFormat), pos, isMove);</span></span>
-<span id="L1405"><span class="lineNum">    1405</span>              :     } else {</span>
-<span id="L1406"><span class="lineNum">    1406</span> <span class="tlaGNC tlaBgGNC">          10 :         isAccepted = dropSingle(pos, event.modifiers);</span></span>
-<span id="L1407"><span class="lineNum">    1407</span>              :     }</span>
-<span id="L1408"><span class="lineNum">    1408</span>              : </span>
-<span id="L1409"><span class="lineNum">    1409</span> <span class="tlaGNC">          10 :     return isAccepted;</span></span>
-<span id="L1410"><span class="lineNum">    1410</span>              : }</span>
+<span id="L1392"><span class="lineNum">    1392</span> <span class="tlaUNC">           0 :     event.setAccepted(doDrop(event));</span></span>
+<span id="L1393"><span class="lineNum">    1393</span>              : }</span>
+<span id="L1394"><span class="lineNum">    1394</span>              : </span>
+<span id="L1395"><span class="lineNum">    1395</span> <span class="tlaGNC tlaBgGNC">          10 : bool NotationSceneInputController::doDrop(const DragDropEvent&amp; event)</span></span>
+<span id="L1396"><span class="lineNum">    1396</span>              : {</span>
+<span id="L1397"><span class="lineNum">    1397</span> <span class="tlaGNC">          10 :     if (m_readonly) {</span></span>
+<span id="L1398"><span class="lineNum">    1398</span> <span class="tlaUNC tlaBgUNC">           0 :         return false;</span></span>
+<span id="L1399"><span class="lineNum">    1399</span>              :     }</span>
+<span id="L1400"><span class="lineNum">    1400</span>              : </span>
+<span id="L1401"><span class="lineNum">    1401</span> <span class="tlaGNC tlaBgGNC">          10 :     PointF pos = m_view-&gt;toLogical(event.position);</span></span>
+<span id="L1402"><span class="lineNum">    1402</span>              : </span>
+<span id="L1403"><span class="lineNum">    1403</span> <span class="tlaGNC">          10 :     bool isAccepted = false;</span></span>
+<span id="L1404"><span class="lineNum">    1404</span> <span class="tlaGNC">          30 :     if (event.mimeData-&gt;hasFormat(mimeStaffListFormat)) {</span></span>
+<span id="L1405"><span class="lineNum">    1405</span> <span class="tlaUNC tlaBgUNC">           0 :         bool isInternal = event.isFromThisView;</span></span>
+<span id="L1406"><span class="lineNum">    1406</span> <span class="tlaUNC">           0 :         bool isMove = isInternal &amp;&amp; event.dropAction == DropAction::Move;</span></span>
+<span id="L1407"><span class="lineNum">    1407</span> <span class="tlaUNC">           0 :         isAccepted = viewInteraction()-&gt;dropRange(event.mimeData-&gt;data(mimeStaffListFormat), pos, isMove);</span></span>
+<span id="L1408"><span class="lineNum">    1408</span>              :     } else {</span>
+<span id="L1409"><span class="lineNum">    1409</span> <span class="tlaGNC tlaBgGNC">          10 :         isAccepted = dropSingle(pos, event.modifiers);</span></span>
+<span id="L1410"><span class="lineNum">    1410</span>              :     }</span>
 <span id="L1411"><span class="lineNum">    1411</span>              : </span>
-<span id="L1412"><span class="lineNum">    1412</span> <span class="tlaGNC">          10 : bool NotationSceneInputController::dropSingle(const PointF&amp; pos, notation::KeyboardModifiers modifiers)</span></span>
-<span id="L1413"><span class="lineNum">    1413</span>              : {</span>
-<span id="L1414"><span class="lineNum">    1414</span> <span class="tlaGNC">          10 :     INotationInteractionPtr interaction = viewInteraction();</span></span>
-<span id="L1415"><span class="lineNum">    1415</span> <span class="tlaGNC">          10 :     const Ret canDrop = interaction-&gt;canDropSingle(pos);</span></span>
-<span id="L1416"><span class="lineNum">    1416</span> <span class="tlaGNC">          10 :     const bool needsInstrument = interaction-&gt;isDroppingInstrumentChange();</span></span>
-<span id="L1417"><span class="lineNum">    1417</span>              : </span>
-<span id="L1418"><span class="lineNum">    1418</span> <span class="tlaGNC">          10 :     if (canDrop &amp;&amp; !needsInstrument) {</span></span>
-<span id="L1419"><span class="lineNum">    1419</span> <span class="tlaGNC">           1 :         return interaction-&gt;dropSingle(pos, modifiers);</span></span>
-<span id="L1420"><span class="lineNum">    1420</span>              :     }</span>
-<span id="L1421"><span class="lineNum">    1421</span>              : </span>
-<span id="L1422"><span class="lineNum">    1422</span>              :     //! NOTE The element is dropped once the user confirms the drop and/or chooses the instrument,</span>
-<span id="L1423"><span class="lineNum">    1423</span>              :     //! and the drop is kept until then</span>
-<span id="L1424"><span class="lineNum">    1424</span> <span class="tlaGNC">           9 :     m_pendingDrop = PendingDrop { interaction, pos, modifiers };</span></span>
-<span id="L1425"><span class="lineNum">    1425</span>              : </span>
-<span id="L1426"><span class="lineNum">    1426</span> <span class="tlaGNC">           9 :     if (canDrop) {</span></span>
-<span id="L1427"><span class="lineNum">    1427</span> <span class="tlaGNC">           3 :         selectInstrumentForPendingDrop();</span></span>
-<span id="L1428"><span class="lineNum">    1428</span> <span class="tlaGNC">           3 :         return true;</span></span>
-<span id="L1429"><span class="lineNum">    1429</span>              :     }</span>
-<span id="L1430"><span class="lineNum">    1430</span>              : </span>
-<span id="L1431"><span class="lineNum">    1431</span> <span class="tlaGNC">           6 :     interactive()-&gt;askToContinue(canDrop).onResolve(this, [this, needsInstrument](bool proceed) {</span></span>
-<span id="L1432"><span class="lineNum">    1432</span> <span class="tlaGNC">           6 :         if (proceed &amp;&amp; needsInstrument) {</span></span>
-<span id="L1433"><span class="lineNum">    1433</span> <span class="tlaGNC">           1 :             selectInstrumentForPendingDrop();</span></span>
-<span id="L1434"><span class="lineNum">    1434</span>              :         } else {</span>
-<span id="L1435"><span class="lineNum">    1435</span> <span class="tlaGNC">           5 :             finishPendingDrop(proceed);</span></span>
-<span id="L1436"><span class="lineNum">    1436</span>              :         }</span>
-<span id="L1437"><span class="lineNum">    1437</span> <span class="tlaGNC">           6 :     });</span></span>
-<span id="L1438"><span class="lineNum">    1438</span>              : </span>
-<span id="L1439"><span class="lineNum">    1439</span> <span class="tlaGNC">           6 :     return true;</span></span>
-<span id="L1440"><span class="lineNum">    1440</span> <span class="tlaGNC">          10 : }</span></span>
+<span id="L1412"><span class="lineNum">    1412</span> <span class="tlaGNC">          10 :     return isAccepted;</span></span>
+<span id="L1413"><span class="lineNum">    1413</span>              : }</span>
+<span id="L1414"><span class="lineNum">    1414</span>              : </span>
+<span id="L1415"><span class="lineNum">    1415</span> <span class="tlaGNC">          10 : bool NotationSceneInputController::dropSingle(const PointF&amp; pos, notation::KeyboardModifiers modifiers)</span></span>
+<span id="L1416"><span class="lineNum">    1416</span>              : {</span>
+<span id="L1417"><span class="lineNum">    1417</span> <span class="tlaGNC">          10 :     INotationInteractionPtr interaction = viewInteraction();</span></span>
+<span id="L1418"><span class="lineNum">    1418</span> <span class="tlaGNC">          10 :     const Ret canDrop = interaction-&gt;canDropSingle(pos);</span></span>
+<span id="L1419"><span class="lineNum">    1419</span> <span class="tlaGNC">          10 :     const bool needsInstrument = interaction-&gt;isDroppingInstrumentChange();</span></span>
+<span id="L1420"><span class="lineNum">    1420</span>              : </span>
+<span id="L1421"><span class="lineNum">    1421</span> <span class="tlaGNC">          10 :     if (canDrop &amp;&amp; !needsInstrument) {</span></span>
+<span id="L1422"><span class="lineNum">    1422</span> <span class="tlaGNC">           1 :         return interaction-&gt;dropSingle(pos, modifiers);</span></span>
+<span id="L1423"><span class="lineNum">    1423</span>              :     }</span>
+<span id="L1424"><span class="lineNum">    1424</span>              : </span>
+<span id="L1425"><span class="lineNum">    1425</span>              :     //! NOTE The element is dropped once the user confirms the drop and/or chooses the instrument,</span>
+<span id="L1426"><span class="lineNum">    1426</span>              :     //! and the drop is kept until then</span>
+<span id="L1427"><span class="lineNum">    1427</span> <span class="tlaGNC">           9 :     m_pendingDrop = PendingDrop { interaction, pos, modifiers };</span></span>
+<span id="L1428"><span class="lineNum">    1428</span>              : </span>
+<span id="L1429"><span class="lineNum">    1429</span> <span class="tlaGNC">           9 :     if (canDrop) {</span></span>
+<span id="L1430"><span class="lineNum">    1430</span> <span class="tlaGNC">           3 :         selectInstrumentForPendingDrop();</span></span>
+<span id="L1431"><span class="lineNum">    1431</span> <span class="tlaGNC">           3 :         return true;</span></span>
+<span id="L1432"><span class="lineNum">    1432</span>              :     }</span>
+<span id="L1433"><span class="lineNum">    1433</span>              : </span>
+<span id="L1434"><span class="lineNum">    1434</span> <span class="tlaGNC">           6 :     interactive()-&gt;askToContinue(canDrop).onResolve(this, [this, needsInstrument](bool proceed) {</span></span>
+<span id="L1435"><span class="lineNum">    1435</span> <span class="tlaGNC">           6 :         if (proceed &amp;&amp; needsInstrument) {</span></span>
+<span id="L1436"><span class="lineNum">    1436</span> <span class="tlaGNC">           1 :             selectInstrumentForPendingDrop();</span></span>
+<span id="L1437"><span class="lineNum">    1437</span>              :         } else {</span>
+<span id="L1438"><span class="lineNum">    1438</span> <span class="tlaGNC">           5 :             finishPendingDrop(proceed);</span></span>
+<span id="L1439"><span class="lineNum">    1439</span>              :         }</span>
+<span id="L1440"><span class="lineNum">    1440</span> <span class="tlaGNC">           6 :     });</span></span>
 <span id="L1441"><span class="lineNum">    1441</span>              : </span>
-<span id="L1442"><span class="lineNum">    1442</span> <span class="tlaGNC">           4 : void NotationSceneInputController::selectInstrumentForPendingDrop()</span></span>
-<span id="L1443"><span class="lineNum">    1443</span>              : {</span>
-<span id="L1444"><span class="lineNum">    1444</span>              :     //! NOTE The notation may be closed while the user confirms the drop</span>
-<span id="L1445"><span class="lineNum">    1445</span> <span class="tlaGNC">           4 :     if (m_pendingDrop-&gt;interaction.expired()) {</span></span>
-<span id="L1446"><span class="lineNum">    1446</span> <span class="tlaUNC tlaBgUNC">           0 :         finishPendingDrop(false);</span></span>
-<span id="L1447"><span class="lineNum">    1447</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1448"><span class="lineNum">    1448</span>              :     }</span>
-<span id="L1449"><span class="lineNum">    1449</span>              : </span>
-<span id="L1450"><span class="lineNum">    1450</span> <span class="tlaGNC tlaBgGNC">           8 :     selectInstrumentScenario()-&gt;selectInstrument()</span></span>
-<span id="L1451"><span class="lineNum">    1451</span> <span class="tlaGNC">           8 :     .onResolve(this, [this](const InstrumentTemplate&amp; instrument) {</span></span>
-<span id="L1452"><span class="lineNum">    1452</span> <span class="tlaGNC">           3 :         finishPendingDrop(true, instrument);</span></span>
-<span id="L1453"><span class="lineNum">    1453</span> <span class="tlaGNC">           3 :     })</span></span>
-<span id="L1454"><span class="lineNum">    1454</span> <span class="tlaGNC">           4 :     .onReject(this, [this](int, const std::string&amp;) {</span></span>
-<span id="L1455"><span class="lineNum">    1455</span> <span class="tlaGNC">           1 :         finishPendingDrop(false);</span></span>
-<span id="L1456"><span class="lineNum">    1456</span> <span class="tlaGNC">           1 :     });</span></span>
-<span id="L1457"><span class="lineNum">    1457</span>              : }</span>
-<span id="L1458"><span class="lineNum">    1458</span>              : </span>
-<span id="L1459"><span class="lineNum">    1459</span> <span class="tlaGNC">           9 : void NotationSceneInputController::finishPendingDrop(bool drop, const std::optional&lt;InstrumentTemplate&gt;&amp; instrument)</span></span>
-<span id="L1460"><span class="lineNum">    1460</span>              : {</span>
-<span id="L1461"><span class="lineNum">    1461</span> <span class="tlaGNC">           9 :     IF_ASSERT_FAILED(m_pendingDrop) {</span></span>
-<span id="L1462"><span class="lineNum">    1462</span> <span class="tlaGNC">           2 :         return;</span></span>
-<span id="L1463"><span class="lineNum">    1463</span>              :     }</span>
-<span id="L1464"><span class="lineNum">    1464</span>              : </span>
-<span id="L1465"><span class="lineNum">    1465</span> <span class="tlaGNC">           9 :     const PendingDrop pendingDrop = *m_pendingDrop;</span></span>
-<span id="L1466"><span class="lineNum">    1466</span> <span class="tlaGNC">           9 :     m_pendingDrop.reset();</span></span>
+<span id="L1442"><span class="lineNum">    1442</span> <span class="tlaGNC">           6 :     return true;</span></span>
+<span id="L1443"><span class="lineNum">    1443</span> <span class="tlaGNC">          10 : }</span></span>
+<span id="L1444"><span class="lineNum">    1444</span>              : </span>
+<span id="L1445"><span class="lineNum">    1445</span> <span class="tlaGNC">           4 : void NotationSceneInputController::selectInstrumentForPendingDrop()</span></span>
+<span id="L1446"><span class="lineNum">    1446</span>              : {</span>
+<span id="L1447"><span class="lineNum">    1447</span>              :     //! NOTE The notation may be closed while the user confirms the drop</span>
+<span id="L1448"><span class="lineNum">    1448</span> <span class="tlaGNC">           4 :     if (m_pendingDrop-&gt;interaction.expired()) {</span></span>
+<span id="L1449"><span class="lineNum">    1449</span> <span class="tlaUNC tlaBgUNC">           0 :         finishPendingDrop(false);</span></span>
+<span id="L1450"><span class="lineNum">    1450</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1451"><span class="lineNum">    1451</span>              :     }</span>
+<span id="L1452"><span class="lineNum">    1452</span>              : </span>
+<span id="L1453"><span class="lineNum">    1453</span> <span class="tlaGNC tlaBgGNC">           8 :     selectInstrumentScenario()-&gt;selectInstrument()</span></span>
+<span id="L1454"><span class="lineNum">    1454</span> <span class="tlaGNC">           8 :     .onResolve(this, [this](const InstrumentTemplate&amp; instrument) {</span></span>
+<span id="L1455"><span class="lineNum">    1455</span> <span class="tlaGNC">           3 :         finishPendingDrop(true, instrument);</span></span>
+<span id="L1456"><span class="lineNum">    1456</span> <span class="tlaGNC">           3 :     })</span></span>
+<span id="L1457"><span class="lineNum">    1457</span> <span class="tlaGNC">           4 :     .onReject(this, [this](int, const std::string&amp;) {</span></span>
+<span id="L1458"><span class="lineNum">    1458</span> <span class="tlaGNC">           1 :         finishPendingDrop(false);</span></span>
+<span id="L1459"><span class="lineNum">    1459</span> <span class="tlaGNC">           1 :     });</span></span>
+<span id="L1460"><span class="lineNum">    1460</span>              : }</span>
+<span id="L1461"><span class="lineNum">    1461</span>              : </span>
+<span id="L1462"><span class="lineNum">    1462</span> <span class="tlaGNC">           9 : void NotationSceneInputController::finishPendingDrop(bool drop, const std::optional&lt;InstrumentTemplate&gt;&amp; instrument)</span></span>
+<span id="L1463"><span class="lineNum">    1463</span>              : {</span>
+<span id="L1464"><span class="lineNum">    1464</span> <span class="tlaGNC">           9 :     IF_ASSERT_FAILED(m_pendingDrop) {</span></span>
+<span id="L1465"><span class="lineNum">    1465</span> <span class="tlaGNC">           2 :         return;</span></span>
+<span id="L1466"><span class="lineNum">    1466</span>              :     }</span>
 <span id="L1467"><span class="lineNum">    1467</span>              : </span>
-<span id="L1468"><span class="lineNum">    1468</span> <span class="tlaGNC">           9 :     INotationInteractionPtr interaction = pendingDrop.interaction.lock();</span></span>
-<span id="L1469"><span class="lineNum">    1469</span> <span class="tlaGNC">           9 :     if (!interaction) {</span></span>
-<span id="L1470"><span class="lineNum">    1470</span> <span class="tlaGNC">           2 :         return;</span></span>
-<span id="L1471"><span class="lineNum">    1471</span>              :     }</span>
-<span id="L1472"><span class="lineNum">    1472</span>              : </span>
-<span id="L1473"><span class="lineNum">    1473</span> <span class="tlaGNC">           7 :     if (drop) {</span></span>
-<span id="L1474"><span class="lineNum">    1474</span> <span class="tlaGNC">           3 :         interaction-&gt;dropSingle(pendingDrop.pos, pendingDrop.modifiers, instrument);</span></span>
-<span id="L1475"><span class="lineNum">    1475</span>              :     }</span>
-<span id="L1476"><span class="lineNum">    1476</span>              : </span>
-<span id="L1477"><span class="lineNum">    1477</span> <span class="tlaGNC">           7 :     interaction-&gt;endDrop();</span></span>
-<span id="L1478"><span class="lineNum">    1478</span> <span class="tlaGNC">          11 : }</span></span>
+<span id="L1468"><span class="lineNum">    1468</span> <span class="tlaGNC">           9 :     const PendingDrop pendingDrop = *m_pendingDrop;</span></span>
+<span id="L1469"><span class="lineNum">    1469</span> <span class="tlaGNC">           9 :     m_pendingDrop.reset();</span></span>
+<span id="L1470"><span class="lineNum">    1470</span>              : </span>
+<span id="L1471"><span class="lineNum">    1471</span> <span class="tlaGNC">           9 :     INotationInteractionPtr interaction = pendingDrop.interaction.lock();</span></span>
+<span id="L1472"><span class="lineNum">    1472</span> <span class="tlaGNC">           9 :     if (!interaction) {</span></span>
+<span id="L1473"><span class="lineNum">    1473</span> <span class="tlaGNC">           2 :         return;</span></span>
+<span id="L1474"><span class="lineNum">    1474</span>              :     }</span>
+<span id="L1475"><span class="lineNum">    1475</span>              : </span>
+<span id="L1476"><span class="lineNum">    1476</span> <span class="tlaGNC">           7 :     if (drop) {</span></span>
+<span id="L1477"><span class="lineNum">    1477</span> <span class="tlaGNC">           3 :         interaction-&gt;dropSingle(pendingDrop.pos, pendingDrop.modifiers, instrument);</span></span>
+<span id="L1478"><span class="lineNum">    1478</span>              :     }</span>
 <span id="L1479"><span class="lineNum">    1479</span>              : </span>
-<span id="L1480"><span class="lineNum">    1480</span> <span class="tlaUNC tlaBgUNC">           0 : std::vector&lt;int&gt; NotationSceneInputController::pitchesBeingDragged() const</span></span>
-<span id="L1481"><span class="lineNum">    1481</span>              : {</span>
-<span id="L1482"><span class="lineNum">    1482</span> <span class="tlaUNC">           0 :     std::vector&lt;int&gt; pitches;</span></span>
-<span id="L1483"><span class="lineNum">    1483</span> <span class="tlaUNC">           0 :     pitches.reserve(m_notesBeingDragged.size());</span></span>
-<span id="L1484"><span class="lineNum">    1484</span>              : </span>
-<span id="L1485"><span class="lineNum">    1485</span> <span class="tlaUNC">           0 :     for (const EngravingItem* item : m_notesBeingDragged) {</span></span>
-<span id="L1486"><span class="lineNum">    1486</span> <span class="tlaUNC">           0 :         pitches.push_back(toNote(item)-&gt;pitch());</span></span>
-<span id="L1487"><span class="lineNum">    1487</span>              :     }</span>
-<span id="L1488"><span class="lineNum">    1488</span>              : </span>
-<span id="L1489"><span class="lineNum">    1489</span> <span class="tlaUNC">           0 :     return pitches;</span></span>
-<span id="L1490"><span class="lineNum">    1490</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1480"><span class="lineNum">    1480</span> <span class="tlaGNC">           7 :     interaction-&gt;endDrop();</span></span>
+<span id="L1481"><span class="lineNum">    1481</span> <span class="tlaGNC">          11 : }</span></span>
+<span id="L1482"><span class="lineNum">    1482</span>              : </span>
+<span id="L1483"><span class="lineNum">    1483</span> <span class="tlaUNC tlaBgUNC">           0 : std::vector&lt;int&gt; NotationSceneInputController::pitchesBeingDragged() const</span></span>
+<span id="L1484"><span class="lineNum">    1484</span>              : {</span>
+<span id="L1485"><span class="lineNum">    1485</span> <span class="tlaUNC">           0 :     std::vector&lt;int&gt; pitches;</span></span>
+<span id="L1486"><span class="lineNum">    1486</span> <span class="tlaUNC">           0 :     pitches.reserve(m_notesBeingDragged.size());</span></span>
+<span id="L1487"><span class="lineNum">    1487</span>              : </span>
+<span id="L1488"><span class="lineNum">    1488</span> <span class="tlaUNC">           0 :     for (const EngravingItem* item : m_notesBeingDragged) {</span></span>
+<span id="L1489"><span class="lineNum">    1489</span> <span class="tlaUNC">           0 :         pitches.push_back(toNote(item)-&gt;pitch());</span></span>
+<span id="L1490"><span class="lineNum">    1490</span>              :     }</span>
 <span id="L1491"><span class="lineNum">    1491</span>              : </span>
-<span id="L1492"><span class="lineNum">    1492</span> <span class="tlaGNC tlaBgGNC">          16 : float NotationSceneInputController::hitWidth() const</span></span>
-<span id="L1493"><span class="lineNum">    1493</span>              : {</span>
-<span id="L1494"><span class="lineNum">    1494</span> <span class="tlaGNC">          16 :     return configuration()-&gt;selectionProximity() * 0.5 / m_view-&gt;currentScaling();</span></span>
-<span id="L1495"><span class="lineNum">    1495</span>              : }</span>
-<span id="L1496"><span class="lineNum">    1496</span>              : </span>
-<span id="L1497"><span class="lineNum">    1497</span> <span class="tlaUNC tlaBgUNC">           0 : void NotationSceneInputController::updateShadowNotePopupVisibility(bool forceHide)</span></span>
-<span id="L1498"><span class="lineNum">    1498</span>              : {</span>
-<span id="L1499"><span class="lineNum">    1499</span> <span class="tlaUNC">           0 :     const mu::engraving::ShadowNote* shadowNote = viewInteraction()-&gt;shadowNote();</span></span>
-<span id="L1500"><span class="lineNum">    1500</span> <span class="tlaUNC">           0 :     if (forceHide || !shadowNote || !hasElementEditPopup(shadowNote)) {</span></span>
-<span id="L1501"><span class="lineNum">    1501</span> <span class="tlaUNC">           0 :         m_scene-&gt;hideElementPopup(ElementPopupType::ShadowNote);</span></span>
-<span id="L1502"><span class="lineNum">    1502</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L1503"><span class="lineNum">    1503</span>              :     }</span>
-<span id="L1504"><span class="lineNum">    1504</span>              : </span>
-<span id="L1505"><span class="lineNum">    1505</span> <span class="tlaUNC">           0 :     m_scene-&gt;showElementPopup(ElementType::SHADOW_NOTE);</span></span>
-<span id="L1506"><span class="lineNum">    1506</span>              : }</span>
+<span id="L1492"><span class="lineNum">    1492</span> <span class="tlaUNC">           0 :     return pitches;</span></span>
+<span id="L1493"><span class="lineNum">    1493</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1494"><span class="lineNum">    1494</span>              : </span>
+<span id="L1495"><span class="lineNum">    1495</span> <span class="tlaGNC tlaBgGNC">          16 : float NotationSceneInputController::hitWidth() const</span></span>
+<span id="L1496"><span class="lineNum">    1496</span>              : {</span>
+<span id="L1497"><span class="lineNum">    1497</span> <span class="tlaGNC">          16 :     return configuration()-&gt;selectionProximity() * 0.5 / m_view-&gt;currentScaling();</span></span>
+<span id="L1498"><span class="lineNum">    1498</span>              : }</span>
+<span id="L1499"><span class="lineNum">    1499</span>              : </span>
+<span id="L1500"><span class="lineNum">    1500</span> <span class="tlaUNC tlaBgUNC">           0 : void NotationSceneInputController::updateShadowNotePopupVisibility(bool forceHide)</span></span>
+<span id="L1501"><span class="lineNum">    1501</span>              : {</span>
+<span id="L1502"><span class="lineNum">    1502</span> <span class="tlaUNC">           0 :     const mu::engraving::ShadowNote* shadowNote = viewInteraction()-&gt;shadowNote();</span></span>
+<span id="L1503"><span class="lineNum">    1503</span> <span class="tlaUNC">           0 :     if (forceHide || !shadowNote || !hasElementEditPopup(shadowNote)) {</span></span>
+<span id="L1504"><span class="lineNum">    1504</span> <span class="tlaUNC">           0 :         m_scene-&gt;hideElementPopup(ElementPopupType::ShadowNote);</span></span>
+<span id="L1505"><span class="lineNum">    1505</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L1506"><span class="lineNum">    1506</span>              :     }</span>
+<span id="L1507"><span class="lineNum">    1507</span>              : </span>
+<span id="L1508"><span class="lineNum">    1508</span> <span class="tlaUNC">           0 :     m_scene-&gt;showElementPopup(ElementType::SHADOW_NOTE);</span></span>
+<span id="L1509"><span class="lineNum">    1509</span>              : }</span>
         </pre>
               </td>
             </tr>

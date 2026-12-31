@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -1473,56 +1473,75 @@
 <span id="L1415"><span class="lineNum">    1415</span>              : </span>
 <span id="L1416"><span class="lineNum">    1416</span>              : RetVal&lt;Val&gt; Interactive::openSync(const UriQuery&amp; q)</span>
 <span id="L1417"><span class="lineNum">    1417</span>              : {</span>
-<span id="L1418"><span class="lineNum">    1418</span>              :     RetVal&lt;Val&gt; rv;</span>
-<span id="L1419"><span class="lineNum">    1419</span>              :     QEventLoop loop;</span>
-<span id="L1420"><span class="lineNum">    1420</span>              :     bool finished = false;</span>
-<span id="L1421"><span class="lineNum">    1421</span>              :     Promise&lt;Val&gt;::Resolve resolve;</span>
-<span id="L1422"><span class="lineNum">    1422</span>              :     Promise&lt;Val&gt;::Reject reject;</span>
-<span id="L1423"><span class="lineNum">    1423</span>              :     Promise&lt;Val&gt; promise = async::make_promise&lt;Val&gt;([&amp;resolve, &amp;reject](auto res, auto rej) {</span>
-<span id="L1424"><span class="lineNum">    1424</span>              :         resolve = res;</span>
-<span id="L1425"><span class="lineNum">    1425</span>              :         reject = rej;</span>
-<span id="L1426"><span class="lineNum">    1426</span>              :         return Promise&lt;Val&gt;::Result::unchecked();</span>
-<span id="L1427"><span class="lineNum">    1427</span>              :     }, PromiseType::AsyncByBody);</span>
+<span id="L1418"><span class="lineNum">    1418</span>              :     //! NOTE The promise can finish after this function has returned: a primary page</span>
+<span id="L1419"><span class="lineNum">    1419</span>              :     //! is resolved later, and QCoreApplication::exit() also quits this nested loop,</span>
+<span id="L1420"><span class="lineNum">    1420</span>              :     //! so a dialog still open at exit is rejected when it closes during teardown.</span>
+<span id="L1421"><span class="lineNum">    1421</span>              :     //! So the handlers keep the state alive, and quit the loop only while it runs.</span>
+<span id="L1422"><span class="lineNum">    1422</span>              :     struct SyncState {</span>
+<span id="L1423"><span class="lineNum">    1423</span>              :         RetVal&lt;Val&gt; rv;</span>
+<span id="L1424"><span class="lineNum">    1424</span>              :         QEventLoop* loop = nullptr;</span>
+<span id="L1425"><span class="lineNum">    1425</span>              :         bool finished = false;</span>
+<span id="L1426"><span class="lineNum">    1426</span>              :     };</span>
+<span id="L1427"><span class="lineNum">    1427</span>              :     auto state = std::make_shared&lt;SyncState&gt;();</span>
 <span id="L1428"><span class="lineNum">    1428</span>              : </span>
-<span id="L1429"><span class="lineNum">    1429</span>              :     promise.onResolve(this, [&amp;rv, &amp;loop, &amp;finished](const Val&amp; val) {</span>
-<span id="L1430"><span class="lineNum">    1430</span>              :         rv = RetVal&lt;Val&gt;::make_ok(val);</span>
-<span id="L1431"><span class="lineNum">    1431</span>              :         finished = true;</span>
-<span id="L1432"><span class="lineNum">    1432</span>              :         loop.quit();</span>
-<span id="L1433"><span class="lineNum">    1433</span>              :     });</span>
-<span id="L1434"><span class="lineNum">    1434</span>              : </span>
-<span id="L1435"><span class="lineNum">    1435</span>              :     promise.onReject(this, [&amp;rv, &amp;loop, &amp;finished](int code, const std::string&amp; err) {</span>
-<span id="L1436"><span class="lineNum">    1436</span>              :         LOGE() &lt;&lt; code &lt;&lt; &quot; &quot; &lt;&lt; err;</span>
-<span id="L1437"><span class="lineNum">    1437</span>              :         rv.ret = make_ret(code, err);</span>
-<span id="L1438"><span class="lineNum">    1438</span>              :         finished = true;</span>
-<span id="L1439"><span class="lineNum">    1439</span>              :         loop.quit();</span>
-<span id="L1440"><span class="lineNum">    1440</span>              :     });</span>
-<span id="L1441"><span class="lineNum">    1441</span>              : </span>
-<span id="L1442"><span class="lineNum">    1442</span>              :     auto func = openFunc(q);</span>
-<span id="L1443"><span class="lineNum">    1443</span>              :     func(resolve, reject);</span>
+<span id="L1429"><span class="lineNum">    1429</span>              :     Promise&lt;Val&gt;::Resolve resolve;</span>
+<span id="L1430"><span class="lineNum">    1430</span>              :     Promise&lt;Val&gt;::Reject reject;</span>
+<span id="L1431"><span class="lineNum">    1431</span>              :     Promise&lt;Val&gt; promise = async::make_promise&lt;Val&gt;([&amp;resolve, &amp;reject](auto res, auto rej) {</span>
+<span id="L1432"><span class="lineNum">    1432</span>              :         resolve = res;</span>
+<span id="L1433"><span class="lineNum">    1433</span>              :         reject = rej;</span>
+<span id="L1434"><span class="lineNum">    1434</span>              :         return Promise&lt;Val&gt;::Result::unchecked();</span>
+<span id="L1435"><span class="lineNum">    1435</span>              :     }, PromiseType::AsyncByBody);</span>
+<span id="L1436"><span class="lineNum">    1436</span>              : </span>
+<span id="L1437"><span class="lineNum">    1437</span>              :     promise.onResolve(this, [state](const Val&amp; val) {</span>
+<span id="L1438"><span class="lineNum">    1438</span>              :         state-&gt;rv = RetVal&lt;Val&gt;::make_ok(val);</span>
+<span id="L1439"><span class="lineNum">    1439</span>              :         state-&gt;finished = true;</span>
+<span id="L1440"><span class="lineNum">    1440</span>              :         if (state-&gt;loop) {</span>
+<span id="L1441"><span class="lineNum">    1441</span>              :             state-&gt;loop-&gt;quit();</span>
+<span id="L1442"><span class="lineNum">    1442</span>              :         }</span>
+<span id="L1443"><span class="lineNum">    1443</span>              :     });</span>
 <span id="L1444"><span class="lineNum">    1444</span>              : </span>
-<span id="L1445"><span class="lineNum">    1445</span>              :     ContainerMeta openMeta = uriRegister()-&gt;meta(q.uri());</span>
-<span id="L1446"><span class="lineNum">    1446</span>              :     if (openMeta.type == ContainerMeta::PrimaryPage) {</span>
-<span id="L1447"><span class="lineNum">    1447</span>              :         LOGW() &lt;&lt; &quot;Primary pages should not open in synchronous mode, please fix this.&quot;;</span>
-<span id="L1448"><span class="lineNum">    1448</span>              :         return rv;</span>
-<span id="L1449"><span class="lineNum">    1449</span>              :     }</span>
-<span id="L1450"><span class="lineNum">    1450</span>              : </span>
-<span id="L1451"><span class="lineNum">    1451</span>              :     //! NOTE: The dialog may have finished synchronously while opening (e.g. it</span>
-<span id="L1452"><span class="lineNum">    1452</span>              :     //! closed itself on load); quit() before exec() is lost, so don't enter the loop.</span>
-<span id="L1453"><span class="lineNum">    1453</span>              :     if (finished) {</span>
-<span id="L1454"><span class="lineNum">    1454</span>              :         return rv;</span>
-<span id="L1455"><span class="lineNum">    1455</span>              :     }</span>
+<span id="L1445"><span class="lineNum">    1445</span>              :     promise.onReject(this, [state](int code, const std::string&amp; err) {</span>
+<span id="L1446"><span class="lineNum">    1446</span>              :         LOGE() &lt;&lt; code &lt;&lt; &quot; &quot; &lt;&lt; err;</span>
+<span id="L1447"><span class="lineNum">    1447</span>              :         state-&gt;rv.ret = make_ret(code, err);</span>
+<span id="L1448"><span class="lineNum">    1448</span>              :         state-&gt;finished = true;</span>
+<span id="L1449"><span class="lineNum">    1449</span>              :         if (state-&gt;loop) {</span>
+<span id="L1450"><span class="lineNum">    1450</span>              :             state-&gt;loop-&gt;quit();</span>
+<span id="L1451"><span class="lineNum">    1451</span>              :         }</span>
+<span id="L1452"><span class="lineNum">    1452</span>              :     });</span>
+<span id="L1453"><span class="lineNum">    1453</span>              : </span>
+<span id="L1454"><span class="lineNum">    1454</span>              :     auto func = openFunc(q);</span>
+<span id="L1455"><span class="lineNum">    1455</span>              :     func(resolve, reject);</span>
 <span id="L1456"><span class="lineNum">    1456</span>              : </span>
-<span id="L1457"><span class="lineNum">    1457</span>              :     loop.exec();</span>
-<span id="L1458"><span class="lineNum">    1458</span>              : </span>
-<span id="L1459"><span class="lineNum">    1459</span>              :     return rv;</span>
-<span id="L1460"><span class="lineNum">    1460</span>              : }</span>
-<span id="L1461"><span class="lineNum">    1461</span>              : </span>
-<span id="L1462"><span class="lineNum">    1462</span>              : Ret Interactive::closeAllDialogsSync()</span>
-<span id="L1463"><span class="lineNum">    1463</span>              : {</span>
-<span id="L1464"><span class="lineNum">    1464</span>              :     return closeObjectsSync(openDialogs());</span>
-<span id="L1465"><span class="lineNum">    1465</span>              : }</span>
-<span id="L1466"><span class="lineNum">    1466</span>              : </span>
-<span id="L1467"><span class="lineNum">    1467</span>              : #endif // MUSE_MODULE_INTERACTIVE_SYNC_SUPPORTED</span>
+<span id="L1457"><span class="lineNum">    1457</span>              :     ContainerMeta openMeta = uriRegister()-&gt;meta(q.uri());</span>
+<span id="L1458"><span class="lineNum">    1458</span>              :     if (openMeta.type == ContainerMeta::PrimaryPage) {</span>
+<span id="L1459"><span class="lineNum">    1459</span>              :         LOGW() &lt;&lt; &quot;Primary pages should not open in synchronous mode, please fix this.&quot;;</span>
+<span id="L1460"><span class="lineNum">    1460</span>              :         return state-&gt;rv;</span>
+<span id="L1461"><span class="lineNum">    1461</span>              :     }</span>
+<span id="L1462"><span class="lineNum">    1462</span>              : </span>
+<span id="L1463"><span class="lineNum">    1463</span>              :     //! NOTE The dialog may have finished synchronously while opening (e.g. it</span>
+<span id="L1464"><span class="lineNum">    1464</span>              :     //! closed itself on load); quit() before exec() is lost, so don't enter the loop.</span>
+<span id="L1465"><span class="lineNum">    1465</span>              :     if (state-&gt;finished) {</span>
+<span id="L1466"><span class="lineNum">    1466</span>              :         return state-&gt;rv;</span>
+<span id="L1467"><span class="lineNum">    1467</span>              :     }</span>
+<span id="L1468"><span class="lineNum">    1468</span>              : </span>
+<span id="L1469"><span class="lineNum">    1469</span>              :     QEventLoop loop;</span>
+<span id="L1470"><span class="lineNum">    1470</span>              :     state-&gt;loop = &amp;loop;</span>
+<span id="L1471"><span class="lineNum">    1471</span>              :     loop.exec();</span>
+<span id="L1472"><span class="lineNum">    1472</span>              :     state-&gt;loop = nullptr;</span>
+<span id="L1473"><span class="lineNum">    1473</span>              : </span>
+<span id="L1474"><span class="lineNum">    1474</span>              :     if (!state-&gt;finished) {</span>
+<span id="L1475"><span class="lineNum">    1475</span>              :         LOGW() &lt;&lt; &quot;The event loop was quit before the dialog finished, uri: &quot; &lt;&lt; q.toString();</span>
+<span id="L1476"><span class="lineNum">    1476</span>              :     }</span>
+<span id="L1477"><span class="lineNum">    1477</span>              : </span>
+<span id="L1478"><span class="lineNum">    1478</span>              :     return state-&gt;rv;</span>
+<span id="L1479"><span class="lineNum">    1479</span>              : }</span>
+<span id="L1480"><span class="lineNum">    1480</span>              : </span>
+<span id="L1481"><span class="lineNum">    1481</span>              : Ret Interactive::closeAllDialogsSync()</span>
+<span id="L1482"><span class="lineNum">    1482</span>              : {</span>
+<span id="L1483"><span class="lineNum">    1483</span>              :     return closeObjectsSync(openDialogs());</span>
+<span id="L1484"><span class="lineNum">    1484</span>              : }</span>
+<span id="L1485"><span class="lineNum">    1485</span>              : </span>
+<span id="L1486"><span class="lineNum">    1486</span>              : #endif // MUSE_MODULE_INTERACTIVE_SYNC_SUPPORTED</span>
         </pre>
               </td>
             </tr>

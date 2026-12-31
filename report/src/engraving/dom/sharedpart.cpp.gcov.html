@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -101,10 +101,10 @@
 <span id="L43"><span class="lineNum">      43</span> <span class="tlaUNC">           0 :     return ss.str();</span></span>
 <span id="L44"><span class="lineNum">      44</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L45"><span class="lineNum">      45</span>              : </span>
-<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC tlaBgGNC">         206 : SharedPart::SharedPart(Score* score)</span></span>
-<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">         824 :     : Part(score, ElementType::SHARED_PART)</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC tlaBgGNC">         205 : SharedPart::SharedPart(Score* score)</span></span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">         820 :     : Part(score, ElementType::SHARED_PART)</span></span>
 <span id="L48"><span class="lineNum">      48</span>              : {</span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">         206 : }</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">         205 : }</span></span>
 <span id="L50"><span class="lineNum">      50</span>              : </span>
 <span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">         406 : void SharedPart::addOriginPart(Part* p)</span></span>
 <span id="L52"><span class="lineNum">      52</span>              : {</span>
@@ -113,12 +113,12 @@
 <span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">         406 :     const std::vector&lt;Part*&gt;&amp; parts = score()-&gt;parts();</span></span>
 <span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">         406 :     if (muse::contains(parts, p)) {</span></span>
 <span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">         392 :         std::unordered_map&lt;Part*, size_t&gt; order;</span></span>
-<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">        1819 :         for (size_t i = 0; i &lt; parts.size(); ++i) {</span></span>
-<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">        1427 :             order[parts[i]] = i;</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">        1831 :         for (size_t i = 0; i &lt; parts.size(); ++i) {</span></span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">        1439 :             order[parts[i]] = i;</span></span>
 <span id="L60"><span class="lineNum">      60</span>              :         }</span>
 <span id="L61"><span class="lineNum">      61</span>              : </span>
 <span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">         392 :         auto it = std::lower_bound(m_originParts.begin(), m_originParts.end(), p, [&amp;order](Part* part1, Part* part2) {</span></span>
-<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">         194 :             return order[part1] &lt; order[part2];</span></span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">         195 :             return order[part1] &lt; order[part2];</span></span>
 <span id="L64"><span class="lineNum">      64</span>              :         });</span>
 <span id="L65"><span class="lineNum">      65</span>              : </span>
 <span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">         392 :         m_originParts.insert(it, p);</span></span>
@@ -188,32 +188,32 @@
 <span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">       28460 :     return mappedOriginStaff(staff2track(sharedStaffIdx), tick);</span></span>
 <span id="L131"><span class="lineNum">     131</span>              : }</span>
 <span id="L132"><span class="lineNum">     132</span>              : </span>
-<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">      167043 : const StaveSharingState&amp; SharedPart::staveSharingStateAtTick(const Fraction&amp; tick) const</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">      167053 : const StaveSharingState&amp; SharedPart::staveSharingStateAtTick(const Fraction&amp; tick) const</span></span>
 <span id="L134"><span class="lineNum">     134</span>              : {</span>
 <span id="L135"><span class="lineNum">     135</span>              :     static constexpr Fraction TICK_ZERO = Fraction(0, 1);</span>
 <span id="L136"><span class="lineNum">     136</span>              : </span>
-<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">      167043 :     IF_ASSERT_FAILED(m_staveSharingStateByTick.size() &gt; 0) {</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">      167053 :     IF_ASSERT_FAILED(m_staveSharingStateByTick.size() &gt; 0) {</span></span>
 <span id="L138"><span class="lineNum">     138</span> <span class="tlaUNC tlaBgUNC">           0 :         const_cast&lt;SharedPart*&gt;(this)-&gt;m_staveSharingStateByTick[TICK_ZERO] = StaveSharingState();</span></span>
 <span id="L139"><span class="lineNum">     139</span> <span class="tlaUNC">           0 :         return m_staveSharingStateByTick.at(TICK_ZERO);</span></span>
 <span id="L140"><span class="lineNum">     140</span>              :     }</span>
 <span id="L141"><span class="lineNum">     141</span>              : </span>
-<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC tlaBgGNC">      167043 :     DO_ASSERT(muse::contains(m_staveSharingStateByTick, TICK_ZERO));</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC tlaBgGNC">      167053 :     DO_ASSERT(muse::contains(m_staveSharingStateByTick, TICK_ZERO));</span></span>
 <span id="L143"><span class="lineNum">     143</span>              : </span>
-<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">      167043 :     IF_ASSERT_FAILED(tick.positive()) {</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">      167053 :     IF_ASSERT_FAILED(tick.positive()) {</span></span>
 <span id="L145"><span class="lineNum">     145</span> <span class="tlaUNC tlaBgUNC">           0 :         return m_staveSharingStateByTick.at(TICK_ZERO);</span></span>
 <span id="L146"><span class="lineNum">     146</span>              :     }</span>
 <span id="L147"><span class="lineNum">     147</span>              : </span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC tlaBgGNC">      167043 :     auto upperBound = m_staveSharingStateByTick.upper_bound(tick);</span></span>
-<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">      167043 :     DO_ASSERT(upperBound != m_staveSharingStateByTick.begin());</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC tlaBgGNC">      167053 :     auto upperBound = m_staveSharingStateByTick.upper_bound(tick);</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">      167053 :     DO_ASSERT(upperBound != m_staveSharingStateByTick.begin());</span></span>
 <span id="L150"><span class="lineNum">     150</span>              : </span>
-<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">      167043 :     --upperBound;</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">      167053 :     --upperBound;</span></span>
 <span id="L152"><span class="lineNum">     152</span>              : </span>
-<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">      167043 :     return upperBound-&gt;second;</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">      167053 :     return upperBound-&gt;second;</span></span>
 <span id="L154"><span class="lineNum">     154</span>              : }</span>
 <span id="L155"><span class="lineNum">     155</span>              : </span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">       39407 : StaveSharingState&amp; SharedPart::staveSharingStateAtTick(const Fraction&amp; tick)</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">       39417 : StaveSharingState&amp; SharedPart::staveSharingStateAtTick(const Fraction&amp; tick)</span></span>
 <span id="L157"><span class="lineNum">     157</span>              : {</span>
-<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">       39407 :     return const_cast&lt;StaveSharingState&amp;&gt;(std::as_const(*this).staveSharingStateAtTick(tick));</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">       39417 :     return const_cast&lt;StaveSharingState&amp;&gt;(std::as_const(*this).staveSharingStateAtTick(tick));</span></span>
 <span id="L159"><span class="lineNum">     159</span>              : }</span>
 <span id="L160"><span class="lineNum">     160</span>              : </span>
 <span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">        4419 : std::optional&lt;StaveSharingState&gt; SharedPart::exactStaveSharingStateAtTick(const Fraction&amp; tick) const</span></span>
@@ -326,19 +326,19 @@
 <span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">        2815 :     return true;</span></span>
 <span id="L269"><span class="lineNum">     269</span>              : }</span>
 <span id="L270"><span class="lineNum">     270</span>              : </span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">         165 : static std::pair&lt;String, int&gt; splitTrailingNumber(const String&amp; name)</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">         166 : static std::pair&lt;String, int&gt; splitTrailingNumber(const String&amp; name)</span></span>
 <span id="L272"><span class="lineNum">     272</span>              : {</span>
 <span id="L273"><span class="lineNum">     273</span>              :     // &quot;Trumpet 2&quot; -&gt; { &quot;Trumpet&quot;, 2 }; &quot;Flutes&quot; -&gt; { &quot;Flutes&quot;, 0 }</span>
-<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">         165 :     size_t start = name.size();</span></span>
-<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">         203 :     while (start &gt; 0 &amp;&amp; name.at(start - 1).isDigit()) {</span></span>
-<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">          38 :         --start;</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">         166 :     size_t start = name.size();</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">         202 :     while (start &gt; 0 &amp;&amp; name.at(start - 1).isDigit()) {</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">          36 :         --start;</span></span>
 <span id="L277"><span class="lineNum">     277</span>              :     }</span>
 <span id="L278"><span class="lineNum">     278</span>              : </span>
-<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">         165 :     if (start == name.size()) {</span></span>
-<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">         127 :         return { name, 0 };</span></span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">         166 :     if (start == name.size()) {</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">         130 :         return { name, 0 };</span></span>
 <span id="L281"><span class="lineNum">     281</span>              :     }</span>
 <span id="L282"><span class="lineNum">     282</span>              : </span>
-<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">          38 :     return { name.left(start).trimmed(), name.mid(start).toInt() };</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">          36 :     return { name.left(start).trimmed(), name.mid(start).toInt() };</span></span>
 <span id="L284"><span class="lineNum">     284</span>              : }</span>
 <span id="L285"><span class="lineNum">     285</span>              : </span>
 <span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">         107 : String SharedPart::partName() const</span></span>
@@ -348,46 +348,46 @@
 <span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">         107 :     int firstNumber = std::numeric_limits&lt;int&gt;::max();</span></span>
 <span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">         107 :     int lastNumber = std::numeric_limits&lt;int&gt;::min();</span></span>
 <span id="L292"><span class="lineNum">     292</span>              : </span>
-<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">         272 :     for (const Part* originPart : originParts()) {</span></span>
-<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">         165 :         const auto [name, nameNumber] = splitTrailingNumber(originPart-&gt;partName().simplified());</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">         273 :     for (const Part* originPart : originParts()) {</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">         166 :         const auto [name, nameNumber] = splitTrailingNumber(originPart-&gt;partName().simplified());</span></span>
 <span id="L295"><span class="lineNum">     295</span>              : </span>
 <span id="L296"><span class="lineNum">     296</span>              :         // The instrument's number; else one in its name (e.g. &quot;Violins 1&quot; from a template)</span>
-<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">         165 :         const int instrumentNumber = originPart-&gt;instrument()-&gt;number();</span></span>
-<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">         165 :         const int number = instrumentNumber &gt; 0 ? instrumentNumber : nameNumber;</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">         166 :         const int instrumentNumber = originPart-&gt;instrument()-&gt;number();</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">         166 :         const int number = instrumentNumber &gt; 0 ? instrumentNumber : nameNumber;</span></span>
 <span id="L299"><span class="lineNum">     299</span>              : </span>
-<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">         165 :         if (commonName.empty()) {</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">         166 :         if (commonName.empty()) {</span></span>
 <span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">         102 :             commonName = name;</span></span>
-<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">          63 :         } else if (name != commonName) {</span></span>
-<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">          42 :             hasMixedNames = true;</span></span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">          64 :         } else if (name != commonName) {</span></span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">          44 :             hasMixedNames = true;</span></span>
 <span id="L304"><span class="lineNum">     304</span>              :         }</span>
 <span id="L305"><span class="lineNum">     305</span>              : </span>
-<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">         165 :         if (number &gt; 0) {</span></span>
-<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">          38 :             firstNumber = std::min(firstNumber, number);</span></span>
-<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">          38 :             lastNumber = std::max(lastNumber, number);</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">         166 :         if (number &gt; 0) {</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">          36 :             firstNumber = std::min(firstNumber, number);</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">          36 :             lastNumber = std::max(lastNumber, number);</span></span>
 <span id="L309"><span class="lineNum">     309</span>              :         }</span>
-<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">         165 :     }</span></span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">         166 :     }</span></span>
 <span id="L311"><span class="lineNum">     311</span>              : </span>
 <span id="L312"><span class="lineNum">     312</span>              :     // no numbers, a single number, or different instruments</span>
 <span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">         107 :     if (hasMixedNames || commonName.empty() || firstNumber &gt;= lastNumber) {</span></span>
-<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">          90 :         return instrumentName();</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">          91 :         return instrumentName();</span></span>
 <span id="L315"><span class="lineNum">     315</span>              :     }</span>
 <span id="L316"><span class="lineNum">     316</span>              : </span>
 <span id="L317"><span class="lineNum">     317</span>              :     // e.g. &quot;Trumpet 1–3&quot;</span>
-<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">          17 :     return commonName + u&quot; &quot; + String::number(firstNumber) + u&quot;–&quot; + String::number(lastNumber);</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">          16 :     return commonName + u&quot; &quot; + String::number(firstNumber) + u&quot;–&quot; + String::number(lastNumber);</span></span>
 <span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">         107 : }</span></span>
 <span id="L320"><span class="lineNum">     320</span>              : </span>
-<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">          90 : String SharedPart::instrumentName() const</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">          91 : String SharedPart::instrumentName() const</span></span>
 <span id="L322"><span class="lineNum">     322</span>              : {</span>
-<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">          90 :     const Instrument* i = instrument();</span></span>
-<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">          90 :     String name = i-&gt;longName();</span></span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">          91 :     const Instrument* i = instrument();</span></span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">          91 :     String name = i-&gt;longName();</span></span>
 <span id="L325"><span class="lineNum">     325</span>              : </span>
-<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">          90 :     const String&amp; transp = i-&gt;transposition();</span></span>
-<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">          90 :     if (!transp.empty()) {</span></span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">          91 :     const String&amp; transp = i-&gt;transposition();</span></span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">          91 :     if (!transp.empty()) {</span></span>
 <span id="L328"><span class="lineNum">     328</span>              :         //: For instrument transposition, e.g. Horn in F</span>
 <span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">           1 :         name += u&quot; &quot; + muse::mtrc(&quot;engraving&quot;, &quot;in&quot;) + u&quot; &quot; + transp;</span></span>
 <span id="L330"><span class="lineNum">     330</span>              :     }</span>
 <span id="L331"><span class="lineNum">     331</span>              : </span>
-<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">          90 :     return name;</span></span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">          91 :     return name;</span></span>
 <span id="L333"><span class="lineNum">     333</span> <span class="tlaUNC tlaBgUNC">           0 : }</span></span>
 <span id="L334"><span class="lineNum">     334</span>              : </span>
 <span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC tlaBgGNC">          82 : PropertyValue SharedPart::getProperty(Pid pid) const</span></span>
@@ -424,14 +424,14 @@
 <span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">          11 :     return true;</span></span>
 <span id="L367"><span class="lineNum">     367</span>              : }</span>
 <span id="L368"><span class="lineNum">     368</span>              : </span>
-<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">      660253 : bool SharedPart::enabled() const</span></span>
+<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">      660461 : bool SharedPart::enabled() const</span></span>
 <span id="L370"><span class="lineNum">     370</span>              : {</span>
-<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">      660253 :     return m_enabled &amp;&amp; style().styleB(Sid::enableStaveSharing);</span></span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">      660461 :     return m_enabled &amp;&amp; style().styleB(Sid::enableStaveSharing);</span></span>
 <span id="L372"><span class="lineNum">     372</span>              : }</span>
 <span id="L373"><span class="lineNum">     373</span>              : </span>
-<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">      675480 : bool SharedPart::show() const</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">      675650 : bool SharedPart::show() const</span></span>
 <span id="L375"><span class="lineNum">     375</span>              : {</span>
-<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">      675480 :     return m_show &amp;&amp; m_enabled &amp;&amp; style().styleB(Sid::enableStaveSharing);</span></span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">      675650 :     return m_show &amp;&amp; m_enabled &amp;&amp; style().styleB(Sid::enableStaveSharing);</span></span>
 <span id="L377"><span class="lineNum">     377</span>              : }</span>
 <span id="L378"><span class="lineNum">     378</span>              : </span>
 <span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">          34 : void SharedPart::insertTime(const Fraction&amp; tick, const Fraction&amp; len)</span></span>

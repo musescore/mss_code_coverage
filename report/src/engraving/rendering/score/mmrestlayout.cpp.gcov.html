@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -795,17 +795,17 @@
 <span id="L737"><span class="lineNum">     737</span> <span class="tlaGNC">         966 :     return breakRest;</span></span>
 <span id="L738"><span class="lineNum">     738</span> <span class="tlaGNC">         974 : }</span></span>
 <span id="L739"><span class="lineNum">     739</span>              : </span>
-<span id="L740"><span class="lineNum">     740</span> <span class="tlaGNC">       50382 : void MMRestLayout::createMultiMeasureRestsIfNeed(Measure* firstMeasure, LayoutContext&amp; ctx)</span></span>
+<span id="L740"><span class="lineNum">     740</span> <span class="tlaGNC">       50702 : void MMRestLayout::createMultiMeasureRestsIfNeed(Measure* firstMeasure, LayoutContext&amp; ctx)</span></span>
 <span id="L741"><span class="lineNum">     741</span>              : {</span>
 <span id="L742"><span class="lineNum">     742</span>              :     LAYOUT_CALL() &lt;&lt; LAYOUT_ITEM_INFO(firstMeasure);</span>
 <span id="L743"><span class="lineNum">     743</span>              : </span>
-<span id="L744"><span class="lineNum">     744</span> <span class="tlaGNC">       50382 :     if (ctx.dom().nstaves() == 0) {</span></span>
+<span id="L744"><span class="lineNum">     744</span> <span class="tlaGNC">       50702 :     if (ctx.dom().nstaves() == 0) {</span></span>
 <span id="L745"><span class="lineNum">     745</span> <span class="tlaGNC">          96 :         return;</span></span>
 <span id="L746"><span class="lineNum">     746</span>              :     }</span>
 <span id="L747"><span class="lineNum">     747</span>              : </span>
-<span id="L748"><span class="lineNum">     748</span> <span class="tlaGNC">       50286 :     int mn = ctx.state().measureNumber();</span></span>
+<span id="L748"><span class="lineNum">     748</span> <span class="tlaGNC">       50606 :     int mn = ctx.state().measureNumber();</span></span>
 <span id="L749"><span class="lineNum">     749</span>              : </span>
-<span id="L750"><span class="lineNum">     750</span> <span class="tlaGNC">       50286 :     if (ctx.conf().styleB(Sid::createMultiMeasureRests)) {</span></span>
+<span id="L750"><span class="lineNum">     750</span> <span class="tlaGNC">       50606 :     if (ctx.conf().styleB(Sid::createMultiMeasureRests)) {</span></span>
 <span id="L751"><span class="lineNum">     751</span> <span class="tlaGNC">         909 :         Measure* measureToBeChecked = firstMeasure;</span></span>
 <span id="L752"><span class="lineNum">     752</span> <span class="tlaGNC">         909 :         Measure* lastMeasure = measureToBeChecked;</span></span>
 <span id="L753"><span class="lineNum">     753</span> <span class="tlaGNC">         909 :         int n       = 0;</span></span>
@@ -840,7 +840,7 @@
 <span id="L782"><span class="lineNum">     782</span>              :             }</span>
 <span id="L783"><span class="lineNum">     783</span> <span class="tlaGNC">         627 :             ctx.mutState().setMeasureNumber(mn);</span></span>
 <span id="L784"><span class="lineNum">     784</span>              :         }</span>
-<span id="L785"><span class="lineNum">     785</span> <span class="tlaGNC">       49377 :     } else if (firstMeasure-&gt;mmRest()) {</span></span>
+<span id="L785"><span class="lineNum">     785</span> <span class="tlaGNC">       49697 :     } else if (firstMeasure-&gt;mmRest()) {</span></span>
 <span id="L786"><span class="lineNum">     786</span> <span class="tlaGNC">           5 :         removeMMRestElements(firstMeasure-&gt;mmRest(), ctx);</span></span>
 <span id="L787"><span class="lineNum">     787</span>              : </span>
 <span id="L788"><span class="lineNum">     788</span> <span class="tlaGNC">           5 :         if (firstMeasure-&gt;mmRestCount() &gt; 0) {</span></span>
@@ -863,19 +863,19 @@
 <span id="L805"><span class="lineNum">     805</span> <span class="tlaGNC tlaBgGNC">           8 :     restoreMeasureElParents(firstMeasure, lastMeasure, mmrMeasure, ctx);</span></span>
 <span id="L806"><span class="lineNum">     806</span>              : }</span>
 <span id="L807"><span class="lineNum">     807</span>              : </span>
-<span id="L808"><span class="lineNum">     808</span> <span class="tlaGNC">       53688 : void MMRestLayout::layoutMMRestRange(Measure* m, LayoutContext&amp; ctx)</span></span>
+<span id="L808"><span class="lineNum">     808</span> <span class="tlaGNC">       54008 : void MMRestLayout::layoutMMRestRange(Measure* m, LayoutContext&amp; ctx)</span></span>
 <span id="L809"><span class="lineNum">     809</span>              : {</span>
-<span id="L810"><span class="lineNum">     810</span> <span class="tlaGNC">       53688 :     if (!m-&gt;isMMRest() || !ctx.conf().styleB(Sid::mmRestShowMeasureNumberRange)) {</span></span>
+<span id="L810"><span class="lineNum">     810</span> <span class="tlaGNC">       54008 :     if (!m-&gt;isMMRest() || !ctx.conf().styleB(Sid::mmRestShowMeasureNumberRange)) {</span></span>
 <span id="L811"><span class="lineNum">     811</span>              :         // Remove existing</span>
-<span id="L812"><span class="lineNum">     812</span> <span class="tlaGNC">      140454 :         for (unsigned staffIdx = 0; staffIdx &lt; m-&gt;mstaves().size(); ++staffIdx) {</span></span>
-<span id="L813"><span class="lineNum">     813</span> <span class="tlaGNC">       86766 :             const MStaff* ms = m-&gt;mstaves().at(staffIdx);</span></span>
-<span id="L814"><span class="lineNum">     814</span> <span class="tlaGNC">       86766 :             MMRestRange* rr = ms-&gt;mmRangeText();</span></span>
-<span id="L815"><span class="lineNum">     815</span> <span class="tlaGNC">       86766 :             if (rr) {</span></span>
+<span id="L812"><span class="lineNum">     812</span> <span class="tlaGNC">      141530 :         for (unsigned staffIdx = 0; staffIdx &lt; m-&gt;mstaves().size(); ++staffIdx) {</span></span>
+<span id="L813"><span class="lineNum">     813</span> <span class="tlaGNC">       87522 :             const MStaff* ms = m-&gt;mstaves().at(staffIdx);</span></span>
+<span id="L814"><span class="lineNum">     814</span> <span class="tlaGNC">       87522 :             MMRestRange* rr = ms-&gt;mmRangeText();</span></span>
+<span id="L815"><span class="lineNum">     815</span> <span class="tlaGNC">       87522 :             if (rr) {</span></span>
 <span id="L816"><span class="lineNum">     816</span> <span class="tlaUNC tlaBgUNC">           0 :                 ctx.mutDom().doUndoRemoveElement(rr);</span></span>
 <span id="L817"><span class="lineNum">     817</span>              :             }</span>
 <span id="L818"><span class="lineNum">     818</span>              :         }</span>
 <span id="L819"><span class="lineNum">     819</span>              : </span>
-<span id="L820"><span class="lineNum">     820</span> <span class="tlaGNC tlaBgGNC">       53688 :         return;</span></span>
+<span id="L820"><span class="lineNum">     820</span> <span class="tlaGNC tlaBgGNC">       54008 :         return;</span></span>
 <span id="L821"><span class="lineNum">     821</span>              :     }</span>
 <span id="L822"><span class="lineNum">     822</span>              : </span>
 <span id="L823"><span class="lineNum">     823</span> <span class="tlaUNC tlaBgUNC">           0 :     String s;</span></span>

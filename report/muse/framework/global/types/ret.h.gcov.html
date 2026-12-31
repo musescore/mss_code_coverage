@@ -31,13 +31,13 @@
             <td class="headerValue">filtered_coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryLo">64.3&nbsp;%</td>
-            <td class="headerCovTableEntry">28</td>
-            <td class="headerCovTableEntry">18</td>
+            <td class="headerCovTableEntryMed">82.4&nbsp;%</td>
+            <td class="headerCovTableEntry">68</td>
+            <td class="headerCovTableEntry">56</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -84,195 +84,282 @@
 <span id="L26"><span class="lineNum">      26</span>              : #include &lt;string&gt;</span>
 <span id="L27"><span class="lineNum">      27</span>              : #include &lt;map&gt;</span>
 <span id="L28"><span class="lineNum">      28</span>              : #include &lt;any&gt;</span>
-<span id="L29"><span class="lineNum">      29</span>              : </span>
-<span id="L30"><span class="lineNum">      30</span>              : #ifndef NO_QT_SUPPORT</span>
-<span id="L31"><span class="lineNum">      31</span>              : #include &lt;QString&gt;</span>
-<span id="L32"><span class="lineNum">      32</span>              : #endif</span>
-<span id="L33"><span class="lineNum">      33</span>              : </span>
-<span id="L34"><span class="lineNum">      34</span>              : #include &quot;global/log.h&quot;</span>
-<span id="L35"><span class="lineNum">      35</span>              : </span>
-<span id="L36"><span class="lineNum">      36</span>              : namespace muse {</span>
-<span id="L37"><span class="lineNum">      37</span>              : class Ret</span>
-<span id="L38"><span class="lineNum">      38</span>              : {</span>
-<span id="L39"><span class="lineNum">      39</span>              : public:</span>
+<span id="L29"><span class="lineNum">      29</span>              : #include &lt;type_traits&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>              : </span>
+<span id="L31"><span class="lineNum">      31</span>              : #ifndef NO_QT_SUPPORT</span>
+<span id="L32"><span class="lineNum">      32</span>              : #include &lt;QString&gt;</span>
+<span id="L33"><span class="lineNum">      33</span>              : #endif</span>
+<span id="L34"><span class="lineNum">      34</span>              : </span>
+<span id="L35"><span class="lineNum">      35</span>              : #include &quot;retcode.h&quot;</span>
+<span id="L36"><span class="lineNum">      36</span>              : </span>
+<span id="L37"><span class="lineNum">      37</span>              : #include &quot;global/log.h&quot;</span>
+<span id="L38"><span class="lineNum">      38</span>              : </span>
+<span id="L39"><span class="lineNum">      39</span>              : #include &quot;muse_framework_config.h&quot;</span>
 <span id="L40"><span class="lineNum">      40</span>              : </span>
-<span id="L41"><span class="lineNum">      41</span>              :     enum class Code {</span>
-<span id="L42"><span class="lineNum">      42</span>              :         Undefined       = -1,</span>
-<span id="L43"><span class="lineNum">      43</span>              :         Ok              = 0,</span>
-<span id="L44"><span class="lineNum">      44</span>              :         UnknownError    = 1,</span>
-<span id="L45"><span class="lineNum">      45</span>              : </span>
-<span id="L46"><span class="lineNum">      46</span>              :         // not error, just codes</span>
-<span id="L47"><span class="lineNum">      47</span>              :         Cancel          = 3,  // abort by user</span>
-<span id="L48"><span class="lineNum">      48</span>              : </span>
-<span id="L49"><span class="lineNum">      49</span>              :         NotSupported    = 4,</span>
-<span id="L50"><span class="lineNum">      50</span>              :         NotImplemented  = 5,</span>
-<span id="L51"><span class="lineNum">      51</span>              :         NotAllowed      = 9,</span>
-<span id="L52"><span class="lineNum">      52</span>              : </span>
-<span id="L53"><span class="lineNum">      53</span>              :         BadData         = 6,</span>
-<span id="L54"><span class="lineNum">      54</span>              :         BadArgs         = 7,</span>
-<span id="L55"><span class="lineNum">      55</span>              :         Busy            = 8,</span>
-<span id="L56"><span class="lineNum">      56</span>              : </span>
-<span id="L57"><span class="lineNum">      57</span>              :         // Global errors</span>
-<span id="L58"><span class="lineNum">      58</span>              :         GlobalFirst     = 20,</span>
-<span id="L59"><span class="lineNum">      59</span>              :         InternalError   = 21,</span>
-<span id="L60"><span class="lineNum">      60</span>              :         GlobalLast      = 99,</span>
-<span id="L61"><span class="lineNum">      61</span>              : </span>
-<span id="L62"><span class="lineNum">      62</span>              :         UiFirst         = 100,</span>
-<span id="L63"><span class="lineNum">      63</span>              :         UiLast          = 199,</span>
-<span id="L64"><span class="lineNum">      64</span>              : </span>
-<span id="L65"><span class="lineNum">      65</span>              :         ExtensionsFirst = 200,</span>
-<span id="L66"><span class="lineNum">      66</span>              :         ExtensionsLast  = 299,</span>
-<span id="L67"><span class="lineNum">      67</span>              : </span>
-<span id="L68"><span class="lineNum">      68</span>              :         AudioFirst      = 300,</span>
-<span id="L69"><span class="lineNum">      69</span>              :         AudioLast       = 399,</span>
-<span id="L70"><span class="lineNum">      70</span>              : </span>
-<span id="L71"><span class="lineNum">      71</span>              :         SystemFirst     = 400,</span>
-<span id="L72"><span class="lineNum">      72</span>              :         SystemLast      = 499,</span>
+<span id="L41"><span class="lineNum">      41</span>              : namespace muse {</span>
+<span id="L42"><span class="lineNum">      42</span>              : class Ret</span>
+<span id="L43"><span class="lineNum">      43</span>              : {</span>
+<span id="L44"><span class="lineNum">      44</span>              : public:</span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC tlaBgGNC">        7326 :     constexpr Ret() = default;</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">       24298 :     constexpr Ret(const RetCode&amp; c)</span></span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">       24298 :         : m_code(c) {}</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">          21 :     constexpr Ret(const RetCode&amp; c, std::string text)</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">          21 :         : m_code(c), m_text(std::move(text)) {}</span></span>
+<span id="L50"><span class="lineNum">      50</span>              : </span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">        9007 :     constexpr Ret(const Ret&amp; other)</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">        9007 :         : m_code(other.m_code), m_text(other.m_text),</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">        9007 :         m_notconst(other.m_notconst ? new NotConstExprData(*other.m_notconst) : nullptr) {}</span></span>
+<span id="L54"><span class="lineNum">      54</span>              : </span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">       10256 :     constexpr Ret(Ret&amp;&amp; other) noexcept</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">       10256 :         : m_code(other.m_code), m_text(std::move(other.m_text)), m_notconst(other.m_notconst)</span></span>
+<span id="L57"><span class="lineNum">      57</span>              :     {</span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">       10256 :         other.m_notconst = nullptr;</span></span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">       10256 :     }</span></span>
+<span id="L60"><span class="lineNum">      60</span>              : </span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">         735 :     constexpr Ret&amp; operator=(const Ret&amp; other)</span></span>
+<span id="L62"><span class="lineNum">      62</span>              :     {</span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">         735 :         if (this != &amp;other) {</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">         735 :             m_code = other.m_code;</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">         735 :             m_text = other.m_text;</span></span>
+<span id="L66"><span class="lineNum">      66</span>              : </span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">         735 :             NotConstExprData* newData = other.m_notconst ? new NotConstExprData(*other.m_notconst) : nullptr;</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">         735 :             delete m_notconst;</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">         735 :             m_notconst = newData;</span></span>
+<span id="L70"><span class="lineNum">      70</span>              :         }</span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">         735 :         return *this;</span></span>
+<span id="L72"><span class="lineNum">      72</span>              :     }</span>
 <span id="L73"><span class="lineNum">      73</span>              : </span>
-<span id="L74"><span class="lineNum">      74</span>              :         NetworkFirst    = 500,</span>
-<span id="L75"><span class="lineNum">      75</span>              :         NetworkLast     = 599,</span>
-<span id="L76"><span class="lineNum">      76</span>              : </span>
-<span id="L77"><span class="lineNum">      77</span>              :         MidiFirst       = 600,</span>
-<span id="L78"><span class="lineNum">      78</span>              :         MidiLast        = 699,</span>
-<span id="L79"><span class="lineNum">      79</span>              : </span>
-<span id="L80"><span class="lineNum">      80</span>              :         LanguagesFirst  = 700,</span>
-<span id="L81"><span class="lineNum">      81</span>              :         LanguagesLast   = 799,</span>
-<span id="L82"><span class="lineNum">      82</span>              : </span>
-<span id="L83"><span class="lineNum">      83</span>              :         NotationFirst   = 1000,</span>
-<span id="L84"><span class="lineNum">      84</span>              :         NotationLast    = 1299,</span>
-<span id="L85"><span class="lineNum">      85</span>              : </span>
-<span id="L86"><span class="lineNum">      86</span>              :         ConverterFirst  = 1300,</span>
-<span id="L87"><span class="lineNum">      87</span>              :         ConverterLast   = 1399,</span>
-<span id="L88"><span class="lineNum">      88</span>              : </span>
-<span id="L89"><span class="lineNum">      89</span>              :         VstFirst        = 1400,</span>
-<span id="L90"><span class="lineNum">      90</span>              :         VstLast         = 1499,</span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">        8220 :     constexpr Ret&amp; operator=(Ret&amp;&amp; other) noexcept</span></span>
+<span id="L75"><span class="lineNum">      75</span>              :     {</span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">        8220 :         if (this != &amp;other) {</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">        8220 :             delete m_notconst;</span></span>
+<span id="L78"><span class="lineNum">      78</span>              : </span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">        8220 :             m_code = other.m_code;</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">        8220 :             m_text = std::move(other.m_text);</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">        8220 :             m_notconst = other.m_notconst;</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">        8220 :             other.m_notconst = nullptr;</span></span>
+<span id="L83"><span class="lineNum">      83</span>              :         }</span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">        8220 :         return *this;</span></span>
+<span id="L85"><span class="lineNum">      85</span>              :     }</span>
+<span id="L86"><span class="lineNum">      86</span>              : </span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">       76708 :     constexpr ~Ret()</span></span>
+<span id="L88"><span class="lineNum">      88</span>              :     {</span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">       76708 :         delete m_notconst;</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">       76708 :     }</span></span>
 <span id="L91"><span class="lineNum">      91</span>              : </span>
-<span id="L92"><span class="lineNum">      92</span>              :         WorkspaceFirst  = 1500,</span>
-<span id="L93"><span class="lineNum">      93</span>              :         WorkspaceLast   = 1599,</span>
-<span id="L94"><span class="lineNum">      94</span>              : </span>
-<span id="L95"><span class="lineNum">      95</span>              :         LearnFirst      = 1600,</span>
-<span id="L96"><span class="lineNum">      96</span>              :         LearnLast       = 1699,</span>
-<span id="L97"><span class="lineNum">      97</span>              : </span>
-<span id="L98"><span class="lineNum">      98</span>              :         UpdateFirst  = 1700,</span>
-<span id="L99"><span class="lineNum">      99</span>              :         UpdateLast   = 1799,</span>
-<span id="L100"><span class="lineNum">     100</span>              : </span>
-<span id="L101"><span class="lineNum">     101</span>              :         CloudFirst   = 1800,</span>
-<span id="L102"><span class="lineNum">     102</span>              :         CloudLast    = 1899,</span>
-<span id="L103"><span class="lineNum">     103</span>              : </span>
-<span id="L104"><span class="lineNum">     104</span>              :         EngravingFirst  = 2000,</span>
-<span id="L105"><span class="lineNum">     105</span>              :         EngravingLast   = 2999,</span>
-<span id="L106"><span class="lineNum">     106</span>              : </span>
-<span id="L107"><span class="lineNum">     107</span>              :         ProjectFirst  = 3000,</span>
-<span id="L108"><span class="lineNum">     108</span>              :         ProjectLast   = 3999,</span>
+<span id="L92"><span class="lineNum">      92</span>              :     void setCode(const RetCode&amp; c);</span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">        2603 :     constexpr RetCode code() const { return m_code; }</span></span>
+<span id="L94"><span class="lineNum">      94</span>              :     constexpr bool valid() const { return m_code.isValid(); }</span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">       48839 :     constexpr bool success() const { return m_code.isSuccess(); }</span></span>
+<span id="L96"><span class="lineNum">      96</span>              :     void setText(const std::string&amp; s);</span>
+<span id="L97"><span class="lineNum">      97</span>              :     const std::string&amp; text() const;</span>
+<span id="L98"><span class="lineNum">      98</span>              : </span>
+<span id="L99"><span class="lineNum">      99</span>              :     void setData(const std::string&amp; key, const std::any&amp; val);</span>
+<span id="L100"><span class="lineNum">     100</span>              :     template&lt;typename DataType&gt;</span>
+<span id="L101"><span class="lineNum">     101</span>              :     DataType data(const std::string&amp; key, const DataType&amp; defaultValue) const;</span>
+<span id="L102"><span class="lineNum">     102</span>              : </span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">       26020 :     constexpr operator bool() const</span></span>
+<span id="L104"><span class="lineNum">     104</span>              :     {</span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">       26020 :         return success();</span></span>
+<span id="L106"><span class="lineNum">     106</span>              :     }</span>
+<span id="L107"><span class="lineNum">     107</span>              : </span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">       22166 :     constexpr bool operator!() const { return !success(); }</span></span>
 <span id="L109"><span class="lineNum">     109</span>              : </span>
-<span id="L110"><span class="lineNum">     110</span>              :         DiagnosticsFirst = 4000,</span>
-<span id="L111"><span class="lineNum">     111</span>              :         DiagnosticsLast = 4999,</span>
-<span id="L112"><span class="lineNum">     112</span>              : </span>
-<span id="L113"><span class="lineNum">     113</span>              :         MuseSoundsFirst = 5000,</span>
-<span id="L114"><span class="lineNum">     114</span>              :         MuseSoundsLast = 5999</span>
-<span id="L115"><span class="lineNum">     115</span>              :     };</span>
-<span id="L116"><span class="lineNum">     116</span>              : </span>
-<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC tlaBgGNC">        7120 :     Ret() = default;</span></span>
-<span id="L118"><span class="lineNum">     118</span>              :     Ret(bool arg);</span>
-<span id="L119"><span class="lineNum">     119</span>              :     explicit Ret(int c);</span>
-<span id="L120"><span class="lineNum">     120</span>              :     explicit Ret(Code c);</span>
-<span id="L121"><span class="lineNum">     121</span>              :     explicit Ret(const int&amp; c, const std::string&amp; text);</span>
-<span id="L122"><span class="lineNum">     122</span>              : </span>
-<span id="L123"><span class="lineNum">     123</span>              :     void setCode(int c);</span>
-<span id="L124"><span class="lineNum">     124</span>              :     int code() const;</span>
-<span id="L125"><span class="lineNum">     125</span>              :     bool valid() const;</span>
-<span id="L126"><span class="lineNum">     126</span>              :     bool success() const;</span>
-<span id="L127"><span class="lineNum">     127</span>              :     void setText(const std::string&amp; s);</span>
-<span id="L128"><span class="lineNum">     128</span>              :     const std::string&amp; text() const;</span>
-<span id="L129"><span class="lineNum">     129</span>              :     void setData(const std::string&amp; key, const std::any&amp; val);</span>
-<span id="L130"><span class="lineNum">     130</span>              : </span>
-<span id="L131"><span class="lineNum">     131</span>              :     template&lt;typename DataType&gt;</span>
-<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">         132 :     DataType data(const std::string&amp; key, const DataType&amp; defaultValue) const</span></span>
-<span id="L133"><span class="lineNum">     133</span>              :     {</span>
-<span id="L134"><span class="lineNum">     134</span>              :         static_assert(!std::is_reference_v&lt;DataType&gt;, &quot;DataType must not be a reference&quot;);</span>
-<span id="L135"><span class="lineNum">     135</span>              :         static_assert(!std::is_pointer_v&lt;DataType&gt;, &quot;DataType must not be a pointer&quot;);</span>
-<span id="L136"><span class="lineNum">     136</span>              : </span>
-<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">         132 :         const auto it = m_data.find(key);</span></span>
-<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">         132 :         if (it == m_data.end()) {</span></span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">          21 :             return defaultValue;</span></span>
-<span id="L140"><span class="lineNum">     140</span>              :         }</span>
-<span id="L141"><span class="lineNum">     141</span>              : </span>
-<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">         111 :         if (it-&gt;second.type() == typeid(DataType)) {</span></span>
-<span id="L143"><span class="lineNum">     143</span>              :             try</span>
-<span id="L144"><span class="lineNum">     144</span>              :             {</span>
-<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">         111 :                 return std::any_cast&lt;DataType&gt;(it-&gt;second);</span></span>
-<span id="L146"><span class="lineNum">     146</span>              :             }</span>
-<span id="L147"><span class="lineNum">     147</span> <span class="tlaUNC tlaBgUNC">           0 :             catch (const std::bad_any_cast&amp; e)</span></span>
-<span id="L148"><span class="lineNum">     148</span>              :             {</span>
-<span id="L149"><span class="lineNum">     149</span> <span class="tlaUNC">           0 :                 IF_ASSERT_FAILED_X(false, &quot;Ret::data&lt;&quot; + std::string(typeid(DataType).name())</span></span>
-<span id="L150"><span class="lineNum">     150</span>              :                                    + &quot;&gt;: bad_any_cast for key '&quot; + key + &quot;': &quot; + e.what()) {</span>
-<span id="L151"><span class="lineNum">     151</span>              :                     return defaultValue;</span>
-<span id="L152"><span class="lineNum">     152</span>              :                 }</span>
-<span id="L153"><span class="lineNum">     153</span>              :             }</span>
-<span id="L154"><span class="lineNum">     154</span>              :         }</span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaUNC">           0 :         IF_ASSERT_FAILED_X(false, &quot;Ret::data&lt;&quot; + std::string(typeid(DataType).name())</span></span>
-<span id="L156"><span class="lineNum">     156</span>              :                            + &quot;&gt;: type mismatch for key '&quot; + key</span>
-<span id="L157"><span class="lineNum">     157</span>              :                            + &quot;', stored type is &quot; + it-&gt;second.type().name())</span>
-<span id="L158"><span class="lineNum">     158</span>              :         {</span>
-<span id="L159"><span class="lineNum">     159</span>              :             return defaultValue;</span>
-<span id="L160"><span class="lineNum">     160</span>              :         }</span>
-<span id="L161"><span class="lineNum">     161</span>              :     }</span>
-<span id="L162"><span class="lineNum">     162</span>              : </span>
-<span id="L163"><span class="lineNum">     163</span>              :     inline Ret&amp; operator=(int c) { m_code = c; return *this; }</span>
-<span id="L164"><span class="lineNum">     164</span> <span class="tlaUNC">           0 :     inline Ret&amp; operator=(bool arg) { m_code = arg ? int(Code::Ok) : int(Code::UnknownError); return *this; }</span></span>
-<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC tlaBgGNC">       25246 :     inline operator bool() const {</span></span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">       25246 :         return success();</span></span>
-<span id="L167"><span class="lineNum">     167</span>              :     }</span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">       21655 :     inline bool operator!() const { return !success(); }</span></span>
-<span id="L169"><span class="lineNum">     169</span>              : </span>
-<span id="L170"><span class="lineNum">     170</span>              :     std::string toString() const;</span>
-<span id="L171"><span class="lineNum">     171</span>              : </span>
-<span id="L172"><span class="lineNum">     172</span>              : private:</span>
-<span id="L173"><span class="lineNum">     173</span>              :     int m_code = int(Code::Undefined);</span>
-<span id="L174"><span class="lineNum">     174</span>              :     std::string m_text;</span>
-<span id="L175"><span class="lineNum">     175</span>              :     std::map&lt;std::string, std::any&gt; m_data;</span>
-<span id="L176"><span class="lineNum">     176</span>              : };</span>
-<span id="L177"><span class="lineNum">     177</span>              : </span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">       21210 : inline muse::Ret make_ok()</span></span>
-<span id="L179"><span class="lineNum">     179</span>              : {</span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">       21210 :     return Ret(static_cast&lt;int&gt;(Ret::Code::Ok));</span></span>
-<span id="L181"><span class="lineNum">     181</span>              : }</span>
+<span id="L110"><span class="lineNum">     110</span>              :     std::string toString() const;</span>
+<span id="L111"><span class="lineNum">     111</span>              : </span>
+<span id="L112"><span class="lineNum">     112</span>              :     // -- deprecated --</span>
+<span id="L113"><span class="lineNum">     113</span>              :     //[[deprecated]]</span>
+<span id="L114"><span class="lineNum">     114</span>              :     Ret(bool arg);</span>
+<span id="L115"><span class="lineNum">     115</span>              :     //[[deprecated]]</span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaUNC tlaBgUNC">           0 :     inline Ret&amp; operator=(bool arg) { m_code = arg ? OkCode : UnknownErrorCode; return *this; }</span></span>
+<span id="L117"><span class="lineNum">     117</span>              :     // ---------------</span>
+<span id="L118"><span class="lineNum">     118</span>              : </span>
+<span id="L119"><span class="lineNum">     119</span>              : #ifdef MUSE_MODULE_GLOBAL_RETCODE_AS_INT</span>
+<span id="L120"><span class="lineNum">     120</span>              :     enum class Code {</span>
+<span id="L121"><span class="lineNum">     121</span>              :         Undefined       = -1,</span>
+<span id="L122"><span class="lineNum">     122</span>              :         Ok              = 0,</span>
+<span id="L123"><span class="lineNum">     123</span>              :         UnknownError    = 1,</span>
+<span id="L124"><span class="lineNum">     124</span>              : </span>
+<span id="L125"><span class="lineNum">     125</span>              :         // not error, just codes</span>
+<span id="L126"><span class="lineNum">     126</span>              :         Cancel          = 3,  // abort by user</span>
+<span id="L127"><span class="lineNum">     127</span>              : </span>
+<span id="L128"><span class="lineNum">     128</span>              :         NotSupported    = 4,</span>
+<span id="L129"><span class="lineNum">     129</span>              :         NotImplemented  = 5,</span>
+<span id="L130"><span class="lineNum">     130</span>              :         NotAllowed      = 9,</span>
+<span id="L131"><span class="lineNum">     131</span>              : </span>
+<span id="L132"><span class="lineNum">     132</span>              :         BadData         = 6,</span>
+<span id="L133"><span class="lineNum">     133</span>              :         BadArgs         = 7,</span>
+<span id="L134"><span class="lineNum">     134</span>              :         Busy            = 8,</span>
+<span id="L135"><span class="lineNum">     135</span>              : </span>
+<span id="L136"><span class="lineNum">     136</span>              :         // Global errors</span>
+<span id="L137"><span class="lineNum">     137</span>              :         GlobalFirst     = 20,</span>
+<span id="L138"><span class="lineNum">     138</span>              :         InternalError   = 21,</span>
+<span id="L139"><span class="lineNum">     139</span>              :         GlobalLast      = 99,</span>
+<span id="L140"><span class="lineNum">     140</span>              : </span>
+<span id="L141"><span class="lineNum">     141</span>              :         UiFirst         = 100,</span>
+<span id="L142"><span class="lineNum">     142</span>              :         UiLast          = 199,</span>
+<span id="L143"><span class="lineNum">     143</span>              : </span>
+<span id="L144"><span class="lineNum">     144</span>              :         ExtensionsFirst = 200,</span>
+<span id="L145"><span class="lineNum">     145</span>              :         ExtensionsLast  = 299,</span>
+<span id="L146"><span class="lineNum">     146</span>              : </span>
+<span id="L147"><span class="lineNum">     147</span>              :         AudioFirst      = 300,</span>
+<span id="L148"><span class="lineNum">     148</span>              :         AudioLast       = 399,</span>
+<span id="L149"><span class="lineNum">     149</span>              : </span>
+<span id="L150"><span class="lineNum">     150</span>              :         SystemFirst     = 400,</span>
+<span id="L151"><span class="lineNum">     151</span>              :         SystemLast      = 499,</span>
+<span id="L152"><span class="lineNum">     152</span>              : </span>
+<span id="L153"><span class="lineNum">     153</span>              :         NetworkFirst    = 500,</span>
+<span id="L154"><span class="lineNum">     154</span>              :         NetworkLast     = 599,</span>
+<span id="L155"><span class="lineNum">     155</span>              : </span>
+<span id="L156"><span class="lineNum">     156</span>              :         MidiFirst       = 600,</span>
+<span id="L157"><span class="lineNum">     157</span>              :         MidiLast        = 699,</span>
+<span id="L158"><span class="lineNum">     158</span>              : </span>
+<span id="L159"><span class="lineNum">     159</span>              :         LanguagesFirst  = 700,</span>
+<span id="L160"><span class="lineNum">     160</span>              :         LanguagesLast   = 799,</span>
+<span id="L161"><span class="lineNum">     161</span>              : </span>
+<span id="L162"><span class="lineNum">     162</span>              :         NotationFirst   = 1000,</span>
+<span id="L163"><span class="lineNum">     163</span>              :         NotationLast    = 1299,</span>
+<span id="L164"><span class="lineNum">     164</span>              : </span>
+<span id="L165"><span class="lineNum">     165</span>              :         ConverterFirst  = 1300,</span>
+<span id="L166"><span class="lineNum">     166</span>              :         ConverterLast   = 1399,</span>
+<span id="L167"><span class="lineNum">     167</span>              : </span>
+<span id="L168"><span class="lineNum">     168</span>              :         VstFirst        = 1400,</span>
+<span id="L169"><span class="lineNum">     169</span>              :         VstLast         = 1499,</span>
+<span id="L170"><span class="lineNum">     170</span>              : </span>
+<span id="L171"><span class="lineNum">     171</span>              :         WorkspaceFirst  = 1500,</span>
+<span id="L172"><span class="lineNum">     172</span>              :         WorkspaceLast   = 1599,</span>
+<span id="L173"><span class="lineNum">     173</span>              : </span>
+<span id="L174"><span class="lineNum">     174</span>              :         LearnFirst      = 1600,</span>
+<span id="L175"><span class="lineNum">     175</span>              :         LearnLast       = 1699,</span>
+<span id="L176"><span class="lineNum">     176</span>              : </span>
+<span id="L177"><span class="lineNum">     177</span>              :         UpdateFirst  = 1700,</span>
+<span id="L178"><span class="lineNum">     178</span>              :         UpdateLast   = 1799,</span>
+<span id="L179"><span class="lineNum">     179</span>              : </span>
+<span id="L180"><span class="lineNum">     180</span>              :         CloudFirst   = 1800,</span>
+<span id="L181"><span class="lineNum">     181</span>              :         CloudLast    = 1899,</span>
 <span id="L182"><span class="lineNum">     182</span>              : </span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">        3411 : inline muse::Ret make_ret(Ret::Code e)</span></span>
-<span id="L184"><span class="lineNum">     184</span>              : {</span>
-<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">        3411 :     return Ret(static_cast&lt;int&gt;(e));</span></span>
-<span id="L186"><span class="lineNum">     186</span>              : }</span>
-<span id="L187"><span class="lineNum">     187</span>              : </span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">          12 : inline muse::Ret make_ret(Ret::Code e, const std::string&amp; text)</span></span>
-<span id="L189"><span class="lineNum">     189</span>              : {</span>
-<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">          24 :     return Ret(static_cast&lt;int&gt;(e), text);</span></span>
-<span id="L191"><span class="lineNum">     191</span>              : }</span>
-<span id="L192"><span class="lineNum">     192</span>              : </span>
-<span id="L193"><span class="lineNum">     193</span> <span class="tlaUNC tlaBgUNC">           0 : inline muse::Ret make_ret(Ret::Code e, const char* text)</span></span>
-<span id="L194"><span class="lineNum">     194</span>              : {</span>
-<span id="L195"><span class="lineNum">     195</span> <span class="tlaUNC">           0 :     return Ret(static_cast&lt;int&gt;(e), std::string(text));</span></span>
-<span id="L196"><span class="lineNum">     196</span>              : }</span>
-<span id="L197"><span class="lineNum">     197</span>              : </span>
-<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC tlaBgGNC">          12 : inline muse::Ret make_ret(int e, const std::string&amp; text)</span></span>
-<span id="L199"><span class="lineNum">     199</span>              : {</span>
-<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">          12 :     return Ret(e, text);</span></span>
-<span id="L201"><span class="lineNum">     201</span>              : }</span>
-<span id="L202"><span class="lineNum">     202</span>              : </span>
-<span id="L203"><span class="lineNum">     203</span>              : #ifndef NO_QT_SUPPORT</span>
-<span id="L204"><span class="lineNum">     204</span> <span class="tlaUNC tlaBgUNC">           0 : inline muse::Ret make_ret(Ret::Code e, const QString&amp; text)</span></span>
-<span id="L205"><span class="lineNum">     205</span>              : {</span>
-<span id="L206"><span class="lineNum">     206</span> <span class="tlaUNC">           0 :     return Ret(static_cast&lt;int&gt;(e), text.toStdString());</span></span>
-<span id="L207"><span class="lineNum">     207</span>              : }</span>
-<span id="L208"><span class="lineNum">     208</span>              : </span>
-<span id="L209"><span class="lineNum">     209</span>              : #endif</span>
-<span id="L210"><span class="lineNum">     210</span>              : </span>
-<span id="L211"><span class="lineNum">     211</span> <span class="tlaUNC">           0 : inline bool check_ret(const Ret&amp; r, Ret::Code c)</span></span>
-<span id="L212"><span class="lineNum">     212</span>              : {</span>
-<span id="L213"><span class="lineNum">     213</span> <span class="tlaUNC">           0 :     return r.code() == int(c);</span></span>
-<span id="L214"><span class="lineNum">     214</span>              : }</span>
-<span id="L215"><span class="lineNum">     215</span>              : }</span>
-<span id="L216"><span class="lineNum">     216</span>              : </span>
-<span id="L217"><span class="lineNum">     217</span>              : #endif // MUSE_GLOBAL_RET_H</span>
+<span id="L183"><span class="lineNum">     183</span>              :         EngravingFirst  = 2000,</span>
+<span id="L184"><span class="lineNum">     184</span>              :         EngravingLast   = 2999,</span>
+<span id="L185"><span class="lineNum">     185</span>              : </span>
+<span id="L186"><span class="lineNum">     186</span>              :         ProjectFirst  = 3000,</span>
+<span id="L187"><span class="lineNum">     187</span>              :         ProjectLast   = 3999,</span>
+<span id="L188"><span class="lineNum">     188</span>              : </span>
+<span id="L189"><span class="lineNum">     189</span>              :         DiagnosticsFirst = 4000,</span>
+<span id="L190"><span class="lineNum">     190</span>              :         DiagnosticsLast = 4999,</span>
+<span id="L191"><span class="lineNum">     191</span>              : </span>
+<span id="L192"><span class="lineNum">     192</span>              :         MuseSoundsFirst = 5000,</span>
+<span id="L193"><span class="lineNum">     193</span>              :         MuseSoundsLast = 5999</span>
+<span id="L194"><span class="lineNum">     194</span>              :     };</span>
+<span id="L195"><span class="lineNum">     195</span>              : </span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC tlaBgGNC">       21772 :     constexpr explicit Ret(int c)</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">       21772 :         : m_code(RetCode(c)) {}</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaUNC tlaBgUNC">           0 :     constexpr explicit Ret(Code c)</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaUNC">           0 :         : m_code(RetCode(static_cast&lt;int&gt;(c))) {}</span></span>
+<span id="L200"><span class="lineNum">     200</span>              :     explicit Ret(const int&amp; c, const std::string&amp; text);</span>
+<span id="L201"><span class="lineNum">     201</span>              : </span>
+<span id="L202"><span class="lineNum">     202</span>              :     inline Ret&amp; operator=(int c) { m_code = c; return *this; }</span>
+<span id="L203"><span class="lineNum">     203</span>              : #endif // MUSE_MODULE_GLOBAL_RETCODE_AS_INT</span>
+<span id="L204"><span class="lineNum">     204</span>              : </span>
+<span id="L205"><span class="lineNum">     205</span>              : private:</span>
+<span id="L206"><span class="lineNum">     206</span>              :     struct NotConstExprData {</span>
+<span id="L207"><span class="lineNum">     207</span>              :         std::map&lt;std::string, std::any&gt; data;</span>
+<span id="L208"><span class="lineNum">     208</span>              :     };</span>
+<span id="L209"><span class="lineNum">     209</span>              : </span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC tlaBgGNC">         109 :     NotConstExprData&amp; notconst()</span></span>
+<span id="L211"><span class="lineNum">     211</span>              :     {</span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">         109 :         if (m_notconst == nullptr) {</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">          92 :             m_notconst = new NotConstExprData();</span></span>
+<span id="L214"><span class="lineNum">     214</span>              :         }</span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">         109 :         return *m_notconst;</span></span>
+<span id="L216"><span class="lineNum">     216</span>              :     }</span>
+<span id="L217"><span class="lineNum">     217</span>              : </span>
+<span id="L218"><span class="lineNum">     218</span>              :     const std::any* findData(const std::string&amp; key) const;</span>
+<span id="L219"><span class="lineNum">     219</span>              : </span>
+<span id="L220"><span class="lineNum">     220</span>              :     RetCode m_code;</span>
+<span id="L221"><span class="lineNum">     221</span>              :     std::string m_text;</span>
+<span id="L222"><span class="lineNum">     222</span>              :     NotConstExprData* m_notconst = nullptr;</span>
+<span id="L223"><span class="lineNum">     223</span>              : };</span>
+<span id="L224"><span class="lineNum">     224</span>              : </span>
+<span id="L225"><span class="lineNum">     225</span>              : template&lt;typename DataType&gt;</span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">         134 : DataType Ret::data(const std::string&amp; key, const DataType&amp; defaultValue) const</span></span>
+<span id="L227"><span class="lineNum">     227</span>              : {</span>
+<span id="L228"><span class="lineNum">     228</span>              :     static_assert(!std::is_reference_v&lt;DataType&gt;, &quot;DataType must not be a reference&quot;);</span>
+<span id="L229"><span class="lineNum">     229</span>              :     static_assert(!std::is_pointer_v&lt;DataType&gt;, &quot;DataType must not be a pointer&quot;);</span>
+<span id="L230"><span class="lineNum">     230</span>              : </span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">         134 :     const std::any* value = findData(key);</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">         134 :     if (value == nullptr) {</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">          21 :         return defaultValue;</span></span>
+<span id="L234"><span class="lineNum">     234</span>              :     }</span>
+<span id="L235"><span class="lineNum">     235</span>              : </span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">         113 :     if (value-&gt;type() == typeid(DataType)) {</span></span>
+<span id="L237"><span class="lineNum">     237</span>              :         try</span>
+<span id="L238"><span class="lineNum">     238</span>              :         {</span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">         113 :             return std::any_cast&lt;DataType&gt;(*value);</span></span>
+<span id="L240"><span class="lineNum">     240</span>              :         }</span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaUNC tlaBgUNC">           0 :         catch (const std::bad_any_cast&amp; e)</span></span>
+<span id="L242"><span class="lineNum">     242</span>              :         {</span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaUNC">           0 :             IF_ASSERT_FAILED_X(false, &quot;Ret::data&lt;&quot; + std::string(typeid(DataType).name())</span></span>
+<span id="L244"><span class="lineNum">     244</span>              :                                + &quot;&gt;: bad_any_cast for key '&quot; + key + &quot;': &quot; + e.what()) {</span>
+<span id="L245"><span class="lineNum">     245</span>              :                 return defaultValue;</span>
+<span id="L246"><span class="lineNum">     246</span>              :             }</span>
+<span id="L247"><span class="lineNum">     247</span>              :         }</span>
+<span id="L248"><span class="lineNum">     248</span>              :     }</span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED_X(false, &quot;Ret::data&lt;&quot; + std::string(typeid(DataType).name())</span></span>
+<span id="L250"><span class="lineNum">     250</span>              :                        + &quot;&gt;: type mismatch for key '&quot; + key</span>
+<span id="L251"><span class="lineNum">     251</span>              :                        + &quot;', stored type is &quot; + value-&gt;type().name())</span>
+<span id="L252"><span class="lineNum">     252</span>              :     {</span>
+<span id="L253"><span class="lineNum">     253</span>              :         return defaultValue;</span>
+<span id="L254"><span class="lineNum">     254</span>              :     }</span>
+<span id="L255"><span class="lineNum">     255</span>              : }</span>
+<span id="L256"><span class="lineNum">     256</span>              : </span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC tlaBgGNC">       24269 : inline muse::Ret make_ok()</span></span>
+<span id="L258"><span class="lineNum">     258</span>              : {</span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">       24269 :     return Ret(OkCode);</span></span>
+<span id="L260"><span class="lineNum">     260</span>              : }</span>
+<span id="L261"><span class="lineNum">     261</span>              : </span>
+<span id="L262"><span class="lineNum">     262</span>              : #ifdef MUSE_MODULE_GLOBAL_RETCODE_AS_INT</span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">         467 : inline muse::Ret make_ret(Ret::Code e)</span></span>
+<span id="L264"><span class="lineNum">     264</span>              : {</span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">         467 :     return Ret(static_cast&lt;int&gt;(e));</span></span>
+<span id="L266"><span class="lineNum">     266</span>              : }</span>
+<span id="L267"><span class="lineNum">     267</span>              : </span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">          12 : inline muse::Ret make_ret(Ret::Code e, const std::string&amp; text)</span></span>
+<span id="L269"><span class="lineNum">     269</span>              : {</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">          24 :     return Ret(static_cast&lt;int&gt;(e), text);</span></span>
+<span id="L271"><span class="lineNum">     271</span>              : }</span>
+<span id="L272"><span class="lineNum">     272</span>              : </span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaUNC tlaBgUNC">           0 : inline muse::Ret make_ret(Ret::Code e, const char* text)</span></span>
+<span id="L274"><span class="lineNum">     274</span>              : {</span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaUNC">           0 :     return Ret(static_cast&lt;int&gt;(e), std::string(text));</span></span>
+<span id="L276"><span class="lineNum">     276</span>              : }</span>
+<span id="L277"><span class="lineNum">     277</span>              : </span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC tlaBgGNC">          20 : inline muse::Ret make_ret(int e, const std::string&amp; text)</span></span>
+<span id="L279"><span class="lineNum">     279</span>              : {</span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">          20 :     return Ret(e, text);</span></span>
+<span id="L281"><span class="lineNum">     281</span>              : }</span>
+<span id="L282"><span class="lineNum">     282</span>              : </span>
+<span id="L283"><span class="lineNum">     283</span>              : #ifndef NO_QT_SUPPORT</span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaUNC tlaBgUNC">           0 : inline muse::Ret make_ret(Ret::Code e, const QString&amp; text)</span></span>
+<span id="L285"><span class="lineNum">     285</span>              : {</span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaUNC">           0 :     return Ret(static_cast&lt;int&gt;(e), text.toStdString());</span></span>
+<span id="L287"><span class="lineNum">     287</span>              : }</span>
+<span id="L288"><span class="lineNum">     288</span>              : </span>
+<span id="L289"><span class="lineNum">     289</span>              : #endif</span>
+<span id="L290"><span class="lineNum">     290</span>              : </span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaUNC">           0 : inline bool check_ret(const Ret&amp; r, Ret::Code c)</span></span>
+<span id="L292"><span class="lineNum">     292</span>              : {</span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaUNC">           0 :     return r.code() == RetCode(int(c));</span></span>
+<span id="L294"><span class="lineNum">     294</span>              : }</span>
+<span id="L295"><span class="lineNum">     295</span>              : </span>
+<span id="L296"><span class="lineNum">     296</span>              : #endif // MUSE_MODULE_GLOBAL_RETCODE_AS_INT</span>
+<span id="L297"><span class="lineNum">     297</span>              : </span>
+<span id="L298"><span class="lineNum">     298</span>              : inline muse::Ret make_ret(const RetCode&amp; code, std::string text)</span>
+<span id="L299"><span class="lineNum">     299</span>              : {</span>
+<span id="L300"><span class="lineNum">     300</span>              :     return Ret(code, std::move(text));</span>
+<span id="L301"><span class="lineNum">     301</span>              : }</span>
+<span id="L302"><span class="lineNum">     302</span>              : }</span>
+<span id="L303"><span class="lineNum">     303</span>              : </span>
+<span id="L304"><span class="lineNum">     304</span>              : #endif // MUSE_GLOBAL_RET_H</span>
         </pre>
               </td>
             </tr>

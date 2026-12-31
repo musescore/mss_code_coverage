@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -201,37 +201,37 @@
 <span id="L143"><span class="lineNum">     143</span>              :     }</span>
 <span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">        1083 : }</span></span>
 <span id="L145"><span class="lineNum">     145</span>              : </span>
-<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">       60746 : bool Drumset::readDrumProperties(XmlReader&amp; e, int pitch)</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">       68481 : bool Drumset::readDrumProperties(XmlReader&amp; e, int pitch)</span></span>
 <span id="L147"><span class="lineNum">     147</span>              : {</span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">       60746 :     if (pitch &lt; 0 || pitch &gt; DRUM_INSTRUMENTS - 1) {</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">       68481 :     if (pitch &lt; 0 || pitch &gt; DRUM_INSTRUMENTS - 1) {</span></span>
 <span id="L149"><span class="lineNum">     149</span> <span class="tlaUNC tlaBgUNC">           0 :         return false;</span></span>
 <span id="L150"><span class="lineNum">     150</span>              :     }</span>
 <span id="L151"><span class="lineNum">     151</span>              : </span>
-<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC tlaBgGNC">       60746 :     const AsciiStringView tag(e.name());</span></span>
-<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">       60746 :     if (tag == &quot;head&quot;) {</span></span>
-<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">        9258 :         m_drums[pitch].notehead = TConv::fromXml(e.readAsciiText(), NoteHeadGroup::HEAD_NORMAL);</span></span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">       51488 :     } else if (tag == &quot;noteheads&quot;) {</span></span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">         154 :         m_drums[pitch].notehead = NoteHeadGroup::HEAD_CUSTOM;</span></span>
-<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">         770 :         while (e.readNextStartElement()) {</span></span>
-<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">         616 :             const AsciiStringView nhTag(e.name());</span></span>
-<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">         616 :             int noteType = int(TConv::fromXml(nhTag, NoteHeadType::HEAD_AUTO));</span></span>
-<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">         616 :             if (noteType &gt; int(NoteHeadType::HEAD_TYPES) - 1 || noteType &lt; 0) {</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC tlaBgGNC">       68481 :     const AsciiStringView tag(e.name());</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">       68481 :     if (tag == &quot;head&quot;) {</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">       10227 :         m_drums[pitch].notehead = TConv::fromXml(e.readAsciiText(), NoteHeadGroup::HEAD_NORMAL);</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">       58254 :     } else if (tag == &quot;noteheads&quot;) {</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">         205 :         m_drums[pitch].notehead = NoteHeadGroup::HEAD_CUSTOM;</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">        1025 :         while (e.readNextStartElement()) {</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">         820 :             const AsciiStringView nhTag(e.name());</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">         820 :             int noteType = int(TConv::fromXml(nhTag, NoteHeadType::HEAD_AUTO));</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">         820 :             if (noteType &gt; int(NoteHeadType::HEAD_TYPES) - 1 || noteType &lt; 0) {</span></span>
 <span id="L161"><span class="lineNum">     161</span> <span class="tlaUNC tlaBgUNC">           0 :                 return false;</span></span>
 <span id="L162"><span class="lineNum">     162</span>              :             }</span>
 <span id="L163"><span class="lineNum">     163</span>              : </span>
-<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC tlaBgGNC">         616 :             m_drums[pitch].noteheads[noteType] = SymNames::symIdByName(e.readAsciiText());</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC tlaBgGNC">         820 :             m_drums[pitch].noteheads[noteType] = SymNames::symIdByName(e.readAsciiText());</span></span>
 <span id="L165"><span class="lineNum">     165</span>              :         }</span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">       51334 :     } else if (tag == &quot;line&quot;) {</span></span>
-<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">        9352 :         m_drums[pitch].line = e.readInt();</span></span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">       41982 :     } else if (tag == &quot;voice&quot;) {</span></span>
-<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">        9352 :         m_drums[pitch].voice = e.readInt();</span></span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">       32630 :     } else if (tag == &quot;name&quot;) {</span></span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">        9352 :         m_drums[pitch].name = e.readText();</span></span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">       23278 :     } else if (tag == &quot;stem&quot;) {</span></span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">        8944 :         m_drums[pitch].stemDirection = DirectionV(e.readInt());</span></span>
-<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">       14334 :     } else if (tag == &quot;shortcut&quot;) {</span></span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">        4530 :         m_drums[pitch].shortcut = e.readText();</span></span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">        9804 :     } else if (tag == &quot;variants&quot;) {</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">       58049 :     } else if (tag == &quot;line&quot;) {</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">       10321 :         m_drums[pitch].line = e.readInt();</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">       47728 :     } else if (tag == &quot;voice&quot;) {</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">       10321 :         m_drums[pitch].voice = e.readInt();</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">       37407 :     } else if (tag == &quot;name&quot;) {</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">       10321 :         m_drums[pitch].name = e.readText();</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">       27086 :     } else if (tag == &quot;stem&quot;) {</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">       10134 :         m_drums[pitch].stemDirection = DirectionV(e.readInt());</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">       16952 :     } else if (tag == &quot;shortcut&quot;) {</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">        5210 :         m_drums[pitch].shortcut = e.readText();</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">       11742 :     } else if (tag == &quot;variants&quot;) {</span></span>
 <span id="L177"><span class="lineNum">     177</span> <span class="tlaUNC tlaBgUNC">           0 :         while (e.readNextStartElement()) {</span></span>
 <span id="L178"><span class="lineNum">     178</span> <span class="tlaUNC">           0 :             const AsciiStringView tagv(e.name());</span></span>
 <span id="L179"><span class="lineNum">     179</span> <span class="tlaUNC">           0 :             if (tagv == &quot;variant&quot;) {</span></span>
@@ -248,29 +248,29 @@
 <span id="L190"><span class="lineNum">     190</span> <span class="tlaUNC">           0 :                 m_drums[pitch].addVariant(div);</span></span>
 <span id="L191"><span class="lineNum">     191</span> <span class="tlaUNC">           0 :             }</span></span>
 <span id="L192"><span class="lineNum">     192</span>              :         }</span>
-<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC tlaBgGNC">        9804 :     } else if (tag == &quot;panelRow&quot;) {</span></span>
-<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">        4902 :         m_drums[pitch].panelRow = e.readInt();</span></span>
-<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">        4902 :     } else if (tag == &quot;panelColumn&quot;) {</span></span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">        4902 :         m_drums[pitch].panelColumn = e.readInt();</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC tlaBgGNC">       11742 :     } else if (tag == &quot;panelRow&quot;) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">        5871 :         m_drums[pitch].panelRow = e.readInt();</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">        5871 :     } else if (tag == &quot;panelColumn&quot;) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">        5871 :         m_drums[pitch].panelColumn = e.readInt();</span></span>
 <span id="L197"><span class="lineNum">     197</span>              :     } else {</span>
 <span id="L198"><span class="lineNum">     198</span> <span class="tlaUNC tlaBgUNC">           0 :         return false;</span></span>
 <span id="L199"><span class="lineNum">     199</span>              :     }</span>
-<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC tlaBgGNC">       60746 :     return true;</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC tlaBgGNC">       68481 :     return true;</span></span>
 <span id="L201"><span class="lineNum">     201</span>              : }</span>
 <span id="L202"><span class="lineNum">     202</span>              : </span>
 <span id="L203"><span class="lineNum">     203</span>              : //---------------------------------------------------------</span>
 <span id="L204"><span class="lineNum">     204</span>              : //   load</span>
 <span id="L205"><span class="lineNum">     205</span>              : //---------------------------------------------------------</span>
 <span id="L206"><span class="lineNum">     206</span>              : </span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">        9258 : void Drumset::loadDrum(XmlReader&amp; e)</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">       10227 : void Drumset::loadDrum(XmlReader&amp; e)</span></span>
 <span id="L208"><span class="lineNum">     208</span>              : {</span>
-<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">        9258 :     int pitch = e.intAttribute(&quot;pitch&quot;, -1);</span></span>
-<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">        9258 :     if (pitch &lt; 0 || pitch &gt; DRUM_INSTRUMENTS - 1) {</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">       10227 :     int pitch = e.intAttribute(&quot;pitch&quot;, -1);</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">       10227 :     if (pitch &lt; 0 || pitch &gt; DRUM_INSTRUMENTS - 1) {</span></span>
 <span id="L211"><span class="lineNum">     211</span> <span class="tlaUNC tlaBgUNC">           0 :         LOGD(&quot;load drumset: invalid pitch %d&quot;, pitch);</span></span>
 <span id="L212"><span class="lineNum">     212</span> <span class="tlaUNC">           0 :         return;</span></span>
 <span id="L213"><span class="lineNum">     213</span>              :     }</span>
-<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC tlaBgGNC">       78877 :     while (e.readNextStartElement()) {</span></span>
-<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">       60361 :         if (readDrumProperties(e, pitch)) {</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC tlaBgGNC">       88550 :     while (e.readNextStartElement()) {</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">       68096 :         if (readDrumProperties(e, pitch)) {</span></span>
 <span id="L216"><span class="lineNum">     216</span>              :         } else {</span>
 <span id="L217"><span class="lineNum">     217</span> <span class="tlaUNC tlaBgUNC">           0 :             e.unknown();</span></span>
 <span id="L218"><span class="lineNum">     218</span>              :         }</span>
@@ -281,17 +281,17 @@
 <span id="L223"><span class="lineNum">     223</span>              : //   clear</span>
 <span id="L224"><span class="lineNum">     224</span>              : //---------------------------------------------------------</span>
 <span id="L225"><span class="lineNum">     225</span>              : </span>
-<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC tlaBgGNC">        2022 : void Drumset::clear()</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC tlaBgGNC">        2209 : void Drumset::clear()</span></span>
 <span id="L227"><span class="lineNum">     227</span>              : {</span>
-<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">      260838 :     for (int i = 0; i &lt; DRUM_INSTRUMENTS; ++i) {</span></span>
-<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">      258816 :         m_drums[i].name.clear();</span></span>
-<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">      258816 :         m_drums[i].notehead = NoteHeadGroup::HEAD_INVALID;</span></span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">      258816 :         m_drums[i].shortcut.clear();</span></span>
-<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">      258816 :         m_drums[i].variants.clear();</span></span>
-<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">      258816 :         m_drums[i].panelRow = -1;</span></span>
-<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">      258816 :         m_drums[i].panelColumn = -1;</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">      284961 :     for (int i = 0; i &lt; DRUM_INSTRUMENTS; ++i) {</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">      282752 :         m_drums[i].name.clear();</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">      282752 :         m_drums[i].notehead = NoteHeadGroup::HEAD_INVALID;</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">      282752 :         m_drums[i].shortcut.clear();</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">      282752 :         m_drums[i].variants.clear();</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">      282752 :         m_drums[i].panelRow = -1;</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">      282752 :         m_drums[i].panelColumn = -1;</span></span>
 <span id="L235"><span class="lineNum">     235</span>              :     }</span>
-<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">        2022 : }</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">        2209 : }</span></span>
 <span id="L237"><span class="lineNum">     237</span>              : </span>
 <span id="L238"><span class="lineNum">     238</span>              : //---------------------------------------------------------</span>
 <span id="L239"><span class="lineNum">     239</span>              : //   nextPitch</span>

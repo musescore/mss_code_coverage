@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -98,9 +98,9 @@
 <span id="L40"><span class="lineNum">      40</span>              :     void onRequest(Commandable* client, const Command&amp; command, const AsyncCallBack&amp; callback) override;</span>
 <span id="L41"><span class="lineNum">      41</span>              :     void unreg(Commandable* client) override;</span>
 <span id="L42"><span class="lineNum">      42</span>              : </span>
-<span id="L43"><span class="lineNum">      43</span>              :     async::Channel&lt;Command, bool* /*allow dispatch*/&gt; preDispatch() const override;</span>
-<span id="L44"><span class="lineNum">      44</span>              :     async::Channel&lt;Command&gt; postDispatch() const override;</span>
-<span id="L45"><span class="lineNum">      45</span>              :     async::Channel&lt;Command&gt; notRegistered() const override;</span>
+<span id="L43"><span class="lineNum">      43</span>              :     async::Channel&lt;const Command&amp; /*alias*/, const Command&amp; /*actual*/, bool* /*allow dispatch*/&gt; preDispatch() const override;</span>
+<span id="L44"><span class="lineNum">      44</span>              :     async::Channel&lt;const Command&amp; /*alias*/, const Command&amp; /*actual*/&gt; postDispatch() const override;</span>
+<span id="L45"><span class="lineNum">      45</span>              :     async::Channel&lt;const Command&amp; /*actual*/&gt; notRegistered() const override;</span>
 <span id="L46"><span class="lineNum">      46</span>              : </span>
 <span id="L47"><span class="lineNum">      47</span>              :     // for utests</span>
 <span id="L48"><span class="lineNum">      48</span>              :     Response dispatch(const Command&amp; command, const Params&amp; params = {});</span>
@@ -124,9 +124,9 @@
 <span id="L66"><span class="lineNum">      66</span>              :     void reg(Commandable* client, const Command&amp; command, std::shared_ptr&lt;Client&gt; c);</span>
 <span id="L67"><span class="lineNum">      67</span>              : </span>
 <span id="L68"><span class="lineNum">      68</span>              :     std::map&lt;Command, std::shared_ptr&lt;Client&gt; &gt; m_clients;</span>
-<span id="L69"><span class="lineNum">      69</span>              :     async::Channel&lt;Command, bool* /*allow dispatch*/&gt; m_preDispatch;</span>
-<span id="L70"><span class="lineNum">      70</span>              :     async::Channel&lt;Command&gt; m_postDispatch;</span>
-<span id="L71"><span class="lineNum">      71</span>              :     async::Channel&lt;Command&gt; m_notRegistered;</span>
+<span id="L69"><span class="lineNum">      69</span>              :     async::Channel&lt;const Command&amp; /*alias*/, const Command&amp; /*actual*/, bool* /*allow dispatch*/&gt; m_preDispatch;</span>
+<span id="L70"><span class="lineNum">      70</span>              :     async::Channel&lt;const Command&amp; /*alias*/, const Command&amp; /*actual*/&gt; m_postDispatch;</span>
+<span id="L71"><span class="lineNum">      71</span>              :     async::Channel&lt;const Command&amp; /*actual*/&gt; m_notRegistered;</span>
 <span id="L72"><span class="lineNum">      72</span>              : };</span>
 <span id="L73"><span class="lineNum">      73</span>              : }</span>
         </pre>

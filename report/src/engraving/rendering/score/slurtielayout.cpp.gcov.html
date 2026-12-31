@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -2191,19 +2191,19 @@
 <span id="L2133"><span class="lineNum">    2133</span>              :     }</span>
 <span id="L2134"><span class="lineNum">    2134</span>              : }</span>
 <span id="L2135"><span class="lineNum">    2135</span>              : </span>
-<span id="L2136"><span class="lineNum">    2136</span> <span class="tlaGNC">      134975 : void SlurTieLayout::layoutLaissezVibChord(Chord* chord, LayoutContext&amp; ctx)</span></span>
+<span id="L2136"><span class="lineNum">    2136</span> <span class="tlaGNC">      135287 : void SlurTieLayout::layoutLaissezVibChord(Chord* chord, LayoutContext&amp; ctx)</span></span>
 <span id="L2137"><span class="lineNum">    2137</span>              : {</span>
 <span id="L2138"><span class="lineNum">    2138</span>              :     // Laissez vib ties should all end at the same rightmost point while honouring each tie's minimum length</span>
 <span id="L2139"><span class="lineNum">    2139</span>              :     // Ties drawn by MuseScore can start at differing points</span>
 <span id="L2140"><span class="lineNum">    2140</span>              :     // SMuFL symbols will also start at the same point because they are of fixed length</span>
-<span id="L2141"><span class="lineNum">    2141</span> <span class="tlaGNC">      134975 :     double chordLvEndPoint = -DBL_MAX;</span></span>
-<span id="L2142"><span class="lineNum">    2142</span> <span class="tlaGNC">      134975 :     std::map&lt;LaissezVibSegment*, SlurTiePos&gt; lvSegmentsWithPositions;</span></span>
-<span id="L2143"><span class="lineNum">    2143</span> <span class="tlaGNC">      134975 :     const bool smuflLayout = ctx.conf().styleB(Sid::laissezVibUseSmuflSym);</span></span>
+<span id="L2141"><span class="lineNum">    2141</span> <span class="tlaGNC">      135287 :     double chordLvEndPoint = -DBL_MAX;</span></span>
+<span id="L2142"><span class="lineNum">    2142</span> <span class="tlaGNC">      135287 :     std::map&lt;LaissezVibSegment*, SlurTiePos&gt; lvSegmentsWithPositions;</span></span>
+<span id="L2143"><span class="lineNum">    2143</span> <span class="tlaGNC">      135287 :     const bool smuflLayout = ctx.conf().styleB(Sid::laissezVibUseSmuflSym);</span></span>
 <span id="L2144"><span class="lineNum">    2144</span>              : </span>
-<span id="L2145"><span class="lineNum">    2145</span> <span class="tlaGNC">      286709 :     for (const Note* note : chord-&gt;notes()) {</span></span>
-<span id="L2146"><span class="lineNum">    2146</span> <span class="tlaGNC">      151734 :         LaissezVib* lv = note-&gt;laissezVib();</span></span>
-<span id="L2147"><span class="lineNum">    2147</span> <span class="tlaGNC">      151734 :         if (!lv) {</span></span>
-<span id="L2148"><span class="lineNum">    2148</span> <span class="tlaGNC">      151602 :             continue;</span></span>
+<span id="L2145"><span class="lineNum">    2145</span> <span class="tlaGNC">      287333 :     for (const Note* note : chord-&gt;notes()) {</span></span>
+<span id="L2146"><span class="lineNum">    2146</span> <span class="tlaGNC">      152046 :         LaissezVib* lv = note-&gt;laissezVib();</span></span>
+<span id="L2147"><span class="lineNum">    2147</span> <span class="tlaGNC">      152046 :         if (!lv) {</span></span>
+<span id="L2148"><span class="lineNum">    2148</span> <span class="tlaGNC">      151914 :             continue;</span></span>
 <span id="L2149"><span class="lineNum">    2149</span>              :         }</span>
 <span id="L2150"><span class="lineNum">    2150</span> <span class="tlaGNC">         132 :         SlurTiePos sPos;</span></span>
 <span id="L2151"><span class="lineNum">    2151</span> <span class="tlaGNC">         132 :         LaissezVibSegment* lvSeg = createLaissezVibSegment(lv);</span></span>
@@ -2215,7 +2215,7 @@
 <span id="L2157"><span class="lineNum">    2157</span> <span class="tlaGNC">         132 :         lvSegmentsWithPositions.insert({ lvSeg, sPos });</span></span>
 <span id="L2158"><span class="lineNum">    2158</span>              :     }</span>
 <span id="L2159"><span class="lineNum">    2159</span>              : </span>
-<span id="L2160"><span class="lineNum">    2160</span> <span class="tlaGNC">      135107 :     for (auto&amp; segWithPos : lvSegmentsWithPositions) {</span></span>
+<span id="L2160"><span class="lineNum">    2160</span> <span class="tlaGNC">      135419 :     for (auto&amp; segWithPos : lvSegmentsWithPositions) {</span></span>
 <span id="L2161"><span class="lineNum">    2161</span> <span class="tlaGNC">         132 :         LaissezVibSegment* lvSeg = segWithPos.first;</span></span>
 <span id="L2162"><span class="lineNum">    2162</span> <span class="tlaGNC">         132 :         Note* note = lvSeg-&gt;laissezVib()-&gt;startNote();</span></span>
 <span id="L2163"><span class="lineNum">    2163</span> <span class="tlaGNC">         132 :         SlurTiePos sPos = segWithPos.second;</span></span>
@@ -2244,7 +2244,7 @@
 <span id="L2186"><span class="lineNum">    2186</span>              : </span>
 <span id="L2187"><span class="lineNum">    2187</span> <span class="tlaGNC">         132 :         TLayout::fillNoteShape(note, note-&gt;mutldata());</span></span>
 <span id="L2188"><span class="lineNum">    2188</span>              :     }</span>
-<span id="L2189"><span class="lineNum">    2189</span> <span class="tlaGNC">      134975 : }</span></span>
+<span id="L2189"><span class="lineNum">    2189</span> <span class="tlaGNC">      135287 : }</span></span>
 <span id="L2190"><span class="lineNum">    2190</span>              : </span>
 <span id="L2191"><span class="lineNum">    2191</span> <span class="tlaGNC">        5236 : void SlurTieLayout::correctForCrossStaff(Tie* tie, SlurTiePos&amp; sPos, SpannerSegmentType type)</span></span>
 <span id="L2192"><span class="lineNum">    2192</span>              : {</span>
@@ -2628,10 +2628,10 @@
 <span id="L2570"><span class="lineNum">    2570</span> <span class="tlaGNC">         231 :            || (tieEndPos.x() &gt; endNotePos.x() &amp;&amp; !endNote-&gt;shouldHideFret());</span></span>
 <span id="L2571"><span class="lineNum">    2571</span>              : }</span>
 <span id="L2572"><span class="lineNum">    2572</span>              : </span>
-<span id="L2573"><span class="lineNum">    2573</span> <span class="tlaGNC">      129202 : void SlurTieLayout::resolveVerticalTieCollisions(const std::vector&lt;TieSegment*&gt;&amp; stackedTies)</span></span>
+<span id="L2573"><span class="lineNum">    2573</span> <span class="tlaGNC">      129514 : void SlurTieLayout::resolveVerticalTieCollisions(const std::vector&lt;TieSegment*&gt;&amp; stackedTies)</span></span>
 <span id="L2574"><span class="lineNum">    2574</span>              : {</span>
-<span id="L2575"><span class="lineNum">    2575</span> <span class="tlaGNC">      129202 :     if (stackedTies.size() &lt; 2) {</span></span>
-<span id="L2576"><span class="lineNum">    2576</span> <span class="tlaGNC">      129009 :         return;</span></span>
+<span id="L2575"><span class="lineNum">    2575</span> <span class="tlaGNC">      129514 :     if (stackedTies.size() &lt; 2) {</span></span>
+<span id="L2576"><span class="lineNum">    2576</span> <span class="tlaGNC">      129321 :         return;</span></span>
 <span id="L2577"><span class="lineNum">    2577</span>              :     }</span>
 <span id="L2578"><span class="lineNum">    2578</span>              : </span>
 <span id="L2579"><span class="lineNum">    2579</span> <span class="tlaGNC">         193 :     std::list&lt;TieSegment*&gt; downwardTies;</span></span>

@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -99,7 +99,7 @@
 <span id="L41"><span class="lineNum">      41</span>              : #include &quot;project/iprojectsession.h&quot;</span>
 <span id="L42"><span class="lineNum">      42</span>              : #include &quot;rcommand/icommanddispatcher.h&quot;</span>
 <span id="L43"><span class="lineNum">      43</span>              : #include &quot;interactive/iinteractive.h&quot;</span>
-<span id="L44"><span class="lineNum">      44</span>              : #include &quot;shortcuts_v2/icommandshortcutsregister.h&quot;</span>
+<span id="L44"><span class="lineNum">      44</span>              : #include &quot;shortcuts/icommandshortcutsregister.h&quot;</span>
 <span id="L45"><span class="lineNum">      45</span>              : #include &quot;ui/inavigationcontroller.h&quot;</span>
 <span id="L46"><span class="lineNum">      46</span>              : </span>
 <span id="L47"><span class="lineNum">      47</span>              : #include &quot;layoutpanelutils.h&quot;</span>
@@ -130,7 +130,7 @@
 <span id="L72"><span class="lineNum">      72</span>              :     Q_PROPERTY(int selectedItemsType READ selectedItemsType NOTIFY selectedItemsTypeChanged)</span>
 <span id="L73"><span class="lineNum">      73</span>              :     Q_PROPERTY(bool isStaveSharingEnabled READ isStaveSharingEnabled NOTIFY isStaveSharingEnabledChanged FINAL)</span>
 <span id="L74"><span class="lineNum">      74</span>              :     Q_PROPERTY(bool isHideEmptyStavesEnabled READ isHideEmptyStavesEnabled NOTIFY isHideEmptyStavesEnabledChanged FINAL)</span>
-<span id="L75"><span class="lineNum">      75</span>              :     Q_PROPERTY(bool isMasterScore READ isMasterScore NOTIFY scoreChanged FINAL)</span>
+<span id="L75"><span class="lineNum">      75</span>              :     Q_PROPERTY(bool isStaveSharingAvailable READ isStaveSharingAvailable NOTIFY scoreChanged FINAL)</span>
 <span id="L76"><span class="lineNum">      76</span>              :     Q_PROPERTY(QString scoreName READ scoreName NOTIFY scoreChanged FINAL)</span>
 <span id="L77"><span class="lineNum">      77</span>              :     Q_PROPERTY(bool hasHiddenOtherInstruments READ hasHiddenOtherInstruments NOTIFY hasHiddenOtherInstrumentsChanged FINAL)</span>
 <span id="L78"><span class="lineNum">      78</span>              :     Q_PROPERTY(AbstractLayoutPanelTreeItem * draggedItem READ draggedItem NOTIFY draggedIndexChanged FINAL)</span>
@@ -166,8 +166,8 @@
 <span id="L108"><span class="lineNum">     108</span>              :     int selectedItemsType() const;</span>
 <span id="L109"><span class="lineNum">     109</span>              : </span>
 <span id="L110"><span class="lineNum">     110</span>              :     bool isStaveSharingEnabled() const;</span>
-<span id="L111"><span class="lineNum">     111</span>              :     bool isHideEmptyStavesEnabled() const;</span>
-<span id="L112"><span class="lineNum">     112</span>              :     bool isMasterScore() const;</span>
+<span id="L111"><span class="lineNum">     111</span>              :     bool isStaveSharingAvailable() const;</span>
+<span id="L112"><span class="lineNum">     112</span>              :     bool isHideEmptyStavesEnabled() const;</span>
 <span id="L113"><span class="lineNum">     113</span>              :     QString scoreName() const;</span>
 <span id="L114"><span class="lineNum">     114</span>              :     bool hasHiddenOtherInstruments() const;</span>
 <span id="L115"><span class="lineNum">     115</span>              : </span>
@@ -180,27 +180,27 @@
 <span id="L122"><span class="lineNum">     122</span>              :     Q_INVOKABLE void showOtherInstruments();</span>
 <span id="L123"><span class="lineNum">     123</span>              : </span>
 <span id="L124"><span class="lineNum">     124</span>              :     Q_INVOKABLE void toggleStaveSharing(bool on);</span>
-<span id="L125"><span class="lineNum">     125</span>              :     Q_INVOKABLE void ungroupSharedGroup(const QString&amp; sharedPartId);</span>
-<span id="L126"><span class="lineNum">     126</span>              :     Q_INVOKABLE void setSelectedSharedGroupsCombined(bool combined);</span>
-<span id="L127"><span class="lineNum">     127</span>              :     Q_INVOKABLE void setSharedGroupCombined(const QModelIndex&amp; index, bool combined);</span>
-<span id="L128"><span class="lineNum">     128</span>              : </span>
-<span id="L129"><span class="lineNum">     129</span>              :     Q_INVOKABLE void toggleHideEmptyStaves(bool on);</span>
-<span id="L130"><span class="lineNum">     130</span>              :     Q_INVOKABLE void setLayoutPanelVisible(bool visible);</span>
-<span id="L131"><span class="lineNum">     131</span>              : </span>
-<span id="L132"><span class="lineNum">     132</span>              :     Q_INVOKABLE void selectRow(const QModelIndex&amp; rowIndex, bool extend = false);</span>
-<span id="L133"><span class="lineNum">     133</span>              :     Q_INVOKABLE void clearSelection();</span>
-<span id="L134"><span class="lineNum">     134</span>              : </span>
-<span id="L135"><span class="lineNum">     135</span>              :     Q_INVOKABLE void addInstruments();</span>
-<span id="L136"><span class="lineNum">     136</span>              :     Q_INVOKABLE void addSystemMarkings();</span>
-<span id="L137"><span class="lineNum">     137</span>              : </span>
-<span id="L138"><span class="lineNum">     138</span>              :     Q_INVOKABLE void moveSelectedRowsUp();</span>
-<span id="L139"><span class="lineNum">     139</span>              :     Q_INVOKABLE void moveSelectedRowsDown();</span>
-<span id="L140"><span class="lineNum">     140</span>              :     Q_INVOKABLE void removeSelectedRows();</span>
-<span id="L141"><span class="lineNum">     141</span>              : </span>
-<span id="L142"><span class="lineNum">     142</span>              :     Q_INVOKABLE QVariantList rowContextMenuItems() const;</span>
-<span id="L143"><span class="lineNum">     143</span>              :     Q_INVOKABLE void handleRowContextMenuItem(const QString&amp; itemId);</span>
-<span id="L144"><span class="lineNum">     144</span>              : </span>
-<span id="L145"><span class="lineNum">     145</span>              :     Q_INVOKABLE void changeVisibilityOfSelectedRows(bool visible);</span>
+<span id="L125"><span class="lineNum">     125</span>              :     Q_INVOKABLE void setSharedGroupCombined(const QModelIndex&amp; index, bool combined);</span>
+<span id="L126"><span class="lineNum">     126</span>              : </span>
+<span id="L127"><span class="lineNum">     127</span>              :     Q_INVOKABLE QVariantList sharedGroupMenuItems() const;</span>
+<span id="L128"><span class="lineNum">     128</span>              :     Q_INVOKABLE void handleSharedGroupMenuItem(const QString&amp; sharedPartId, const QString&amp; itemId);</span>
+<span id="L129"><span class="lineNum">     129</span>              : </span>
+<span id="L130"><span class="lineNum">     130</span>              :     Q_INVOKABLE void toggleHideEmptyStaves(bool on);</span>
+<span id="L131"><span class="lineNum">     131</span>              :     Q_INVOKABLE void setLayoutPanelVisible(bool visible);</span>
+<span id="L132"><span class="lineNum">     132</span>              : </span>
+<span id="L133"><span class="lineNum">     133</span>              :     Q_INVOKABLE void selectRow(const QModelIndex&amp; rowIndex, bool extend = false);</span>
+<span id="L134"><span class="lineNum">     134</span>              :     Q_INVOKABLE void clearSelection();</span>
+<span id="L135"><span class="lineNum">     135</span>              : </span>
+<span id="L136"><span class="lineNum">     136</span>              :     Q_INVOKABLE void addInstruments();</span>
+<span id="L137"><span class="lineNum">     137</span>              :     Q_INVOKABLE void addSystemMarkings();</span>
+<span id="L138"><span class="lineNum">     138</span>              : </span>
+<span id="L139"><span class="lineNum">     139</span>              :     Q_INVOKABLE void moveSelectedRowsUp();</span>
+<span id="L140"><span class="lineNum">     140</span>              :     Q_INVOKABLE void moveSelectedRowsDown();</span>
+<span id="L141"><span class="lineNum">     141</span>              :     Q_INVOKABLE void removeSelectedRows();</span>
+<span id="L142"><span class="lineNum">     142</span>              : </span>
+<span id="L143"><span class="lineNum">     143</span>              :     Q_INVOKABLE QVariantList rowContextMenuItems() const;</span>
+<span id="L144"><span class="lineNum">     144</span>              :     Q_INVOKABLE void handleRowContextMenuItem(const QString&amp; itemId);</span>
+<span id="L145"><span class="lineNum">     145</span>              : </span>
 <span id="L146"><span class="lineNum">     146</span>              :     Q_INVOKABLE void changeVisibility(const QModelIndex&amp; index, bool visible);</span>
 <span id="L147"><span class="lineNum">     147</span>              : </span>
 <span id="L148"><span class="lineNum">     148</span>              :     Q_INVOKABLE void setExpanded(const QModelIndex&amp; index, bool expand);</span>
@@ -209,184 +209,189 @@
 <span id="L151"><span class="lineNum">     151</span>              :     Q_INVOKABLE void restoreNavigation();</span>
 <span id="L152"><span class="lineNum">     152</span>              : </span>
 <span id="L153"><span class="lineNum">     153</span>              :     Q_INVOKABLE void startActiveDrag(const QModelIndex&amp; draggedIndex);</span>
-<span id="L154"><span class="lineNum">     154</span>              :     Q_INVOKABLE void dragEnter(const QModelIndex&amp; index, LayoutPanelItemType::DropPosition position);</span>
-<span id="L155"><span class="lineNum">     155</span>              :     Q_INVOKABLE void dragLeave(const QModelIndex&amp; index);</span>
+<span id="L154"><span class="lineNum">     154</span>              :     Q_INVOKABLE void dragMove(const QModelIndex&amp; index, qreal y, qreal dropTargetHeight);</span>
+<span id="L155"><span class="lineNum">     155</span>              :     Q_INVOKABLE void dragLeave();</span>
 <span id="L156"><span class="lineNum">     156</span>              :     Q_INVOKABLE void endActiveDrag();</span>
-<span id="L157"><span class="lineNum">     157</span>              : </span>
-<span id="L158"><span class="lineNum">     158</span>              : signals:</span>
-<span id="L159"><span class="lineNum">     159</span>              :     void isMovingUpAvailableChanged(bool isMovingUpAvailable);</span>
-<span id="L160"><span class="lineNum">     160</span>              :     void isMovingDownAvailableChanged(bool isMovingDownAvailable);</span>
-<span id="L161"><span class="lineNum">     161</span>              :     void isAddingAvailableChanged(bool isAddingAvailable);</span>
-<span id="L162"><span class="lineNum">     162</span>              :     void isAddingSystemMarkingsAvailableChanged(bool isAddingSystemMarkingsAvailable);</span>
-<span id="L163"><span class="lineNum">     163</span>              :     void isRemovingAvailableChanged(bool isRemovingAvailable);</span>
-<span id="L164"><span class="lineNum">     164</span>              :     void isEmptyChanged();</span>
-<span id="L165"><span class="lineNum">     165</span>              :     void addInstrumentsKeyboardShortcutChanged();</span>
-<span id="L166"><span class="lineNum">     166</span>              :     void selectedItemsTypeChanged(int type);</span>
-<span id="L167"><span class="lineNum">     167</span>              :     void isStaveSharingEnabledChanged(bool enabled);</span>
-<span id="L168"><span class="lineNum">     168</span>              :     void isHideEmptyStavesEnabledChanged(bool enabled);</span>
-<span id="L169"><span class="lineNum">     169</span>              :     void scoreChanged();</span>
-<span id="L170"><span class="lineNum">     170</span>              :     void hasHiddenOtherInstrumentsChanged();</span>
-<span id="L171"><span class="lineNum">     171</span>              :     void draggedIndexChanged();</span>
-<span id="L172"><span class="lineNum">     172</span>              :     void dropTargetChanged();</span>
-<span id="L173"><span class="lineNum">     173</span>              : </span>
-<span id="L174"><span class="lineNum">     174</span>              :     void expandedChanged(const QModelIndex&amp; index, bool expanded);</span>
-<span id="L175"><span class="lineNum">     175</span>              : </span>
-<span id="L176"><span class="lineNum">     176</span>              : private slots:</span>
-<span id="L177"><span class="lineNum">     177</span>              :     void updateRearrangementAvailability();</span>
-<span id="L178"><span class="lineNum">     178</span>              :     void updateRemovingAvailability(const QModelIndexList&amp; selectedIndexes);</span>
-<span id="L179"><span class="lineNum">     179</span>              :     void updateSelectedItemsType(const QModelIndexList&amp; selectedIndexes);</span>
-<span id="L180"><span class="lineNum">     180</span>              :     void updateIsAddingSystemMarkingsAvailable();</span>
-<span id="L181"><span class="lineNum">     181</span>              :     void updateIsStaveSharingEnabled();</span>
-<span id="L182"><span class="lineNum">     182</span>              :     void updateIsHideEmptyStavesEnabled();</span>
-<span id="L183"><span class="lineNum">     183</span>              : </span>
-<span id="L184"><span class="lineNum">     184</span>              : private:</span>
-<span id="L185"><span class="lineNum">     185</span>              :     void classBegin() override;</span>
-<span id="L186"><span class="lineNum">     186</span> <span class="tlaUNC tlaBgUNC">           0 :     void componentComplete() override {}</span></span>
-<span id="L187"><span class="lineNum">     187</span>              :     void init();</span>
-<span id="L188"><span class="lineNum">     188</span>              : </span>
-<span id="L189"><span class="lineNum">     189</span>              :     enum RoleNames {</span>
-<span id="L190"><span class="lineNum">     190</span>              :         ItemRole = Qt::UserRole + 1,</span>
-<span id="L191"><span class="lineNum">     191</span>              :         ItemTypeRole</span>
-<span id="L192"><span class="lineNum">     192</span>              :     };</span>
-<span id="L193"><span class="lineNum">     193</span>              : </span>
-<span id="L194"><span class="lineNum">     194</span>              :     void onMasterNotationChanged();</span>
-<span id="L195"><span class="lineNum">     195</span>              :     void onNotationChanged();</span>
-<span id="L196"><span class="lineNum">     196</span>              : </span>
-<span id="L197"><span class="lineNum">     197</span>              :     bool shouldShowSystemObjectLayers() const;</span>
+<span id="L157"><span class="lineNum">     157</span>              :     Q_INVOKABLE bool cancelActiveDrag();</span>
+<span id="L158"><span class="lineNum">     158</span>              : </span>
+<span id="L159"><span class="lineNum">     159</span>              : signals:</span>
+<span id="L160"><span class="lineNum">     160</span>              :     void isMovingUpAvailableChanged(bool isMovingUpAvailable);</span>
+<span id="L161"><span class="lineNum">     161</span>              :     void isMovingDownAvailableChanged(bool isMovingDownAvailable);</span>
+<span id="L162"><span class="lineNum">     162</span>              :     void isAddingAvailableChanged(bool isAddingAvailable);</span>
+<span id="L163"><span class="lineNum">     163</span>              :     void isAddingSystemMarkingsAvailableChanged(bool isAddingSystemMarkingsAvailable);</span>
+<span id="L164"><span class="lineNum">     164</span>              :     void isRemovingAvailableChanged(bool isRemovingAvailable);</span>
+<span id="L165"><span class="lineNum">     165</span>              :     void isEmptyChanged();</span>
+<span id="L166"><span class="lineNum">     166</span>              :     void addInstrumentsKeyboardShortcutChanged();</span>
+<span id="L167"><span class="lineNum">     167</span>              :     void selectedItemsTypeChanged(int type);</span>
+<span id="L168"><span class="lineNum">     168</span>              :     void isStaveSharingEnabledChanged(bool enabled);</span>
+<span id="L169"><span class="lineNum">     169</span>              :     void isHideEmptyStavesEnabledChanged(bool enabled);</span>
+<span id="L170"><span class="lineNum">     170</span>              :     void scoreChanged();</span>
+<span id="L171"><span class="lineNum">     171</span>              :     void hasHiddenOtherInstrumentsChanged();</span>
+<span id="L172"><span class="lineNum">     172</span>              :     void draggedIndexChanged();</span>
+<span id="L173"><span class="lineNum">     173</span>              :     void dropTargetChanged();</span>
+<span id="L174"><span class="lineNum">     174</span>              : </span>
+<span id="L175"><span class="lineNum">     175</span>              :     void expandedChanged(const QModelIndex&amp; index, bool expanded);</span>
+<span id="L176"><span class="lineNum">     176</span>              : </span>
+<span id="L177"><span class="lineNum">     177</span>              : private slots:</span>
+<span id="L178"><span class="lineNum">     178</span>              :     void updateRearrangementAvailability();</span>
+<span id="L179"><span class="lineNum">     179</span>              :     void updateRemovingAvailability(const QModelIndexList&amp; selectedIndexes);</span>
+<span id="L180"><span class="lineNum">     180</span>              :     void updateSelectedItemsType(const QModelIndexList&amp; selectedIndexes);</span>
+<span id="L181"><span class="lineNum">     181</span>              :     void updateIsAddingSystemMarkingsAvailable();</span>
+<span id="L182"><span class="lineNum">     182</span>              :     void updateIsStaveSharingEnabled();</span>
+<span id="L183"><span class="lineNum">     183</span>              :     void updateIsHideEmptyStavesEnabled();</span>
+<span id="L184"><span class="lineNum">     184</span>              : </span>
+<span id="L185"><span class="lineNum">     185</span>              : private:</span>
+<span id="L186"><span class="lineNum">     186</span>              :     void classBegin() override;</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaUNC tlaBgUNC">           0 :     void componentComplete() override {}</span></span>
+<span id="L188"><span class="lineNum">     188</span>              :     void init();</span>
+<span id="L189"><span class="lineNum">     189</span>              : </span>
+<span id="L190"><span class="lineNum">     190</span>              :     enum RoleNames {</span>
+<span id="L191"><span class="lineNum">     191</span>              :         ItemRole = Qt::UserRole + 1,</span>
+<span id="L192"><span class="lineNum">     192</span>              :         ItemTypeRole,</span>
+<span id="L193"><span class="lineNum">     193</span>              :         IsDraggedRole</span>
+<span id="L194"><span class="lineNum">     194</span>              :     };</span>
+<span id="L195"><span class="lineNum">     195</span>              : </span>
+<span id="L196"><span class="lineNum">     196</span>              :     void onMasterNotationChanged();</span>
+<span id="L197"><span class="lineNum">     197</span>              :     void onNotationChanged();</span>
 <span id="L198"><span class="lineNum">     198</span>              : </span>
-<span id="L199"><span class="lineNum">     199</span>              :     void setLoadingBlocked(bool blocked);</span>
-<span id="L200"><span class="lineNum">     200</span>              : </span>
-<span id="L201"><span class="lineNum">     201</span>              :     using PartList = std::vector&lt;const engraving::Part*&gt;;</span>
-<span id="L202"><span class="lineNum">     202</span>              :     static void sortParts(PartList&amp; parts, const PartList&amp; referenceParts);</span>
-<span id="L203"><span class="lineNum">     203</span>              : </span>
-<span id="L204"><span class="lineNum">     204</span>              :     void setupPartsConnections();</span>
-<span id="L205"><span class="lineNum">     205</span>              :     void setupStavesConnections(const muse::ID&amp; partId);</span>
-<span id="L206"><span class="lineNum">     206</span>              :     void setupNotationConnections();</span>
-<span id="L207"><span class="lineNum">     207</span>              :     void setupExcerptNameConnection();</span>
-<span id="L208"><span class="lineNum">     208</span>              : </span>
-<span id="L209"><span class="lineNum">     209</span>              :     void updateSelectedRows();</span>
-<span id="L210"><span class="lineNum">     210</span>              :     void onScoreChanged(const mu::engraving::ScoreChanges&amp; changes);</span>
-<span id="L211"><span class="lineNum">     211</span>              : </span>
-<span id="L212"><span class="lineNum">     212</span>              :     void clear();</span>
-<span id="L213"><span class="lineNum">     213</span>              :     void deleteItems();</span>
-<span id="L214"><span class="lineNum">     214</span>              : </span>
-<span id="L215"><span class="lineNum">     215</span>              :     void setIsMovingUpAvailable(bool isMovingUpAvailable);</span>
-<span id="L216"><span class="lineNum">     216</span>              :     void setIsMovingDownAvailable(bool isMovingDownAvailable);</span>
-<span id="L217"><span class="lineNum">     217</span>              :     void setIsRemovingAvailable(bool isRemovingAvailable);</span>
-<span id="L218"><span class="lineNum">     218</span>              :     void setHasHiddenOtherInstruments(bool hasHidden);</span>
-<span id="L219"><span class="lineNum">     219</span>              : </span>
-<span id="L220"><span class="lineNum">     220</span>              :     void setItemsSelected(const QModelIndexList&amp; indexes, bool selected);</span>
-<span id="L221"><span class="lineNum">     221</span>              : </span>
-<span id="L222"><span class="lineNum">     222</span>              :     void initExpanded(AbstractLayoutPanelTreeItem* item);</span>
-<span id="L223"><span class="lineNum">     223</span>              :     bool applyExpanded(const AbstractLayoutPanelTreeItem* item, bool expand);</span>
-<span id="L224"><span class="lineNum">     224</span>              :     void notifyExpanded(const AbstractLayoutPanelTreeItem* item);</span>
+<span id="L199"><span class="lineNum">     199</span>              :     bool isMasterScore() const;</span>
+<span id="L200"><span class="lineNum">     200</span>              :     bool shouldShowSystemObjectLayers() const;</span>
+<span id="L201"><span class="lineNum">     201</span>              : </span>
+<span id="L202"><span class="lineNum">     202</span>              :     void setLoadingBlocked(bool blocked);</span>
+<span id="L203"><span class="lineNum">     203</span>              :     QModelIndexList affectedIndexes(const QModelIndex&amp; index) const;</span>
+<span id="L204"><span class="lineNum">     204</span>              : </span>
+<span id="L205"><span class="lineNum">     205</span>              :     using PartList = std::vector&lt;const engraving::Part*&gt;;</span>
+<span id="L206"><span class="lineNum">     206</span>              :     static void sortParts(PartList&amp; parts, const PartList&amp; referenceParts);</span>
+<span id="L207"><span class="lineNum">     207</span>              : </span>
+<span id="L208"><span class="lineNum">     208</span>              :     void setupPartsConnections();</span>
+<span id="L209"><span class="lineNum">     209</span>              :     void setupStavesConnections(const muse::ID&amp; partId);</span>
+<span id="L210"><span class="lineNum">     210</span>              :     void setupNotationConnections();</span>
+<span id="L211"><span class="lineNum">     211</span>              :     void setupExcerptNameConnection();</span>
+<span id="L212"><span class="lineNum">     212</span>              : </span>
+<span id="L213"><span class="lineNum">     213</span>              :     void updateSelectedRows();</span>
+<span id="L214"><span class="lineNum">     214</span>              :     void onScoreChanged(const mu::engraving::ScoreChanges&amp; changes);</span>
+<span id="L215"><span class="lineNum">     215</span>              : </span>
+<span id="L216"><span class="lineNum">     216</span>              :     void clear();</span>
+<span id="L217"><span class="lineNum">     217</span>              :     void deleteItems();</span>
+<span id="L218"><span class="lineNum">     218</span>              : </span>
+<span id="L219"><span class="lineNum">     219</span>              :     void setIsMovingUpAvailable(bool isMovingUpAvailable);</span>
+<span id="L220"><span class="lineNum">     220</span>              :     void setIsMovingDownAvailable(bool isMovingDownAvailable);</span>
+<span id="L221"><span class="lineNum">     221</span>              :     void setIsRemovingAvailable(bool isRemovingAvailable);</span>
+<span id="L222"><span class="lineNum">     222</span>              :     void setHasHiddenOtherInstruments(bool hasHidden);</span>
+<span id="L223"><span class="lineNum">     223</span>              : </span>
+<span id="L224"><span class="lineNum">     224</span>              :     void setItemsSelected(const QModelIndexList&amp; indexes, bool selected);</span>
 <span id="L225"><span class="lineNum">     225</span>              : </span>
-<span id="L226"><span class="lineNum">     226</span>              :     void forEachShownRow(const AbstractLayoutPanelTreeItem* item,</span>
-<span id="L227"><span class="lineNum">     227</span>              :                          const std::function&lt;void(const AbstractLayoutPanelTreeItem*)&gt;&amp; visit) const;</span>
-<span id="L228"><span class="lineNum">     228</span>              :     int shownRowCount(const AbstractLayoutPanelTreeItem* item) const;</span>
-<span id="L229"><span class="lineNum">     229</span>              :     std::vector&lt;const AbstractLayoutPanelTreeItem*&gt; visibleRows() const;</span>
-<span id="L230"><span class="lineNum">     230</span>              : </span>
-<span id="L231"><span class="lineNum">     231</span>              :     QModelIndexList sortedSelectedIndexes() const;</span>
-<span id="L232"><span class="lineNum">     232</span>              :     bool isMovableSelection(const QModelIndexList&amp; sortedIndexes) const;</span>
-<span id="L233"><span class="lineNum">     233</span>              :     QItemSelection rowRange(const QModelIndex&amp; from, const QModelIndex&amp; to) const;</span>
+<span id="L226"><span class="lineNum">     226</span>              :     void initExpanded(AbstractLayoutPanelTreeItem* item);</span>
+<span id="L227"><span class="lineNum">     227</span>              :     bool applyExpanded(const AbstractLayoutPanelTreeItem* item, bool expand);</span>
+<span id="L228"><span class="lineNum">     228</span>              :     void notifyExpanded(const AbstractLayoutPanelTreeItem* item);</span>
+<span id="L229"><span class="lineNum">     229</span>              : </span>
+<span id="L230"><span class="lineNum">     230</span>              :     void forEachShownRow(const AbstractLayoutPanelTreeItem* item,</span>
+<span id="L231"><span class="lineNum">     231</span>              :                          const std::function&lt;void(const AbstractLayoutPanelTreeItem*)&gt;&amp; visit) const;</span>
+<span id="L232"><span class="lineNum">     232</span>              :     int shownRowCount(const AbstractLayoutPanelTreeItem* item) const;</span>
+<span id="L233"><span class="lineNum">     233</span>              :     std::vector&lt;const AbstractLayoutPanelTreeItem*&gt; visibleRows() const;</span>
 <span id="L234"><span class="lineNum">     234</span>              : </span>
-<span id="L235"><span class="lineNum">     235</span>              :     struct ChildRows {</span>
-<span id="L236"><span class="lineNum">     236</span>              :         AbstractLayoutPanelTreeItem* parent = nullptr;</span>
-<span id="L237"><span class="lineNum">     237</span>              :         QList&lt;AbstractLayoutPanelTreeItem*&gt; children;</span>
-<span id="L238"><span class="lineNum">     238</span>              :     };</span>
-<span id="L239"><span class="lineNum">     239</span>              : </span>
-<span id="L240"><span class="lineNum">     240</span>              :     std::vector&lt;ChildRows&gt; childRowsByParent(const QModelIndexList&amp; indexes) const;</span>
-<span id="L241"><span class="lineNum">     241</span>              : </span>
-<span id="L242"><span class="lineNum">     242</span>              :     void moveSelectedRows(bool up);</span>
-<span id="L243"><span class="lineNum">     243</span>              :     bool moveRowRange(const QModelIndex&amp; parent, int firstRow, int lastRow, int targetRow);</span>
-<span id="L244"><span class="lineNum">     244</span>              :     bool moveItemRows(AbstractLayoutPanelTreeItem* sourceParent, int sourceRow, int count, AbstractLayoutPanelTreeItem* destinationParent,</span>
-<span id="L245"><span class="lineNum">     245</span>              :                       int destinationRow);</span>
-<span id="L246"><span class="lineNum">     246</span>              :     void removeChildRows(const QModelIndexList&amp; indexes);</span>
-<span id="L247"><span class="lineNum">     247</span>              : </span>
-<span id="L248"><span class="lineNum">     248</span>              :     AbstractLayoutPanelTreeItem* modelIndexToItem(const QModelIndex&amp; index) const;</span>
-<span id="L249"><span class="lineNum">     249</span>              :     AbstractLayoutPanelTreeItem* itemOrRoot(const QModelIndex&amp; index) const;</span>
-<span id="L250"><span class="lineNum">     250</span>              :     QModelIndex indexOf(const AbstractLayoutPanelTreeItem* item) const;</span>
+<span id="L235"><span class="lineNum">     235</span>              :     QModelIndexList sortedSelectedIndexes() const;</span>
+<span id="L236"><span class="lineNum">     236</span>              :     bool isMovableSelection(const QModelIndexList&amp; sortedIndexes) const;</span>
+<span id="L237"><span class="lineNum">     237</span>              :     QItemSelection rowRange(const QModelIndex&amp; from, const QModelIndex&amp; to) const;</span>
+<span id="L238"><span class="lineNum">     238</span>              : </span>
+<span id="L239"><span class="lineNum">     239</span>              :     struct ChildRows {</span>
+<span id="L240"><span class="lineNum">     240</span>              :         AbstractLayoutPanelTreeItem* parent = nullptr;</span>
+<span id="L241"><span class="lineNum">     241</span>              :         QList&lt;AbstractLayoutPanelTreeItem*&gt; children;</span>
+<span id="L242"><span class="lineNum">     242</span>              :     };</span>
+<span id="L243"><span class="lineNum">     243</span>              : </span>
+<span id="L244"><span class="lineNum">     244</span>              :     std::vector&lt;ChildRows&gt; childRowsByParent(const QModelIndexList&amp; indexes) const;</span>
+<span id="L245"><span class="lineNum">     245</span>              : </span>
+<span id="L246"><span class="lineNum">     246</span>              :     void moveSelectedRows(bool up);</span>
+<span id="L247"><span class="lineNum">     247</span>              :     bool moveRowRange(const QModelIndex&amp; parent, int firstRow, int lastRow, int targetRow);</span>
+<span id="L248"><span class="lineNum">     248</span>              :     bool moveItemRows(AbstractLayoutPanelTreeItem* sourceParent, int sourceRow, int count, AbstractLayoutPanelTreeItem* destinationParent,</span>
+<span id="L249"><span class="lineNum">     249</span>              :                       int destinationRow);</span>
+<span id="L250"><span class="lineNum">     250</span>              :     void removeChildRows(const QModelIndexList&amp; indexes);</span>
 <span id="L251"><span class="lineNum">     251</span>              : </span>
-<span id="L252"><span class="lineNum">     252</span>              :     bool isDragInProgress() const;</span>
-<span id="L253"><span class="lineNum">     253</span>              :     void resetDrag();</span>
-<span id="L254"><span class="lineNum">     254</span>              :     void queueDragHover();</span>
-<span id="L255"><span class="lineNum">     255</span>              :     void applyDragHover();</span>
-<span id="L256"><span class="lineNum">     256</span>              :     void dragOver(const QModelIndex&amp; targetIndex, LayoutPanelItemType::DropPosition position);</span>
-<span id="L257"><span class="lineNum">     257</span>              :     bool isDraggedRowAbove(const AbstractLayoutPanelTreeItem* target) const;</span>
-<span id="L258"><span class="lineNum">     258</span>              :     bool isInTargetBottomHalf(const AbstractLayoutPanelTreeItem* target, const AbstractLayoutPanelTreeItem* hovered,</span>
-<span id="L259"><span class="lineNum">     259</span>              :                               LayoutPanelItemType::DropPosition position) const;</span>
-<span id="L260"><span class="lineNum">     260</span>              :     bool moveDraggedRowOnto(const AbstractLayoutPanelTreeItem* target);</span>
-<span id="L261"><span class="lineNum">     261</span>              :     void setDropTarget(AbstractLayoutPanelTreeItem* target);</span>
-<span id="L262"><span class="lineNum">     262</span>              : </span>
-<span id="L263"><span class="lineNum">     263</span>              :     muse::async::Promise&lt;bool&gt; askAboutRemovingInstruments(int count);</span>
-<span id="L264"><span class="lineNum">     264</span>              : </span>
-<span id="L265"><span class="lineNum">     265</span>              :     std::vector&lt;const PartTreeItem*&gt; sharedGroupsToMoveInto(const std::vector&lt;const PartTreeItem*&gt;&amp; parts) const;</span>
-<span id="L266"><span class="lineNum">     266</span>              :     std::vector&lt;const PartTreeItem*&gt; selectedPartItems() const;</span>
-<span id="L267"><span class="lineNum">     267</span>              :     std::vector&lt;const PartTreeItem*&gt; selectedSharablePartItems() const;</span>
-<span id="L268"><span class="lineNum">     268</span>              : </span>
-<span id="L269"><span class="lineNum">     269</span>              :     void movePartsToSharedGroup(const muse::IDList&amp; partIds, const muse::ID&amp; sharedPartId);</span>
-<span id="L270"><span class="lineNum">     270</span>              :     void movePartsToNewSharedGroup(const muse::IDList&amp; partIds);</span>
-<span id="L271"><span class="lineNum">     271</span>              :     void expandSharedGroup(const muse::ID&amp; sharedPartId);</span>
-<span id="L272"><span class="lineNum">     272</span>              : </span>
-<span id="L273"><span class="lineNum">     273</span>              :     SharedPartTreeItem* buildSharedPartItem(const notation::Part* part);</span>
-<span id="L274"><span class="lineNum">     274</span>              :     PartTreeItem* buildMasterPartItem(const notation::Part* masterPart);</span>
-<span id="L275"><span class="lineNum">     275</span>              :     StaffTreeItem* buildMasterStaffItem(const mu::notation::Staff* masterStaff, QObject* parent);</span>
-<span id="L276"><span class="lineNum">     276</span>              :     SystemObjectsLayerTreeItem* buildSystemObjectsLayerItem(const mu::notation::Staff* masterStaff,</span>
-<span id="L277"><span class="lineNum">     277</span>              :                                                             const SystemObjectGroups&amp; systemObjects);</span>
-<span id="L278"><span class="lineNum">     278</span>              :     StaffControlTreeItem* buildAddStaffControlItem(const muse::ID&amp; partId, QObject* parent);</span>
-<span id="L279"><span class="lineNum">     279</span>              : </span>
-<span id="L280"><span class="lineNum">     280</span>              :     void updateSystemObjectLayers();</span>
-<span id="L281"><span class="lineNum">     281</span>              : </span>
-<span id="L282"><span class="lineNum">     282</span>              :     void syncSharedGroups();</span>
-<span id="L283"><span class="lineNum">     283</span>              :     void updateAddStaffControls();</span>
+<span id="L252"><span class="lineNum">     252</span>              :     AbstractLayoutPanelTreeItem* modelIndexToItem(const QModelIndex&amp; index) const;</span>
+<span id="L253"><span class="lineNum">     253</span>              :     AbstractLayoutPanelTreeItem* itemOrRoot(const QModelIndex&amp; index) const;</span>
+<span id="L254"><span class="lineNum">     254</span>              :     QModelIndex indexOf(const AbstractLayoutPanelTreeItem* item) const;</span>
+<span id="L255"><span class="lineNum">     255</span>              : </span>
+<span id="L256"><span class="lineNum">     256</span>              :     bool isDragInProgress() const;</span>
+<span id="L257"><span class="lineNum">     257</span>              :     void resetDrag();</span>
+<span id="L258"><span class="lineNum">     258</span>              :     void dragEnter(const QModelIndex&amp; index, LayoutPanelItemType::DropPosition position);</span>
+<span id="L259"><span class="lineNum">     259</span>              :     void queueDragHover();</span>
+<span id="L260"><span class="lineNum">     260</span>              :     void applyDragHover();</span>
+<span id="L261"><span class="lineNum">     261</span>              :     void dragOver(const QModelIndex&amp; targetIndex, LayoutPanelItemType::DropPosition position);</span>
+<span id="L262"><span class="lineNum">     262</span>              :     bool isDraggedRowAbove(const AbstractLayoutPanelTreeItem* target) const;</span>
+<span id="L263"><span class="lineNum">     263</span>              :     bool isInTargetBottomHalf(const AbstractLayoutPanelTreeItem* target, const AbstractLayoutPanelTreeItem* hovered,</span>
+<span id="L264"><span class="lineNum">     264</span>              :                               LayoutPanelItemType::DropPosition position) const;</span>
+<span id="L265"><span class="lineNum">     265</span>              :     bool moveDraggedRowOnto(const AbstractLayoutPanelTreeItem* target, LayoutPanelItemType::DropPosition position);</span>
+<span id="L266"><span class="lineNum">     266</span>              :     void setDropTarget(AbstractLayoutPanelTreeItem* target);</span>
+<span id="L267"><span class="lineNum">     267</span>              : </span>
+<span id="L268"><span class="lineNum">     268</span>              :     muse::async::Promise&lt;bool&gt; askAboutRemovingInstruments(int count);</span>
+<span id="L269"><span class="lineNum">     269</span>              : </span>
+<span id="L270"><span class="lineNum">     270</span>              :     std::vector&lt;const PartTreeItem*&gt; sharedGroupsToMoveInto(const std::vector&lt;const PartTreeItem*&gt;&amp; parts) const;</span>
+<span id="L271"><span class="lineNum">     271</span>              :     std::vector&lt;const PartTreeItem*&gt; selectedPartItems() const;</span>
+<span id="L272"><span class="lineNum">     272</span>              :     std::vector&lt;const PartTreeItem*&gt; selectedSharablePartItems() const;</span>
+<span id="L273"><span class="lineNum">     273</span>              : </span>
+<span id="L274"><span class="lineNum">     274</span>              :     void movePartsToSharedGroup(const muse::IDList&amp; partIds, const muse::ID&amp; sharedPartId);</span>
+<span id="L275"><span class="lineNum">     275</span>              :     void movePartsToNewSharedGroup(const muse::IDList&amp; partIds);</span>
+<span id="L276"><span class="lineNum">     276</span>              :     void expandSharedGroup(const muse::ID&amp; sharedPartId);</span>
+<span id="L277"><span class="lineNum">     277</span>              : </span>
+<span id="L278"><span class="lineNum">     278</span>              :     SharedPartTreeItem* buildSharedPartItem(const notation::Part* part);</span>
+<span id="L279"><span class="lineNum">     279</span>              :     PartTreeItem* buildMasterPartItem(const notation::Part* masterPart);</span>
+<span id="L280"><span class="lineNum">     280</span>              :     StaffTreeItem* buildMasterStaffItem(const mu::notation::Staff* masterStaff, QObject* parent);</span>
+<span id="L281"><span class="lineNum">     281</span>              :     SystemObjectsLayerTreeItem* buildSystemObjectsLayerItem(const mu::notation::Staff* masterStaff,</span>
+<span id="L282"><span class="lineNum">     282</span>              :                                                             const SystemObjectGroups&amp; systemObjects);</span>
+<span id="L283"><span class="lineNum">     283</span>              :     StaffControlTreeItem* buildAddStaffControlItem(const muse::ID&amp; partId, QObject* parent);</span>
 <span id="L284"><span class="lineNum">     284</span>              : </span>
-<span id="L285"><span class="lineNum">     285</span>              :     const notation::Staff* resolveNewSystemObjectStaff() const;</span>
+<span id="L285"><span class="lineNum">     285</span>              :     void updateSystemObjectLayers();</span>
 <span id="L286"><span class="lineNum">     286</span>              : </span>
-<span id="L287"><span class="lineNum">     287</span>              :     bool m_isMovingUpAvailable = false;</span>
-<span id="L288"><span class="lineNum">     288</span>              :     bool m_isMovingDownAvailable = false;</span>
-<span id="L289"><span class="lineNum">     289</span>              :     bool m_isRemovingAvailable = false;</span>
-<span id="L290"><span class="lineNum">     290</span>              :     bool m_isLoadingBlocked = false;</span>
-<span id="L291"><span class="lineNum">     291</span>              :     bool m_notationChangedWhileLoadingWasBlocked = false;</span>
-<span id="L292"><span class="lineNum">     292</span>              :     bool m_isAddingSystemMarkingsAvailable = false;</span>
-<span id="L293"><span class="lineNum">     293</span>              : </span>
-<span id="L294"><span class="lineNum">     294</span>              :     bool m_isStaveSharingEnabled = false;</span>
-<span id="L295"><span class="lineNum">     295</span>              :     bool m_isHideEmptyStavesEnabled = false;</span>
-<span id="L296"><span class="lineNum">     296</span>              : </span>
-<span id="L297"><span class="lineNum">     297</span>              :     bool m_showsOtherInstruments = false;</span>
-<span id="L298"><span class="lineNum">     298</span>              :     bool m_hasHiddenOtherInstruments = false;</span>
-<span id="L299"><span class="lineNum">     299</span>              : </span>
-<span id="L300"><span class="lineNum">     300</span>              :     LayoutPanelItemType::ItemType m_selectedItemsType = LayoutPanelItemType::ItemType::UNDEFINED;</span>
+<span id="L287"><span class="lineNum">     287</span>              :     void syncSharedGroups();</span>
+<span id="L288"><span class="lineNum">     288</span>              :     void updateAddStaffControls();</span>
+<span id="L289"><span class="lineNum">     289</span>              : </span>
+<span id="L290"><span class="lineNum">     290</span>              :     const notation::Staff* resolveNewSystemObjectStaff() const;</span>
+<span id="L291"><span class="lineNum">     291</span>              : </span>
+<span id="L292"><span class="lineNum">     292</span>              :     bool m_isMovingUpAvailable = false;</span>
+<span id="L293"><span class="lineNum">     293</span>              :     bool m_isMovingDownAvailable = false;</span>
+<span id="L294"><span class="lineNum">     294</span>              :     bool m_isRemovingAvailable = false;</span>
+<span id="L295"><span class="lineNum">     295</span>              :     bool m_isLoadingBlocked = false;</span>
+<span id="L296"><span class="lineNum">     296</span>              :     bool m_notationChangedWhileLoadingWasBlocked = false;</span>
+<span id="L297"><span class="lineNum">     297</span>              :     bool m_isAddingSystemMarkingsAvailable = false;</span>
+<span id="L298"><span class="lineNum">     298</span>              : </span>
+<span id="L299"><span class="lineNum">     299</span>              :     bool m_isStaveSharingEnabled = false;</span>
+<span id="L300"><span class="lineNum">     300</span>              :     bool m_isHideEmptyStavesEnabled = false;</span>
 <span id="L301"><span class="lineNum">     301</span>              : </span>
-<span id="L302"><span class="lineNum">     302</span>              :     RootTreeItem* m_rootItem = nullptr;</span>
-<span id="L303"><span class="lineNum">     303</span>              :     muse::uicomponents::ItemMultiSelectionModel* m_selectionModel = nullptr;</span>
-<span id="L304"><span class="lineNum">     304</span>              :     mu::notation::IMasterNotationPtr m_masterNotation = nullptr;</span>
-<span id="L305"><span class="lineNum">     305</span>              :     mu::notation::INotationPtr m_notation = nullptr;</span>
-<span id="L306"><span class="lineNum">     306</span>              :     std::shared_ptr&lt;muse::async::Asyncable&gt; m_partsNotifyReceiver = nullptr;</span>
-<span id="L307"><span class="lineNum">     307</span>              : </span>
-<span id="L308"><span class="lineNum">     308</span>              :     bool m_layoutPanelVisible = true;</span>
-<span id="L309"><span class="lineNum">     309</span>              :     bool m_scoreChanged = false;</span>
-<span id="L310"><span class="lineNum">     310</span>              :     bool m_shouldUpdateSystemObjectLayers = false;</span>
-<span id="L311"><span class="lineNum">     311</span>              : </span>
-<span id="L312"><span class="lineNum">     312</span>              :     QPersistentModelIndex m_draggedIndex;</span>
-<span id="L313"><span class="lineNum">     313</span>              :     int m_dragStartRow = -1;</span>
-<span id="L314"><span class="lineNum">     314</span>              :     AbstractLayoutPanelTreeItem* m_dragStartParent = nullptr;</span>
-<span id="L315"><span class="lineNum">     315</span>              :     AbstractLayoutPanelTreeItem* m_dropTarget = nullptr;</span>
-<span id="L316"><span class="lineNum">     316</span>              :     QPersistentModelIndex m_dragHoverIndex;</span>
-<span id="L317"><span class="lineNum">     317</span>              :     LayoutPanelItemType::DropPosition m_dragHoverPosition = LayoutPanelItemType::ON_ITEM_TOP_HALF;</span>
-<span id="L318"><span class="lineNum">     318</span>              :     bool m_isDragHoverPending = false;</span>
-<span id="L319"><span class="lineNum">     319</span>              : </span>
-<span id="L320"><span class="lineNum">     320</span>              :     std::set&lt;muse::ID&gt; m_userExpandedItems;</span>
-<span id="L321"><span class="lineNum">     321</span>              : </span>
-<span id="L322"><span class="lineNum">     322</span>              :     struct NavigationTarget {</span>
-<span id="L323"><span class="lineNum">     323</span>              :         std::string section;</span>
-<span id="L324"><span class="lineNum">     324</span>              :         std::string panel;</span>
-<span id="L325"><span class="lineNum">     325</span>              :         muse::ui::INavigation::Index index;</span>
-<span id="L326"><span class="lineNum">     326</span>              :     };</span>
-<span id="L327"><span class="lineNum">     327</span>              :     std::optional&lt;NavigationTarget&gt; m_navigationToRestore;</span>
-<span id="L328"><span class="lineNum">     328</span>              : </span>
-<span id="L329"><span class="lineNum">     329</span>              :     muse::ID m_systemStaffToSelect;</span>
-<span id="L330"><span class="lineNum">     330</span>              : };</span>
-<span id="L331"><span class="lineNum">     331</span>              : }</span>
+<span id="L302"><span class="lineNum">     302</span>              :     bool m_showsOtherInstruments = false;</span>
+<span id="L303"><span class="lineNum">     303</span>              :     bool m_hasHiddenOtherInstruments = false;</span>
+<span id="L304"><span class="lineNum">     304</span>              : </span>
+<span id="L305"><span class="lineNum">     305</span>              :     LayoutPanelItemType::ItemType m_selectedItemsType = LayoutPanelItemType::ItemType::UNDEFINED;</span>
+<span id="L306"><span class="lineNum">     306</span>              : </span>
+<span id="L307"><span class="lineNum">     307</span>              :     RootTreeItem* m_rootItem = nullptr;</span>
+<span id="L308"><span class="lineNum">     308</span>              :     muse::uicomponents::ItemMultiSelectionModel* m_selectionModel = nullptr;</span>
+<span id="L309"><span class="lineNum">     309</span>              :     mu::notation::IMasterNotationPtr m_masterNotation = nullptr;</span>
+<span id="L310"><span class="lineNum">     310</span>              :     mu::notation::INotationPtr m_notation = nullptr;</span>
+<span id="L311"><span class="lineNum">     311</span>              :     std::shared_ptr&lt;muse::async::Asyncable&gt; m_partsNotifyReceiver = nullptr;</span>
+<span id="L312"><span class="lineNum">     312</span>              : </span>
+<span id="L313"><span class="lineNum">     313</span>              :     bool m_layoutPanelVisible = true;</span>
+<span id="L314"><span class="lineNum">     314</span>              :     bool m_scoreChanged = false;</span>
+<span id="L315"><span class="lineNum">     315</span>              :     bool m_shouldUpdateSystemObjectLayers = false;</span>
+<span id="L316"><span class="lineNum">     316</span>              : </span>
+<span id="L317"><span class="lineNum">     317</span>              :     QPersistentModelIndex m_draggedIndex;</span>
+<span id="L318"><span class="lineNum">     318</span>              :     int m_dragStartRow = -1;</span>
+<span id="L319"><span class="lineNum">     319</span>              :     AbstractLayoutPanelTreeItem* m_dragStartParent = nullptr;</span>
+<span id="L320"><span class="lineNum">     320</span>              :     AbstractLayoutPanelTreeItem* m_dropTarget = nullptr;</span>
+<span id="L321"><span class="lineNum">     321</span>              :     QPersistentModelIndex m_dragHoverIndex;</span>
+<span id="L322"><span class="lineNum">     322</span>              :     LayoutPanelItemType::DropPosition m_dragHoverPosition = LayoutPanelItemType::ON_ITEM_TOP_HALF;</span>
+<span id="L323"><span class="lineNum">     323</span>              :     bool m_isDragHoverPending = false;</span>
+<span id="L324"><span class="lineNum">     324</span>              : </span>
+<span id="L325"><span class="lineNum">     325</span>              :     std::set&lt;muse::ID&gt; m_userExpandedItems;</span>
+<span id="L326"><span class="lineNum">     326</span>              : </span>
+<span id="L327"><span class="lineNum">     327</span>              :     struct NavigationTarget {</span>
+<span id="L328"><span class="lineNum">     328</span>              :         std::string section;</span>
+<span id="L329"><span class="lineNum">     329</span>              :         std::string panel;</span>
+<span id="L330"><span class="lineNum">     330</span>              :         muse::ui::INavigation::Index index;</span>
+<span id="L331"><span class="lineNum">     331</span>              :     };</span>
+<span id="L332"><span class="lineNum">     332</span>              :     std::optional&lt;NavigationTarget&gt; m_navigationToRestore;</span>
+<span id="L333"><span class="lineNum">     333</span>              : </span>
+<span id="L334"><span class="lineNum">     334</span>              :     muse::ID m_systemStaffToSelect;</span>
+<span id="L335"><span class="lineNum">     335</span>              : };</span>
+<span id="L336"><span class="lineNum">     336</span>              : }</span>
         </pre>
               </td>
             </tr>

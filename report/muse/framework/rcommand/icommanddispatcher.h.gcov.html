@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -90,9 +90,9 @@
 <span id="L32"><span class="lineNum">      32</span>              : class Commandable;</span>
 <span id="L33"><span class="lineNum">      33</span>              : class ICommandDispatcher : MODULE_CONTEXT_INTERFACE</span>
 <span id="L34"><span class="lineNum">      34</span>              : {</span>
-<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC tlaBgGNC">          82 :     INTERFACE_ID(ICommandDispatcher)</span></span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC tlaBgGNC">          90 :     INTERFACE_ID(ICommandDispatcher)</span></span>
 <span id="L36"><span class="lineNum">      36</span>              : public:</span>
-<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">         280 :     virtual ~ICommandDispatcher() = default;</span></span>
+<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">         271 :     virtual ~ICommandDispatcher() = default;</span></span>
 <span id="L38"><span class="lineNum">      38</span>              : </span>
 <span id="L39"><span class="lineNum">      39</span>              :     using OnResponse = std::function&lt;void (const Response&amp; response)&gt;;</span>
 <span id="L40"><span class="lineNum">      40</span>              : </span>
@@ -108,9 +108,9 @@
 <span id="L50"><span class="lineNum">      50</span>              :     virtual void onRequest(Commandable* client, const Command&amp; command, const AsyncCallBack&amp; callback) = 0;</span>
 <span id="L51"><span class="lineNum">      51</span>              :     virtual void unreg(Commandable* client) = 0;</span>
 <span id="L52"><span class="lineNum">      52</span>              : </span>
-<span id="L53"><span class="lineNum">      53</span>              :     virtual async::Channel&lt;Command, bool* /*allow dispatch*/&gt; preDispatch() const = 0;</span>
-<span id="L54"><span class="lineNum">      54</span>              :     virtual async::Channel&lt;Command&gt; postDispatch() const = 0;</span>
-<span id="L55"><span class="lineNum">      55</span>              :     virtual async::Channel&lt;Command&gt; notRegistered() const = 0;</span>
+<span id="L53"><span class="lineNum">      53</span>              :     virtual async::Channel&lt;const Command&amp; /*alias*/, const Command&amp; /*actual*/, bool* /*allow dispatch*/&gt; preDispatch() const = 0;</span>
+<span id="L54"><span class="lineNum">      54</span>              :     virtual async::Channel&lt;const Command&amp; /*alias*/, const Command&amp; /*actual*/&gt; postDispatch() const = 0;</span>
+<span id="L55"><span class="lineNum">      55</span>              :     virtual async::Channel&lt;const Command&amp; /*actual*/&gt; notRegistered() const = 0;</span>
 <span id="L56"><span class="lineNum">      56</span>              : </span>
 <span id="L57"><span class="lineNum">      57</span>              :     // Helpers for convenience</span>
 <span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">           1 :     async::Promise&lt;Response&gt; dispatch(const Command&amp; command)</span></span>

@@ -31,13 +31,13 @@
             <td class="headerValue">filtered_coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
             <td class="headerCovTableEntry">2</td>
-            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry">2</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -86,45 +86,36 @@
 <span id="L28"><span class="lineNum">      28</span>              : #include &quot;global/async/asyncable.h&quot;</span>
 <span id="L29"><span class="lineNum">      29</span>              : </span>
 <span id="L30"><span class="lineNum">      30</span>              : #include &quot;global/modularity/ioc.h&quot;</span>
-<span id="L31"><span class="lineNum">      31</span>              : #include &quot;interactive/iinteractive.h&quot;</span>
-<span id="L32"><span class="lineNum">      32</span>              : #include &quot;project/iprojectsession.h&quot;</span>
-<span id="L33"><span class="lineNum">      33</span>              : #include &quot;../iplaybackcontroller.h&quot;</span>
-<span id="L34"><span class="lineNum">      34</span>              : #include &quot;rcommand/icommandsregister.h&quot;</span>
-<span id="L35"><span class="lineNum">      35</span>              : #include &quot;notation/inotationconfiguration.h&quot;</span>
-<span id="L36"><span class="lineNum">      36</span>              : #include &quot;../iplaybackconfiguration.h&quot;</span>
-<span id="L37"><span class="lineNum">      37</span>              : </span>
-<span id="L38"><span class="lineNum">      38</span>              : namespace mu::playback {</span>
-<span id="L39"><span class="lineNum">      39</span>              : class PlaybackCommandsState : public muse::rcommand::IModuleCommandsState, public muse::Contextable, public muse::async::Asyncable</span>
-<span id="L40"><span class="lineNum">      40</span>              : {</span>
-<span id="L41"><span class="lineNum">      41</span>              :     muse::GlobalInject&lt;muse::rcommand::ICommandsRegister&gt; commandsRegister;</span>
-<span id="L42"><span class="lineNum">      42</span>              :     muse::GlobalInject&lt;notation::INotationConfiguration&gt; notationConfiguration;</span>
-<span id="L43"><span class="lineNum">      43</span>              :     muse::GlobalInject&lt;IPlaybackConfiguration&gt; playbackConfiguration;</span>
-<span id="L44"><span class="lineNum">      44</span>              :     muse::ContextInject&lt;muse::IInteractive&gt; interactive = { this };</span>
-<span id="L45"><span class="lineNum">      45</span>              :     muse::ContextInject&lt;project::IProjectSession&gt; projectSession = { this };</span>
-<span id="L46"><span class="lineNum">      46</span>              :     muse::ContextInject&lt;IPlaybackController&gt; playbackController = { this };</span>
-<span id="L47"><span class="lineNum">      47</span>              : </span>
-<span id="L48"><span class="lineNum">      48</span>              : public:</span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaUNC tlaBgUNC">           0 :     PlaybackCommandsState(const muse::modularity::ContextPtr&amp; ctx)</span></span>
-<span id="L50"><span class="lineNum">      50</span> <span class="tlaUNC">           0 :         : muse::Contextable(ctx) {}</span></span>
+<span id="L31"><span class="lineNum">      31</span>              : #include &quot;rcommand/icommandsregister.h&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>              : #include &quot;iplaybackcommandscontroller.h&quot;</span>
+<span id="L33"><span class="lineNum">      33</span>              : </span>
+<span id="L34"><span class="lineNum">      34</span>              : namespace mu::playback {</span>
+<span id="L35"><span class="lineNum">      35</span>              : class PlaybackCommandsState : public muse::rcommand::IModuleCommandsState, public muse::Contextable, public muse::async::Asyncable</span>
+<span id="L36"><span class="lineNum">      36</span>              : {</span>
+<span id="L37"><span class="lineNum">      37</span>              :     muse::GlobalInject&lt;muse::rcommand::ICommandsRegister&gt; commandsRegister;</span>
+<span id="L38"><span class="lineNum">      38</span>              :     muse::ContextInject&lt;IPlaybackCommandsController&gt; commandsController = { this };</span>
+<span id="L39"><span class="lineNum">      39</span>              : </span>
+<span id="L40"><span class="lineNum">      40</span>              : public:</span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC tlaBgGNC">          13 :     PlaybackCommandsState(const muse::modularity::ContextPtr&amp; ctx)</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">          13 :         : muse::Contextable(ctx) {}</span></span>
+<span id="L43"><span class="lineNum">      43</span>              : </span>
+<span id="L44"><span class="lineNum">      44</span>              :     std::string moduleName() const override;</span>
+<span id="L45"><span class="lineNum">      45</span>              : </span>
+<span id="L46"><span class="lineNum">      46</span>              :     void init() override;</span>
+<span id="L47"><span class="lineNum">      47</span>              :     void deinit() override;</span>
+<span id="L48"><span class="lineNum">      48</span>              : </span>
+<span id="L49"><span class="lineNum">      49</span>              :     muse::rcommand::CommandState commandState(const muse::rcommand::Command&amp; command) const override;</span>
+<span id="L50"><span class="lineNum">      50</span>              :     muse::async::Channel&lt;muse::rcommand::Command, muse::rcommand::CommandState&gt; commandStateChanged() const override;</span>
 <span id="L51"><span class="lineNum">      51</span>              : </span>
-<span id="L52"><span class="lineNum">      52</span>              :     std::string moduleName() const override;</span>
+<span id="L52"><span class="lineNum">      52</span>              : private:</span>
 <span id="L53"><span class="lineNum">      53</span>              : </span>
-<span id="L54"><span class="lineNum">      54</span>              :     void init() override;</span>
-<span id="L55"><span class="lineNum">      55</span>              :     void deinit() override;</span>
-<span id="L56"><span class="lineNum">      56</span>              : </span>
-<span id="L57"><span class="lineNum">      57</span>              :     muse::rcommand::CommandState commandState(const muse::rcommand::Command&amp; command) const override;</span>
-<span id="L58"><span class="lineNum">      58</span>              :     muse::async::Channel&lt;muse::rcommand::Command, muse::rcommand::CommandState&gt; commandStateChanged() const override;</span>
-<span id="L59"><span class="lineNum">      59</span>              : </span>
-<span id="L60"><span class="lineNum">      60</span>              : private:</span>
-<span id="L61"><span class="lineNum">      61</span>              : </span>
-<span id="L62"><span class="lineNum">      62</span>              :     bool isProjectOpened() const;</span>
-<span id="L63"><span class="lineNum">      63</span>              :     void updateCommandStates(const std::vector&lt;muse::rcommand::Command&gt;&amp; commands = {});</span>
-<span id="L64"><span class="lineNum">      64</span>              : </span>
-<span id="L65"><span class="lineNum">      65</span>              :     muse::rcommand::IModuleCommandsRegisterPtr m_moduleRegister;</span>
-<span id="L66"><span class="lineNum">      66</span>              :     std::map&lt;muse::rcommand::Command, muse::rcommand::CommandState&gt; m_commandStates;</span>
-<span id="L67"><span class="lineNum">      67</span>              :     muse::async::Channel&lt;muse::rcommand::Command, muse::rcommand::CommandState&gt; m_commandStateChanged;</span>
-<span id="L68"><span class="lineNum">      68</span>              : };</span>
-<span id="L69"><span class="lineNum">      69</span>              : }</span>
+<span id="L54"><span class="lineNum">      54</span>              :     void updateCommandStates(const std::vector&lt;muse::rcommand::Command&gt;&amp; commands = {});</span>
+<span id="L55"><span class="lineNum">      55</span>              : </span>
+<span id="L56"><span class="lineNum">      56</span>              :     muse::rcommand::IModuleCommandsRegisterPtr m_moduleRegister;</span>
+<span id="L57"><span class="lineNum">      57</span>              :     std::map&lt;muse::rcommand::Command, muse::rcommand::CommandState&gt; m_commandStates;</span>
+<span id="L58"><span class="lineNum">      58</span>              :     muse::async::Channel&lt;muse::rcommand::Command, muse::rcommand::CommandState&gt; m_commandStateChanged;</span>
+<span id="L59"><span class="lineNum">      59</span>              : };</span>
+<span id="L60"><span class="lineNum">      60</span>              : }</span>
         </pre>
               </td>
             </tr>

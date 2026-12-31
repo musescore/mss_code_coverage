@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-24 04:21:42</td>
+            <td class="headerValue">2026-12-31 04:12:20</td>
             <td></td>
           </tr>
                   <tr><td><img src="../../../../../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -476,14 +476,14 @@
 <span id="L418"><span class="lineNum">     418</span>              :     }</span>
 <span id="L419"><span class="lineNum">     419</span>              : </span>
 <span id="L420"><span class="lineNum">     420</span> <span class="tlaUNC">           0 :     const msecs_t nextMsecs = samplesToMsecs(samplesPerChannel, m_outputSpec.sampleRate);</span></span>
-<span id="L421"><span class="lineNum">     421</span> <span class="tlaUNC">           0 :     const FluidSequencer::EventSequenceMap sequences = m_sequencer.movePlaybackForward(nextMsecs);</span></span>
+<span id="L421"><span class="lineNum">     421</span> <span class="tlaUNC">           0 :     const FluidSequencer::ForwardResult sequences = m_sequencer.movePlaybackForward(nextMsecs);</span></span>
 <span id="L422"><span class="lineNum">     422</span> <span class="tlaUNC">           0 :     samples_t sampleOffset = 0;</span></span>
 <span id="L423"><span class="lineNum">     423</span>              : </span>
-<span id="L424"><span class="lineNum">     424</span> <span class="tlaUNC">           0 :     for (auto it = sequences.cbegin(); it != sequences.cend(); ++it) {</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaUNC">           0 :     for (auto it = sequences.begin(); it != sequences.end(); ++it) {</span></span>
 <span id="L425"><span class="lineNum">     425</span> <span class="tlaUNC">           0 :         samples_t durationInSamples = samplesPerChannel - sampleOffset;</span></span>
 <span id="L426"><span class="lineNum">     426</span>              : </span>
 <span id="L427"><span class="lineNum">     427</span> <span class="tlaUNC">           0 :         auto nextIt = std::next(it);</span></span>
-<span id="L428"><span class="lineNum">     428</span> <span class="tlaUNC">           0 :         if (nextIt != sequences.cend()) {</span></span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaUNC">           0 :         if (nextIt != sequences.end()) {</span></span>
 <span id="L429"><span class="lineNum">     429</span> <span class="tlaUNC">           0 :             msecs_t duration = nextIt-&gt;first - it-&gt;first;</span></span>
 <span id="L430"><span class="lineNum">     430</span> <span class="tlaUNC">           0 :             durationInSamples = microSecsToSamples(duration, m_outputSpec.sampleRate);</span></span>
 <span id="L431"><span class="lineNum">     431</span>              :         }</span>
@@ -500,91 +500,93 @@
 <span id="L442"><span class="lineNum">     442</span>              :     }</span>
 <span id="L443"><span class="lineNum">     443</span>              : </span>
 <span id="L444"><span class="lineNum">     444</span> <span class="tlaUNC">           0 :     return samplesPerChannel;</span></span>
-<span id="L445"><span class="lineNum">     445</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L445"><span class="lineNum">     445</span>              : }</span>
 <span id="L446"><span class="lineNum">     446</span>              : </span>
 <span id="L447"><span class="lineNum">     447</span> <span class="tlaUNC">           0 : bool FluidSynth::processSequence(const FluidSequencer::EventSequence&amp; sequence, const samples_t samples, float* buffer)</span></span>
 <span id="L448"><span class="lineNum">     448</span>              : {</span>
 <span id="L449"><span class="lineNum">     449</span> <span class="tlaUNC">           0 :     if (!sequence.empty()) {</span></span>
 <span id="L450"><span class="lineNum">     450</span> <span class="tlaUNC">           0 :         m_tuning.reset();</span></span>
-<span id="L451"><span class="lineNum">     451</span>              :     }</span>
-<span id="L452"><span class="lineNum">     452</span>              : </span>
-<span id="L453"><span class="lineNum">     453</span> <span class="tlaUNC">           0 :     for (const FluidSequencer::EventType&amp; event : sequence) {</span></span>
-<span id="L454"><span class="lineNum">     454</span> <span class="tlaUNC">           0 :         handleEvent(std::get&lt;midi::Event&gt;(event));</span></span>
-<span id="L455"><span class="lineNum">     455</span>              :     }</span>
-<span id="L456"><span class="lineNum">     456</span>              : </span>
-<span id="L457"><span class="lineNum">     457</span> <span class="tlaUNC">           0 :     fluid_synth_tune_notes(m_fluid-&gt;synth, 0, 0, m_tuning.size(), m_tuning.keys.data(), m_tuning.pitches.data(), true);</span></span>
-<span id="L458"><span class="lineNum">     458</span>              : </span>
-<span id="L459"><span class="lineNum">     459</span> <span class="tlaUNC">           0 :     if (samples == 0) {</span></span>
-<span id="L460"><span class="lineNum">     460</span> <span class="tlaUNC">           0 :         return true;</span></span>
-<span id="L461"><span class="lineNum">     461</span>              :     }</span>
-<span id="L462"><span class="lineNum">     462</span>              : </span>
-<span id="L463"><span class="lineNum">     463</span> <span class="tlaUNC">           0 :     int result = fluid_synth_write_float(m_fluid-&gt;synth, samples,</span></span>
-<span id="L464"><span class="lineNum">     464</span>              :                                          buffer, 0, FLUID_AUDIO_CHANNELS_COUNT,</span>
-<span id="L465"><span class="lineNum">     465</span>              :                                          buffer, 1, FLUID_AUDIO_CHANNELS_COUNT);</span>
-<span id="L466"><span class="lineNum">     466</span>              : </span>
-<span id="L467"><span class="lineNum">     467</span> <span class="tlaUNC">           0 :     return result == FLUID_OK;</span></span>
-<span id="L468"><span class="lineNum">     468</span>              : }</span>
-<span id="L469"><span class="lineNum">     469</span>              : </span>
-<span id="L470"><span class="lineNum">     470</span> <span class="tlaUNC">           0 : void FluidSynth::updateExpressionLevels()</span></span>
-<span id="L471"><span class="lineNum">     471</span>              : {</span>
-<span id="L472"><span class="lineNum">     472</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(m_fluid-&gt;synth) {</span></span>
-<span id="L473"><span class="lineNum">     473</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L474"><span class="lineNum">     474</span>              :     }</span>
-<span id="L475"><span class="lineNum">     475</span>              : </span>
-<span id="L476"><span class="lineNum">     476</span> <span class="tlaUNC">           0 :     std::vector&lt;FluidSequencer::ChannelExpressionLevel&gt; levels;</span></span>
-<span id="L477"><span class="lineNum">     477</span> <span class="tlaUNC">           0 :     if (m_sequencer.isActive()) {</span></span>
-<span id="L478"><span class="lineNum">     478</span> <span class="tlaUNC">           0 :         levels = m_sequencer.currentExpressionLevels();</span></span>
-<span id="L479"><span class="lineNum">     479</span>              :     }</span>
-<span id="L480"><span class="lineNum">     480</span>              : </span>
-<span id="L481"><span class="lineNum">     481</span> <span class="tlaUNC">           0 :     const int naturalLevel = m_sequencer.naturalExpressionLevel();</span></span>
-<span id="L482"><span class="lineNum">     482</span> <span class="tlaUNC">           0 :     const midi::channel_t channelCount = m_sequencer.channels().channelCount();</span></span>
-<span id="L483"><span class="lineNum">     483</span>              : </span>
-<span id="L484"><span class="lineNum">     484</span> <span class="tlaUNC">           0 :     if (levels.empty()) {</span></span>
-<span id="L485"><span class="lineNum">     485</span> <span class="tlaUNC">           0 :         for (midi::channel_t i = 0; i &lt; channelCount; ++i) {</span></span>
-<span id="L486"><span class="lineNum">     486</span> <span class="tlaUNC">           0 :             fluid_synth_cc(m_fluid-&gt;synth, i, muse::midi::EXPRESSION_CONTROLLER, naturalLevel);</span></span>
-<span id="L487"><span class="lineNum">     487</span>              :         }</span>
-<span id="L488"><span class="lineNum">     488</span> <span class="tlaUNC">           0 :         return;</span></span>
-<span id="L489"><span class="lineNum">     489</span>              :     }</span>
-<span id="L490"><span class="lineNum">     490</span>              : </span>
-<span id="L491"><span class="lineNum">     491</span> <span class="tlaUNC">           0 :     std::vector&lt;bool&gt; covered(channelCount, false);</span></span>
+<span id="L451"><span class="lineNum">     451</span>              : </span>
+<span id="L452"><span class="lineNum">     452</span> <span class="tlaUNC">           0 :         for (const FluidSequencer::EventType&amp; event : sequence) {</span></span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaUNC">           0 :             handleEvent(std::get&lt;midi::Event&gt;(event));</span></span>
+<span id="L454"><span class="lineNum">     454</span>              :         }</span>
+<span id="L455"><span class="lineNum">     455</span>              : </span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaUNC">           0 :         if (!m_tuning.isEmpty()) {</span></span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaUNC">           0 :             fluid_synth_tune_notes(m_fluid-&gt;synth, 0, 0, m_tuning.size(), m_tuning.keys.data(), m_tuning.pitches.data(), true);</span></span>
+<span id="L458"><span class="lineNum">     458</span>              :         }</span>
+<span id="L459"><span class="lineNum">     459</span>              :     }</span>
+<span id="L460"><span class="lineNum">     460</span>              : </span>
+<span id="L461"><span class="lineNum">     461</span> <span class="tlaUNC">           0 :     if (samples == 0) {</span></span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaUNC">           0 :         return true;</span></span>
+<span id="L463"><span class="lineNum">     463</span>              :     }</span>
+<span id="L464"><span class="lineNum">     464</span>              : </span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaUNC">           0 :     int result = fluid_synth_write_float(m_fluid-&gt;synth, samples,</span></span>
+<span id="L466"><span class="lineNum">     466</span>              :                                          buffer, 0, FLUID_AUDIO_CHANNELS_COUNT,</span>
+<span id="L467"><span class="lineNum">     467</span>              :                                          buffer, 1, FLUID_AUDIO_CHANNELS_COUNT);</span>
+<span id="L468"><span class="lineNum">     468</span>              : </span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaUNC">           0 :     return result == FLUID_OK;</span></span>
+<span id="L470"><span class="lineNum">     470</span>              : }</span>
+<span id="L471"><span class="lineNum">     471</span>              : </span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaUNC">           0 : void FluidSynth::updateExpressionLevels()</span></span>
+<span id="L473"><span class="lineNum">     473</span>              : {</span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaUNC">           0 :     IF_ASSERT_FAILED(m_fluid-&gt;synth) {</span></span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L476"><span class="lineNum">     476</span>              :     }</span>
+<span id="L477"><span class="lineNum">     477</span>              : </span>
+<span id="L478"><span class="lineNum">     478</span> <span class="tlaUNC">           0 :     std::vector&lt;FluidSequencer::ChannelExpressionLevel&gt; levels;</span></span>
+<span id="L479"><span class="lineNum">     479</span> <span class="tlaUNC">           0 :     if (m_sequencer.isActive()) {</span></span>
+<span id="L480"><span class="lineNum">     480</span> <span class="tlaUNC">           0 :         levels = m_sequencer.currentExpressionLevels();</span></span>
+<span id="L481"><span class="lineNum">     481</span>              :     }</span>
+<span id="L482"><span class="lineNum">     482</span>              : </span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaUNC">           0 :     const int naturalLevel = m_sequencer.naturalExpressionLevel();</span></span>
+<span id="L484"><span class="lineNum">     484</span> <span class="tlaUNC">           0 :     const midi::channel_t channelCount = m_sequencer.channels().channelCount();</span></span>
+<span id="L485"><span class="lineNum">     485</span>              : </span>
+<span id="L486"><span class="lineNum">     486</span> <span class="tlaUNC">           0 :     if (levels.empty()) {</span></span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaUNC">           0 :         for (midi::channel_t i = 0; i &lt; channelCount; ++i) {</span></span>
+<span id="L488"><span class="lineNum">     488</span> <span class="tlaUNC">           0 :             fluid_synth_cc(m_fluid-&gt;synth, i, muse::midi::EXPRESSION_CONTROLLER, naturalLevel);</span></span>
+<span id="L489"><span class="lineNum">     489</span>              :         }</span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaUNC">           0 :         return;</span></span>
+<span id="L491"><span class="lineNum">     491</span>              :     }</span>
 <span id="L492"><span class="lineNum">     492</span>              : </span>
-<span id="L493"><span class="lineNum">     493</span> <span class="tlaUNC">           0 :     for (const FluidSequencer::ChannelExpressionLevel&amp; expressionLevel : levels) {</span></span>
-<span id="L494"><span class="lineNum">     494</span> <span class="tlaUNC">           0 :         fluid_synth_cc(m_fluid-&gt;synth, expressionLevel.channel, muse::midi::EXPRESSION_CONTROLLER, expressionLevel.level);</span></span>
-<span id="L495"><span class="lineNum">     495</span> <span class="tlaUNC">           0 :         if (expressionLevel.channel &lt; channelCount) {</span></span>
-<span id="L496"><span class="lineNum">     496</span> <span class="tlaUNC">           0 :             covered[expressionLevel.channel] = true;</span></span>
-<span id="L497"><span class="lineNum">     497</span>              :         }</span>
-<span id="L498"><span class="lineNum">     498</span>              :     }</span>
-<span id="L499"><span class="lineNum">     499</span>              : </span>
-<span id="L500"><span class="lineNum">     500</span> <span class="tlaUNC">           0 :     for (midi::channel_t i = 0; i &lt; channelCount; ++i) {</span></span>
-<span id="L501"><span class="lineNum">     501</span> <span class="tlaUNC">           0 :         if (!covered[i]) {</span></span>
-<span id="L502"><span class="lineNum">     502</span> <span class="tlaUNC">           0 :             fluid_synth_cc(m_fluid-&gt;synth, i, muse::midi::EXPRESSION_CONTROLLER, naturalLevel);</span></span>
-<span id="L503"><span class="lineNum">     503</span>              :         }</span>
-<span id="L504"><span class="lineNum">     504</span>              :     }</span>
-<span id="L505"><span class="lineNum">     505</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L506"><span class="lineNum">     506</span>              : </span>
-<span id="L507"><span class="lineNum">     507</span> <span class="tlaUNC">           0 : int FluidSynth::setControllerValue(int channel, int ctrl, int value)</span></span>
-<span id="L508"><span class="lineNum">     508</span>              : {</span>
-<span id="L509"><span class="lineNum">     509</span> <span class="tlaUNC">           0 :     int currentValue = 0;</span></span>
-<span id="L510"><span class="lineNum">     510</span> <span class="tlaUNC">           0 :     fluid_synth_get_cc(m_fluid-&gt;synth, channel, ctrl, &amp;currentValue);</span></span>
-<span id="L511"><span class="lineNum">     511</span>              : </span>
-<span id="L512"><span class="lineNum">     512</span> <span class="tlaUNC">           0 :     if (value == currentValue) {</span></span>
-<span id="L513"><span class="lineNum">     513</span> <span class="tlaUNC">           0 :         return FLUID_OK;</span></span>
-<span id="L514"><span class="lineNum">     514</span>              :     }</span>
-<span id="L515"><span class="lineNum">     515</span>              : </span>
-<span id="L516"><span class="lineNum">     516</span> <span class="tlaUNC">           0 :     return fluid_synth_cc(m_fluid-&gt;synth, channel, ctrl, value);</span></span>
-<span id="L517"><span class="lineNum">     517</span>              : }</span>
-<span id="L518"><span class="lineNum">     518</span>              : </span>
-<span id="L519"><span class="lineNum">     519</span> <span class="tlaUNC">           0 : int FluidSynth::setPitchBend(int channel, int pitchBend)</span></span>
-<span id="L520"><span class="lineNum">     520</span>              : {</span>
-<span id="L521"><span class="lineNum">     521</span> <span class="tlaUNC">           0 :     int currentValue = 0;</span></span>
-<span id="L522"><span class="lineNum">     522</span> <span class="tlaUNC">           0 :     fluid_synth_get_pitch_bend(m_fluid-&gt;synth, channel, &amp;currentValue);</span></span>
-<span id="L523"><span class="lineNum">     523</span>              : </span>
-<span id="L524"><span class="lineNum">     524</span> <span class="tlaUNC">           0 :     if (pitchBend == currentValue) {</span></span>
-<span id="L525"><span class="lineNum">     525</span> <span class="tlaUNC">           0 :         return FLUID_OK;</span></span>
-<span id="L526"><span class="lineNum">     526</span>              :     }</span>
-<span id="L527"><span class="lineNum">     527</span>              : </span>
-<span id="L528"><span class="lineNum">     528</span> <span class="tlaUNC">           0 :     return fluid_synth_pitch_bend(m_fluid-&gt;synth, channel, pitchBend);</span></span>
-<span id="L529"><span class="lineNum">     529</span>              : }</span>
+<span id="L493"><span class="lineNum">     493</span> <span class="tlaUNC">           0 :     std::vector&lt;bool&gt; covered(channelCount, false);</span></span>
+<span id="L494"><span class="lineNum">     494</span>              : </span>
+<span id="L495"><span class="lineNum">     495</span> <span class="tlaUNC">           0 :     for (const FluidSequencer::ChannelExpressionLevel&amp; expressionLevel : levels) {</span></span>
+<span id="L496"><span class="lineNum">     496</span> <span class="tlaUNC">           0 :         fluid_synth_cc(m_fluid-&gt;synth, expressionLevel.channel, muse::midi::EXPRESSION_CONTROLLER, expressionLevel.level);</span></span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaUNC">           0 :         if (expressionLevel.channel &lt; channelCount) {</span></span>
+<span id="L498"><span class="lineNum">     498</span> <span class="tlaUNC">           0 :             covered[expressionLevel.channel] = true;</span></span>
+<span id="L499"><span class="lineNum">     499</span>              :         }</span>
+<span id="L500"><span class="lineNum">     500</span>              :     }</span>
+<span id="L501"><span class="lineNum">     501</span>              : </span>
+<span id="L502"><span class="lineNum">     502</span> <span class="tlaUNC">           0 :     for (midi::channel_t i = 0; i &lt; channelCount; ++i) {</span></span>
+<span id="L503"><span class="lineNum">     503</span> <span class="tlaUNC">           0 :         if (!covered[i]) {</span></span>
+<span id="L504"><span class="lineNum">     504</span> <span class="tlaUNC">           0 :             fluid_synth_cc(m_fluid-&gt;synth, i, muse::midi::EXPRESSION_CONTROLLER, naturalLevel);</span></span>
+<span id="L505"><span class="lineNum">     505</span>              :         }</span>
+<span id="L506"><span class="lineNum">     506</span>              :     }</span>
+<span id="L507"><span class="lineNum">     507</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L508"><span class="lineNum">     508</span>              : </span>
+<span id="L509"><span class="lineNum">     509</span> <span class="tlaUNC">           0 : int FluidSynth::setControllerValue(int channel, int ctrl, int value)</span></span>
+<span id="L510"><span class="lineNum">     510</span>              : {</span>
+<span id="L511"><span class="lineNum">     511</span> <span class="tlaUNC">           0 :     int currentValue = 0;</span></span>
+<span id="L512"><span class="lineNum">     512</span> <span class="tlaUNC">           0 :     fluid_synth_get_cc(m_fluid-&gt;synth, channel, ctrl, &amp;currentValue);</span></span>
+<span id="L513"><span class="lineNum">     513</span>              : </span>
+<span id="L514"><span class="lineNum">     514</span> <span class="tlaUNC">           0 :     if (value == currentValue) {</span></span>
+<span id="L515"><span class="lineNum">     515</span> <span class="tlaUNC">           0 :         return FLUID_OK;</span></span>
+<span id="L516"><span class="lineNum">     516</span>              :     }</span>
+<span id="L517"><span class="lineNum">     517</span>              : </span>
+<span id="L518"><span class="lineNum">     518</span> <span class="tlaUNC">           0 :     return fluid_synth_cc(m_fluid-&gt;synth, channel, ctrl, value);</span></span>
+<span id="L519"><span class="lineNum">     519</span>              : }</span>
+<span id="L520"><span class="lineNum">     520</span>              : </span>
+<span id="L521"><span class="lineNum">     521</span> <span class="tlaUNC">           0 : int FluidSynth::setPitchBend(int channel, int pitchBend)</span></span>
+<span id="L522"><span class="lineNum">     522</span>              : {</span>
+<span id="L523"><span class="lineNum">     523</span> <span class="tlaUNC">           0 :     int currentValue = 0;</span></span>
+<span id="L524"><span class="lineNum">     524</span> <span class="tlaUNC">           0 :     fluid_synth_get_pitch_bend(m_fluid-&gt;synth, channel, &amp;currentValue);</span></span>
+<span id="L525"><span class="lineNum">     525</span>              : </span>
+<span id="L526"><span class="lineNum">     526</span> <span class="tlaUNC">           0 :     if (pitchBend == currentValue) {</span></span>
+<span id="L527"><span class="lineNum">     527</span> <span class="tlaUNC">           0 :         return FLUID_OK;</span></span>
+<span id="L528"><span class="lineNum">     528</span>              :     }</span>
+<span id="L529"><span class="lineNum">     529</span>              : </span>
+<span id="L530"><span class="lineNum">     530</span> <span class="tlaUNC">           0 :     return fluid_synth_pitch_bend(m_fluid-&gt;synth, channel, pitchBend);</span></span>
+<span id="L531"><span class="lineNum">     531</span>              : }</span>
         </pre>
               </td>
             </tr>
